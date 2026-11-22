@@ -16,7 +16,7 @@ LangSmith supports OpenTelemetry (OTEL) trace ingestion, which integrates seamle
 
 > [!NOTE]
 >
-> In an [agent-based workspace](agent-registry.md), [create an agent](create-an-agent.md) once before sending traces. Use [agent addressing](log-traces-to-agent.md) to select its identifier and environment. If an integration requires `project_name`, use the selected environment's [`tracer_session_name`](create-an-agent.md#use-an-environment-project) as a compatibility value.
+> [Create an agent](create-an-agent.md) once before sending traces. Use [agent addressing](log-traces-to-agent.md) to select its identifier and environment. If an integration requires `project_name`, use the selected environment's [`tracer_session_name`](create-an-agent.md#use-an-environment-project).
 
 ## Prerequisites
 
@@ -42,7 +42,7 @@ Set the following environment variables for all implementations:
 
 > [tab] Go
 >
-> This Go example uses the `langsmith-go` SDK with Temporal's OpenTelemetry interceptors to trace workflows and activities. It uses project-based configuration: set `LANGSMITH_PROJECT` to the [environment's `tracer_session_name`](create-an-agent.md#use-an-environment-project), without the two agent variables. The Python and TypeScript exporters use agent-addressing headers.
+> This Go example uses the `langsmith-go` SDK with Temporal's OpenTelemetry interceptors to trace workflows and activities. It sets `LANGSMITH_PROJECT` to the [environment's `tracer_session_name`](create-an-agent.md#use-an-environment-project) instead of the two agent variables. The Python and TypeScript exporters use agent-addressing headers.
 >
 > **1. Install**
 >

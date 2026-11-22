@@ -341,7 +341,7 @@ To give the table more room, click **Hide shortcuts**, then **Show shortcuts** t
 
 ## Save a filter
 
-Saved views store a filter for reuse. A view belongs to the tracing project rather than to the person who created it, so anyone with access to the project can select it. In an agent-based workspace that means the view belongs to one [environment](agent-environments.md): a view saved in **Production** is not offered in **Staging**, and a filter you want in every environment has to be saved in each.
+Saved views store a filter for reuse. A view belongs to one [environment](agent-environments.md) rather than to the person who created it, so anyone with access to the environment can select it. A view saved in **Production** is not offered in **Staging**, and a filter you want in every environment has to be saved in each.
 
 To save the current filter:
 

@@ -12,7 +12,7 @@ tags: [docs, langsmith, filter-traces-in-application]
 
 Tracing projects can accumulate large amounts of data across [threads](observability-concepts.md#threads), [traces](observability-concepts.md#traces), and [runs](observability-concepts.md#runs). LangSmith's filtering tools let you navigate and analyze that data precisely.
 
-In an [agent-based workspace](agent-registry.md), a tracing project is one [environment](agent-environments.md) of one agent, so a filter applies to the environment you have open rather than to the agent as a whole. To filter across an agent's environments, filter each one in turn.
+A filter applies to the [environment](agent-environments.md) you have open rather than to the agent as a whole. To filter across an agent's environments, filter each one in turn.
 
 > [!NOTE]
 >
@@ -228,7 +228,7 @@ Finally, you can also filter for runs that do not have a specific key but have a
 
 ## Save a filter
 
-Saving filters allows you to store and reuse frequently used filter configurations. Saved filters are specific to a tracing project, which in an agent-based workspace means one [environment](agent-environments.md) of one agent. A filter saved in **Production** is not offered in **Staging**.
+Saving filters allows you to store and reuse frequently used filter configurations. Saved filters are specific to one [environment](agent-environments.md) of one agent. A filter saved in **Production** is not offered in **Staging**.
 
 After you have constructed your filter, click the **Save as** button to save it. This will bring up a dialog to specify the name and a description of the filter.
 

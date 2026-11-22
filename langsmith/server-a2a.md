@@ -549,7 +549,7 @@ For complete working examples, see:
 
 ## Distributed tracing
 
-For non-LangGraph agents in an agent-based workspace, [register the agent and configure agent addressing](create-an-agent.md#configure-tracing-for-the-agent) before tracing. LangSmith deployments already provision their agents.
+For non-LangGraph agents, [register the agent and configure agent addressing](create-an-agent.md#configure-tracing-for-the-agent) before tracing. LangSmith deployments already provision their agents.
 
 When multiple agents communicate over A2A, LangSmith can group all their [traces](observability-concepts.md#traces) into a single [thread](observability-concepts.md#threads), which gives you a unified view of the entire multi-agent conversation.
 

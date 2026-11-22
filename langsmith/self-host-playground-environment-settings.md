@@ -1,6 +1,6 @@
 ---
 title: "Use environment variables for model providers"
-description: "This feature is only available on Helm chart versions 0.10.27 (application version 0.10.74) and later."
+description: "Set model provider credentials and options as environment variables on the Playground service in self-hosted LangSmith, including Gemini Enterprise Agent Platform and AWS IRSA."
 source: "https://docs.langchain.com/langsmith/self-host-playground-environment-settings"
 category: "docs"
 tags: [docs, langsmith, self-host-playground-environment-settings]
@@ -8,18 +8,20 @@ tags: [docs, langsmith, self-host-playground-environment-settings]
 
 # Use environment variables for model providers
 
+> Set model provider credentials and options as environment variables on the Playground service in self-hosted LangSmith, including Gemini Enterprise Agent Platform and AWS IRSA.
+
 > [!NOTE]
 >
 > This feature is only available on Helm chart versions 0.10.27 (application version 0.10.74) and later.
 
-Many model providers support setting credentials and other configuration options through environment variables. This is useful for self-hosted deployments where you want to avoid hardcoding sensitive information in your code or configuration files. In LangSmith, most model interactions are done through the `playground` service, which allows you to configure many of those environment variables directly on the pod itself. This can be useful to avoid having to set credentials in the UI.
+Many model providers support setting credentials and other configuration options through environment variables. This is useful for self-hosted deployments where you want to avoid hardcoding sensitive information in your code or configuration files. In LangSmith, most model interactions are done through the `playground` service, which allows you to configure many of those environment variables directly on the pod itself. This can be useful to avoid having to set credentials in the [Playground](playground-model-providers.md) UI.
 
 ## Requirements
 
 * A self-hosted LangSmith instance with the `playground` service running.
-* The provider you want to configure must support environment variables for configuration. Check the provider's Chat Model [documentation](../integrations/providers/overview.md) for more information.
+* The provider you want to configure must support environment variables for configuration. To check, see the provider's chat model page in the [LangChain integrations docs](../integrations/providers/overview.md).
 * The secrets/roles you may want to attach to the `playground` service.
-  * Note that for [IRSA](https://docs.aws.amazon.com/eks/latest/userguide/iam-roles-for-service-accounts.html) you may need to grant the `langsmith-playground` service account the necessary permissions to access the secrets or roles in your cloud provider.
+  * For IRSA, grant the `langsmith-playground` service account permission to access those secrets or roles in your cloud provider. For instructions, see [AWS IRSA (EKS)](#aws-irsa-eks).
 
 ## Configuration
 
@@ -86,11 +88,11 @@ playground:
 
 ### Using workload identity
 
-On self-hosted LangSmith running on GKE, Playground can use Workload Identity Federation and ADC instead of a service account JSON key. See [Authenticate Vertex AI with GKE workload identity](self-host-gke-vertex-ai-workload-identity.md) to configure Playground alongside Chat and Insights.
+On self-hosted LangSmith running on GKE, Playground can use Workload Identity Federation and ADC instead of a service account JSON key. See [Authenticate Vertex AI with GKE workload identity](self-host-gke-vertex-ai-workload-identity.md) to configure Playground alongside Chat, Insights, and Fleet.
 
 ## AWS IRSA (EKS)
 
-For EKS clusters, you can use AWS IRSA (IAM Roles for Service Accounts) to grant the `playground` service account access to AWS resources without storing credentials. Annotate the service account with your IAM role ARN:
+For EKS clusters, you can use [AWS IRSA (IAM Roles for Service Accounts)](https://docs.aws.amazon.com/eks/latest/userguide/iam-roles-for-service-accounts.html) to grant the `playground` service account access to AWS resources without storing credentials. Annotate the service account with your IAM role ARN:
 
 **Helm**
 

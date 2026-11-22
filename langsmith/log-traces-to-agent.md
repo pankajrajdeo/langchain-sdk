@@ -14,18 +14,17 @@ Each trace belongs to an [agent](agent-registry.md#agent) and one of its [enviro
 
 > [!NOTE]
 >
-> Sending traces to an agent applies only to agent-based workspaces. It is supported in:
+> Sending traces to an agent is supported in:
 >
 > * The Python SDK from `langsmith>=0.14.9`
 > * The TypeScript SDK from `langsmith>=0.11.0`
 > * The Go SDK from `github.com/langchain-ai/langsmith-go@v0.28.0`
 > * The Java SDK from `com.langchain.smith:langsmith-java:0.1.0-beta.26`
 >
-> For integrations that require `project_name`, use the environment's [`tracer_session_name`](create-an-agent.md#use-an-environment-project) as a compatibility value. For project-based workspaces, including self-hosted LangSmith, follow the [tracing quickstart](observability-quickstart.md).
+> For integrations that require `project_name`, use the environment's [`tracer_session_name`](create-an-agent.md#use-an-environment-project).
 
 ## Prerequisites
 
-* **An agent-based workspace.** [Agent-based workspaces](migrate-to-agent-based-workspaces.md) are available on [LangSmith Cloud](cloud.md). They are not available on [self-hosted](self-hosted.md) LangSmith. In an agent-based workspace, sending traces to an agent is already on, and you have no setting to change. To check which kind of workspace you have, look at the control at the top left. In an agent-based workspace, it names your workspace. In a project-based workspace, it shows the LangSmith logo, and sending traces to an agent is off.
 * **An existing agent.** [Create the agent](create-an-agent.md) once in the target workspace before running the tracing examples. The examples use the identifier `checkout`. Replace it with your own.
 * **An API key** from that workspace. See [create an API key](create-account-api-key.md).
 * **The SDK.** Sending traces to an agent needs `langsmith>=0.14.9` in Python, `langsmith@>=0.11.0` in TypeScript, v0.28.0 or later of `github.com/langchain-ai/langsmith-go` in Go, or 0.1.0-beta.26 or later of `com.langchain.smith:langsmith-java` in Java:
@@ -227,8 +226,6 @@ Do not combine agent addressing with legacy destination settings. The SDK handle
 ## Troubleshooting
 
 If tracing reports that the agent does not exist, check the workspace and identifier. [Register the agent](create-an-agent.md) with the UI or a setup credential, then retry.
-
-On self-hosted LangSmith, where agent-based workspaces are not available, LangSmith rejects runs sent to an agent with a `403` and the message `agent addressing is not enabled for this workspace`. It rejects the whole request that carries them, so it records none of the runs in that request. See [Prerequisites](#prerequisites).
 
 ## See also
 

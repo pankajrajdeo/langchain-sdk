@@ -19,19 +19,7 @@ Effective observability in LLM applications requires proactive detection of fail
 * Application changes that affect feedback scores reflecting end-user experience.
 * Unexpected cost spikes from LLM usage.
 
-Alerts in LangSmith are scoped to one [trace container](observability-concepts.md#trace-containers), requiring separate configuration for each one you monitor. Which container that is depends on how your workspace is organized.
-
-> [!NOTE]
->
-> **Agent-based workspaces.** This section applies if your workspace organizes traces by [agent and environment](agent-registry.md). To check, look at the control at the top left: it names your workspace. If it shows the LangSmith logo instead, and the sidebar has an **Application** section with an application picker, your workspace is project-based. Skip this section and read [Tracing projects](observability-concepts.md#tracing-projects).
-
-An alert is scoped to one [environment](agent-environments.md#select-an-environment) of one [agent](agent-registry.md#agent). Alerting on production behavior therefore does not require a filter that excludes test traffic, because the environment already excludes it.
-
-> [!NOTE]
->
-> **Project-based workspaces.** This section applies if your workspace organizes traces by [tracing project](observability-concepts.md#tracing-projects). To check, look at the control at the top left. In a project-based workspace, it shows the LangSmith logo, and the sidebar has an **Application** section with an application picker. If the control shows your workspace name instead, your workspace is agent-based. Skip this section and read [Agent Registry](agent-registry.md).
-
-An alert is scoped to one tracing project.
+An alert is scoped to one [environment](agent-environments.md#select-an-environment) of one [agent](agent-registry.md#agent), so each environment you monitor needs its own alert. Alerting on production behavior therefore does not require a filter that excludes test traffic, because the environment already excludes it.
 
 > [!TIP]
 >
@@ -41,7 +29,7 @@ Follow these steps to configure an alert.
 
 ## Step 1: Navigate to create alert
 
-In the [UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-alerts), navigate to the tracing project you would like to configure alerts for, or to the agent environment in an agent-based workspace. Click the **Alerts** icon on the top right-hand corner of the page to view existing alerts for it and set up a new alert.
+In the [UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-alerts), select your agent in the [agent switcher](navigate-agents.md), go to **Tracing**, and select the environment you want to configure alerts for. Click the **Alerts**  icon in the top right, next to **+ New**, to view existing alerts for that environment and set up a new alert. You can also open the **Alerts** tab on the **Monitoring** page.
 
 ## Step 2: Select metric type
 
@@ -256,7 +244,7 @@ You can preview alert behavior over a historical time window to understand how m
 >
 > ### 2. Configure webhook parameters
 >
-> In the **Monitoring** section of the [LangSmith UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-alerts) under the **Alerts** tab, click **+ Alert** to create a. new alert.
+> In the **Monitoring** section of the [LangSmith UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-alerts) under the **Alerts** tab, click **+ Alert** to create a new alert.
 >
 > In the **Notification Settings** section, complete the webhook configuration with the following parameters:
 >
@@ -341,7 +329,7 @@ You can preview alert behavior over a historical time window to understand how m
 > > **Prerequisites**
 > >
 > > * Access to a Slack workspace.
-> > * A LangSmith tracing project, or an agent environment, to set up alerts.
+> > * A LangSmith agent environment to set up alerts.
 > > * Permissions to create Slack applications.
 > >
 > > **Step 1: Create a Slack app**
@@ -377,8 +365,8 @@ You can preview alert behavior over a historical time window to understand how m
 > >
 > > **Step 5: Configure the webhook alert in LangSmith**
 > >
-> > 1. In LangSmith, navigate to your tracing project, or to your agent environment.
-> > 2. Select **Alerts > Create Alert**.
+> > 1. In LangSmith, select your agent, go to **Tracing**, and select the environment. Click the **Alerts**  icon in the top right, or open the **Alerts** tab on the **Monitoring** page.
+> > 2. On the **Alerts** tab, click **+ Alert**.
 > > 3. Define your alert metrics and conditions.
 > > 4. In the notification section, select **Webhook**.
 > > 5. Configure the webhook with the following settings:
@@ -467,7 +455,7 @@ You can preview alert behavior over a historical time window to understand how m
 > > **Prerequisites**
 > >
 > > * Access to a Microsoft Teams workspace with permissions to add Workflows.
-> > * A LangSmith tracing project, or an agent environment, to set up alerts.
+> > * A LangSmith agent environment to set up alerts.
 > >
 > > **Step 1: Create a Workflow in Teams**
 > >
@@ -490,8 +478,8 @@ You can preview alert behavior over a historical time window to understand how m
 > >
 > > **Step 3: Configure the webhook alert in LangSmith**
 > >
-> > 1. In LangSmith, navigate to your tracing project, or to your agent environment.
-> > 2. Select **Alerts > Create Alert**.
+> > 1. In LangSmith, select your agent, go to **Tracing**, and select the environment. Click the **Alerts**  icon in the top right, or open the **Alerts** tab on the **Monitoring** page.
+> > 2. On the **Alerts** tab, click **+ Alert**.
 > > 3. Define your alert metrics and conditions.
 > > 4. In the notification section, select **Webhook**.
 > > 5. Configure the webhook with the following settings:
@@ -540,7 +528,7 @@ You can preview alert behavior over a historical time window to understand how m
 > >
 > > * A SendGrid account with a verified sender identity.
 > > * A SendGrid API key with **Mail Send** permissions.
-> > * A LangSmith tracing project, or an agent environment, to set up alerts.
+> > * A LangSmith agent environment to set up alerts.
 > >
 > > **Step 1: Create a SendGrid API key**
 > >
@@ -557,8 +545,8 @@ You can preview alert behavior over a historical time window to understand how m
 > >
 > > **Step 3: Configure the webhook alert in LangSmith**
 > >
-> > 1. In LangSmith, navigate to your tracing project, or to your agent environment.
-> > 2. Select **Alerts > Create Alert**.
+> > 1. In LangSmith, select your agent, go to **Tracing**, and select the environment. Click the **Alerts**  icon in the top right, or open the **Alerts** tab on the **Monitoring** page.
+> > 2. On the **Alerts** tab, click **+ Alert**.
 > > 3. Define your alert metrics and conditions.
 > > 4. In the notification section, select **Webhook**.
 > > 5. Configure the webhook with the following settings:

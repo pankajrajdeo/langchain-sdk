@@ -14,7 +14,7 @@ Send traces from your team's coding agents, such as Claude Code, Codex, and Curs
 
 > [!NOTE]
 >
-> The Coding agent type is in [beta](release-stages.md). It requires an [agent-based workspace](agent-registry.md), which is available on LangSmith Cloud and not on self-hosted LangSmith.
+> The Coding agent type is in [beta](release-stages.md).
 
 ## Set up
 

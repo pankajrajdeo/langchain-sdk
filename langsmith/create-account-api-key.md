@@ -84,9 +84,9 @@ Service keys can only be deleted, not deactivated. To delete one, go to [**Setti
 
 Tracing keys are organization-owned credentials for submitting traces in selected workspaces. They limit an agent's access to `runs:create` and `projects:create`.
 
-A tracing key submits run updates through the tracing ingestion APIs. Before tracing in an agent-based workspace, [register the agent](create-an-agent.md) in the UI or with a PAT or service key that has `projects:create`. Tracing keys cannot call the agent creation API.
+A tracing key submits run updates through the tracing ingestion APIs. Before tracing, [register the agent](create-an-agent.md) in the UI or with a PAT or service key that has `projects:create`. Tracing keys cannot call the agent creation API.
 
-A tracing key cannot read stored traces, update agent environment settings, create saved views, run experiments, or manage keys. Legacy project upsert requests are also denied. Use a separate credential for operations that require those permissions.
+A tracing key cannot read stored traces, update agent environment settings, create saved views, run experiments, or manage keys. Use a separate credential for operations that require those permissions.
 
 ### Create a tracing key
 
@@ -115,7 +115,7 @@ Use the key as `LANGSMITH_API_KEY` with the [SDK configuration](#configure-the-s
 
 ### Scope and lifecycle
 
-A tracing key has fixed permissions across its selected workspaces. It does not inherit the creator's roles or project-tag access policies. Its workspace scope and permissions cannot be edited. Create a replacement key to change the scope.
+A tracing key has fixed permissions across its selected workspaces. It does not inherit the creator's roles or [attribute-based access control (ABAC) policies](abac.md). Its workspace scope and permissions cannot be edited. Create a replacement key to change the scope.
 
 Removing or disabling the creator does not disable tracing with the key. Deleting a selected workspace removes access to that workspace; it does not add access to other workspaces. Expiration and key deletion stop authentication, subject to authentication caching.
 
@@ -161,7 +161,7 @@ Install the SDK for your language:
 
 For full details, refer to the [Python SDK](https://docs.langchain.com/langsmith/smith-python-sdk.md) or [JS/TS SDK](https://docs.langchain.com/langsmith/smith-js-ts-sdk.md) reference.
 
-Before tracing in an agent-based workspace, [register an agent](create-an-agent.md). Then, set your API key, enable tracing, and select its identifier and environment:
+Before tracing, [register an agent](create-an-agent.md). Then, set your API key, enable tracing, and select its identifier and environment:
 
 ```bash
 export LANGSMITH_API_KEY=<your-api-key>
@@ -169,8 +169,6 @@ export LANGSMITH_TRACING=true
 export LANGSMITH_AGENT_ID="<your-agent-id>"
 export LANGSMITH_AGENT_ENVIRONMENT="local"
 ```
-
-Remove legacy destination variables when using agent addressing. In project-based workspaces, including self-hosted LangSmith, use `LANGSMITH_PROJECT` instead of the two agent variables.
 
 You may also need the following additional environment variables:
 

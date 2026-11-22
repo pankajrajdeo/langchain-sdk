@@ -1,13 +1,13 @@
 ---
 title: "blog"
-description: "Index of 566 pages and 0 subdirectories under blog."
+description: "Index of 567 pages and 0 subdirectories under blog."
 category: "index"
 tags: [index, blog]
 ---
 
 # blog
 
-566 pages here.
+567 pages here.
 
 ## Files
 
@@ -335,6 +335,7 @@ tags: [index, blog]
 - [July 2026: LangChain Newsletter](july-2026-langchain-newsletter.md) - NemoClaw Deep Agents blueprint, LangSmith Sandboxes free trial, Fleet Slack integration, voice tracing, OpenWiki Brains, and RLMs in Deep Agents. See what&#39;s new at LangChain
 - [June 2026: LangChain Newsletter](june-2026-langchain-newsletter.md) - New in LangSmith: a Fleet on-call copilot for alert triage, computer use for agents, voice trace debugging, and experiment status tracking. Plus Deep Agents Rubrics, programmatic subagents, a new...
 - [Kay x Cybersyn x LangChain: Embedding SEC Filings for RAG](kay-x-cybersyn-x-langchain.md) - Retrieve context from SEC filings for RAG with Kay and Cybersyn&#39;s SEC Retriever on LangChain. Pre-embedded data, optimized retrieval, no setup required.
+- [How to build a knowledge factory](knowledge-factory.md) - The knowledge factory is how LangChain keeps its agents&#39; company knowledge current: agents flag what&#39;s missing, and a curator agent fixes it in the background.
 - [Agentic Commerce at Scale: Your LangChain agents can transact securely](langchain-agentcore-payments.md) - Let your LangChain agents pay for APIs with deterministic session budgets. AgentCore Payments middleware signs x402 payments; LangSmith traces every one.
 - [LangChain and NVIDIA launch the NemoClaw Deep Agents Blueprint](langchain-and-nvidia-launch-the-nemoclaw-deep-agents-blueprint.md) - LangChain and NVIDIA launch the NemoClaw Deep Agents blueprint, combining Deep Agents Code, Nemotron 3 Ultra, and OpenShell for open, governed enterprise agents.
 - [LangChain and Scrimba Partner to help Web Devs become AI Engineers](langchain-and-scrimba-partner-to-help-web-devs-become-ai-engineers.md) - Learn AI engineering with LangChain and Scrimba&#39;s free interactive course. Build real-world LLM applications with hands-on challenges.

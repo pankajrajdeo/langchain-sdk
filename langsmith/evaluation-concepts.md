@@ -154,14 +154,14 @@ Learn more about [runs and traces in the Observability concepts](observability-c
 
 Run evaluators using any of the following:
 
-* The [Evaluators](evaluators.md) page, to attach them to tracing projects, agent environments, or datasets
+* The [Evaluators](evaluators.md) page, to attach them to agent environments or datasets
 * The [Playground](prompt-engineering-concepts.md#playground)
 * The LangSmith SDK ([Python](https://reference.langchain.com/python/langsmith) and [TypeScript](https://reference.langchain.com/javascript/langsmith))
-* [Rules](rules.md), to run them automatically on tracing projects, agent environments, or datasets
+* [Rules](rules.md), to run them automatically on agent environments or datasets
 
 ### Attaching an evaluator to a tracing project or dataset
 
-A single evaluator can be attached to many tracing projects, agent environments, and datasets. Configuration like sampling rate, filters, and [spend limits](evaluator-spend.md) is set per attached project or dataset, not per evaluator. View an evaluator's attachments under its **Projects & Datasets** tab, called **Environments & Datasets** in an agent-based workspace.
+A single evaluator can be attached to many agent environments and datasets. Configuration like sampling rate, filters, and [spend limits](evaluator-spend.md) is set per attached environment or dataset, not per evaluator. View an evaluator's attachments under its **Environments & Datasets** tab.
 
 ### Evaluator inputs
 

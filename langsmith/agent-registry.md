@@ -10,10 +10,10 @@ tags: [docs, langsmith, agent-registry]
 
 > What LangSmith Agent Registry is, what an agent is, how environments divide an agent's traces, and how an identifier differs from a display name.
 
-As an organization builds more agents, it gets harder to know which ones exist and where they run. LangSmith Agent Registry offers a centralized location for registering an agent, providing one place to govern every agent your organization runs, wherever it is hosted. Agent Registry is available on [LangSmith Cloud](cloud.md). Creating an agent registers it, and you can create one in four ways:
+As an organization builds more agents, it gets harder to know which ones exist and where they run. LangSmith Agent Registry offers a centralized location for registering an agent, providing one place to govern every agent your organization runs, wherever it is hosted. Creating an agent registers it, and you can create one in four ways:
 
 * [Build it in LangSmith Studio](build-an-agent.md).
-* [Create it](create-an-agent.md#name-an-agent-traced-from-outside-langsmith) from the **Connect an agent** dialog, for an agent that runs outside LangSmith.
+* [Create it from the **Connect an agent** dialog](create-an-agent.md#name-an-agent-traced-from-outside-langsmith), for an agent that runs outside LangSmith.
 * [Create it with an SDK call or API request](create-an-agent.md#create-an-agent-programmatically).
 * [Deploy it](deploy-to-agent-environment.md) through LangSmith.
 
@@ -34,10 +34,6 @@ LangSmith
 > [card] [Monitor](observability.md)
 
 > [card] [Agent Registry](#agent)
-
-> [!NOTE]
->
-> Agent-based workspaces are available on [LangSmith Cloud](cloud.md). They are not available on [self-hosted](self-hosted.md) LangSmith. To check whether your workspace is agent-based, look at the control at the top left. In an agent-based workspace, it is a workspace switcher that names your workspace. In a [project-based](observability-concepts.md#tracing-projects) workspace, it shows the LangSmith logo.
 
 ## Agent
 

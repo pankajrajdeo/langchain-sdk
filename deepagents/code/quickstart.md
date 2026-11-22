@@ -28,7 +28,7 @@ Use the `/auth` command to connect with a provider. See [Providers](providers.md
 
 > [!NOTE]
 >
-> Web search uses [Tavily](https://tavily.com). Add a key with `/auth`. See [Enable web search](credentials.md#enable-web-search-with-tavily).
+> Built-in web search uses [Tavily](https://tavily.com). Add a key with `/auth`. See [Enable web search](credentials.md#enable-web-search). For other search providers, add a remote [MCP server](mcp-tools.md).
 
 **3. Give the agent a task**
 

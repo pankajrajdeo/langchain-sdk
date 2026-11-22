@@ -1,13 +1,13 @@
 ---
 title: "javascript/integrations"
-description: "Index of 16 pages and 22 subdirectories under javascript/integrations."
+description: "Index of 17 pages and 23 subdirectories under javascript/integrations."
 category: "index"
 tags: [index, javascript, integrations]
 ---
 
 # javascript/integrations
 
-16 pages here, 185 pages including subdirectories.
+17 pages here, 187 pages including subdirectories.
 
 ## Directories
 
@@ -15,6 +15,7 @@ tags: [index, javascript, integrations]
 - [backends/](backends/_index.md) - 1 page
 - [chains/](chains/_index.md) - 1 page
 - [chat/](chat/_index.md) - 24 pages
+- [checkpointers/](checkpointers/_index.md) - 1 page
 - [decision_models/](decision_models/_index.md) - 2 pages
 - [document_compressors/](document_compressors/_index.md) - 3 pages
 - [document_loaders/](document_loaders/_index.md) - 12 pages
@@ -38,6 +39,7 @@ tags: [index, javascript, integrations]
 
 - [Backend integrations](backends.md) - Filesystem backends for Deep Agents.
 - [Chat model integrations](chat.md) - Integrate with chat models using LangChain JavaScript.
+- [Checkpointer integrations](checkpointers.md) - Integrate with checkpointer backends for LangGraph persistence using LangChain JavaScript.
 - [Document loader integrations](document_loaders.md) - Integrate with document loaders using LangChain JavaScript.
 - [Document transformer integrations](document_transformers.md) - Integrate with document transformers using LangChain JavaScript.
 - [Embedding model integrations](embeddings.md) - Integrate with embedding models using LangChain JavaScript.

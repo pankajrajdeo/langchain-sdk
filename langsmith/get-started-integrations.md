@@ -10,7 +10,7 @@ tags: [docs, langsmith, get-started-integrations]
 
 [LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-integrations) provides integrations for a growing set of popular [LLM providers](#llm-providers) and [agent frameworks](#agent-frameworks) as well as [Deep Agents](../deepagents/overview.md), [LangChain](../langchain/overview.md), and [LangGraph](../langgraph/overview.md). For setup and usage, refer to the guides listed on this page.
 
-Before sending traces in an agent-based workspace, [create an agent](create-an-agent.md) and choose its environment. Complete this setup once, then follow the tracing guide for your integration.
+Before sending traces, [create an agent](create-an-agent.md) and choose its environment. Complete this setup once, then follow the tracing guide for your integration.
 
 ## LLM providers
 

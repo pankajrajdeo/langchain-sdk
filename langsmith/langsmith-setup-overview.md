@@ -20,7 +20,7 @@ Start with [hosting options](platform-setup.md) if you are deciding where LangSm
 >
 > Cloud, Bring Your Own Cloud (BYOC), and Self-hosted, and how to pick the one that matches where your data has to live.
 
-> [card] [Agent-based workspaces](agent-registry.md)
+> [card] [Agent Registry](agent-registry.md)
 >
 > Agents, the environments that hold each agent's traces, how to switch between agents, and how to build an agent in the UI.
 

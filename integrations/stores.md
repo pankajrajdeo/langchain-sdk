@@ -44,25 +44,24 @@ You can also implement your own custom store by extending the [`BaseStore`](http
 | [`AstraDBByteStore`](stores/astradb.md) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-astradb/month)](https://pypi.org/project/langchain-astradb/) |
 | [`ElasticsearchEmbeddingsCache`](stores/elasticsearch.md) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-elasticsearch/month)](https://pypi.org/project/langchain-elasticsearch/) |
 | [`OpenVikingStore`](stores/openviking.md) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-openviking/month)](https://pypi.org/project/langchain-openviking/) |
+| [`MemtomemHybridStore`](https://github.com/memtomem/memtomem/blob/main/docs/guides/langgraph-hybrid-store.md) | [  ![Downloads per month](https://static.pepy.tech/badge/memtomem/month)](https://pypi.org/project/memtomem/) |
 | [`M3Store`](https://github.com/skynetcmd/m3-memory/blob/main/docs/integrations/LANGCHAIN.md) | [  ![Downloads per month](https://static.pepy.tech/badge/m3-memory/month)](https://pypi.org/project/m3-memory/) |
 | [`CockroachDBStore`](https://cockroachdb.github.io/langchain-cockroachdb/guides/long-term-memory/) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-cockroachdb/month)](https://pypi.org/project/langchain-cockroachdb/) |
 | [`HindsightStore`](https://docs.hindsight.vectorize.io/sdks/integrations/langgraph) | [  ![Downloads per month](https://static.pepy.tech/badge/hindsight-langgraph/month)](https://pypi.org/project/hindsight-langgraph/) |
+| [`LoomStore`](https://github.com/ClickHouse/loom/blob/main/docs/features/integrations/frameworks.md#langgraph) | [  ![Downloads per month](https://static.pepy.tech/badge/clickhouse-loom/month)](https://pypi.org/project/clickhouse-loom/) |
+| [`MemtomemPipelineStore`](https://github.com/memtomem/memtomem/blob/main/packages/langchain-memtomem/README.md) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-memtomem/month)](https://pypi.org/project/langchain-memtomem/) |
 | [`OmemStore`](https://infrastructure.omem-cloud.com/docs) | [  ![Downloads per month](https://static.pepy.tech/badge/omem-infrastructure/month)](https://pypi.org/project/omem-infrastructure/) |
-| [`PplStore`](https://github.com/ppl-crm/ppl-memory) | [  ![Downloads per month](https://static.pepy.tech/badge/ppl-memory/month)](https://pypi.org/project/ppl-memory/) |
-| [`MemtomemHybridStore`](https://github.com/memtomem/memtomem/blob/main/docs/guides/langgraph-hybrid-store.md) | [  ![Downloads per month](https://static.pepy.tech/badge/memtomem/month)](https://pypi.org/project/memtomem/) |
 | [`PostgresStore`](https://skamalj.github.io/agentstate-reducer/langgraph/stores/) | [  ![Downloads per month](https://static.pepy.tech/badge/langgraph-store-postgres/month)](https://pypi.org/project/langgraph-store-postgres/) |
 | [`BigtableByteStore`](stores/bigtable.md) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-google-bigtable/month)](https://pypi.org/project/langchain-google-bigtable/) |
 | [`DynamoDBStore`](https://skamalj.github.io/agentstate-reducer/langgraph/stores/) | [  ![Downloads per month](https://static.pepy.tech/badge/langgraph-store-dynamodb/month)](https://pypi.org/project/langgraph-store-dynamodb/) |
 | [`QdrantStore`](https://pypi.org/project/langgraph-store-qdrant/) | [  ![Downloads per month](https://static.pepy.tech/badge/langgraph-store-qdrant/month)](https://pypi.org/project/langgraph-store-qdrant/) |
-| [`LithtrixStore`](https://docs.lithtrix.ai/integrations/langgraph) | [  ![Downloads per month](https://static.pepy.tech/badge/lithtrix-langgraph/month)](https://pypi.org/project/lithtrix-langgraph/) |
-| [`LoomStore`](https://github.com/ClickHouse/loom/blob/main/docs/features/integrations/frameworks.md#langgraph) | [  ![Downloads per month](https://static.pepy.tech/badge/clickhouse-loom/month)](https://pypi.org/project/clickhouse-loom/) |
 | [`XNSByteStore`](https://docs.xns.tech) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-xns/month)](https://pypi.org/project/langchain-xns/) |
+| [`LithtrixStore`](https://docs.lithtrix.ai/integrations/langgraph) | [  ![Downloads per month](https://static.pepy.tech/badge/lithtrix-langgraph/month)](https://pypi.org/project/lithtrix-langgraph/) |
+| [`PplStore`](https://github.com/ppl-crm/ppl-memory) | [  ![Downloads per month](https://static.pepy.tech/badge/ppl-memory/month)](https://pypi.org/project/ppl-memory/) |
 | [`CosmosDBStore`](https://skamalj.github.io/agentstate-reducer/langgraph/stores/) | [  ![Downloads per month](https://static.pepy.tech/badge/langgraph-store-cosmosdb/month)](https://pypi.org/project/langgraph-store-cosmosdb/) |
 | [`FirestoreStore`](https://skamalj.github.io/agentstate-reducer/langgraph/stores/) | [  ![Downloads per month](https://static.pepy.tech/badge/langgraph-store-firestore/month)](https://pypi.org/project/langgraph-store-firestore/) |
-| [`GridGainCheckpointSaver`](https://pypi.org/project/langgraph-checkpoint-gridgain/) | [  ![Downloads per month](https://static.pepy.tech/badge/langgraph-checkpoint-gridgain/month)](https://pypi.org/project/langgraph-checkpoint-gridgain/) |
 | [`UpstashStore`](https://github.com/Tghez/langgraph-store-upstash) | [  ![Downloads per month](https://static.pepy.tech/badge/langgraph-store-upstash/month)](https://pypi.org/project/langgraph-store-upstash/) |
 | [`InspeximusStore`](https://dancenitra.github.io/inspeximus/) | [  ![Downloads per month](https://static.pepy.tech/badge/langgraph-store-inspeximus/month)](https://pypi.org/project/langgraph-store-inspeximus/) |
-| [`MemtomemPipelineStore`](https://github.com/memtomem/memtomem/blob/main/packages/langchain-memtomem/README.md) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-memtomem/month)](https://pypi.org/project/langchain-memtomem/) |
 | [`TypeDBStore`](https://typedb.com/docs) | [  ![Downloads per month](https://static.pepy.tech/badge/langgraph-store-typedb/month)](https://pypi.org/project/langgraph-store-typedb/) |
 | [`InMemoryByteStore`](stores/in_memory.md) | N/A |
 | [`LocalFileStore`](stores/file_system.md) | N/A |

@@ -49,7 +49,7 @@ For a shorter walkthrough, see the [deployment quickstart](deployment-quickstart
 >
 > 11. Add environment variables and secrets. For more information, see [Environment variables](env-var-cloud.md).
 >
-> 12. Select **Submit**. LangSmith queues the Agent Server for provisioning. In a project-based workspace, LangSmith also creates a tracing project with the same name as the Agent Server. In an agent-based workspace, LangSmith instead binds the Agent Server to an [agent](agent-registry.md#agent), and the Agent Server reports into one of the agent's [environments](agent-environments.md).
+> 12. Select **Submit**. LangSmith queues the Agent Server for provisioning. LangSmith also binds the Agent Server to an [agent](agent-registry.md#agent), and the Agent Server reports into one of the agent's [environments](agent-environments.md).
 >
 > > [!NOTE]
 > >

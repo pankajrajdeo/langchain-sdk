@@ -14,7 +14,7 @@ tags: [docs, langsmith, enable-self-hosted-fleet]
 
 ## Prerequisites
 
-Fleet requires an [Enterprise](https://langchain.com/pricing) plan and [LangSmith Self-Hosted v0.13](https://changelog.langchain.com/announcements/langsmith-self-hosted-v0-13) or later. This standalone deployment configuration requires v0.15 or later. Install the [base LangSmith platform](kubernetes.md) first.
+Running Fleet on self-hosted LangSmith requires an [Enterprise](https://langchain.com/pricing) plan and [LangSmith Self-Hosted v0.13](https://changelog.langchain.com/announcements/langsmith-self-hosted-v0-13) or later. The standalone deployment configuration on this page requires v0.15 or later. Install the [base LangSmith platform](kubernetes.md) first.
 
 Fleet provisions an API server, task queue, PostgreSQL, Redis, tool server, and trigger server. It does not require Agent Server hosting.
 
@@ -26,7 +26,7 @@ Generate a Fernet encryption key for Fleet:
 python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
 ```
 
-Store it as `agent_builder_encryption_key` in your [existing LangSmith app Secret](self-host-using-an-existing-secret.md#parameters). Add the following to your [`langsmith_config.yaml`](kubernetes.md#configure-your-helm-charts):
+Store it as `agent_builder_encryption_key` in your [existing LangSmith app secret](self-host-using-an-existing-secret.md#parameters). Add the following to your [`langsmith_config.yaml`](kubernetes.md#configure-your-helm-charts):
 
 ```yaml
 config:
@@ -46,7 +46,7 @@ Alternatively, set `fleet.encryptionKey` inline. Do not commit encryption keys t
 
 > [!WARNING]
 >
-> If you are migrating from the legacy `agentBootstrap` deployment model, contact technical support through the [Support Portal](https://support.langchain.com) before upgrading. Current charts reject `backend.agentBootstrap`, `config.insights`, and `config.polly`; remove these legacy settings rather than setting them to `false`. Disable the legacy `config.agentBuilder.enabled` flag. Preserve existing Fleet data before deleting legacy deployments.
+> If you are migrating from the legacy `agentBootstrap` deployment model, contact technical support through the [Support Portal](https://support.langchain.com) before upgrading. Current charts reject `backend.agentBootstrap`, `config.insights`, and `config.polly`. Remove these legacy settings rather than setting them to `false`. Disable the legacy `config.agentBuilder.enabled` flag. Preserve existing Fleet data before deleting legacy deployments.
 
 Fleet uses dedicated PostgreSQL and Redis instances by default. To use external databases, configure `fleet.postgres.external` and `fleet.redis.external`:
 
@@ -102,6 +102,10 @@ fleet:
 > Set the variable on all three components. The platform backend reads the headers from the request and replaces any forwarded headers the caller put in the run body. If you enable it only on the Fleet components, callers can set forwarded header values directly in the run body.
 
 For how to send forwarded headers, see [Forward caller headers to MCP servers](fleet/code.md#forward-caller-headers-to-mcp-servers).
+
+### (Optional) Authenticate Vertex AI with GKE workload identity
+
+On GKE, Fleet can call Vertex AI models through Workload Identity Federation and Application Default Credentials (ADC) instead of a stored service account JSON key. Keyless authentication requires Helm chart version 0.18.0 or later. It also requires `FLEET_VERTEX_AI_ADC_ENABLED` on the platform backend and on both Fleet components. For the full setup, see [Authenticate Vertex AI with GKE workload identity](self-host-gke-vertex-ai-workload-identity.md).
 
 ### (Optional) Enable OAuth tools and triggers for Fleet
 

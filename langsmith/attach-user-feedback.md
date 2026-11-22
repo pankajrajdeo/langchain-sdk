@@ -14,7 +14,7 @@ This page details how to log feedback using the [SDK](reference.md). For the str
 
 > [!NOTE]
 >
-> In an [agent-based workspace](agent-registry.md), [create an agent](create-an-agent.md) once before sending traces. Use [agent addressing](log-traces-to-agent.md) to select its identifier and environment. If an integration requires `project_name`, use the selected environment's [`tracer_session_name`](create-an-agent.md#use-an-environment-project) as a compatibility value.
+> [Create an agent](create-an-agent.md) once before sending traces. Use [agent addressing](log-traces-to-agent.md) to select its identifier and environment. If an integration requires `project_name`, use the selected environment's [`tracer_session_name`](create-an-agent.md#use-an-environment-project).
 
 ## Use `create_feedback()` / `createFeedback`
 
@@ -108,7 +108,7 @@ await client.createFeedback({
 });
 ```
 
-For project-based traces, use `readProject` with the existing project name to get its ID instead of resolving an agent address. For resolution requirements, see [Resolve an agent environment](resolve-an-agent.md).
+Looking up the `session_id` from an agent address requires self-hosted LangSmith v0.18 or later and `langsmith>=0.14.9` (Python) or `langsmith@>=0.11.0` (TypeScript). It is not yet supported on BYOC data planes. For details, see [Resolve an agent environment](resolve-an-agent.md).
 
 You can even log feedback for in-progress runs using [`create_feedback()`](https://reference.langchain.com/python/langsmith/client/Client/create_feedback) / [`createFeedback`](https://reference.langchain.com/javascript/langsmith/client/Client). See [Access the current run (span) within a traced function](access-current-span.md) for how to get the run ID of an in-progress run.
 

@@ -30,7 +30,7 @@ The [`tracing_context`](https://reference.langchain.com/python/langsmith/run_hel
 
 > [!NOTE]
 >
-> In an [agent-based workspace](agent-registry.md), [create an agent](create-an-agent.md) once before sending traces. Use [agent addressing](log-traces-to-agent.md) to select its identifier and environment. If an integration requires `project_name`, use the selected environment's [`tracer_session_name`](create-an-agent.md#use-an-environment-project) as a compatibility value.
+> [Create an agent](create-an-agent.md) once before sending traces. Use [agent addressing](log-traces-to-agent.md) to select its identifier and environment. If an integration requires `project_name`, use the selected environment's [`tracer_session_name`](create-an-agent.md#use-an-environment-project).
 
 Register each agent before enabling dynamic routing. Replica configurations require each destination environment's `tracer_session_name`. Retrieve those values before enabling replication.
 
