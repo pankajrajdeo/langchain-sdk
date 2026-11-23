@@ -6223,13 +6223,13 @@
       "upstream_sha256": "26e7ef05559586c372f73f4f58fd3a0b160d407a02aade1c0ea5741d5ced102c"
     },
     "deepagents/fault-tolerance.md": {
-      "bytes": 14325,
+      "bytes": 14320,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/python/deepagents/fault-tolerance.md",
-      "sha256": "ced5f69f32575f2d756aa2783558e9b8d070b119fbe88f1a45d6811e80340e5f",
+      "sha256": "e821083d89257ab04e6756d01b9c5b9e9d1b20a3ab52e01bcca0bfaaeade739d",
       "source": "https://docs.langchain.com/oss/python/deepagents/fault-tolerance",
-      "upstream_bytes": 15351,
-      "upstream_sha256": "21d3e37f440737620c041329d8b318d0b45a11ff688a768c6490e9b711bd63fb"
+      "upstream_bytes": 15346,
+      "upstream_sha256": "e9b3fed021cef79a8662e6919611681d04d65b96e401cdf49ba7e93f66ab6526"
     },
     "deepagents/frontend/overview.md": {
       "bytes": 5804,
@@ -6970,13 +6970,13 @@
       "upstream_sha256": "6f7feaf944ebbde132a9853385d980be2578408a495cfd2afc254edaa979cbc9"
     },
     "integrations/document_loaders.md": {
-      "bytes": 26784,
+      "bytes": 27008,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/python/integrations/document_loaders.md",
-      "sha256": "410adc3a0a13964cb889d4a63d73acf0379c59cc72315decbad749dc2318efc7",
+      "sha256": "141d6bbe6e21e17b22e4e41a100af46a5d8e2da52f8dec0648016ee9def8d98b",
       "source": "https://docs.langchain.com/oss/python/integrations/document_loaders",
-      "upstream_bytes": 28530,
-      "upstream_sha256": "16faa6ac9f1049fba6f453bff4610d46fc4b9a6c5e7842ff74921b43ad7547b4"
+      "upstream_bytes": 28754,
+      "upstream_sha256": "fecc04c317bb75e0440f60a4a5d667401d1dc36cd80c14544c240c24137eec3d"
     },
     "integrations/document_loaders/astradb.md": {
       "bytes": 3314,
@@ -7141,13 +7141,13 @@
       "upstream_sha256": "08bb562c69a79a7a15d8c3d734eff1318c5eb9ef651b09f33a9b3952c1bb6d38"
     },
     "integrations/document_loaders/index.md": {
-      "bytes": 26181,
+      "bytes": 26405,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/python/integrations/document_loaders/index.md",
-      "sha256": "6ed1b204a22a6b250378cf30ba22e0a33ba9125f2af0dd4d140e98d9e468b0c1",
+      "sha256": "84450e0748f9011a7b3cf904bb68514b43801ad9d6ba538fba4e755bf16dee4a",
       "source": "https://docs.langchain.com/oss/python/integrations/document_loaders/index",
-      "upstream_bytes": 28530,
-      "upstream_sha256": "16faa6ac9f1049fba6f453bff4610d46fc4b9a6c5e7842ff74921b43ad7547b4"
+      "upstream_bytes": 28754,
+      "upstream_sha256": "fecc04c317bb75e0440f60a4a5d667401d1dc36cd80c14544c240c24137eec3d"
     },
     "integrations/document_loaders/langsmith.md": {
       "bytes": 4706,
@@ -7870,13 +7870,13 @@
       "upstream_sha256": "0aff5a660e410781c0c4080375589c6f9e6cd6e09e3ae83946e496c24a61debb"
     },
     "integrations/providers/all_providers.md": {
-      "bytes": 117353,
+      "bytes": 118686,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/python/integrations/providers/all_providers.md",
-      "sha256": "d648574544f8ebf0d4c5dfe6c980e139be97d1cce254bb0c052ab1dbd7fac9a7",
+      "sha256": "bfa983f9e411473b54f9ea5be2108c08018112db5355eb7085d10c192f58c943",
       "source": "https://docs.langchain.com/oss/python/integrations/providers/all_providers",
-      "upstream_bytes": 123110,
-      "upstream_sha256": "605ed11cec2d677889ffd4dc75b3c47704f5ca5dfc35ab534c6e80ba2d01ae2a"
+      "upstream_bytes": 124443,
+      "upstream_sha256": "f546b70f66d27a1288c33704ee49aeb03596556283e6f0afdf2134e04dc1b090"
     },
     "integrations/providers/anthropic.md": {
       "bytes": 1103,
@@ -8752,13 +8752,13 @@
       "upstream_sha256": "e29782e7509f6d9892fb51560a807f30656b5d72bdda946ef7db01b372a75376"
     },
     "integrations/retrievers.md": {
-      "bytes": 33322,
+      "bytes": 33614,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/python/integrations/retrievers.md",
-      "sha256": "d55a31313f6d59054ec1620feb1b38c37f82bd458a4127749a4859b00f72ed9a",
+      "sha256": "a75a7a2b22394666cebd304a67873e509eea6b7dc3bb15ae97e873a9c14fc17f",
       "source": "https://docs.langchain.com/oss/python/integrations/retrievers",
-      "upstream_bytes": 34582,
-      "upstream_sha256": "5e2da831712368fccc46b6b7103eb00e2969253e2c2a79238156872bc8ea4c8c"
+      "upstream_bytes": 34874,
+      "upstream_sha256": "b18a4d4396ecbc17a2b1216de12718dc5aafbc33c34f770c440624381535bcba"
     },
     "integrations/retrievers/azure_ai_search.md": {
       "bytes": 8646,
@@ -8860,13 +8860,13 @@
       "upstream_sha256": "51021e669b3643c1891cf6a1642f28ffd02ce22981a341a44547c1fd6d42a13a"
     },
     "integrations/retrievers/index.md": {
-      "bytes": 33076,
+      "bytes": 33368,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/python/integrations/retrievers/index.md",
-      "sha256": "e2b588a03b03a87b6180c0ebafb7387aa2e7428c263528c3bafc62abb8e815f9",
+      "sha256": "7526aaf1bc0bea3b075cd0dc8718d7f2efdedf32a1ff1e74ab5d476ab28a3292",
       "source": "https://docs.langchain.com/oss/python/integrations/retrievers/index",
-      "upstream_bytes": 34582,
-      "upstream_sha256": "5e2da831712368fccc46b6b7103eb00e2969253e2c2a79238156872bc8ea4c8c"
+      "upstream_bytes": 34874,
+      "upstream_sha256": "b18a4d4396ecbc17a2b1216de12718dc5aafbc33c34f770c440624381535bcba"
     },
     "integrations/retrievers/mongodb_atlas.md": {
       "bytes": 6238,
@@ -9067,13 +9067,13 @@
       "upstream_sha256": "7d9bff06ca93e938b463cdd009d08f14c37e22ceb3271cc4801cc4ee29e2a451"
     },
     "integrations/stores.md": {
-      "bytes": 6801,
+      "bytes": 7003,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/python/integrations/stores.md",
-      "sha256": "70e9c6b9f55303cc4be26ca3e4cf5ccc15ecaf7b274a8d4800041ffacd351a95",
+      "sha256": "7cc811ef2d2d240c96aef2a61b9e80eab6d71359ee8302700e4f60547dcc1cd6",
       "source": "https://docs.langchain.com/oss/python/integrations/stores",
-      "upstream_bytes": 7223,
-      "upstream_sha256": "78519ba8f9078c08a0b88398b8bf4931fe0c0a2313bf5ab602f76462d986c937"
+      "upstream_bytes": 7425,
+      "upstream_sha256": "4ae968ba83a3678c9126e93982dacf6ec7ad5fe0349fce33bc93a06e88a5babd"
     },
     "integrations/stores/astradb.md": {
       "bytes": 3279,
@@ -9130,13 +9130,13 @@
       "upstream_sha256": "bf83e6852a6ad9f193860810921f2f9b69e5b056ab497c47952c6610e2ac4e88"
     },
     "integrations/tools.md": {
-      "bytes": 100077,
+      "bytes": 100902,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/python/integrations/tools.md",
-      "sha256": "3e95abb54ac5580305f4e8350f87ea877912e08ec714a39a146b43e276ff3a79",
+      "sha256": "c9929c5579f61308186a49d20627892439c8d7b31c1fb8fa71481fb44feb8b35",
       "source": "https://docs.langchain.com/oss/python/integrations/tools",
-      "upstream_bytes": 102679,
-      "upstream_sha256": "9890849aba64a3232cddd2a498f123e1ef0aab6f88946fb41e5c65c441bbc2dc"
+      "upstream_bytes": 103504,
+      "upstream_sha256": "1905b63c90e658e1ac42d4b379e2225aff46f9caae4bddb051b9eac4a740d02c"
     },
     "integrations/tools/azure_ai.md": {
       "bytes": 20650,
@@ -9319,13 +9319,13 @@
       "upstream_sha256": "d97892debcdec62ebd4e7cbaaf27291ef4f02d0ca4cb644bab29fe1428055131"
     },
     "integrations/tools/index.md": {
-      "bytes": 99783,
+      "bytes": 100608,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/python/integrations/tools/index.md",
-      "sha256": "6882e4654824a8d540b7975b232470101593a5301c4e3471df2d810c20ac4edd",
+      "sha256": "1e36de5e4396bcc469743530f3a1529f8a60a369fde578a45763541333d75040",
       "source": "https://docs.langchain.com/oss/python/integrations/tools/index",
-      "upstream_bytes": 102679,
-      "upstream_sha256": "9890849aba64a3232cddd2a498f123e1ef0aab6f88946fb41e5c65c441bbc2dc"
+      "upstream_bytes": 103504,
+      "upstream_sha256": "1905b63c90e658e1ac42d4b379e2225aff46f9caae4bddb051b9eac4a740d02c"
     },
     "integrations/tools/mcp_toolbox.md": {
       "bytes": 10381,
@@ -10075,13 +10075,13 @@
       "upstream_sha256": "006abd00eeeef414948b41888c3f9fa1371a325935cc5735b47c73394ecba5f5"
     },
     "javascript/deepagents/fault-tolerance.md": {
-      "bytes": 9947,
+      "bytes": 9940,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/javascript/deepagents/fault-tolerance.md",
-      "sha256": "cc3c5fe0968c3048c3c0fcb30b8650278cb97579aa7d58a101a2f3ddbc1623cb",
+      "sha256": "b196b8e44df97ca73d104dcb05a39813c1c126195f3e08b278bf861fe7364af7",
       "source": "https://docs.langchain.com/oss/javascript/deepagents/fault-tolerance",
-      "upstream_bytes": 10571,
-      "upstream_sha256": "21e9ad6be281c6bc3213320c6e468e9ab8502c2f32af43b2c43feee0405a38a5"
+      "upstream_bytes": 10564,
+      "upstream_sha256": "c8b5bc6ec94891e76b04c0f26ad7e51a5b6c0ebe53a620321aae361eb8783776"
     },
     "javascript/deepagents/frontend/overview.md": {
       "bytes": 5748,
@@ -10336,13 +10336,13 @@
       "upstream_sha256": "df9505aae29e937d11027f92b2110b169d67d84f2a623d0da510df385ef924a5"
     },
     "javascript/integrations/chat.md": {
-      "bytes": 15981,
+      "bytes": 16268,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/javascript/integrations/chat.md",
-      "sha256": "5454f994767add49d092765a6929e1632570ee5f66340666fe5e43f6eb1f50e6",
+      "sha256": "b028a3b0029660a614ecdc98d96366ba1c0f384735df819d64d48a98fb0d27d1",
       "source": "https://docs.langchain.com/oss/javascript/integrations/chat",
-      "upstream_bytes": 20465,
-      "upstream_sha256": "fedc58c1df8f714162aace0e83d949fd96cbe33f8e0d15c9b82255caaf4aa38e"
+      "upstream_bytes": 20752,
+      "upstream_sha256": "8a6a86261fae45efa2065ed99968b30b16a19c7d17a5c664aaaede2e204d2217"
     },
     "javascript/integrations/chat/anthropic.md": {
       "bytes": 43925,
@@ -10480,13 +10480,13 @@
       "upstream_sha256": "fba5c207849b29134422746231fdb72167e0aa0d764d5fba82f597eeb8b50990"
     },
     "javascript/integrations/chat/index.md": {
-      "bytes": 15830,
+      "bytes": 16117,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/javascript/integrations/chat/index.md",
-      "sha256": "b32fe863df1ccbc3b0cd6f2b8228f917b2be759b6835a34a8df69422ac09c460",
+      "sha256": "0670369a5523b070dde4b46f7f615bf393423538aba12118b51537054e6bc165",
       "source": "https://docs.langchain.com/oss/javascript/integrations/chat/index",
-      "upstream_bytes": 20465,
-      "upstream_sha256": "fedc58c1df8f714162aace0e83d949fd96cbe33f8e0d15c9b82255caaf4aa38e"
+      "upstream_bytes": 20752,
+      "upstream_sha256": "8a6a86261fae45efa2065ed99968b30b16a19c7d17a5c664aaaede2e204d2217"
     },
     "javascript/integrations/chat/mistral.md": {
       "bytes": 8379,
@@ -11200,13 +11200,13 @@
       "upstream_sha256": "455f1e8175217aa6fc56a4c04430ca5aee8818e507d9d35519e6a1b034cb95bb"
     },
     "javascript/integrations/providers/all_providers.md": {
-      "bytes": 27500,
+      "bytes": 27701,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/javascript/integrations/providers/all_providers.md",
-      "sha256": "09b1acc9a2652e63b8c6884b3536831c186f9db56a91c914074fae8f7d41175a",
+      "sha256": "8ad66737e6a68efb982abd403711a0048c95cb02c83363b9f6d47c68678c24c4",
       "source": "https://docs.langchain.com/oss/javascript/integrations/providers/all_providers",
-      "upstream_bytes": 32464,
-      "upstream_sha256": "3b688b103855de5662bf9cd85cdb41a26fd8ff2e161ea6876e4ecfacd33a2d74"
+      "upstream_bytes": 32665,
+      "upstream_sha256": "5836fe1e7f8f2bcd75a22563dc39b10c5d21905c7c01a3013d1a944f6f200e93"
     },
     "javascript/integrations/providers/anthropic.md": {
       "bytes": 2246,
@@ -16551,8 +16551,8 @@
       "resolved_markdown": "https://docs.langchain.com/langsmith/engine-notifications.md",
       "sha256": "f9a1b59f25b902a210bc2d63b67adeebd9d7abc15c949185927f50d0a4651933",
       "source": "https://docs.langchain.com/langsmith/engine-notifications",
-      "upstream_bytes": 25276,
-      "upstream_sha256": "fcc2483594e64b83c6617cc1c08458ba09f09510239eba5f85390e209cd30398"
+      "upstream_bytes": 25134,
+      "upstream_sha256": "e50f91112fcd0965c86ee45f8adcd86b2fa27865a9129149089fe92b5975084b"
     },
     "langsmith/engine-overview.md": {
       "bytes": 13064,
@@ -16632,8 +16632,8 @@
       "resolved_markdown": "https://docs.langchain.com/langsmith/engine-notifications.md",
       "sha256": "ceba1f33208aedba102c969177830bfd562081fd1ac71a2ca1ba143db49d5726",
       "source": "https://docs.langchain.com/langsmith/engine-webhooks",
-      "upstream_bytes": 25276,
-      "upstream_sha256": "fcc2483594e64b83c6617cc1c08458ba09f09510239eba5f85390e209cd30398"
+      "upstream_bytes": 25134,
+      "upstream_sha256": "e50f91112fcd0965c86ee45f8adcd86b2fa27865a9129149089fe92b5975084b"
     },
     "langsmith/engine.md": {
       "bytes": 13083,
@@ -17310,14 +17310,23 @@
       "upstream_bytes": 3866,
       "upstream_sha256": "cad110088a260df089a66b62a332e871f4380ea344339298b3fe21e5a2273571"
     },
+    "langsmith/insights-batch-reports.md": {
+      "bytes": 14096,
+      "content_source": "page-markdown",
+      "resolved_markdown": "https://docs.langchain.com/langsmith/insights-batch-reports.md",
+      "sha256": "097730cad3f1523fb7147542f7aeef267db80ecfc55f7491beb74e83cfcd7b6a",
+      "source": "https://docs.langchain.com/langsmith/insights-batch-reports",
+      "upstream_bytes": 14547,
+      "upstream_sha256": "b22063c6d0825df6ffa11a7144a8ff2ab5c381c0e6eeb63a93986ffade419807"
+    },
     "langsmith/insights.md": {
-      "bytes": 14373,
+      "bytes": 17496,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/langsmith/insights.md",
-      "sha256": "8f95d715d37f7712fd32d7785cb7bad7b422903a742f31b162d2c7c23732462a",
+      "sha256": "b03334988812541484f107a0e61ab42cfb807c6f69a3dec9ccefd54988c4573c",
       "source": "https://docs.langchain.com/langsmith/insights",
-      "upstream_bytes": 14737,
-      "upstream_sha256": "6d9fdac562fd5b5896c42dece020a6b30eeba4d6b01d5ed7c2b68c89720756dc"
+      "upstream_bytes": 18150,
+      "upstream_sha256": "d11e510be65e198ae6d336c8bf953a59cc042f712d3480fda0ded738cd3120c4"
     },
     "langsmith/integrations.md": {
       "bytes": 10384,
@@ -17662,13 +17671,13 @@
       "upstream_sha256": "cc0d6362307106d7e75c602e05b788ca42755a01350e690ff50546c9618d7eb3"
     },
     "langsmith/langsmith-cli.md": {
-      "bytes": 23241,
+      "bytes": 24374,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/langsmith/langsmith-cli.md",
-      "sha256": "b1995758f50fa0c29705586051d0f1ffc1ae1178096887b44787727a62b59d5b",
+      "sha256": "40271356c4a91f1708228b3efa81652b3ff66ea6ff2674285e9c68f38248faf7",
       "source": "https://docs.langchain.com/langsmith/langsmith-cli",
-      "upstream_bytes": 26555,
-      "upstream_sha256": "185411525737efe238578a26e6158a681f1babcb4b520df7273d963b30ee0386"
+      "upstream_bytes": 27867,
+      "upstream_sha256": "7309188a99fe67cf5d28c2af0a6a96204e1fb20c23ab2709b6e19992bc78aa48"
     },
     "langsmith/langsmith-collector.md": {
       "bytes": 9122,
@@ -17761,13 +17770,13 @@
       "upstream_sha256": "f05298abfcbf92ccd6b713ca75d443e169260ceca9a1e5d88ada915bc3021b45"
     },
     "langsmith/llm-gateway-admin-setup.md": {
-      "bytes": 5561,
+      "bytes": 5573,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/langsmith/llm-gateway-admin-setup.md",
-      "sha256": "c8cfe98935c866864007e6b3bd96304448c6f38a1ac8a672a48c7d0e6dfc679b",
+      "sha256": "c197985d3078549f02a8e90bfa03ba27ead37c8a28adc0c528f4d277ad797fb9",
       "source": "https://docs.langchain.com/langsmith/llm-gateway-admin-setup",
-      "upstream_bytes": 6188,
-      "upstream_sha256": "84e12718da1d1ad1537e62e93c97458dbe90c8fa17c93f71dac3e72f9905d57e"
+      "upstream_bytes": 6200,
+      "upstream_sha256": "58751901c99f570514fe17d28fdd523334d31135797d0b63ca4aa199ac75b7aa"
     },
     "langsmith/llm-gateway-api-formats.md": {
       "bytes": 9379,
@@ -17815,13 +17824,13 @@
       "upstream_sha256": "53c3959f2ff6547d22fdec8e19f6e515fc4710088c02ea685b488836f073a526"
     },
     "langsmith/llm-gateway-data-policy.md": {
-      "bytes": 10984,
+      "bytes": 11158,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/langsmith/llm-gateway-data-policy.md",
-      "sha256": "41e4f1c4c1e5e7c071957262325afb0d911b3a91706adc9efd0fbf09a53163b4",
+      "sha256": "f803c89086d65a5ccf0e1c02ac215e48f0a9fe87365b9647f2be57c1a786b04b",
       "source": "https://docs.langchain.com/langsmith/llm-gateway-data-policy",
-      "upstream_bytes": 11329,
-      "upstream_sha256": "ac7b5f0c7565b8537e3f3d455f99f2bf1a97602fac2ad938b4e43efa708f4f45"
+      "upstream_bytes": 11540,
+      "upstream_sha256": "599dc33dc78cd6d0246f81c3290bd76a684d5f244d6a3cf2de8d26a4e4069961"
     },
     "langsmith/llm-gateway-decision-models.md": {
       "bytes": 6291,
@@ -17860,13 +17869,13 @@
       "upstream_sha256": "b14beb567431c544aadd92ad71b7fa6eb57c1ef8d5981f526c99b8480631490e"
     },
     "langsmith/llm-gateway-header-policies.md": {
-      "bytes": 20867,
+      "bytes": 20944,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/langsmith/llm-gateway-header-policies.md",
-      "sha256": "2227559ce5c869bdc576178de20948b464c99436298c2e6826f42a13a24a1f56",
+      "sha256": "e1dcb283e07469595f5aff94fe584cde35bc860ac1662fa37c2547a3ed47f2d0",
       "source": "https://docs.langchain.com/langsmith/llm-gateway-header-policies",
-      "upstream_bytes": 21829,
-      "upstream_sha256": "1a4155388b30d584e87ee013d7df8dc3f193c63a133b14469bf2329eb9137ff9"
+      "upstream_bytes": 21906,
+      "upstream_sha256": "c3b539fe7fe61d420508f5fb7dae247a3df9b2279d284a90026500abc2ad5202"
     },
     "langsmith/llm-gateway-how-it-works.md": {
       "bytes": 7523,
@@ -17887,13 +17896,13 @@
       "upstream_sha256": "fdd9595f1a869e0279788b4844254e7a8f9fba6dd385c44f4f707d6b6b987648"
     },
     "langsmith/llm-gateway-model-access-policies.md": {
-      "bytes": 4697,
+      "bytes": 4946,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/langsmith/llm-gateway-model-access-policies.md",
-      "sha256": "8d59162a3dd4911f8e0bbe41121fa2316500afb3518f0d09b45cb545f4920a87",
+      "sha256": "41808a09d9d932eed9f39cc308fc6000636753e68496f90c4fb735b2572c8e6b",
       "source": "https://docs.langchain.com/langsmith/llm-gateway-model-access-policies",
-      "upstream_bytes": 4959,
-      "upstream_sha256": "c5494732d7c2b093cdbd15cc5d6d7ec5b290c05f65dc61038f56e7fc90f60793"
+      "upstream_bytes": 5299,
+      "upstream_sha256": "8372705597bfe6a75efc8e5c5847ad36a1428f6be14835b73c42c24bea15f6bd"
     },
     "langsmith/llm-gateway-model-configurations.md": {
       "bytes": 6085,
@@ -17932,13 +17941,13 @@
       "upstream_sha256": "b14beb567431c544aadd92ad71b7fa6eb57c1ef8d5981f526c99b8480631490e"
     },
     "langsmith/llm-gateway-rate-limit-policies.md": {
-      "bytes": 5188,
+      "bytes": 5722,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/langsmith/llm-gateway-rate-limit-policies.md",
-      "sha256": "01c179a15205cc9761fa0f7585a60bae95a692ad5abebfc5c4d20905a8a698ab",
+      "sha256": "140aa6b20b524b1d6e8fbdc100ec35ad9582f56e1c0376a2836c0f16ee5a0bef",
       "source": "https://docs.langchain.com/langsmith/llm-gateway-rate-limit-policies",
-      "upstream_bytes": 5522,
-      "upstream_sha256": "95294e7cd64fb78ce3c7728e351720d14da5286736c6615af2ad9ffc273b841a"
+      "upstream_bytes": 6170,
+      "upstream_sha256": "085b0cde6a3c57671474ce90968511babc5cbdae87fd86d6036c70ce69df4181"
     },
     "langsmith/llm-gateway-self-hosted.md": {
       "bytes": 10410,
@@ -17950,13 +17959,13 @@
       "upstream_sha256": "ae05e6d06bff6cf352c6b7662778c96af2eeaa7527a7bf786acc341c891e82d1"
     },
     "langsmith/llm-gateway-spend-policies.md": {
-      "bytes": 6570,
+      "bytes": 7133,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/langsmith/llm-gateway-spend-policies.md",
-      "sha256": "b4301ba2060a636f2fc2d34b6dd797a64f73533879d3328e312b0bc367e08194",
+      "sha256": "5c359012ea6e9039e68631a038522f31b4189cf3b7259fc59153cfdbc1f5243b",
       "source": "https://docs.langchain.com/langsmith/llm-gateway-spend-policies",
-      "upstream_bytes": 6879,
-      "upstream_sha256": "7cb1ad402d46095c3af501811edfac4421d885f5da380cf1e12c5eded0540277"
+      "upstream_bytes": 7479,
+      "upstream_sha256": "1510d2b6add70070db2ff5921776395139592b14a152f9cda4d8aecc7aa7216d"
     },
     "langsmith/llm-gateway-traces.md": {
       "bytes": 8477,
@@ -19408,13 +19417,13 @@
       "upstream_sha256": "fda9fc0abe73334dff1e0b1abc46807a51e422918caa76f42d7d92f1230eeaf6"
     },
     "langsmith/self-host-insights-chat.md": {
-      "bytes": 4626,
+      "bytes": 5392,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/langsmith/self-host-insights-chat.md",
-      "sha256": "1c3b9a5e3958bcdc7ee57a9f491324ae1c0641467f53d2b989d883353b9bfc0a",
+      "sha256": "a3d64bf5aab6b31aa04f81922fead1c2fb9638d879b61ffc1c8f39d20a485427",
       "source": "https://docs.langchain.com/langsmith/self-host-insights-chat",
-      "upstream_bytes": 5217,
-      "upstream_sha256": "2f54cc3fb282ec61d7c65a8615ed94a7fc8bbbce864a0339cf7943da194b27a9"
+      "upstream_bytes": 6128,
+      "upstream_sha256": "77214426dad712338d01517fe212cb0a2a81587e851d936b31aa33523932aa21"
     },
     "langsmith/self-host-mirroring-images.md": {
       "bytes": 21560,
@@ -19552,13 +19561,13 @@
       "upstream_sha256": "8dd72538ed811a210976b580c37b23ea9109c3213cc7732b6bfadd4734a9e98c"
     },
     "langsmith/self-host-smithdb-features.md": {
-      "bytes": 5834,
+      "bytes": 6117,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/langsmith/self-host-smithdb-features.md",
-      "sha256": "98244fff6f04e33167e98d46c5007a19033f0aa8a01a3a79e7a34279b8e43ddb",
+      "sha256": "273daa066e58dd7ccd8ad1e9c6059539fe9699f17f97217bf983dba4b41c2100",
       "source": "https://docs.langchain.com/langsmith/self-host-smithdb-features",
-      "upstream_bytes": 6574,
-      "upstream_sha256": "47ecd597e77cffe3d191ec4ba6ebda9c75a1cd0bb5f9d3900c608e8fd9ff3466"
+      "upstream_bytes": 6931,
+      "upstream_sha256": "4d565306124e980721690968980bff4addae601d9d3cf5a2d85557067480d4d2"
     },
     "langsmith/self-host-smithdb-infrastructure.md": {
       "bytes": 44601,
@@ -19804,13 +19813,13 @@
       "upstream_sha256": "d94b1547e8e0731eb654aa66aabd8e18b4cb15cf1d37b04d24b7c603f0bdef2c"
     },
     "langsmith/self-host-upgrades.md": {
-      "bytes": 16473,
+      "bytes": 16705,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/langsmith/self-host-upgrades.md",
-      "sha256": "a0449086bf2632e0479d5604ed33715a9fee44effb9572eb93e9e15b564d84a9",
+      "sha256": "ac6788d541c2d953fa7d28155cb4f2389ded65bede48d3ad08aefd3b78d29a9d",
       "source": "https://docs.langchain.com/langsmith/self-host-upgrades",
-      "upstream_bytes": 17834,
-      "upstream_sha256": "355aae26ad55bce00f1c12b67db69059d9bd98c85e1c2d7c8c8b87976dc908dd"
+      "upstream_bytes": 18193,
+      "upstream_sha256": "5ff2fc0f90d34cb142946bdf9978d97a25a677aa0657a7117ad28d7699e04cba"
     },
     "langsmith/self-host-usage.md": {
       "bytes": 2855,
@@ -25717,13 +25726,13 @@
       "upstream_sha256": "66e18cdca81ca9898041dff7688a7b24e122d3eefbedaab7c191dac07b81e9a5"
     },
     "langsmith/teams.md": {
-      "bytes": 10898,
+      "bytes": 11161,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/langsmith/user-groups.md",
-      "sha256": "f11f007dee502ee4138de376cd6e9562f063f8528eacbdedb29cc8a255632d79",
+      "sha256": "3d4cbfecf110f305bf58f26728b439a7a499b8465c873b873c31a53eba4358ad",
       "source": "https://docs.langchain.com/langsmith/teams",
-      "upstream_bytes": 12199,
-      "upstream_sha256": "12b8ab3a1bcd66666c7ac7974f3b453734b0384e166ec26dac8f23a1ad0ab04b"
+      "upstream_bytes": 12610,
+      "upstream_sha256": "c0657a86348fb033482eb3b94fb0372509d0f8306caa28b0384c2c3b02fa2731"
     },
     "langsmith/test-from-playground.md": {
       "bytes": 2053,
@@ -25749,8 +25758,8 @@
       "resolved_markdown": "https://docs.langchain.com/langsmith/threads.md",
       "sha256": "60e50b7ec4fc345bc955f0a15b9e74f751154d1dc232e10b93faf7ce5ad1acb0",
       "source": "https://docs.langchain.com/langsmith/threads",
-      "upstream_bytes": 22904,
-      "upstream_sha256": "dcbc8f72fcc5d51b6701fffa00d2ce64e77e26bc2e51d3624daf12fcde22b6da"
+      "upstream_bytes": 22478,
+      "upstream_sha256": "27fc9fa53f9e0e0d38a4a5bc9c8d20b44b8ea043757d76ebb20e35a4c70014d2"
     },
     "langsmith/tool-gateway-api-ref.md": {
       "bytes": 2718,
@@ -26094,6 +26103,15 @@
       "upstream_bytes": 14563,
       "upstream_sha256": "e781fe3ed461ae3d722768ec895d638b9ee6d343990b4ce4d5ca8fb93c29feb5"
     },
+    "langsmith/tool-gateway-self-hosted.md": {
+      "bytes": 15613,
+      "content_source": "page-markdown",
+      "resolved_markdown": "https://docs.langchain.com/langsmith/tool-gateway-self-hosted.md",
+      "sha256": "3bbafa2ba79352c4a70b03eb60f95e9485d2a5ca7229e34e4a92cea1abe1402a",
+      "source": "https://docs.langchain.com/langsmith/tool-gateway-self-hosted",
+      "upstream_bytes": 15954,
+      "upstream_sha256": "f7dddac381866a3813f914bf91c8800b760aafb6057def1a59fdc0afaeb64884"
+    },
     "langsmith/tool-gateway-servers.md": {
       "bytes": 5519,
       "content_source": "page-markdown",
@@ -26122,13 +26140,13 @@
       "upstream_sha256": "6dea1853ab308f22c114ef6a7e7d5193ae101e5ab9413d0e64b4331bf1bf3319"
     },
     "langsmith/tool-gateway.md": {
-      "bytes": 5570,
+      "bytes": 5657,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/langsmith/tool-gateway.md",
-      "sha256": "e4c4a3a13b898c68cdc04dda8b0a8dfadf399a50afaac45483d1075bca3f1081",
+      "sha256": "3e974c6305f35c9bfb5f4528fda5f5889d138992bceaad3722c5d1543908c38b",
       "source": "https://docs.langchain.com/langsmith/tool-gateway",
-      "upstream_bytes": 5962,
-      "upstream_sha256": "ef73542a7a8d08d805eb7d1cc0ef6c90223dc7918afe63b7983a876babce091d"
+      "upstream_bytes": 6086,
+      "upstream_sha256": "4aa2cdcf8a7552111d30470213492f1a9e276e514449ca31218eefd08b86243b"
     },
     "langsmith/trace-anthropic.md": {
       "bytes": 13974,
@@ -26680,13 +26698,13 @@
       "upstream_sha256": "6c3a2f6c2bc6051cd93b32d3e8430089cdd1f032b09e80023e36d659eb3bdf45"
     },
     "langsmith/user-groups.md": {
-      "bytes": 10910,
+      "bytes": 11173,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/langsmith/user-groups.md",
-      "sha256": "a1798a7f946534183a8c8079989da62eba831723c874cb0fcd1a63643285ed33",
+      "sha256": "f040e223105747f384f0713cb29b5051ddb39560570be4b7ac8a40cb32268e52",
       "source": "https://docs.langchain.com/langsmith/user-groups",
-      "upstream_bytes": 12199,
-      "upstream_sha256": "12b8ab3a1bcd66666c7ac7974f3b453734b0384e166ec26dac8f23a1ad0ab04b"
+      "upstream_bytes": 12610,
+      "upstream_sha256": "c0657a86348fb033482eb3b94fb0372509d0f8306caa28b0384c2c3b02fa2731"
     },
     "langsmith/user-management.md": {
       "bytes": 64156,
@@ -83614,7 +83632,7 @@
       "upstream_sha256": "d2bd1df3c06a97d960224dd792be456703415e21959fd1ae0ecebb4ac147283f"
     }
   },
-  "generated_fragment_alias_count": 379,
+  "generated_fragment_alias_count": 381,
   "hosts": [
     "docs.langchain.com",
     "reference.langchain.com",
@@ -83625,7 +83643,7 @@
     "_index.md": {
       "bytes": 3055,
       "content_source": "generated-index",
-      "sha256": "cac37ffbf87ace39ce55e23dc0a0dad02e5450d9983d4bbd8eb7dfe8a4e4faa6"
+      "sha256": "fd7aa937ac0e0389330cb99625824e4044969c58d7a3bb07a135dbf32f8baef8"
     },
     "api-reference/_index.md": {
       "bytes": 900,
@@ -84118,9 +84136,9 @@
       "sha256": "b85a03e6b904fd994272218d21737d55907bf604b3875fda03f72624c3853869"
     },
     "langsmith/_index.md": {
-      "bytes": 107521,
+      "bytes": 107743,
       "content_source": "generated-index",
-      "sha256": "d0359c7f186c8696b45177b5a19be8f80096cc3929ed1672bfcfef93d194de9a"
+      "sha256": "734875e8eb670976cd66fce419ea5a12bda934086549c40b67a9735d361fa595"
     },
     "langsmith/agent-server-api/_index.md": {
       "bytes": 1582,
@@ -90053,9 +90071,9 @@
       "sha256": "7d7a16958065c4164efdea1218a025a2c6e7b51cf29fba64027eadbf9d862acd"
     }
   },
-  "llms_full_page_count": 1811,
+  "llms_full_page_count": 1813,
   "normalization_warnings": {},
-  "page_count": 9288,
+  "page_count": 9290,
   "pages_without_content": {
     "https://www.langchain.com/resources/breakout-agentic-apps": "page has no article content",
     "https://www.langchain.com/resources/built-with-langgraph": "page has no article content",

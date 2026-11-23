@@ -1,13 +1,13 @@
 ---
 title: "langsmith"
-description: "Index of 555 pages and 6 subdirectories under langsmith."
+description: "Index of 557 pages and 6 subdirectories under langsmith."
 category: "index"
 tags: [index, langsmith]
 ---
 
 # langsmith
 
-555 pages here, 1368 pages including subdirectories.
+557 pages here, 1370 pages including subdirectories.
 
 ## Directories
 
@@ -241,7 +241,8 @@ tags: [index, langsmith]
 - [Hybrid](hybrid.md) - A LangSmith Agent Server setup where you self-host Agent Servers in your infrastructure and send traces to LangSmith Cloud or a self-hosted LangSmith instance.
 - [Improve LLM-as-judge evaluators using human feedback](improve-judge-evaluator-feedback.md) - Before working through this page, it might be helpful to read the following:
 - [LangSmith Observability](index.md) - Instrument your LLM application, investigate traces, and monitor performance in production with LangSmith.
-- [Discover errors and usage patterns with Insights](insights.md) - Use LangSmith Insights to automatically analyze traces, detect usage patterns, identify common agent behaviors, and surface failure modes without manual trace review.
+- [Generate batch Insights reports on self-hosted LangSmith](insights-batch-reports.md) - Generate one-time and scheduled Insights reports over a sample of traces on self-hosted LangSmith installations that do not run continuous Insights.
+- [Discover usage patterns and failure modes with Insights](insights.md) - Use LangSmith Insights to continuously sort your agent's traces into categories, track how usage patterns and failure modes change over time, and share the results.
 - [Integrations](integrations.md) - LangSmith provides integrations for a growing set of popular LLM providers and agent frameworks as well as Deep Agents, LangChain, and LangGraph. For setup and usage, refer to the guides listed on...
 - [Interrupt concurrent](interrupt-concurrent.md) - This guide assumes knowledge of what double-texting is, which you can learn about in the double-texting conceptual guide.
 - [Manage user access in SSO organizations](jit-invite-sso.md) - LangSmith provides flexible controls for managing how users join your organization when using Single Sign-On (SSO) authentication. You can independently enable or disable both Just-In-Time (JIT)...
@@ -272,12 +273,12 @@ tags: [index, langsmith]
 - [Header-based policies](llm-gateway-header-policies.md) - Scope gateway spend caps, rate limits, and model access by a custom request header, such as a customer, tenant, or cost center identifier, without issuing a separate API key for each value.
 - [How the LLM Gateway works](llm-gateway-how-it-works.md) - Understand what the LLM Gateway does to each request, how upstream credentials are resolved, and where the gateway is available.
 - [Gateway Credits](llm-gateway-langchain-provider.md) - Use Gateway Credits to access models without a provider key, just authenticate with LangSmith.
-- [Model access policies](llm-gateway-model-access-policies.md) - Control which model providers and models are accessible through the LLM Gateway for your organization, workspaces, users, or API keys.
+- [Model access policies](llm-gateway-model-access-policies.md) - Control which model providers and models are accessible through the LLM Gateway.
 - [Custom model configurations](llm-gateway-model-configurations.md) - Call saved model configurations through the LLM Gateway to reach custom endpoints and use them in fallback chains.
 - [Monitor LLM Gateway spend](llm-gateway-monitoring.md) - View and analyze LLM Gateway costs by user, API key, model, provider, and request header.
 - [Provider authentication](llm-gateway-provider-authentication.md) - Choose how the LLM Gateway authenticates to each model provider, add provider keys as workspace secrets, and fix provider credential errors.
 - [Send your first LLM Gateway request](llm-gateway-quickstart.md) - Send your first request through the LLM Gateway from the Simulator, call the gateway from your code, and view the request's trace.
-- [Rate limit policies](llm-gateway-rate-limit-policies.md) - Limit the number of requests or tokens an organization, workspace, user, or API key can send through the LLM Gateway in a rolling time window.
+- [Rate limit policies](llm-gateway-rate-limit-policies.md) - Limit the number of requests or tokens that can pass through the LLM Gateway in a rolling time window.
 - [Enable the LLM Gateway](llm-gateway-self-hosted.md) - Enable the agent-gateway service on a self-hosted LangSmith install using the Helm chart, then make your first gateway call.
 - [Spend policies](llm-gateway-spend-policies.md) - Set cost limits on LLM usage across your organization and prevent runaway spend before it reaches providers.
 - [View LLM Gateway traces](llm-gateway-traces.md) - Find LLM Gateway traces, read their policy and cost metadata, triage policy violations in LangSmith Engine, and control who can see gateway traces.
@@ -451,7 +452,7 @@ tags: [index, langsmith]
 - [Deploy LangSmith with Terraform](self-host-terraform.md) - Provision LangSmith self-hosted on AWS, Azure, or GCP using LangChain's production-ready Terraform modules.
 - [Enable TTL and data retention](self-host-ttl.md) - LangSmith Self-Hosted supports automatic TTL and data retention for traces. Use this to comply with data privacy regulations or to reduce storage by automatically cleaning up old traces. Run rules...
 - [Customize the UI](self-host-ui-customization.md) - Customize your LangSmith self-hosted deployment.
-- [Upgrade an installation](self-host-upgrades.md) - Downgrades are not officially supported. LangSmith upgrades may include database migrations and other changes that are not backward-compatible. If you need to roll back to a previous version, contact...
+- [Upgrade an installation](self-host-upgrades.md) - Upgrade a self-hosted LangSmith installation to a newer Helm chart version.
 - [Interact with your self-hosted instance of LangSmith](self-host-usage.md) - This guide will walk you through the process of using your self-hosted instance of LangSmith.
 - [Customize user management](self-host-user-management.md) - This guide assumes you have read the admin guide and organization setup guide.
 - [Use an existing secret for your installation (Kubernetes)](self-host-using-an-existing-secret.md) - By default, LangSmith will provision several Kubernetes secrets to store sensitive information such as license keys, salts, and other configuration parameters. However, you may want to use an...
@@ -502,6 +503,7 @@ tags: [index, langsmith]
 - [Act as users and agents](tool-gateway-identity.md) - Choose whose credentials each Tool Gateway call uses, so agents can call tools as each end user, as themselves, or with shared profile credentials.
 - [Set Tool Gateway policies](tool-gateway-policies.md) - Block Tool Gateway tool calls or require approval before they run, and see what callers get when a policy applies.
 - [Tool Gateway quickstart](tool-gateway-quickstart.md) - Add two MCP servers to Tool Gateway, connect your accounts, create a tool kit, and call its tools from an MCP client.
+- [Enable the Tool Gateway](tool-gateway-self-hosted.md) - Enable the Tool Gateway on a self-hosted LangSmith install using the Helm chart, connect MCP servers, and optionally enable built-in tools.
 - [Add MCP servers to Tool Gateway](tool-gateway-servers.md) - Register remote MCP servers with Tool Gateway for your workspace or for yourself, choose the credentials each server needs, and use built-in servers.
 - [Create tool kits](tool-gateway-tool-kits.md) - Create, update, and delete Tool Gateway tool kits, which serve a chosen set of tools from any number of MCP servers at one MCP URL.
 - [Tool Gateway traces and audit log](tool-gateway-traces.md) - Record a trace for each Tool Gateway tool call, and review tool calls and policy changes in your organization's audit log.

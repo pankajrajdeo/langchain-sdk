@@ -166,6 +166,7 @@ The user group endpoints are under `/api/v1/platform/orgs/current/user-groups`. 
 
 ## See also
 
+* LLM Gateway policies: Set shared [spend](llm-gateway-spend-policies.md) and [rate limits](llm-gateway-rate-limit-policies.md), control [model access](llm-gateway-model-access-policies.md), and apply [data policies](llm-gateway-data-policy.md) to group members.
 * [Role-based access control](rbac.md)
 * [Attribute-based access control](abac.md)
 * [User management](user-management.md)

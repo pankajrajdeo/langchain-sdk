@@ -1,6 +1,6 @@
 ---
 title: "Rate limit policies"
-description: "Limit the number of requests or tokens an organization, workspace, user, or API key can send through the LLM Gateway in a rolling time window."
+description: "Limit the number of requests or tokens that can pass through the LLM Gateway in a rolling time window."
 source: "https://docs.langchain.com/langsmith/llm-gateway-rate-limit-policies"
 category: "docs"
 tags: [docs, langsmith, llm-gateway-rate-limit-policies]
@@ -8,7 +8,7 @@ tags: [docs, langsmith, llm-gateway-rate-limit-policies]
 
 # Rate limit policies
 
-> Limit the number of requests or tokens an organization, workspace, user, or API key can send through the LLM Gateway in a rolling time window.
+> Limit the number of requests or tokens that can pass through the LLM Gateway in a rolling time window.
 
 > [!NOTE]
 >
@@ -35,6 +35,7 @@ Rate limit policies are evaluated for every incoming request.
 | Subject | What it limits | Example |
 | - | - | - |
 | **Organization** | Requests or tokens across all workspaces in the org | "The entire org cannot send more than 5,000 requests per minute" |
+| **User group** | Combined requests or tokens from members of a [user group](user-groups.md) | Members share the group's request or token allowance |
 | **Workspace** | Requests or tokens within a single [workspace](administration-overview.md#workspaces) or group of workspaces | "The R\&D workspace cannot exceed 1,000,000 tokens per hour" |
 | **User** | Requests or tokens from a single user or group of users (resolved from the API key's identity) | "No individual developer can send more than 100 requests per minute" |
 | **API key** | Requests or tokens from a single [API key](create-account-api-key.md) or group of API keys | "The customer support agent keys share a limit of 200 requests per minute" |
@@ -43,12 +44,12 @@ Rate limit policies are evaluated for every incoming request.
 
 Rate limit policies have two modes:
 
-1. **Default policies** apply automatically to every member of a subject dimension. Example: "Every user in this workspace gets a default cap of 100 requests per minute." There is no need to create a policy per person.
+1. **Default policies** apply automatically to every member of a subject dimension. Example: "Every user in this workspace gets a default cap of 100 requests per minute." A user group default gives each group its own shared allowance, without a separate policy per group.
 2. **Granular policies** target a named subject and override the default for that subject only. Example: "The on-call engineer gets 500 requests per minute." Editing the default updates everyone still on it.
 
 ### Independent enforcement
 
-Each subject is tracked and enforced separately. One user hitting their limit does not affect other users.
+Each subject is tracked and enforced separately. One user hitting their user-level limit does not affect other users. Members of a user group share its allowance. Accordingly, one member can exhaust the group limit for everyone in that group. If a caller belongs to multiple user groups, the request must satisfy every matching group limit and all other applicable limits.
 
 ## Limits
 
@@ -71,11 +72,11 @@ Rules:
 
 > [!WARNING]
 >
-> Creating and managing policies requires `organization:gateway:manage` permission. Organization Admins and Organization Operators have it by default. For what each organization role can do, see [Organization roles](rbac.md#organization-roles).
+> Creating and managing policies requires `organization:gateway:manage` permission. Organization Admins and Organization Operators have it by default. For what each organization role can do, see [Organization roles](rbac.md#organization-roles). Selecting a user group also requires `organization:user-groups:read`; see [User Groups](user-groups.md) for availability and setup.
 
 1. Go to **LLM Gateway** and select **Rate limiting**.
 2. Click **Create rate limit**.
-3. Select the scope (organization, workspace, user, or API key).
+3. Select the scope (organization, user group, workspace, user, or API key).
 4. Add one or more limits, each with a value, metric, and window.
 5. Click **Create rate limit**.
 
