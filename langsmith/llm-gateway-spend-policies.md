@@ -72,12 +72,13 @@ The time window sets the period over which spend accumulates against the cap. At
 >
 > Creating and managing policies requires `organization:gateway:manage` permission. Organization Admins and Organization Operators have it by default. For what each organization role can do, see [Organization roles](rbac.md#organization-roles). Selecting a user group also requires `organization:user-groups:read`; see [User Groups](user-groups.md) for availability and setup.
 
-1. Go to **LLM Gateway** and select **Cost Controls**.
-2. Click **Create spend limit**.
-3. Select the **scope** (organization, user group, workspace, user, or API key).
-4. (Optional) To separate a default limit by header, select **User Group**, **Workspace**, **User**, or **API Key**. Apply the limit to every subject of that type by default. Alternatively, select exactly one subject to pin the limit to it. Select **Separate limits by custom header**, and enter the header name, such as `Customer-Id`. Send the full `X-Gateway-Customer-Id` header on requests. Each subject and header-value pair receives an independent limit.
-5. Set the spend cap in USD and the time window period (monthly, weekly, daily, or hourly).
-6. Click **Create spend limit**.
+1. Go to **LLM Gateway** and select the **Policies** tab.
+2. Click **+ Policy**.
+3. Under **Policy type**, select **Spend limit**.
+4. Define a **Scope** (organization, user group, workspace, user, or API key).
+5. (Optional) To separate a default limit by header, select **User Group**, **Workspace**, **User**, or **API Key**. Apply the limit to every subject of that type by default. Alternatively, select exactly one subject to pin the limit to it. Select **Separate limits by custom header**, and enter the header name, such as `Customer-Id`. Send the full `X-Gateway-Customer-Id` header on requests. Each subject and header-value pair receives an independent limit.
+6. Set the **Spend limit** in USD and the **Period** (monthly, weekly, daily, or hourly).
+7. Click **Create policy**.
 
 Policies take effect immediately. The gateway evaluates them on every incoming request with sub-second enforcement latency.
 
@@ -87,7 +88,7 @@ Policies take effect immediately. The gateway evaluates them on every incoming r
 
 ## View spend
 
-In **LLM Gateway** > **Cost Controls**, the **Usage** column shows how much each policy has spent, in dollars and as a percentage of its cap.
+On the **Policies** tab of **LLM Gateway**, the **Usage** column shows how much each spend limit has spent, in dollars and as a percentage of its cap. To list only spend limits, filter the table by type.
 
 To analyze spend over time by user, API key, model, or request header, use the **Usage** tab. For more information, see [Monitor LLM Gateway spend](llm-gateway-monitoring.md).
 

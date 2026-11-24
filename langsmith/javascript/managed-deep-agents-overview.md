@@ -74,9 +74,9 @@ Start with Managed Deep Agents to run production agents without having to manage
 >
 > Create and deploy your first Managed Deep Agent with the `mda` CLI.
 
-> [card] [Tutorial](managed-deep-agents-tutorial.md)
+> [card] [Daily digest](managed-deep-agents-tutorial.md)
 >
-> Add a custom search tool, durable memory, and a daily schedule.
+> Add durable memory and a daily schedule to the quickstart agent.
 
 > [card] [Design agent template](managed-deep-agents-design-agent.md)
 >

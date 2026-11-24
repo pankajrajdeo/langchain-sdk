@@ -160,6 +160,7 @@ The below document loaders allow you to load data from common data formats.
 | [`Azure blob storage loader`](document_loaders/azure_blob_storage.md) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-azure-storage/month)](https://pypi.org/project/langchain-azure-storage/) |
 | [`FlatmarkLoader`](https://github.com/flatmark-dev/flatmark-integrations/blob/main/langchain/README.md) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-flatmark/month)](https://pypi.org/project/langchain-flatmark/) |
 | [`FirecrawlLoader`](https://docs.firecrawl.dev) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-firecrawl/month)](https://pypi.org/project/langchain-firecrawl/) |
+| [`OpenDocKitLoader`](https://github.com/hyeonsang010716/OpenDocKit/blob/main/docs/integrations.md#langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/opendockit/month)](https://pypi.org/project/opendockit/) |
 | [`OpenDataLoader PDF`](https://github.com/opendataloader-project/langchain-opendataloader-pdf) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-opendataloader-pdf/month)](https://pypi.org/project/langchain-opendataloader-pdf/) |
 | [`AnakinLoader`](https://anakin.io/docs/documentation) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-anakin/month)](https://pypi.org/project/langchain-anakin/) |
 | [`Docugami`](document_loaders/docugami.md) | [  ![Downloads per month](https://static.pepy.tech/badge/docugami-langchain/month)](https://pypi.org/project/docugami-langchain/) |
@@ -187,6 +188,7 @@ The below document loaders allow you to load data from common data formats.
 | [`PolarisAIDataInsightLoader`](https://datainsight.polarisoffice.com/playground) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-polaris-ai-datainsight/month)](https://pypi.org/project/langchain-polaris-ai-datainsight/) |
 | [`ProxmintLoader`](https://proxmint.com/docs/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-proxmint/month)](https://pypi.org/project/langchain-proxmint/) |
 | [`Google memorystore for Redis`](document_loaders/google_memorystore_redis.md) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-google-memorystore-redis/month)](https://pypi.org/project/langchain-google-memorystore-redis/) |
+| [`PyMuPDFLayoutLoader`](https://pymupdf.readthedocs.io/en/latest/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-pymupdf-layout/month)](https://pypi.org/project/langchain-pymupdf-layout/) |
 | [`OpeddFeedLoader`](https://opedd.com/for-ai-agents) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-opedd/month)](https://pypi.org/project/langchain-opedd/) |
 | [`langchain_box`](https://developer.box.com/) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-box/month)](https://pypi.org/project/langchain-box/) |
 | [`AnyToMarkdownLoader`](https://pypi.org/project/langchain-anytomarkdown/) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-anytomarkdown/month)](https://pypi.org/project/langchain-anytomarkdown/) |

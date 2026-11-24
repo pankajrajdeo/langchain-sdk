@@ -1,18 +1,18 @@
 ---
 title: "deepagents"
-description: "Index of 41 pages and 3 subdirectories under deepagents."
+description: "Index of 40 pages and 3 subdirectories under deepagents."
 category: "index"
 tags: [index, deepagents]
 ---
 
 # deepagents
 
-41 pages here, 64 pages including subdirectories.
+40 pages here, 62 pages including subdirectories.
 
 ## Directories
 
 - [cli/](cli/_index.md) - 2 pages
-- [code/](code/_index.md) - 17 pages
+- [code/](code/_index.md) - 16 pages
 - [frontend/](frontend/_index.md) - 4 pages
 
 ## Files
@@ -23,7 +23,6 @@ tags: [index, deepagents]
 - [Async subagents](async-subagents.md) - Launch background subagents that run concurrently while the supervisor continues interacting with the user
 - [Backends](backends.md) - Choose and configure filesystem backends for Deep Agents. You can specify routes to different backends, implement virtual filesystems, and enforce policies.
 - [Browser use](browser-use.md) - Give a deep agent a browser so it can take actions on websites and test web apps end to end.
-- [Deep Agents Code](code.md) - Terminal coding agent built on the Deep Agents SDK
 - [Comparison with Claude Agent SDK](comparison.md) - Compare LangChain Deep Agents and Managed Deep Agents with the Claude Agent SDK to choose the right tool for your use case.
 - [Build a content builder agent](content-builder.md) - Build a content writing agent with brand voice, skills, subagents, and image generation using Managed Deep Agents or the Deep Agents SDK
 - [Context engineering in Deep Agents](context-engineering.md) - Control what context your deep agent has access to and how it is managed across long-running tasks

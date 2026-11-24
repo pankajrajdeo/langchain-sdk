@@ -257,7 +257,7 @@ Wildcards include models discovered from the bundled provider profile or your co
 >
 ```toml
 > [models]
-> allowed = ["bedrock:anthropic.claude-3-5-sonnet-20241022-v2:0"]
+> allowed = ["bedrock:anthropic.claude-sonnet-4-5-20250929-v1:0"]
 ```
 
 ## Redact LangSmith trace secrets

@@ -567,6 +567,7 @@ On the **Threads** tab of a project, you can [save commonly used filters](filter
 * [Observability concepts](observability-concepts.md#threads): background on threads and how they relate to runs and traces.
 * [Add metadata and tags to traces](add-metadata-tags.md): how to pass `thread_id` and other metadata keys.
 * [Filter traces](filter-traces.md): filter by thread metadata in the tracing UI.
+* [Track users](users.md): record the end user of each trace with `user_id`.
 * [Set up multi-turn online evaluators](online-evaluations-multi-turn.md): evaluate threads rather than individual runs.
 * [Log user feedback using the SDK](attach-user-feedback.md): attach feedback to runs within a thread.
 * [Create and manage datasets in the UI](manage-datasets-in-application.md#manually-from-an-agent-environment): add threads to a dataset.

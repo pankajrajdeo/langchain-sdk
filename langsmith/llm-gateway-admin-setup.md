@@ -54,9 +54,9 @@ For key types and scoping, see [Choose a key type](llm-gateway-authentication.md
 
 Creating policies requires the `organization:gateway:manage` permission, which Organization Admins and Organization Operators have by default. On self-hosted LangSmith earlier than application version 0.18.9 (Helm chart versions before 0.18.0-rc.22), it requires `organization:manage` instead.
 
-Use the tabs on the **LLM Gateway** page to create any of these policy types:
+Available policies include:
 
-* **[Spend limits](llm-gateway-spend-policies.md)**: Hard caps at the organization, user group, workspace, API key, or user level. Your organization may already have a default limit on the **Cost Controls** tab.
+* **[Spend limits](llm-gateway-spend-policies.md)**: Hard caps at the organization, user group, workspace, API key, or user level. Your organization may already have a default limit on the **Policies** tab.
 * **[Rate limits](llm-gateway-rate-limit-policies.md)**: Request or token limits in a time window.
 * **[Model access](llm-gateway-model-access-policies.md)**: Which models users can call.
 * **[Header-based policies](llm-gateway-header-policies.md)**: Spend caps, rate limits, and model access scoped by a custom request header, such as a customer, tenant, or cost center identifier.

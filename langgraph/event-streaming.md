@@ -10,7 +10,7 @@ tags: [docs, langgraph, event-streaming]
 
 > Stream LangGraph runs with typed projections for messages, state, subgraphs, output, and extensions.
 
-Event streaming is the recommended in-process streaming model for most LangGraph application code. It returns a run stream object that can be consumed in multiple ways at the same time.
+Event streaming is an in-process streaming model for LangGraph application code. It returns a run stream object that can be consumed in multiple ways at the same time.
 
 ## Quickstart
 

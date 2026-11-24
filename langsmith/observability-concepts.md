@@ -38,8 +38,6 @@ A *thread* is a sequence of traces representing a single multi-turn session. A t
 
 [Learn how to configure threads](threads.md).
 
-<a id="tracing-projects"></a>
-
 ### Trajectories
 
 A *trajectory* is a flat, ordered list of messages that shows the path an agent took from start to finish.
@@ -91,6 +89,12 @@ For more on how feedback is stored, refer to the [Feedback data format guide](fe
 *Metadata* is a collection of key-value pairs you can attach to runs. For example, agent version, environment, or any other contextual information. Similarly to tags, you can use metadata to filter and group runs.
 
 [Learn how to add metadata to your traces](add-metadata-tags.md).
+
+### Users
+
+A *user* is the person your application served in a trace. To record the user, pass a `user_id` metadata key on the trace's root run. LangSmith shows the user ID on the trace, and you can filter traces by user, group charts by user, and review each user's activity in the **Users** tab of **Monitoring**. `user_id` identifies an end user of your application, not a LangSmith account.
+
+[Learn how to track users](users.md).
 
 ## Sending traces
 

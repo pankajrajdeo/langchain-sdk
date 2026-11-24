@@ -157,6 +157,15 @@ pip install -e .
 
 ## Run locally
 
+`langgraph dev` loads the `.env` file set in `langgraph.json`, but local runs are not bound to an agent environment the way a deployment is. Export [agent addressing](log-traces-to-agent.md) in your shell so local traces go to the agent's Local environment. Keep `LANGSMITH_AGENT_ID` and `LANGSMITH_AGENT_ENVIRONMENT` out of `.env`, because `langgraph deploy` uploads that file and the variables [conflict with](log-traces-to-agent.md#remove-conflicting-destination-settings) the deployment's agent environment:
+
+```bash
+export LANGSMITH_AGENT_ID=<your-agent-id>
+export LANGSMITH_AGENT_ENVIRONMENT=local
+```
+
+Without the agent variables, local traces do not reach the agent.
+
 Start the local Agent Server with the [LangGraph CLI](cli.md):
 
 ```bash
@@ -198,9 +207,10 @@ For environment configuration, deployment types, and revision management, refer 
 ```bash
 LANGSMITH_API_KEY=your-langsmith-api-key
 LANGSMITH_TRACING=true
-LANGSMITH_PROJECT=my-adk-agent     # optional
 GOOGLE_API_KEY=your-google-api-key
 ```
+
+LangSmith traces every deployment to the [agent environment it is bound to](deploy-to-agent-environment.md), so you do not set a tracing destination yourself.
 
 [Traces](observability.md) show agent invocations, tool calls, and LLM interactions in the [LangSmith UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-deploy-google-adk). For more on the underlying tracing integration, see [Trace Google ADK applications](trace-with-google-adk.md).
 

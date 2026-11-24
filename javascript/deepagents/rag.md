@@ -16,7 +16,7 @@ These applications use a technique known as Retrieval Augmented Generation, or [
 
 [Deep Agents](overview.md) gives you primitives for RAG: custom retrieval tools, a [filesystem backend](backends.md), [subagents](subagents.md), and [skills](skills.md). You can combine them in different ways depending on your corpus size, latency requirements, and how strictly answers must be grounded in source data.
 
-This guide introduces several RAG patterns and walks through one end-to-end example: a documentation Q\&A agent that indexes a subset of [docs.langchain.com](../../index.md), retrieves relevant chunks at query time, offloads them to the filesystem, and delegates analysis to subagents so the orchestrator context stays clean.
+This guide introduces several RAG patterns and walks through one end-to-end example: a documentation Q\&A agent that indexes a subset of [docs.langchain.com](../../home.md), retrieves relevant chunks at query time, offloads them to the filesystem, and delegates analysis to subagents so the orchestrator context stays clean.
 
 ## RAG patterns
 

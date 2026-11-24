@@ -30,7 +30,7 @@ Self-hosted customers have more control over how their users can login to LangSm
 
 ### SSO with OAuth 2.0 and OIDC
 
-Production installations should configure SSO in order to use an external identity provider. This enables users to login through an identity platform like Auth0/Okta. LangSmith supports almost any OIDC-compliant provider. Learn more about configuring SSO in the [SSO configuration guide](self-host-sso.md)
+Production installations should configure SSO in order to use an external identity provider. This enables users to login through an identity platform like Auth0/Okta. LangSmith supports almost any OIDC-compliant provider. Learn more about configuring SSO in the [SSO configuration guide](self-host-sso.md). For an emergency credential in case your IdP becomes unavailable, see [Recovery admin login](self-host-sso-recovery.md).
 
 ### Email/Password a.k.a. basic auth
 

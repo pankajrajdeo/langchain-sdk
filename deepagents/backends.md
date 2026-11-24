@@ -43,7 +43,7 @@ Here are a few prebuilt filesystem backends that you can quickly use with your d
 | - | - |
 | [Default](#statebackend) | `agent = create_deep_agent(model="google_genai:gemini-4-hydrogen")`  Thread-scoped. The default filesystem backend for an agent is stored in `langgraph` state. Files persist across turns within a thread (via your checkpointer) and are not shared across threads. |
 | [Local filesystem persistence](#filesystembackend-local-disk) | `agent = create_deep_agent(model="google_genai:gemini-4-hydrogen", backend=FilesystemBackend(root_dir="/Users/nh/Desktop/"))` This gives the deep agent access to your local machine's filesystem. You can specify the root directory that the agent has access to. Note that any provided `root_dir` must be an absolute path. Typically, wrap in a [CompositeBackend](#compositebackend-router) to keep internal agent data (offloaded tool results, conversation history) separate from your project files. |
-| [Durable store (LangGraph store)](#storebackend-langgraph-store) | `agent = create_deep_agent(model="google_genai:gemini-4-hydrogen", backend=StoreBackend())` This gives the agent access to long-term storage that is *persisted across threads*. This is great for storing longer term memories or instructions that are applicable to the agent over multiple executions. |
+| [Durable store (LangGraph store)](#storebackend-langgraph-store) | `agent = create_deep_agent(model="google_genai:gemini-4-hydrogen", backend=StoreBackend(namespace=lambda rt: (rt.server_info.user.identity,)), store=InMemoryStore())` This gives the agent access to long-term storage that is *persisted across threads*. This is great for storing longer term memories or instructions that are applicable to the agent over multiple executions. |
 | [Context Hub](#contexthubbackend) | `agent = create_deep_agent(model="google_genai:gemini-4-hydrogen", backend=ContextHubBackend("my-agent"))` Stores files durably in a LangSmith Hub repo, without provisioning a separate LangGraph store. |
 | [Sandbox](sandboxes.md) | `agent = create_deep_agent(model="google_genai:gemini-4-hydrogen", backend=sandbox)` Execute code in isolated environments. Sandboxes provide filesystem tools plus the `execute` tool for running shell commands. Choose from LangSmith, AgentCore, Daytona, or other [sandbox integrations](../integrations/sandboxes.md). |
 | [Local shell](#localshellbackend-local-shell) | `agent = create_deep_agent(model="google_genai:gemini-4-hydrogen", backend=LocalShellBackend(root_dir=".", env={"PATH": "/usr/bin:/bin"}))` Filesystem and shell execution directly on the host. No isolation—use only in controlled development environments. See [security considerations](#localshellbackend-local-shell) below. |
@@ -639,6 +639,10 @@ A namespace factory controls where `StoreBackend` reads and writes data. It rece
 Pass the namespace factory to the `namespace` parameter when constructing a `StoreBackend`:
 
 ```python
+from collections.abc import Callable
+
+from langgraph.runtime import Runtime
+
 NamespaceFactory = Callable[[Runtime], tuple[str, ...]]
 ```
 
@@ -957,7 +961,7 @@ agent = create_deep_agent(
 ## Specify a backend
 
 * Pass a backend instance to `create_deep_agent(model=..., backend=...)`. The filesystem middleware uses it for all tooling.
-* The backend must implement `BackendProtocol` (for example, `StateBackend()`, `FilesystemBackend(root_dir=".")`, `StoreBackend()`, `ContextHubBackend("my-agent")`).
+* The backend must implement `BackendProtocol` (for example, `StateBackend()`, `FilesystemBackend(root_dir=".")`, `StoreBackend(namespace=...)`, `ContextHubBackend("my-agent")`).
 * If omitted, the default is `StateBackend()`.
 
 ## Route to different backends
@@ -1180,7 +1184,7 @@ Previously, backends like `StateBackend` and `StoreBackend` required a factory f
 | Before (deprecated) | After |
 | - | - |
 | `backend=lambda rt: StateBackend(rt)` | `backend=StateBackend()` |
-| `backend=lambda rt: StoreBackend(rt)` | `backend=StoreBackend()` |
+| `backend=lambda rt: StoreBackend(rt)` | `backend=StoreBackend(namespace=lambda rt: (rt.server_info.user.identity,))` |
 | `backend=lambda rt: CompositeBackend(default=StateBackend(rt), ...)` | `backend=CompositeBackend(default=StateBackend(), ...)` |
 | `backend: (config) => new StateBackend(config)` | `backend: new StateBackend()` |
 | `backend: (config) => new StoreBackend(config)` | `backend: new StoreBackend()` |
@@ -1191,7 +1195,7 @@ Previously, backends like `StateBackend` and `StoreBackend` required a factory f
 | - | - |
 | Passing a callable to `backend=` in `create_deep_agent` | Pass a backend instance directly |
 | `runtime` constructor argument on `StateBackend(runtime)` | `StateBackend()` (no arguments needed) |
-| `runtime` constructor argument on `StoreBackend(runtime)` | `StoreBackend()` or `StoreBackend(namespace=..., store=...)` |
+| `runtime` constructor argument on `StoreBackend(runtime)` | `StoreBackend(namespace=...)` or `StoreBackend(namespace=..., store=...)` |
 | `files_update` field on `WriteResult` and `EditResult` | State writes are now handled internally by the backend |
 | `Command` wrapping in middleware write/edit tools | Tools return plain strings; no `Command(update=...)` needed |
 
@@ -1226,7 +1230,7 @@ agent = create_deep_agent(
 
 ### Migrating from `BackendContext`
 
-In `deepagents>=0.5.2` (Python) and `deepagents>=1.9.1` (TypeScript), namespace factories receive a LangGraph [`Runtime`](https://reference.langchain.com/python/langgraph/runtime/Runtime) directly instead of a `BackendContext` wrapper. The old `BackendContext` form still works via backwards-compatible `.runtime` and `.state` accessors, but those accessors emit a deprecation warning and will be removed in `deepagents>=0.7`.
+In `deepagents>=0.5.2`, namespace factories receive a LangGraph [`Runtime`](https://reference.langchain.com/python/langgraph/runtime/Runtime) directly instead of a `BackendContext` wrapper. The old `BackendContext` form still works via backwards-compatible `.runtime` and `.state` accessors, but those accessors emit a deprecation warning and will be removed in `deepagents>=0.7`.
 
 **What changed:**
 

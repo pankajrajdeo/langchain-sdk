@@ -74,11 +74,12 @@ Rules:
 >
 > Creating and managing policies requires `organization:gateway:manage` permission. Organization Admins and Organization Operators have it by default. For what each organization role can do, see [Organization roles](rbac.md#organization-roles). Selecting a user group also requires `organization:user-groups:read`; see [User Groups](user-groups.md) for availability and setup.
 
-1. Go to **LLM Gateway** and select **Rate limiting**.
-2. Click **Create rate limit**.
-3. Select the scope (organization, user group, workspace, user, or API key).
-4. Add one or more limits, each with a value, metric, and window.
-5. Click **Create rate limit**.
+1. Go to **LLM Gateway** and select the **Policies** tab.
+2. Click **+ Policy**.
+3. Under **Policy type**, select **Rate limit**.
+4. Define a **Scope** (organization, user group, workspace, user, or API key).
+5. Add one or more limits, each with a value, metric, and window.
+6. Click **Create policy**.
 
 Policies take effect immediately.
 

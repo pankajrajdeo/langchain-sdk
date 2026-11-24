@@ -24,7 +24,13 @@ Without a gateway, each team builds tool authentication into each agent. Tokens 
 
 > [!NOTE]
 >
-> Tool Gateway is available on LangSmith [Plus and Enterprise plans](https://www.langchain.com/pricing). It runs on LangSmith Cloud in the GCP US, GCP EU, GCP APAC, and AWS US regions. It is not available in the Azure US region. For self-hosted LangSmith, see [Enable the Tool Gateway](tool-gateway-self-hosted.md).
+> Tool Gateway is available on LangSmith [Plus and Enterprise plans](https://www.langchain.com/pricing).
+>
+> It runs on:
+>
+> * **[Cloud](cloud.md)**: The GCP US, GCP EU, GCP APAC, and AWS US regions. It is not available in the Azure US region.
+> * **[BYOC](byoc.md)**: Data planes that run LangSmith v0.18 or later, on AWS, GCP, and Azure.
+> * **[Self-hosted](self-hosted.md)**: LangSmith v0.18 or later. See [Enable the Tool Gateway](tool-gateway-self-hosted.md).
 
 ## How a tool call flows
 

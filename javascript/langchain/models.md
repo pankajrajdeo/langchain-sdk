@@ -526,7 +526,7 @@ The resulting message can be treated the same as a message that was generated wi
 > > This simplifies filtering based on event types and other metadata, and will aggregate the full message in the background. See below for an example.
 > >
 > > ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> > const stream = await model.streamEvents("Hello");
+> > const stream = await model.streamEvents("Hello", { version: "v2" });
 > > for await (const event of stream) {
 > >     if (event.event === "on_chat_model_start") {
 > >         console.log(`Input: ${event.data.input}`);
@@ -773,10 +773,14 @@ Below, we show some common ways you can use tool calling.
 >
 > > [!TIP]
 > >
-> > Most models supporting tool calling enable parallel tool calls by default. Some (including [OpenAI](../integrations/chat/openai.md) and [Anthropic](../integrations/chat/anthropic.md)) allow you to disable this feature. To do this, set `parallel_tool_calls=False`:
+> > Most models supporting tool calling enable parallel tool calls by default.
 > >
-> > ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-> > model.bind_tools([get_weather], parallel_tool_calls=False)
+> > [OpenAI](../integrations/chat/openai.md) allows you to disable this feature. Pass `parallel_tool_calls: false` when invoking (this call option is OpenAI-specific in TypeScript; Anthropic does not accept it):
+> >
+> > ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> > await model.bindTools([getWeather]).invoke(messages, {
+> >   parallel_tool_calls: false,
+> > });
 > > ```
 
 > [accordion] Streaming tool calls
@@ -1057,7 +1061,7 @@ Model profile data allow applications to work around model capabilities dynamica
 1. [Summarization middleware](middleware/built-in.md#summarization) can trigger summarization based on a model's context window size.
 2. [Structured output](structured-output.md) strategies in `createAgent` can be inferred automatically (e.g., by checking support for native structured output features).
 3. Model inputs can be gated based on supported [modalities](#multimodal) and maximum input tokens.
-4. [Deep Agents Code](../../deepagents/code.md) filters the [interactive model switcher](../../deepagents/code/providers.md#which-models-appear-in-the-switcher) to models whose profiles report `tool_calling` support and text I/O, and displays context window sizes and capability flags in the selector detail view.
+4. [Deep Agents Code](https://docs.langchain.com/oss/deepagents/code) filters the [interactive model switcher](../../deepagents/code/providers.md#which-models-appear-in-the-switcher) to models whose profiles report `tool_calling` support and text I/O, and displays context window sizes and capability flags in the selector detail view.
 
 > [accordion] Modify profile data
 >
@@ -1204,17 +1208,14 @@ You can configure a custom base URL for providers that implement the OpenAI Chat
 
 > [accordion] Custom base URL
 >
-> Many model providers offer OpenAI-compatible APIs (e.g., [Together AI](https://www.together.ai/), [vLLM](https://github.com/vllm-project/vllm)). You can use `initChatModel` with these providers by specifying the appropriate `base_url` parameter:
+> Many model providers offer OpenAI-compatible APIs (e.g., [Together AI](https://www.together.ai/), [vLLM](https://github.com/vllm-project/vllm)). You can use `initChatModel` with these providers by specifying the appropriate `baseUrl` parameter:
 >
-```python
-> model = initChatModel(
->     "MODEL_NAME",
->     {
->         modelProvider: "openai",
->         baseUrl: "BASE_URL",
->         apiKey: "YOUR_API_KEY",
->     }
-> )
+```typescript
+> const model = await initChatModel("MODEL_NAME", {
+>   modelProvider: "openai",
+>   baseUrl: "BASE_URL",
+>   apiKey: "YOUR_API_KEY",
+> });
 ```
 >
 > > [!NOTE]

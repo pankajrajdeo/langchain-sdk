@@ -1,13 +1,13 @@
 ---
 title: "deepagents/code"
-description: "Index of 17 pages and 0 subdirectories under deepagents/code."
+description: "Index of 16 pages and 0 subdirectories under deepagents/code."
 category: "index"
 tags: [index, deepagents, code]
 ---
 
 # deepagents/code
 
-17 pages here.
+16 pages here.
 
 ## Files
 
@@ -19,7 +19,6 @@ tags: [index, deepagents, code]
 - [Python extensions](extensions.md) - Customize dcode with Python tools, middleware, and storage routes
 - [Goals and rubrics](goals-and-rubrics.md) - Define objectives and acceptance criteria for Deep Agents Code sessions
 - [Hooks](hooks.md) - Observe and control Deep Agents Code lifecycle events with command hooks configured in hooks.json
-- [Deep Agents Code](index.md) - Terminal coding agent built on the Deep Agents SDK
 - [MCP tools](mcp-tools.md) - Load additional tools from MCP (Model Context Protocol) servers
 - [Memory and Skills](memory-and-skills.md) - Persistent memory, AGENTS.md files, and reusable skills for Deep Agents Code, including creation, discovery, and invocation.
 - [Deep Agents Code](overview.md) - Terminal coding agent built on the Deep Agents SDK

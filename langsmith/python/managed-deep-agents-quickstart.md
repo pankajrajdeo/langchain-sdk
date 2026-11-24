@@ -12,7 +12,7 @@ tags: [docs, langsmith, managed-deep-agents-quickstart]
 
 Create and deploy your first Managed Deep Agent: scaffold a project, configure the model and instructions, add search, test in [LangSmith Studio](../studio.md), and deploy with the [`mda` CLI](managed-deep-agents-cli.md). Managed Deep Agents supplies the [Deep Agents harness](../../deepagents/overview.md) and hosted runtime.
 
-After this quickstart, the [tutorial](managed-deep-agents-tutorial.md) adds durable memory and a daily schedule on the same project.
+After this quickstart, the [daily digest](managed-deep-agents-tutorial.md) pattern adds durable memory and a daily schedule on the same project.
 
 > [!NOTE]
 >
@@ -311,9 +311,9 @@ Open that URL. You should see the deployment in a ready state. Send the same res
 
 ## Next steps
 
-> [card] [Tutorial](managed-deep-agents-tutorial.md)
+> [card] [Daily digest](managed-deep-agents-tutorial.md)
 >
-> Add a custom Tavily search tool, durable memory, and a daily schedule.
+> Add durable memory and a daily schedule to the research assistant.
 
 > [card] [Design agent template](managed-deep-agents-design-agent.md)
 >

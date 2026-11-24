@@ -815,9 +815,10 @@ Below, we show some common ways you can use tool calling.
 >
 > > [!TIP]
 > >
-> > Most models supporting tool calling enable parallel tool calls by default. Some (including [OpenAI](../integrations/chat/openai.md) and [Anthropic](../integrations/chat/anthropic.md)) allow you to disable this feature. To do this, set `parallel_tool_calls=False`:
+> > Most models supporting tool calling enable parallel tool calls by default.
+> > Some (including [OpenAI](../integrations/chat/openai.md) and [Anthropic](../integrations/chat/anthropic.md)) allow you to disable this feature. To do this, set `parallel_tool_calls=False`:
 > >
-> > ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> > ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > > model.bind_tools([get_weather], parallel_tool_calls=False)
 > > ```
 
@@ -1101,7 +1102,7 @@ Model profile data allow applications to work around model capabilities dynamica
 1. [Summarization middleware](middleware/built-in.md#summarization) can trigger summarization based on a model's context window size.
 2. [Structured output](structured-output.md) strategies in `create_agent` can be inferred automatically (e.g., by checking support for native structured output features).
 3. Model inputs can be gated based on supported [modalities](#multimodal) and maximum input tokens.
-4. [Deep Agents Code](../deepagents/code.md) filters the [interactive model switcher](../deepagents/code/providers.md#which-models-appear-in-the-switcher) to models whose profiles report `tool_calling` support and text I/O, and displays context window sizes and capability flags in the selector detail view.
+4. [Deep Agents Code](https://docs.langchain.com/oss/deepagents/code) filters the [interactive model switcher](../deepagents/code/providers.md#which-models-appear-in-the-switcher) to models whose profiles report `tool_calling` support and text I/O, and displays context window sizes and capability flags in the selector detail view.
 
 > [accordion] Updating or overwriting profile data
 >
@@ -1650,13 +1651,13 @@ configurable_model.invoke(
 > class GetWeather(BaseModel):
 >     """Get the current weather in a given location"""
 >
->         location: str = Field(description="The city and state, e.g. San Francisco, CA")
+>     location: str = Field(description="The city and state, e.g. San Francisco, CA")
 >
 >
 > class GetPopulation(BaseModel):
 >     """Get the current population in a given location"""
 >
->         location: str = Field(description="The city and state, e.g. San Francisco, CA")
+>     location: str = Field(description="The city and state, e.g. San Francisco, CA")
 >
 >
 > model = init_chat_model(temperature=0)

@@ -120,7 +120,7 @@ MDA copies the package into the build. `mda dev` reloads when you edit it, and `
 >
 > Create and deploy your first Managed Deep Agent with the `mda` CLI.
 
-> [card] [Tutorial](managed-deep-agents-tutorial.md)
+> [card] [Daily digest](managed-deep-agents-tutorial.md)
 >
 > Add durable memory and a daily schedule to the quickstart research assistant.
 

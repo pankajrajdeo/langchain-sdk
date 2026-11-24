@@ -66,6 +66,7 @@ You can also implement your own custom store by extending the [`BaseStore`](http
 | [`TypeDBStore`](https://typedb.com/docs) | [  ![Downloads per month](https://static.pepy.tech/badge/langgraph-store-typedb/month)](https://pypi.org/project/langgraph-store-typedb/) |
 | [`InMemoryByteStore`](stores/in_memory.md) | N/A |
 | [`LocalFileStore`](stores/file_system.md) | N/A |
+| [`PalaceStore`](https://github.com/palacememory/langgraph-store-palace#readme) | N/A |
 
 ***
 

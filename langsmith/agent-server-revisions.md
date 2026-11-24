@@ -23,7 +23,7 @@ When you [create an Agent Server](deploy-to-cloud.md), LangSmith creates its fir
 > 1. In the top-right corner of the **Agent Server** view, select **+ New Revision**.
 > 2. In the **New Revision** modal, specify the full path to the [API configuration file](cli.md#configuration-file), including the file name. For example, enter `langgraph.json` if the file is in the repository root.
 > 3. Choose whether to make the Agent Server shareable through [Studio](studio.md).
-> 4. Add, remove, or update environment variables and secrets. Existing values are prepopulated. For more information, see [Environment variables](env-var-cloud.md).
+> 4. Add, remove, or update environment variables and secrets. The form does not show stored values. Leave a value as **Unchanged** to keep it, or enter a new value to replace it. For more information, see [Environment variables](env-var-cloud.md).
 > 5. Select **Submit**. LangSmith queues the revision for deployment.
 
 > [tab] LangGraph CLI

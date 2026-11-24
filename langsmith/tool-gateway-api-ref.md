@@ -18,7 +18,11 @@ The Tool Gateway API configures [Tool Gateway](tool-gateway.md) and sends MCP ca
 
 ## Base URL
 
-Send requests to the API host for your LangSmith region:
+The host depends on where LangSmith runs: [Cloud](#cloud), [BYOC](#byoc), or [Self-hosted](#self-hosted).
+
+### Cloud
+
+Send requests to the API host for your region. Choose the same region in the server menu of each endpoint's playground.
 
 <table>
   <thead>
@@ -68,7 +72,15 @@ Send requests to the API host for your LangSmith region:
 
 Tool Gateway is not available in the Azure US region.
 
-Choose your region in the server menu of each endpoint's playground.
+### BYOC
+
+Send requests to your [data plane endpoint](byoc-usage.md#find-your-data-plane-endpoint), for example `https://<data_plane_host>/v1/managed-tools/servers`. The data plane must run LangSmith v0.18 or later.
+
+### Self-hosted
+
+Send requests to your instance's API URL, `https://<host>/api`, for example `https://<host>/api/v1/managed-tools/servers`. If you set `config.basePath`, use `https://<host>/<basePath>/api`. For setup, see [Enable the Tool Gateway](tool-gateway-self-hosted.md).
+
+## Endpoints
 
 Browse the full API reference in the **Tool Gateway API** section in the sidebar. It has two kinds of endpoints:
 

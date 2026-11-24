@@ -476,6 +476,8 @@ The toolbox automatically handles:
 
 Create a toolbox in your Microsoft Foundry project. For documentation see [Toolbox in Foundry](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/toolbox).
 
+For an end-to-end hosted LangGraph example, see the [LangGraph Foundry Toolbox sample](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/langgraph/responses/02-langgraph-toolbox).
+
 > [accordion] Configuration parameters
 >
 > **project\_endpoint** `str`

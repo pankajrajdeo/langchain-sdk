@@ -97,12 +97,14 @@ In chat, use `/api-key` to update the current provider API key, `/langsmith-key`
 
 ## Trace with LangSmith
 
-During onboarding, provide a LangSmith API key to trace OpenWiki runs to a LangSmith project named `openwiki`. You can also set these values in `~/.openwiki/.env` or the process environment:
+During onboarding, provide a LangSmith API key to trace OpenWiki runs. Traces go to a project named `openwiki` by default. OpenWiki does not support [agent addressing](../langsmith/log-traces-to-agent.md), so to send its traces to an [agent](../langsmith/create-an-agent.md), set `LANGCHAIN_PROJECT` to the agent environment's [`tracer_session_name`](../langsmith/create-an-agent.md#use-an-environment-project).
+
+Export the variables in your shell rather than editing `~/.openwiki/.env`. Onboarding and `/langsmith-key` reset `LANGCHAIN_PROJECT` in that file to `openwiki`, but a shell export takes precedence:
 
 ```bash
-LANGSMITH_API_KEY=your-key
-LANGCHAIN_TRACING_V2=true
-LANGCHAIN_PROJECT=openwiki
+export LANGSMITH_API_KEY=<your-langsmith-api-key>
+export LANGCHAIN_TRACING_V2=true
+export LANGCHAIN_PROJECT=<environment-tracer-session-name>
 ```
 
 To enrich the repository wiki from LangSmith traces (separate from tracing OpenWiki itself), see [LangSmith connector](code-mode.md#langsmith-connector).

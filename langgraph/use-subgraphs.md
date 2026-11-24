@@ -768,27 +768,33 @@ When you enable [persistence](persistence.md), you can inspect the subgraph stat
 
 ## Stream subgraph outputs
 
-To observe nested graph executions, we recommend [event streaming](event-streaming.md): the `stream.subgraphs` projection discovers each nested run and exposes its `path`, `messages`, and `values` without parsing namespace strings.
+To include outputs from subgraphs in the streamed outputs, set the `subgraphs` option in the `stream` method of the parent graph. This streams outputs from both the parent graph and any subgraphs.
 
+> [tab] v2 (LangGraph 1.1 or later)
+>
+> With `version="v2"`, subgraph events use the same `StreamPart` format. The `ns` field identifies the source graph:
+>
 ```python
-stream = graph.stream_events({"foo": "foo"}, version="v3")  # [!code highlight]
-
-for subgraph in stream.subgraphs:
-    print(subgraph.graph_name, subgraph.path)
-
-    for snapshot in subgraph.values:
-        print(subgraph.path, snapshot)
+> for chunk in graph.stream(
+>     {"foo": "foo"},
+>     subgraphs=True, # [!code highlight]
+>     stream_mode="updates",
+>     version="v2", # [!code highlight]
+> ):
+>     print(chunk["type"])  # "updates"
+>     print(chunk["ns"])    # () for root, ("node_2:<task_id>",) for subgraph
+>     print(chunk["data"])  # {"node_name": {"key": "value"}}
 ```
 
-If you need the raw protocol events, iterate the stream directly and filter on `event["method"]` and `event["params"]["namespace"]`:
-
+> [tab] v1 (default)
+>
 ```python
-from langgraph.stream import UpdatesTransformer
-
-stream = graph.stream_events({"foo": "foo"}, version="v3", transformers=[UpdatesTransformer])
-for event in stream:
-    if event["method"] == "updates":
-        print(event["params"]["namespace"], event["params"]["data"])
+> for chunk in graph.stream(
+>     {"foo": "foo"},
+>     subgraphs=True, # [!code highlight]
+>     stream_mode="updates",
+> ):
+>     print(chunk)
 ```
 
 > [accordion] Stream from subgraphs

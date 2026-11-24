@@ -543,7 +543,6 @@ my-agent/
 ```bash
 > LANGSMITH_API_KEY=your-langsmith-api-key
 > LANGSMITH_TRACING=true
-> LANGSMITH_PROJECT=my-claude-agent
 > ANTHROPIC_API_KEY=your-anthropic-api-key
 ```
 
@@ -582,12 +581,13 @@ my-agent/
 ```bash
 > LANGSMITH_API_KEY=your-langsmith-api-key
 > LANGSMITH_TRACING=true
-> LANGSMITH_PROJECT=my-strands-agent
 > OTEL_EXPORTER_OTLP_TRACES_ENDPOINT=https://api.smith.langchain.com/otel/v1/traces
-> OTEL_EXPORTER_OTLP_HEADERS=x-api-key=your-langsmith-api-key,Langsmith-Project=my-strands-agent
+> OTEL_EXPORTER_OTLP_HEADERS=x-api-key=your-langsmith-api-key,Langsmith-Project=<environment-tracer-session-name>
 > AWS_REGION=your-aws-region
 > AWS_PROFILE=your-aws-profile
 ```
+>
+> In `OTEL_EXPORTER_OTLP_HEADERS`, replace `<environment-tracer-session-name>` in the `Langsmith-Project` header with the agent environment's [`tracer_session_name`](create-an-agent.md#use-an-environment-project).
 
 > [tab] CrewAI
 >
@@ -624,7 +624,6 @@ my-agent/
 
 ```bash
 > LANGSMITH_API_KEY=your-langsmith-api-key
-> LANGSMITH_PROJECT=my-crewai-agent
 > OPENAI_API_KEY=your-openai-api-key
 ```
 
@@ -663,7 +662,6 @@ my-agent/
 
 ```bash
 > LANGSMITH_API_KEY=your-langsmith-api-key
-> LANGSMITH_PROJECT=my-autogen-agent
 > OPENAI_API_KEY=your-openai-api-key
 ```
 
@@ -681,11 +679,22 @@ pip install -e .
 
 Use the framework-specific `.env` template in [Project layout](#project-layout). Agent Server loads this file when `"env": ".env"` is set in `langgraph.json`.
 
-Set `LANGSMITH_PROJECT` and your framework provider credentials in that file. For Claude Agent SDK and Strands Agents, also set `LANGSMITH_TRACING=true`. For CrewAI and AutoGen, tracing is enabled in `agent.py` through `OtelSpanProcessor()` and the framework instrumentors, so set `LANGSMITH_API_KEY` and `LANGSMITH_PROJECT` only.
+Set your LangSmith API key and framework provider credentials in that file. For Claude Agent SDK and Strands Agents, also set `LANGSMITH_TRACING=true`. For CrewAI and AutoGen, tracing is enabled in `agent.py` through `OtelSpanProcessor()` and the framework instrumentors, so set `LANGSMITH_API_KEY` only.
+
+LangSmith traces every deployment to the [agent environment it is bound to](deploy-to-agent-environment.md), so you do not set a tracing destination yourself. Strands Agents sends traces through the OTLP exporter instead, so set `Langsmith-Project` in `OTEL_EXPORTER_OTLP_HEADERS` to that environment's `tracer_session_name`. To look it up, see [Configure integrations that require a project name](create-an-agent.md#use-an-environment-project).
 
 [Traces](observability.md) show agent invocations, tool calls, and LLM interactions in the [LangSmith UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-deploy-other-frameworks). For framework-specific tracing options, see the links in [Configure tracing](#configure-tracing).
 
 ## Run locally
+
+`langgraph dev` loads the same `.env` file, but local runs are not bound to an agent environment the way a deployment is. Export [agent addressing](log-traces-to-agent.md) in your shell so local traces go to the agent's Local environment. Keep `LANGSMITH_AGENT_ID` and `LANGSMITH_AGENT_ENVIRONMENT` out of `.env`, because `langgraph deploy` uploads that file and the variables [conflict with](log-traces-to-agent.md#remove-conflicting-destination-settings) the deployment's agent environment:
+
+```bash
+export LANGSMITH_AGENT_ID=<your-agent-id>
+export LANGSMITH_AGENT_ENVIRONMENT=local
+```
+
+Without the agent variables, local traces for Claude Agent SDK, CrewAI, and AutoGen do not reach the agent. Strands Agents sends traces through the OTLP headers in `.env`, so local traces follow that `Langsmith-Project` value. For local Strands testing, set `Langsmith-Project` to the Local environment's [`tracer_session_name`](create-an-agent.md#use-an-environment-project).
 
 Start the local Agent Server with the [LangGraph CLI](cli.md):
 

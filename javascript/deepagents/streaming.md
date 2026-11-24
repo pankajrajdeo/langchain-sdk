@@ -10,10 +10,6 @@ tags: [docs, javascript, deepagents, streaming]
 
 > Stream real-time updates from deep agent runs and subagent execution
 
-> [!TIP]
->
-> For new applications, we recommend [event streaming](event-streaming.md)—the typed-projection API introduced in Deep Agents v0.6. Event streaming gives you separate iterators per projection (subagents, messages, tool calls, values) so you can consume them independently instead of branching on `stream_mode` chunks.
-
 Deep Agents build on LangGraph's streaming infrastructure with first-class support for subagent streams. When a deep agent delegates work to subagents, you can stream updates from each subagent independently—tracking progress, LLM tokens, and tool calls in real time.
 
 What's possible with deep agent streaming:
@@ -1632,34 +1628,34 @@ See [Human-in-the-loop: Handle interrupts with streaming](human-in-the-loop.md#h
 
 ## Stream chunk shapes
 
-With `subgraphs=True`, chunk shape depends on whether you pass one stream mode or several:
+With `subgraphs: true`, chunk shape depends on whether you pass one stream mode or several:
 
-| `stream_mode` | Chunk shape |
+| `streamMode` | Chunk shape |
 | - | - |
-| Single mode (for example `"updates"`) | `(namespace, data)` |
-| Multiple modes (for example `["messages", "updates"]`) | `(namespace, mode, data)` |
+| Single mode (for example `"updates"`) | `[namespace, data]` |
+| Multiple modes (for example `["messages", "updates"]`) | `[namespace, mode, data]` |
 
-Without `subgraphs`, a single mode yields `data` directly, and multiple modes yield `(mode, data)`.
+Without `subgraphs`, a single mode yields `data` directly, and multiple modes yield `[mode, data]`.
 
-```python
-# Single mode + subgraphs
-for namespace, data in agent.stream(
-    {"messages": [{"role": "user", "content": "Research quantum computing"}]},
-    stream_mode="updates",
-    subgraphs=True,
-):
-    print(namespace)  # () for main agent, ("tools:<id>",) for subagent
-    print(data)
+```ts
+// Single mode + subgraphs
+for await (const [namespace, data] of await agent.stream(
+  { messages: [{ role: "user", content: "Research quantum computing" }] },
+  { streamMode: "updates", subgraphs: true },
+)) {
+  console.log(namespace); // [] for main agent, ["tools:<id>"] for subagent
+  console.log(data);
+}
 
-# Multiple modes + subgraphs
-for namespace, mode, data in agent.stream(
-    {"messages": [{"role": "user", "content": "Research quantum computing"}]},
-    stream_mode=["updates", "messages", "custom"],
-    subgraphs=True,
-):
-    print(mode)       # "updates", "messages", or "custom"
-    print(namespace)  # () for main agent, ("tools:<id>",) for subagent
-    print(data)
+// Multiple modes + subgraphs
+for await (const [namespace, mode, data] of await agent.stream(
+  { messages: [{ role: "user", content: "Research quantum computing" }] },
+  { streamMode: ["updates", "messages", "custom"], subgraphs: true },
+)) {
+  console.log(mode); // "updates", "messages", or "custom"
+  console.log(namespace); // [] for main agent, ["tools:<id>"] for subagent
+  console.log(data);
+}
 ```
 
 ## Related

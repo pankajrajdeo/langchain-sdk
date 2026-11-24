@@ -34,7 +34,7 @@ Start with [hosting options](platform-setup.md) if you are deciding where LangSm
 
 ## See also
 
-* [Home](../index.md) for building, testing, deploying, and monitoring agents across the agent development lifecycle
+* [Home](../home.md) for building, testing, deploying, and monitoring agents across the agent development lifecycle
 * [Release stages](release-stages.md) for what alpha, beta, and generally available mean
 * [Pricing plans](https://docs.langchain.com/langsmith/pricing-plans.md) for what each plan includes
 

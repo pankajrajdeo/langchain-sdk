@@ -1,20 +1,20 @@
 ---
 title: "langsmith"
-description: "Index of 557 pages and 6 subdirectories under langsmith."
+description: "Index of 560 pages and 6 subdirectories under langsmith."
 category: "index"
 tags: [index, langsmith]
 ---
 
 # langsmith
 
-557 pages here, 1370 pages including subdirectories.
+560 pages here, 1383 pages including subdirectories.
 
 ## Directories
 
 - [agent-server-api/](agent-server-api/_index.md) - 74 pages
 - [fleet/](fleet/_index.md) - 24 pages
-- [javascript/](javascript/_index.md) - 33 pages
-- [python/](python/_index.md) - 34 pages
+- [javascript/](javascript/_index.md) - 38 pages
+- [python/](python/_index.md) - 39 pages
 - [smith-api/](smith-api/_index.md) - 618 pages
 - [tool-gateway-api/](tool-gateway-api/_index.md) - 30 pages
 
@@ -50,7 +50,7 @@ tags: [index, langsmith]
 - [Use annotation queues](annotation-queues.md) - Annotation queues give human reviewers a focused workflow for attaching feedback to specific runs or threads. While you can always annotate traces inline, annotation queues let you group runs and...
 - [Control plane API reference for Agent Server hosting](api-ref-control-plane.md) - Use the LangSmith control plane API to programmatically create, manage, and automate Agent Server deployments.
 - [Application structure](application-structure.md) - To deploy on LangSmith, an application must consist of one or more graphs, a configuration file (langgraph.json), a file that specifies dependencies, and an optional .env file that specifies...
-- [Use assertions](assertions.md) - Capture free-form acceptance criteria as dataset examples by writing assertions while reviewing runs in an annotation queue.
+- [Use assertions](assertions.md) - Review and edit the assertions LangSmith Engine proposes for a recurring issue, then save them as dataset examples for offline evaluation.
 - [Assistants](assistants.md) - Assistants are an Agent Server concept that allow you to manage configurations (e.g., prompts, LLM selection, tools) separately from your graph's core logic. This enables you to create multiple...
 - [Log user feedback using the SDK](attach-user-feedback.md) - LangSmith makes it easy to attach feedback to traces. This feedback can come from users, annotators, automated evaluators, and so on, which is crucial for monitoring and evaluating agents.
 - [How to audit evaluator scores](audit-evaluator-scores.md) - LLM-as-a-judge evaluators don't always get it right. Because of this, it is often useful for a human to manually audit the scores left by an evaluator and correct them where necessary. LangSmith...
@@ -350,7 +350,7 @@ tags: [index, langsmith]
 - [Prompt & Context Hub](prompt-engineering.md) - Store, version, and update the prompts and contexts your agents use in production.
 - [Prompt template format guide](prompt-template-format.md) - This page describes the prompt template formats supported in the Playground, prompt hub, and evaluators. Prompt templates allow you to create reusable prompts with dynamic placeholders that get...
 - [How to run evaluations with pytest](pytest.md) - The LangSmith pytest plugin lets Python developers define their datasets and evaluations as pytest test cases.
-- [Query threads using the SDK](query-threads.md) - Programmatically fetch and inspect multi-turn conversation threads from your LangSmith projects.
+- [Query threads using the SDK](query-threads.md) - Programmatically fetch and inspect multi-turn conversation threads from your LangSmith agent environments.
 - [Get started with Studio](quick-start-studio.md) - Studio in the LangSmith Agent Server UI supports connecting to two types of graphs:
 - [Role-based access control](rbac.md) - This reference explains LangSmith's Role-Based Access Control (RBAC) system for managing organization-level and workspace-level permissions.
 - [How to read experiment results locally](read-local-experiment-results.md) - When running evaluations, you may want to process results programmatically in your script rather than viewing them in the LangSmith UI. This is useful for scenarios like:
@@ -399,7 +399,7 @@ tags: [index, langsmith]
 - [Configure blob storage](self-host-blob-storage.md) - LangSmith stores run inputs, outputs, errors, manifests, extras, events, and attachments in blob storage. As of LangSmith v0.18, blob storage is required: the self-hosted API and queue workers do not...
 - [Configure custom TLS certificates](self-host-custom-tls-certificates.md) - Use this guide to configure TLS in LangSmith. Start by mounting internal certificate authorities (CAs) so your deployment trusts the right roots system‑wide, for database or external service calls...
 - [Minimum versions for self-hosting dependencies](self-host-dependency-versions.md) - Minimum supported versions for the databases, tools, and infrastructure required to self-host LangSmith.
-- [Disaster recovery for self-hosted LangSmith](self-host-disaster-recovery.md) - This page describes how to plan, configure, and operate disaster recovery (DR) for self-hosted LangSmith Observability and Evaluation. It covers what data must be protected, where it lives, how to...
+- [Disaster recovery for self-hosted LangSmith](self-host-disaster-recovery.md) - Plan, configure, and test disaster recovery for self-hosted LangSmith, including backups, replication, and restore procedures for each data store.
 - [Egress for billing and operational telemetry](self-host-egress.md) - This page only applies to customers who are not running in offline (air-gapped) mode and assumes you are using a self-hosted LangSmith instance serving version 0.9.0 or later.
 - [Configure environment variables in the Helm chart](self-host-environment-variables.md) - How to use commonEnv and extraEnv to configure environment variables across LangSmith services in the Helm chart.
 - [Connect to an external ClickHouse database](self-host-external-clickhouse.md) - ClickHouse is a high-performance, column-oriented database system. It allows for fast ingestion of data and is optimized for analytical queries.
@@ -433,7 +433,9 @@ tags: [index, langsmith]
 - [Configure SmithDB for scale](self-host-smithdb-scale.md) - Choose tested SmithDB resource tiers and size Kubernetes workloads and the PostgreSQL metastore.
 - [Troubleshoot SmithDB](self-host-smithdb-troubleshooting.md) - Diagnose SmithDB failures, gather troubleshooting context, or disable and reset a SmithDB deployment on self-hosted LangSmith.
 - [Enable SmithDB on self-hosted LangSmith](self-host-smithdb.md) - Run SmithDB alongside ClickHouse on a self-hosted LangSmith Kubernetes installation.
+- [Recovery admin login for self-hosted SSO](self-host-sso-recovery.md) - Configure a local password login that lets an organization admin sign in to self-hosted LangSmith when the SSO identity provider is unavailable or misconfigured.
 - [Set up SSO with OAuth2.0 and OIDC](self-host-sso.md) - LangSmith Self-Hosted provides SSO via OAuth2.0 and OIDC, which delegates authentication to your Identity Provider (IdP) to manage access to LangSmith.
+- [Operational telemetry metrics reference](self-host-telemetry-metrics.md) - Every operational metric that self-hosted LangSmith sends to LangChain, the attributes kept with each one, and how to turn metrics off.
 - [AWS Terraform architecture](self-host-terraform-aws-architecture.md) - Platform layers, services, IRSA roles, networking, and module dependencies for LangSmith self-hosted on AWS EKS.
 - [Deploy LangSmith on AWS with Terraform](self-host-terraform-aws-deploy.md) - End-to-end walkthrough for provisioning LangSmith self-hosted on AWS EKS using the LangChain Terraform modules.
 - [AWS Terraform quick reference](self-host-terraform-aws-quick-reference.md) - Make targets, Terraform commands, kubectl, AWS CLI, and Helm operations for LangSmith self-hosted on AWS EKS.
@@ -475,7 +477,7 @@ tags: [index, langsmith]
 - [How to set up a JavaScript application](setup-javascript.md) - An application must be configured with a configuration file in order to be deployed to LangSmith (or to be self-hosted). This how-to guide discusses the basic steps to set up a JavaScript application...
 - [How to set up an application with pyproject.toml](setup-pyproject.md) - An application must be configured with a configuration file in order to be deployed to LangSmith (or to be self-hosted). This how-to guide discusses the basic steps to set up an application for...
 - [LangSmith shared responsibility model](shared-responsibility-model.md) - Overview of how LangChain and customers share security responsibilities for the LangSmith platform.
-- [LangSmith skills](skills.md) - Use Agent Skills to work with LangSmith traces, datasets, and evaluators from your coding agent.
+- [LangSmith skills](skills.md) - Install LangChain Skills so your coding agent can trace, evaluate, and monitor agents in LangSmith.
 - [LangSmith API reference](smith-api-ref.md) - The LangSmith REST API provides programmatic access to tracing, datasets, experiments, annotations, and other LangSmith platform features.
 - [Get health info](smith-api.md) - Get health information about the current deployment of LangSmith.
 - [Migrate dataset experiment runs to SmithDB](smithdb-sdk-migration-experiments.md) - Migrate the LangSmith SDK dataset experiment run methods to their SmithDB-backed equivalents.
@@ -555,7 +557,7 @@ tags: [index, langsmith]
 - [How to evaluate your agent with trajectory evaluations](trajectory-evals.md) - Many agent behaviors only emerge when using a real LLM, such as which tool the agent decides to call, how it formats responses, or whether a prompt modification affects the entire execution...
 - [Trajectory view integrations](trajectory-view-integrations.md) - Frameworks and SDKs that render in the LangSmith Trajectory view and the metadata each one sets.
 - [Studio troubleshooting](troubleshooting-studio.md) - Safari blocks plain-HTTP traffic on localhost. When running Studio with langgraph dev, you may see "Failed to load assistants" errors.
-- [Troubleshoot variable caching](troubleshooting-variable-caching.md) - If you're not seeing traces in your tracing project or notice traces logged to the wrong project/workspace, the issue might be due to LangSmith's default environment variable caching. This is...
+- [Troubleshoot variable caching](troubleshooting-variable-caching.md) - If you're not seeing traces in your agent environment or notice traces logged to the wrong agent, environment, or workspace, the issue might be due to LangSmith's default environment variable...
 - [Troubleshooting](troubleshooting.md) - This guide will walk you through common issues you may encounter when running a self-hosted instance of LangSmith.
 - [Set up LangChain Tuned Evaluators](tuned-evaluators.md) - Use specialized LangChain-managed judges to attach quality feedback to traces.
 - [Tunnels](tunnels.md) - Reach services on your private network from LangSmith through an outbound-only connector, without exposing them to the public internet.
@@ -571,6 +573,7 @@ tags: [index, langsmith]
 - [Use webhooks](use-webhooks.md) - This page covers LangGraph API webhooks, a way to receive a POST callback when a specific run completes. If you are looking for LangSmith automation webhooks (triggered when automation rules match...
 - [User Groups](user-groups.md) - Put organization members into user groups, then give each user group a role and access policies in the workspaces it can access.
 - [User management](user-management.md) - Configure role-based access control, SAML SSO, and SCIM user provisioning for your LangSmith organization.
+- [Track users](users.md) - Record the end user of each trace with the user_id metadata key, then view, filter, chart, and add traits to users in LangSmith.
 - [View traces](view-traces.md) - Inspect agent threads in LangSmith using the Trajectory view or Details view.
 - [View usage](view-usage.md) - What usage data is available in LangSmith, what each metric means, and what differs for Self-hosted.
 - [How to run evaluations with Vitest/Jest](vitest-jest.md) - LangSmith provides integrations with Vitest and Jest that allow JavaScript and TypeScript developers to define their datasets and evaluate using familiar syntax.

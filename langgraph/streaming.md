@@ -1,6 +1,6 @@
 ---
 title: "Streaming"
-description: "For new applications, we recommend event streaming—the typed-projection API introduced in LangGraph v1.2. Event streaming gives you separate iterators per projection (messages, values, subgraphs..."
+description: "LangGraph implements a streaming system to surface real-time updates. Streaming is crucial for enhancing the responsiveness of applications built on LLMs. By displaying output progressively, even..."
 source: "https://docs.langchain.com/oss/python/langgraph/streaming"
 category: "docs"
 tags: [docs, langgraph, streaming]
@@ -8,11 +8,7 @@ tags: [docs, langgraph, streaming]
 
 # Streaming
 
-> [!TIP]
->
-> For new applications, we recommend [event streaming](event-streaming.md)—the typed-projection API introduced in LangGraph v1.2. Event streaming gives you separate iterators per projection (messages, values, subgraphs, output) so you can consume them independently instead of branching on `stream_mode` chunks.
-
-This page covers LangGraph's stream-mode API. It exposes graph execution through stream modes such as `updates`, `values`, `messages`, `custom`, `checkpoints`, `tasks`, and `debug`. Use it when you need direct access to graph-runtime events or specific stream-mode output.
+LangGraph implements a streaming system to surface real-time updates. Streaming is crucial for enhancing the responsiveness of applications built on LLMs. By displaying output progressively, even before a complete response is ready, streaming significantly improves user experience (UX), particularly when dealing with the latency of LLMs.
 
 ## Get started
 

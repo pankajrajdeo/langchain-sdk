@@ -62,7 +62,7 @@ Requests that call a saved [model configuration](llm-gateway-model-configuration
 > Creating and managing policies requires `organization:gateway:manage` permission. Organization Admins and Organization Operators have it by default. For what each organization role can do, see [Organization roles](rbac.md#organization-roles). Selecting a user group also requires `organization:user-groups:read`; see [User Groups](user-groups.md) for availability and setup.
 
 1. Go to **LLM Gateway** and select the **Model Access** tab.
-2. Click **Create model access**.
+2. Click **+ Model Access**.
 3. Under **Applies to**, select the scope (organization, user group, workspace, user, or API key).
 4. Under **Allowed providers and models**, turn on each provider to permit and choose its access mode. Providers are off by default, so any provider you leave off is blocked.
 5. Click **Create model access**.

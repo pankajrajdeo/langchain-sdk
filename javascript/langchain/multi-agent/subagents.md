@@ -391,19 +391,137 @@ List available agents directly in the main agent's system prompt. The main agent
 
 **Example:**
 
-```python
-main_agent = create_agent(
-    model="...",
-    tools=[task],
-    system_prompt=(
-        "You coordinate specialized sub-agents. "
-        "Available agents:\n"
-        "- research: Research and fact-finding\n"
-        "- writer: Content creation and editing\n"
-        "- reviewer: Code and document review\n"
-        "Use the task tool to delegate work."
-    ),
-)
+**Google**
+
+```ts
+import { createAgent } from "langchain";
+
+const mainAgent = createAgent({
+  model: "google:gemini-4-hydrogen",
+  tools: [task],
+  systemPrompt: [
+    "You coordinate specialized sub-agents.",
+    "Available agents:",
+    "- research: Research and fact-finding",
+    "- writer: Content creation and editing",
+    "- reviewer: Code and document review",
+    "Use the task tool to delegate work.",
+  ].join("\n"),
+});
+```
+
+**OpenAI**
+
+```ts
+import { createAgent } from "langchain";
+
+const mainAgent = createAgent({
+  model: "openai:gpt-6.1-sol",
+  tools: [task],
+  systemPrompt: [
+    "You coordinate specialized sub-agents.",
+    "Available agents:",
+    "- research: Research and fact-finding",
+    "- writer: Content creation and editing",
+    "- reviewer: Code and document review",
+    "Use the task tool to delegate work.",
+  ].join("\n"),
+});
+```
+
+**Anthropic**
+
+```ts
+import { createAgent } from "langchain";
+
+const mainAgent = createAgent({
+  model: "anthropic:claude-sonnet-5",
+  tools: [task],
+  systemPrompt: [
+    "You coordinate specialized sub-agents.",
+    "Available agents:",
+    "- research: Research and fact-finding",
+    "- writer: Content creation and editing",
+    "- reviewer: Code and document review",
+    "Use the task tool to delegate work.",
+  ].join("\n"),
+});
+```
+
+**OpenRouter**
+
+```ts
+import { createAgent } from "langchain";
+
+const mainAgent = createAgent({
+  model: "openrouter:z-ai/glm-5.2",
+  tools: [task],
+  systemPrompt: [
+    "You coordinate specialized sub-agents.",
+    "Available agents:",
+    "- research: Research and fact-finding",
+    "- writer: Content creation and editing",
+    "- reviewer: Code and document review",
+    "Use the task tool to delegate work.",
+  ].join("\n"),
+});
+```
+
+**Fireworks**
+
+```ts
+import { createAgent } from "langchain";
+
+const mainAgent = createAgent({
+  model: "fireworks:accounts/fireworks/models/glm-5p2",
+  tools: [task],
+  systemPrompt: [
+    "You coordinate specialized sub-agents.",
+    "Available agents:",
+    "- research: Research and fact-finding",
+    "- writer: Content creation and editing",
+    "- reviewer: Code and document review",
+    "Use the task tool to delegate work.",
+  ].join("\n"),
+});
+```
+
+**Baseten**
+
+```ts
+import { createAgent } from "langchain";
+
+const mainAgent = createAgent({
+  model: "baseten:zai-org/GLM-5.2",
+  tools: [task],
+  systemPrompt: [
+    "You coordinate specialized sub-agents.",
+    "Available agents:",
+    "- research: Research and fact-finding",
+    "- writer: Content creation and editing",
+    "- reviewer: Code and document review",
+    "Use the task tool to delegate work.",
+  ].join("\n"),
+});
+```
+
+**Ollama**
+
+```ts
+import { createAgent } from "langchain";
+
+const mainAgent = createAgent({
+  model: "ollama:north-mini-code-1.0",
+  tools: [task],
+  systemPrompt: [
+    "You coordinate specialized sub-agents.",
+    "Available agents:",
+    "- research: Research and fact-finding",
+    "- writer: Content creation and editing",
+    "- reviewer: Code and document review",
+    "Use the task tool to delegate work.",
+  ].join("\n"),
+});
 ```
 
 #### Enum constraint on dispatch tool
@@ -418,21 +536,23 @@ Add an enum constraint to the `agent_name` parameter in your dispatch tool. This
 
 **Example:**
 
-```python
-from enum import Enum
+```ts
+import { tool } from "langchain";
+import { z } from "zod";
 
-class AgentName(str, Enum):
-    RESEARCH = "research"
-    WRITER = "writer"
-    REVIEWER = "reviewer"
-
-@tool
-def task(
-    agent_name: AgentName,  # Enum constraint
-    description: str
-) -> str:
-    """Launch an ephemeral subagent for a task."""
-    # ...
+const task = tool(
+  async ({ agentName, description }) => {
+    return `Delegated "${description}" to ${agentName}`;
+  },
+  {
+    name: "task",
+    description: "Launch an ephemeral subagent for a task.",
+    schema: z.object({
+      agentName: z.enum(["research", "writer", "reviewer"]),
+      description: z.string(),
+    }),
+  }
+);
 ```
 
 #### Tool-based discovery
@@ -448,23 +568,284 @@ Provide a separate tool (e.g., `list_agents` or `search_agents`) that the main a
 
 **Example:**
 
-```python
-@tool
-def list_agents(query: str = "") -> str:
-    """List available subagents, optionally filtered by query."""
-    agents = search_agent_registry(query)
-    return format_agent_list(agents)
+**Google**
 
-@tool
-def task(agent_name: str, description: str) -> str:
-    """Launch an ephemeral subagent for a task."""
-    # ...
+```ts
+import { createAgent, tool } from "langchain";
+import { z } from "zod";
 
-main_agent = create_agent(
-    model="...",
-    tools=[task, list_agents],
-    system_prompt="Use list_agents to discover available subagents, then use task to invoke them."
-)
+const listAgents = tool(
+  async ({ query = "" }) => {
+    const agents = searchAgentRegistry(query);
+    return formatAgentList(agents);
+  },
+  {
+    name: "list_agents",
+    description: "List available subagents, optionally filtered by query.",
+    schema: z.object({ query: z.string().optional() }),
+  }
+);
+
+const task = tool(
+  async ({ agentName, description }) => {
+    return `Delegated "${description}" to ${agentName}`;
+  },
+  {
+    name: "task",
+    description: "Launch an ephemeral subagent for a task.",
+    schema: z.object({
+      agentName: z.string(),
+      description: z.string(),
+    }),
+  }
+);
+
+const mainAgent = createAgent({
+  model: "google:gemini-4-hydrogen",
+  tools: [task, listAgents],
+  systemPrompt:
+    "Use list_agents to discover available subagents, then use task to invoke them.",
+});
+```
+
+**OpenAI**
+
+```ts
+import { createAgent, tool } from "langchain";
+import { z } from "zod";
+
+const listAgents = tool(
+  async ({ query = "" }) => {
+    const agents = searchAgentRegistry(query);
+    return formatAgentList(agents);
+  },
+  {
+    name: "list_agents",
+    description: "List available subagents, optionally filtered by query.",
+    schema: z.object({ query: z.string().optional() }),
+  }
+);
+
+const task = tool(
+  async ({ agentName, description }) => {
+    return `Delegated "${description}" to ${agentName}`;
+  },
+  {
+    name: "task",
+    description: "Launch an ephemeral subagent for a task.",
+    schema: z.object({
+      agentName: z.string(),
+      description: z.string(),
+    }),
+  }
+);
+
+const mainAgent = createAgent({
+  model: "openai:gpt-6.1-sol",
+  tools: [task, listAgents],
+  systemPrompt:
+    "Use list_agents to discover available subagents, then use task to invoke them.",
+});
+```
+
+**Anthropic**
+
+```ts
+import { createAgent, tool } from "langchain";
+import { z } from "zod";
+
+const listAgents = tool(
+  async ({ query = "" }) => {
+    const agents = searchAgentRegistry(query);
+    return formatAgentList(agents);
+  },
+  {
+    name: "list_agents",
+    description: "List available subagents, optionally filtered by query.",
+    schema: z.object({ query: z.string().optional() }),
+  }
+);
+
+const task = tool(
+  async ({ agentName, description }) => {
+    return `Delegated "${description}" to ${agentName}`;
+  },
+  {
+    name: "task",
+    description: "Launch an ephemeral subagent for a task.",
+    schema: z.object({
+      agentName: z.string(),
+      description: z.string(),
+    }),
+  }
+);
+
+const mainAgent = createAgent({
+  model: "anthropic:claude-sonnet-5",
+  tools: [task, listAgents],
+  systemPrompt:
+    "Use list_agents to discover available subagents, then use task to invoke them.",
+});
+```
+
+**OpenRouter**
+
+```ts
+import { createAgent, tool } from "langchain";
+import { z } from "zod";
+
+const listAgents = tool(
+  async ({ query = "" }) => {
+    const agents = searchAgentRegistry(query);
+    return formatAgentList(agents);
+  },
+  {
+    name: "list_agents",
+    description: "List available subagents, optionally filtered by query.",
+    schema: z.object({ query: z.string().optional() }),
+  }
+);
+
+const task = tool(
+  async ({ agentName, description }) => {
+    return `Delegated "${description}" to ${agentName}`;
+  },
+  {
+    name: "task",
+    description: "Launch an ephemeral subagent for a task.",
+    schema: z.object({
+      agentName: z.string(),
+      description: z.string(),
+    }),
+  }
+);
+
+const mainAgent = createAgent({
+  model: "openrouter:z-ai/glm-5.2",
+  tools: [task, listAgents],
+  systemPrompt:
+    "Use list_agents to discover available subagents, then use task to invoke them.",
+});
+```
+
+**Fireworks**
+
+```ts
+import { createAgent, tool } from "langchain";
+import { z } from "zod";
+
+const listAgents = tool(
+  async ({ query = "" }) => {
+    const agents = searchAgentRegistry(query);
+    return formatAgentList(agents);
+  },
+  {
+    name: "list_agents",
+    description: "List available subagents, optionally filtered by query.",
+    schema: z.object({ query: z.string().optional() }),
+  }
+);
+
+const task = tool(
+  async ({ agentName, description }) => {
+    return `Delegated "${description}" to ${agentName}`;
+  },
+  {
+    name: "task",
+    description: "Launch an ephemeral subagent for a task.",
+    schema: z.object({
+      agentName: z.string(),
+      description: z.string(),
+    }),
+  }
+);
+
+const mainAgent = createAgent({
+  model: "fireworks:accounts/fireworks/models/glm-5p2",
+  tools: [task, listAgents],
+  systemPrompt:
+    "Use list_agents to discover available subagents, then use task to invoke them.",
+});
+```
+
+**Baseten**
+
+```ts
+import { createAgent, tool } from "langchain";
+import { z } from "zod";
+
+const listAgents = tool(
+  async ({ query = "" }) => {
+    const agents = searchAgentRegistry(query);
+    return formatAgentList(agents);
+  },
+  {
+    name: "list_agents",
+    description: "List available subagents, optionally filtered by query.",
+    schema: z.object({ query: z.string().optional() }),
+  }
+);
+
+const task = tool(
+  async ({ agentName, description }) => {
+    return `Delegated "${description}" to ${agentName}`;
+  },
+  {
+    name: "task",
+    description: "Launch an ephemeral subagent for a task.",
+    schema: z.object({
+      agentName: z.string(),
+      description: z.string(),
+    }),
+  }
+);
+
+const mainAgent = createAgent({
+  model: "baseten:zai-org/GLM-5.2",
+  tools: [task, listAgents],
+  systemPrompt:
+    "Use list_agents to discover available subagents, then use task to invoke them.",
+});
+```
+
+**Ollama**
+
+```ts
+import { createAgent, tool } from "langchain";
+import { z } from "zod";
+
+const listAgents = tool(
+  async ({ query = "" }) => {
+    const agents = searchAgentRegistry(query);
+    return formatAgentList(agents);
+  },
+  {
+    name: "list_agents",
+    description: "List available subagents, optionally filtered by query.",
+    schema: z.object({ query: z.string().optional() }),
+  }
+);
+
+const task = tool(
+  async ({ agentName, description }) => {
+    return `Delegated "${description}" to ${agentName}`;
+  },
+  {
+    name: "task",
+    description: "Launch an ephemeral subagent for a task.",
+    schema: z.object({
+      agentName: z.string(),
+      description: z.string(),
+    }),
+  }
+);
+
+const mainAgent = createAgent({
+  model: "ollama:north-mini-code-1.0",
+  tools: [task, listAgents],
+  systemPrompt:
+    "Use list_agents to discover available subagents, then use task to invoke them.",
+});
 ```
 
 ### Subagent inputs

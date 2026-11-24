@@ -273,7 +273,7 @@ Shell execution is disabled by default in non-interactive mode. Use `-S`/`--shel
 
 > [!NOTE]
 >
-> This integration uses a legacy destination setting such as `project_name` or `LANGSMITH_PROJECT`. [Create an agent](../../langsmith/create-an-agent.md), choose its environment, and [retrieve that environment's `tracer_session_name`](../../langsmith/create-an-agent.md#use-an-environment-project). Use that returned value in the destination setting and any overrides. For integrations that support agent addressing, use the [agent identifier and environment](../../langsmith/log-traces-to-agent.md) directly.
+> This integration does not support [agent addressing](../../langsmith/log-traces-to-agent.md). It traces to an agent environment by its `tracer_session_name`.
 
 Enable [LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-deepagents-code-quickstart) tracing to see agent operations, tool calls, and decisions in a LangSmith agent environment.
 
@@ -341,8 +341,8 @@ To override the destination for a specific working directory, add `DEEPAGENTS_CO
 
 When configured, Deep Agents Code displays a status line with a link to its trace destination in LangSmith. In supported terminals, click the link to open it directly. You can also use `/trace` to print the URL and open it in your browser.
 
-```sh
-✓ LangSmith tracing: '<coding-agent-tracer-session-name>'
+```text
+tracing:   '<coding-agent-tracer-session-name>'
 ```
 
 > [!TIP]

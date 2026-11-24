@@ -485,6 +485,17 @@ components:
             Types](https://langchain-ai.github.io/langgraph/concepts/langgraph_control_plane/#deployment-types)
             for more details. This cannot be changed (`PATCH`) once the
             deployment is created. Only applicable for `github` source.
+        sandbox_controller:
+          anyOf:
+            - $ref: '#/components/schemas/SandboxController'
+            - type: 'null'
+          description: >-
+            Which controller serves a sandbox deployment's Agent Server:
+            `core-api` behind a sandbox function, or `sandbox-deployments`,
+            which boots each thread's sandbox from the revision's snapshot.
+            Required for the sandbox deployment type, refused otherwise, and
+            cannot be changed (`PATCH`) once the deployment is created. Only
+            applicable for `github` source.
         build_on_push:
           anyOf:
             - type: boolean
@@ -727,6 +738,17 @@ components:
         - msg
         - type
       title: ValidationError
+    SandboxController:
+      type: string
+      enum:
+        - core-api
+        - sandbox-deployments
+      title: SandboxController
+      description: |-
+        Which controller serves a sandbox deployment's Agent Server: the
+        sandbox-deployments controller boots each thread's sandbox from the
+        revision's snapshot; core-api serves it behind a sandbox function. It is
+        required at creation and never changed after.
     ResourceSpec-Output:
       properties:
         min_scale:

@@ -1,12 +1,14 @@
 ---
 title: "Disaster recovery for self-hosted LangSmith"
-description: "This page describes how to plan, configure, and operate disaster recovery (DR) for self-hosted LangSmith Observability and Evaluation. It covers what data must be protected, where it lives, how to..."
+description: "Plan, configure, and test disaster recovery for self-hosted LangSmith, including backups, replication, and restore procedures for each data store."
 source: "https://docs.langchain.com/langsmith/self-host-disaster-recovery"
 category: "docs"
 tags: [docs, langsmith, self-host-disaster-recovery]
 ---
 
 # Disaster recovery for self-hosted LangSmith
+
+> Plan, configure, and test disaster recovery for self-hosted LangSmith, including backups, replication, and restore procedures for each data store.
 
 This page describes how to plan, configure, and operate disaster recovery (DR) for self-hosted LangSmith Observability and Evaluation. It covers what data must be protected, where it lives, how to back it up, and how to recover the platform after a regional or zonal failure.
 
@@ -285,6 +287,7 @@ A backup is only as good as the last successful restore. Schedule the following 
 
 ## Related pages
 
+* [Recovery admin login for self-hosted SSO](self-host-sso-recovery.md)
 * [Scalability and resilience](scalability-and-resilience.md)
 * [Shared responsibility model](shared-responsibility-model.md)
 * [Connect external Postgres](self-host-external-postgres.md)

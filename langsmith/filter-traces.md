@@ -210,6 +210,7 @@ These fields are available in the **Single run**, **Root run**, and **Any run** 
 | Field | Description |
 | - | - |
 | `id`, `trace_id`, `thread_id`, `parent_run_id` | Match a specific run, trace, thread, or parent run by its ID. |
+| `user_id` | The end user of your application, a shorthand for `metadata.user_id`. See [Track users](users.md). |
 | `ls_user_id` | The LangSmith user the run is attributed to. |
 
 **Performance**
@@ -554,7 +555,8 @@ Metadata and key paths are indexed separately. Key-path filtering is not subject
 ## See also
 
 * [View traces](view-traces.md)
-* [Threads](threads.md)
+* [Configure threads](threads.md)
+* [Track users](users.md)
 * [Add metadata and tags to traces](add-metadata-tags.md)
 * [Trace query syntax](trace-query-syntax.md) for the SDK and REST API query language
 * [Query traces using the SDK](export-traces.md)

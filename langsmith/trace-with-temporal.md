@@ -31,8 +31,8 @@ Set the following environment variables for all implementations:
 | Variable | Required | Description |
 | - | - | - |
 | `LANGSMITH_API_KEY` | Yes | Your LangSmith API key from Settings. |
-| `LANGSMITH_AGENT_ID` | Yes, for Python and TypeScript | Registered agent identifier. |
-| `LANGSMITH_AGENT_ENVIRONMENT` | Yes, for Python and TypeScript | Agent environment, such as `local`. |
+| `LANGSMITH_AGENT_ID` | Yes | Registered agent identifier. |
+| `LANGSMITH_AGENT_ENVIRONMENT` | Yes | Agent environment, such as `local`. |
 
 > [!NOTE]
 >
@@ -42,14 +42,14 @@ Set the following environment variables for all implementations:
 
 > [tab] Go
 >
-> This Go example uses the `langsmith-go` SDK with Temporal's OpenTelemetry interceptors to trace workflows and activities. It sets `LANGSMITH_PROJECT` to the [environment's `tracer_session_name`](create-an-agent.md#use-an-environment-project) instead of the two agent variables. The Python and TypeScript exporters use agent-addressing headers.
+> This Go example uses the `langsmith-go` SDK with Temporal's OpenTelemetry interceptors to trace workflows and activities. The tracer reads `LANGSMITH_AGENT_ID` and `LANGSMITH_AGENT_ENVIRONMENT` to send traces to your agent, which requires `langsmith-go` v0.28.2 or later.
 >
 > **1. Install**
 >
 > Install the LangSmith Go SDK, Temporal SDK, and OpenTelemetry interceptor:
 >
 ```bash
-> go get github.com/langchain-ai/langsmith-go@v0.1.0-alpha.7
+> go get github.com/langchain-ai/langsmith-go@v0.32.0
 > go get go.temporal.io/sdk
 > go get go.temporal.io/sdk/contrib/opentelemetry
 ```
@@ -75,7 +75,7 @@ Set the following environment variables for all implementations:
 > func main() {
 > 	ctx := context.Background()
 >
-> 	// Initialize LangSmith tracer (reads LANGSMITH_API_KEY and LANGSMITH_PROJECT)
+> 	// Initialize LangSmith tracer (reads LANGSMITH_API_KEY, LANGSMITH_AGENT_ID, and LANGSMITH_AGENT_ENVIRONMENT)
 > 	ls, err := langsmith.NewTracer(
 > 		langsmith.WithServiceName("temporal-worker"),
 > 	)

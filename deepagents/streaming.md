@@ -10,10 +10,6 @@ tags: [docs, deepagents, streaming]
 
 > Stream real-time updates from deep agent runs and subagent execution
 
-> [!TIP]
->
-> For new applications, we recommend [event streaming](event-streaming.md)—the typed-projection API introduced in Deep Agents v0.6. Event streaming gives you separate iterators per projection (subagents, messages, tool calls, values) so you can consume them independently instead of branching on `stream_mode` chunks.
-
 Deep Agents build on LangGraph's streaming infrastructure with first-class support for subagent streams. When a deep agent delegates work to subagents, you can stream updates from each subagent independently—tracking progress, LLM tokens, and tool calls in real time.
 
 What's possible with deep agent streaming:
@@ -1391,7 +1387,7 @@ for namespace, mode, data in agent.stream(
     stream_mode=["updates", "messages", "custom"],
     subgraphs=True,
 ):
-    print(mode)       # "updates", "messages", or "custom"
+    print(mode)  # "updates", "messages", or "custom"
     print(namespace)  # () for main agent, ("tools:<id>",) for subagent
     print(data)
 ```

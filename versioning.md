@@ -121,8 +121,8 @@ print(langchain_core.__version__)
 **LangGraph**
 
 ```python
-import langgraph
-print(langgraph.__version__)
+from importlib.metadata import version
+print(version("langgraph"))
 ```
 
 ## Upgrade

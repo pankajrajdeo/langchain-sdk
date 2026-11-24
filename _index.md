@@ -7,7 +7,7 @@ tags: [index]
 
 # LangChain mirror
 
-13 pages here, 9290 pages including subdirectories.
+13 pages here, 9301 pages including subdirectories.
 
 ## Directories
 
@@ -16,12 +16,12 @@ tags: [index]
 - [breakoutagents/](breakoutagents/_index.md) - 5 pages
 - [concepts/](concepts/_index.md) - 5 pages
 - [contributing/](contributing/_index.md) - 8 pages
-- [deepagents/](deepagents/_index.md) - 64 pages
+- [deepagents/](deepagents/_index.md) - 62 pages
 - [integrations/](integrations/_index.md) - 366 pages
 - [javascript/](javascript/_index.md) - 382 pages
 - [langchain/](langchain/_index.md) - 84 pages
 - [langgraph/](langgraph/_index.md) - 48 pages
-- [langsmith/](langsmith/_index.md) - 1370 pages
+- [langsmith/](langsmith/_index.md) - 1383 pages
 - [migrate/](migrate/_index.md) - 4 pages
 - [openwiki/](openwiki/_index.md) - 12 pages
 - [oss/](oss/_index.md) - 3 pages
@@ -34,8 +34,8 @@ tags: [index]
 - [Build](build-overview.md) - Build agents with Managed Deep Agents, Deep Agents, LangChain, LangGraph, and Studio.
 - [Errors](common-errors.md) - This page contains guides around resolving common errors you may find while building with LangChain and LangGraph.
 - [Contributing](contributing.md) - Welcome! Thank you for your interest in contributing.
-- [The open agent engineering ecosystem](docs.md) - LangChain provides open source, model-agnostic harnesses for building agents. LangSmith is the framework-agnostic platform for testing, deploying, monitoring, and improving your agents across the...
-- [The open agent engineering ecosystem](home.md) - LangChain provides open source, model-agnostic harnesses for building agents. LangSmith is the framework-agnostic platform for testing, deploying, monitoring, and improving your agents across the...
+- [The open agent engineering ecosystem](docs.md) - LangChain provides open source, model-agnostic harnesses for building agents. LangSmith is the framework-agnostic platform for testing, deploying, monitoring, and improving your agents. Docs are...
+- [The open agent engineering ecosystem](home.md) - LangChain provides open source, model-agnostic harnesses for building agents. LangSmith is the framework-agnostic platform for testing, deploying, monitoring, and improving your agents. Docs are...
 - [Deep Agents overview](index.md) - Agent harness for planning, subagents, and file-system context, available as Managed Deep Agents or the Deep Agents SDK
 - [Deploy agents](langgraph-platform.md) - Deploy agents to production on LangSmith Agent Server, on LangSmith Cloud, BYOC, your own infrastructure, or a standalone server.
 - [Learn](learn.md) - Tutorials, conceptual guides, and resources to help you get started.

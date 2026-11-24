@@ -376,6 +376,7 @@ If you trace without one of the wrappers in [Supported integrations](#supported-
 ## Related
 
 * [Configure threads](threads.md): how `thread_id` groups runs across LangSmith.
+* [Track users](users.md): show the end user below each user message on hover with `user_id`.
 * [Coding agent metadata contract](coding-agent-metadata-contract.md): the full `ls_agent_type` schema.
 * [View traces](view-traces.md#trajectory-view): what the Trajectory view shows and how to customize it.
 

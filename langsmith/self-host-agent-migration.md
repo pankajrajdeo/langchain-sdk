@@ -20,7 +20,7 @@ This page is for administrators of a self-hosted installation. For the upgrade i
 >
 > The migration cannot be undone. Once it has run, do not downgrade to a LangSmith version from before the migration. If you downgrade, tracing projects that the older version creates may never be migrated to agents.
 
-* **Upgrade one major version at a time**: Upgrade to the latest 0.17 chart before you upgrade to 0.18. See [Upgrade an installation](self-host-upgrades.md).
+* **Upgrade one major version at a time**: On any 0.17 chart, upgrade directly to 0.18. On 0.16 or earlier, upgrade to the latest 0.17 chart first, then upgrade to 0.18. See [Upgrade an installation](self-host-upgrades.md).
 * **Installations without authentication**: LangSmith does not migrate an installation that has neither basic auth nor SSO enabled. Its workspace keeps the tracing-project experience after the upgrade. To move it to agents, configure [basic auth](self-host-basic-auth.md) or [SSO](self-host-sso.md), and LangSmith then runs the migration.
 
 ## How the migration runs

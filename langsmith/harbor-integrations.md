@@ -109,7 +109,7 @@ Or set the same inputs as plugin kwargs with `--pk` on the command line, or unde
 
 ## Deep Agents
 
-For standalone agent traces, [register the agent](create-an-agent.md) and set the integration's `LANGSMITH_PROJECT` setting to the selected environment's `tracer_session_name`. Dataset-linked experiments use the evaluation flow above.
+Harbor forwards `LANGSMITH_PROJECT` into the sandbox, but not the [agent addressing](log-traces-to-agent.md) variables. To send standalone traces to an [agent](create-an-agent.md), set `LANGSMITH_PROJECT` to the agent environment's [`tracer_session_name`](create-an-agent.md#use-an-environment-project). Dataset-linked experiments use the evaluation flow above.
 
 The `langgraph` integration runs your LangGraph or Deep Agents code in Harbor. Select it with `--agent langgraph`. Harbor stages your project into the sandbox, installs its dependencies, and runs the graph inside the container for each trial.
 
@@ -118,7 +118,7 @@ Set your LangSmith and model credentials, then run Harbor. `harbor run` is an al
 ```bash
 export LANGSMITH_PROFILE=prod
 export LANGSMITH_TRACING=true
-export LANGSMITH_PROJECT=harbor-deepagents
+export LANGSMITH_PROJECT=<environment-tracer-session-name>
 export FIREWORKS_API_KEY="<FIREWORKS_API_KEY>"
 
 harbor run \

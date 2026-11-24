@@ -18,7 +18,7 @@ The [`wrap_openai`](https://reference.langchain.com/python/langsmith/wrappers/_o
 >
 > The `LANGSMITH_TRACING` environment variable must be set to `'true'` in order for traces to be logged to LangSmith, even when using [`wrap_openai`](https://reference.langchain.com/python/langsmith/wrappers/_openai/wrap_openai) or [`wrapOpenAI`](https://reference.langchain.com/javascript/langsmith/wrappers/wrapOpenAI). This allows you to toggle tracing on and off without changing your code.
 >
-> Additionally, you will need to set the `LANGSMITH_API_KEY` environment variable to your API key (see [Setup](../index.md) for more information).
+> Additionally, you will need to set the `LANGSMITH_API_KEY` environment variable to your API key (see [Setup](../home.md) for more information).
 >
 > If your LangSmith API key is linked to multiple workspaces, set the `LANGSMITH_WORKSPACE_ID` environment variable to specify which workspace to use.
 >
