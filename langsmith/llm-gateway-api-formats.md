@@ -16,6 +16,8 @@ tags: [docs, langsmith, llm-gateway-api-formats]
 
 The standard LLM Gateway API supports three request and response formats. Choose the format your application already uses. Then call models with your own provider keys or Gateway Credits through the same endpoint.
 
+Embeddings use provider-specific [direct model access paths](llm-gateway-direct-model-access.md#create-embeddings) for OpenAI, Azure Foundry, and Gemini Enterprise Agent Platform (Vertex AI).
+
 ## Compare API formats
 
 On LangSmith Cloud in the US region, each format uses the following base URL and endpoint. For other regions, BYOC data planes, and self-hosted installations, see [Check availability](llm-gateway-how-it-works.md#check-availability).

@@ -20,7 +20,7 @@ This page covers secrets routing and deploy options. To test the agent before de
 
 ## Prerequisites
 
-Before you deploy, make sure you have:
+For CLI deployments, make sure you have:
 
 * A LangSmith Cloud workspace or a workspace in a [BYOC data plane](../byoc-onboarding-aws.md).
 
@@ -194,6 +194,20 @@ Non-reserved `.env` entries, such as model provider keys, MCP tokens, and custom
 Reserved platform variables, empty values, `.env`, and `.env.*` files are not copied into the compiled build archive.
 
 For authentication key order and reserved variables, see the [CLI reference](managed-deep-agents-cli.md#authentication).
+
+## Deploy from GitHub
+
+Build and deploy your agent from a GitHub repository in LangSmith Cloud, with optional automatic rebuilds on branch pushes. Authorize the GitHub app for your repository first. See [Manage GitHub repository access](../deploy-to-cloud.md#manage-github-repository-access).
+
+To deploy from GitHub:
+
+1. Push your [Managed Deep Agent project](managed-deep-agents-project-structure.md) to GitHub. Do not commit `.env` or `.mda/build/`.
+2. In [LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-managed-deep-agents-deploy), open **Agent Servers** and select **+ Agent Server**. Select your repository, name the deployment, and set a branch or tag.
+3. Select **This is a Managed Deep Agent project** and set **Project directory** to the path containing `agent.py` or `agent.ts` (`.` for the repository root).
+4. Choose **Serverless** or **Dedicated** for the [Agent Server type](../cloud-platform-features.md#deployment-types), and optionally enable automatic updates on push.
+5. Add model provider keys and other secrets under **Environment Variables**, then select **Submit**.
+
+LangSmith compiles the project during the build, syncs `instructions.md` and `skills/` from the repository to Context Hub, and sets up declared schedules and channels.
 
 ## Troubleshoot a deploy
 

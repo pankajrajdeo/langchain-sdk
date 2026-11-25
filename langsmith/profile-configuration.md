@@ -332,7 +332,7 @@ export LANGSMITH_CONFIG_FILE="$RUNNER_TEMP/langsmith/config.json"
 export LANGSMITH_PROFILE=prod
 ```
 
-For hosted [LangSmith Cloud](cloud.md), configure these values as environment variables or [workspace secrets](set-up-hierarchy.md#configure-workspace-settings) unless the platform explicitly supports mounting secret files.
+For hosted [LangSmith Cloud](cloud.md), configure these values as environment variables or [workspace secrets](workspace-secrets.md) unless the platform explicitly supports mounting secret files.
 
 ***
 

@@ -41,18 +41,7 @@ The gateway picks the source from the request:
 
 The gateway reads provider keys from the secrets of the workspace that the caller's API key belongs to. Each workspace that calls a provider needs its own copy of that provider's key. For `<provider>/<model>` calls, the gateway does not fall back to organization secrets. Organization secrets apply only to [organization-scoped model configurations](llm-gateway-model-configurations.md).
 
-Adding a provider key requires [permission to manage secrets](rbac.md#workspace-roles) in that workspace. Without it, the **Provider secrets** page hides the add button and asks you to contact a workspace admin.
-
-To add a provider key:
-
-1. In LangSmith, select the workspace that calls the provider.
-2. Go to **Settings > Integrations > Provider secrets**.
-3. Click **+ Secret**. Under **Provider**, select the provider, which fills in the secret name.
-4. Enter the provider key as the value, and click **Save**.
-
-If a workspace has no key for a provider, the Simulator marks that provider's models as **Needs key** and prompts for one before it runs a request. The key you enter there is saved as a secret in the current workspace, the same as the one added on the **Provider secrets** page.
-
-LangSmith does not check a provider key when you save it. A wrong key shows up as the provider's error on the first request.
+Adding a provider key requires [permission to manage secrets](workspace-secrets.md#required-permission) in that workspace. [Add a workspace secret](workspace-secrets.md#add-a-secret) and select the provider under **Provider**, which fills in the secret name from the following table.
 
 The gateway reads these secret names:
 
@@ -69,6 +58,8 @@ The gateway reads these secret names:
 | ScaleDown | `SCALEDOWN_API_KEY` |
 | TypeSafe | `TYPESAFE_API_KEY` |
 | xAI | `XAI_API_KEY` |
+
+If a workspace has no key for a provider, the Simulator marks that provider's models as **Needs key** and asks for a key before it runs a request. It saves the key as a workspace secret in the current workspace.
 
 ## Configure Amazon Bedrock
 
@@ -116,7 +107,7 @@ To let the gateway assume an IAM role:
    }
 ```
 
-2. In LangSmith, select the workspace that calls Bedrock. Go to **Settings > Integrations > Provider secrets** and click **+ Secret**.
+2. In LangSmith, open the [secrets page](workspace-secrets.md#open-the-secrets-page) of the workspace that calls Bedrock and click **+ Secret**.
 
 3. Under **Provider**, select **Amazon Bedrock**, then select the **IAM role** method. Enter the role ARN and, optionally, the AWS Region.
 
@@ -154,7 +145,7 @@ To use an Entra ID service principal instead of an API key:
 
 4. On the Foundry resource, not a project inside it, [assign the app's service principal](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry) the `Foundry User` role (formerly `Azure AI User`). The generic `Owner`, `Contributor`, and `Reader` roles do not [grant permission to call models](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry#permissions-for-each-built-in-role).
 
-5. In LangSmith, select the workspace that routes Azure requests. Go to **Settings > Integrations > Provider secrets** and add each of the following as a custom secret:
+5. In LangSmith, open the [secrets page](workspace-secrets.md#open-the-secrets-page) of the workspace that routes Azure requests and add each of the following as a custom secret:
 
    | Secret name | Value |
    | - | - |
@@ -196,7 +187,7 @@ Gemini Enterprise Agent Platform, listed as **Google Vertex AI** in the provider
 To add the service account key:
 
 1. In Google Cloud, [create a service account key](https://cloud.google.com/iam/docs/keys-create-delete) for a service account that can call the models you use.
-2. In LangSmith, select the workspace that calls the provider. Go to **Settings > Integrations > Provider secrets** and click **+ Secret**.
+2. In LangSmith, open the [secrets page](workspace-secrets.md#open-the-secrets-page) of the workspace that calls the provider and click **+ Secret**.
 3. Under **Provider**, select **Google Vertex AI**. Paste the key's JSON contents as the value, and click **Save**.
 
 The form saves the key as `GOOGLE_VERTEX_AI_WEB_CREDENTIALS`, the same secret the [Playground](managing-model-configurations.md) uses. The gateway also reads `VERTEX_SERVICE_ACCOUNT_JSON`, and uses it first when both are set.

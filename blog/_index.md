@@ -1,13 +1,13 @@
 ---
 title: "blog"
-description: "Index of 567 pages and 0 subdirectories under blog."
+description: "Index of 569 pages and 0 subdirectories under blog."
 category: "index"
 tags: [index, blog]
 ---
 
 # blog
 
-567 pages here.
+569 pages here.
 
 ## Files
 
@@ -36,6 +36,7 @@ tags: [index, blog]
 - [Autonomous Agents &amp; Agent Simulations](agents-round.md) - Explore how LangChain implements autonomous agents like AutoGPT and BabyAGI. Learn about planning techniques, memory systems, and agent simulations.
 - [Agents that can pay: building Restock with Stripe&#39;s Link and Managed Deep Agents](agents-that-can-pay-with-stripe-link.md) - Build an agent that pays for real purchases. Restock runs in Slack on Managed Deep Agents and pays with Stripe&#39;s Link over the Machine Payments Protocol.
 - [Agents That Pay | How Nevermined Empowers LangChain Agents to Buy and Sell Services](agents-that-pay-how-nevermined-empowers-langchain-agents-to-buy-and-sell-services.md) - Long-running agents can hit impediments mid-task: lacking access to an API, running out of AI service tokens, or missing an AI tool or service they need. Today the whole workflow stalls when a human...
+- [How We Achieved ISO 42001 with LangSmith](ai-governance-iso-iec-42001-langsmith.md) - LangChain earned ISO/IEC 42001 certification, the international standard for AI management systems, using LangSmith. Learn how.
 - [AI-Powered Medical Knowledge: Revolutionizing Care for Rare Conditions](ai-powered-medical-knowledge.md) - LangChain AI chatbots use retrieval-augmented generation to make specialized medical knowledge accessible for rare conditions like appendiceal cancer.
 - [Aligning LLM-as-a-Judge with Human Preferences](aligning-llm-as-a-judge-with-human-preferences.md) - Deep dive into self-improving evaluators in LangSmith, motivated by the rise of LLM-as-a-Judge evaluators plus research on few-shot learning and aligning human preferences.
 - [Ally Financial Collaborates with LangChain to Deliver Critical Coding Module to Mask Personal Identifying Information in a Compliant and Safe Manner](ally-financial-collaborates-with-langchain-to-deliver-critical-coding-module-to-mask-personal-identifying-information-in-a-compliant-and-safe-manner.md) - Ally Financial and LangChain built an open-source PII masking module to help regulated industries deploy secure AI and protect customer data.
@@ -519,6 +520,7 @@ tags: [index, blog]
 - [Test Run Comparisons](test-run-comparisons.md) - Compare LLM test runs side-by-side with LangSmith&#39;s Test Run Comparisons. Manually inspect data, filter results, and gain insights faster.
 - [Testing Fine Tuned Open Source Models in LangSmith](testing-fine-tuned-open-source-models-in-langsmith.md) - Evaluate and compare fine-tuned open source LLMs using LangSmith. Test multiple models, automate evaluations, and choose the best performing AI.
 - [The Agent Development Lifecycle (ADLC)](the-agent-development-lifecycle.md) - Learn how leading engineering teams ship AI agents reliably and repeatedly using a four-phase agent development lifecycle: Build, Test, Deploy, and Monitor. Includes guidance on evals, runtimes...
+- [The Agent Lake](the-agent-lake.md) - An agent lake holds every trace your agents produce. See how LangSmith finds high-signal traces at scale and turns them into fixes and fine-tuned models.
 - [The Anatomy of an Agent Harness](the-anatomy-of-an-agent-harness.md) - Learn how agent harnesses transform AI models into autonomous work engines. Explore core components: filesystems, sandboxes, and memory.
 - [The Art of Loop Engineering](the-art-of-loop-engineering.md) - Agents automate real-world work, but reliable performance requires more than a good model, it requires a carefully designed harness built for specific tasks. This post explores the core agent loop...
 - [The Hidden Metric That Determines AI Product Success](the-hidden-metric-that-determines-ai-product-success.md) - Discover CAIR—the hidden metric that predicts AI product success. Learn how to optimize user confidence through smart product design, not just better models.

@@ -34,6 +34,22 @@ When you log into the [UI](https://smith.langchain.com?utm_source=docs\&utm_medi
 
 Shared organizations require a credit card before you can use them. You will need to [set up billing](billing.md#set-up-billing-for-your-account) to proceed.
 
+### Manage security contacts
+
+Security contacts receive security and compliance notices for your organization. Managing contacts requires the `organization:settings:manage` permission.
+
+> [!NOTE]
+>
+> For self-hosted installations, security contacts require LangSmith v0.18 or later.
+
+To update security contacts:
+
+1. Go to **Settings** > **Organization** > **Security Policies**.
+2. In **Security Contacts**, add or remove email addresses. You can save up to 10 unique, valid addresses. LangSmith ignores leading and trailing whitespace and treats addresses as duplicates regardless of case.
+3. Click **Save contacts**. To clear the list, remove every address and save.
+
+For self-hosted instances, see [Usage telemetry](self-host-egress.md#usage-telemetry) for details on when contacts are sent to LangChain and how to disable reporting.
+
 ### Manage and navigate workspaces
 
 Once you've subscribed to a [plan](https://docs.langchain.com/langsmith/pricing-plans.md) that allows for multiple users per organization, you can set up [workspaces](administration-overview.md#workspaces) to collaborate more effectively and isolate LangSmith resources between different groups of users. To navigate between workspaces and access the resources within each workspace (trace projects, annotation queues, etc.), select the desired workspace from the picker in the bottom left of the [LangSmith UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-set-up-hierarchy).
@@ -91,7 +107,7 @@ A user can also receive a workspace role through a [user group](user-groups.md) 
 
 Workspace settings are on the [**Settings** page](https://smith.langchain.com/settings/workspaces) for the selected workspace. Options include the ability to configure members, [model configurations](model-configurations.md), [shared URLs](manage-trace.md), and resource tags for [grouping resources](#set-up-agents).
 
-Workspace secrets store the API keys that LangSmith uses to call model providers and tools. Add them under  **Settings** > **Integrations** > **Provider secrets**.
+Workspace secrets store the API keys that LangSmith uses to call model providers and tools. To add one, see [Workspace secrets](workspace-secrets.md).
 
 ### Delete a workspace
 

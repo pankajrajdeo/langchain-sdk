@@ -1,6 +1,6 @@
 ---
 title: "Role-based access control"
-description: "This reference explains LangSmith's Role-Based Access Control (RBAC) system for managing organization-level and workspace-level permissions."
+description: "Reference for LangSmith organization and workspace roles, the permissions each role grants, and how to create and restrict custom roles."
 source: "https://docs.langchain.com/langsmith/rbac"
 category: "docs"
 tags: [docs, langsmith, rbac]
@@ -8,29 +8,26 @@ tags: [docs, langsmith, rbac]
 
 # Role-based access control
 
-This reference explains LangSmith's Role-Based Access Control (RBAC) system for managing organization-level and workspace-level permissions.
+> Reference for LangSmith organization and workspace roles, the permissions each role grants, and how to create and restrict custom roles.
 
-> [!NOTE]
->
-> RBAC (Role-Based Access Control) is an Enterprise feature for managing workspace-level permissions. If you are interested in this feature, [contact our sales team](https://www.langchain.com/contact-sales). Other plans default to using the Admin role for all users.
+Role-based access control (RBAC) determines who can access your LangSmith organization and [workspaces](administration-overview.md#workspaces), and what they can do in each.
 
-LangSmith's RBAC system manages user permissions within workspaces. RBAC allows you to control who can access your LangSmith [workspace](administration-overview.md#workspaces) and what they can do within it.
+Each user has:
 
-In LangSmith, each user has:
-
-* One [**organization role**](#organization-roles) that applies across the entire organization (separate from workspace RBAC).
-  * The Organization User and Organization Viewer roles are only available in organizations on [Plus and Enterprise plans](https://langchain.com/pricing). In Developer organizations (single workspace), all users are assigned the Organization Admin role by default.
-* One assigned [**workspace role**](#workspace-roles) per workspace they are a member of (requires Enterprise RBAC feature).
+* One [organization role](#organization-roles) that applies across the entire organization.
+* One [workspace role](#workspace-roles) in each workspace they belong to.
 
 A user can also receive additional workspace roles through [user groups](user-groups.md). The user then holds the permissions of their assigned role and of each user group's role in that workspace.
 
-On Enterprise plans, organizations can also create [custom workspace roles](#custom-roles) with granular permission combinations.
+Which roles you can assign depends on your [plan](https://langchain.com/pricing):
 
-To learn how to set up RBAC and assign roles to users, refer to the [User Management guide](user-management.md#set-up-access-control). Your identity provider can also assign roles automatically via [SCIM groups](user-management.md#set-up-scim-for-your-organization) or [SSO Groups Sync](user-management.md#sso-groups-sync-alternative).
+* **Developer**: Every user has the Organization Admin and Workspace Admin roles.
+* **Plus**: All organization roles are available. Every workspace member has the Workspace Admin role.
+* **Enterprise**: All organization and workspace roles are available, and you can create [custom roles](#custom-roles). To upgrade, [contact our sales team](https://www.langchain.com/contact-sales).
 
 > [!NOTE]
 >
-> For a comprehensive list of required permissions along with the operations and roles that can perform them, refer to the [Organization and workspace reference](organization-workspace-operations.md).
+> To set up RBAC and assign roles, see the [User Management guide](user-management.md#set-up-access-control). Your identity provider can also assign roles automatically through [SCIM groups](user-management.md#set-up-scim-for-your-organization) or [SSO Groups Sync](user-management.md#sso-groups-sync-alternative). For the permission each operation requires, see the [Organization and workspace operations reference](organization-workspace-operations.md).
 
 ## Organization roles
 
@@ -44,180 +41,220 @@ Organization roles control what a user can do across the organization, such as m
 | [Organization Viewer](#organization-viewer) | Read-only access to organization information | [Plus and Enterprise](https://langchain.com/pricing) |
 | [Organization Restricted](#organization-restricted) | Workspace access without organization-wide read access | [Plus and Enterprise](https://langchain.com/pricing) |
 
-> [!NOTE]
->
-> In Developer organizations (single workspace), all users are assigned the [Organization Admin](#organization-admin) role by default.
-
 ### Organization Admin
 
-**Description**: Full permissions to manage all organization configuration, users, billing, and workspaces.
+The Organization Admin role has full permissions to manage all organization configuration, users, billing, and workspaces.
 
-**Permissions**:
+**Key permissions**:
 
-* `organization:manage` - Full control over organization settings, SSO, security, billing
-* `organization:read` - Read access to all organization information
-* `organization:pats:create` - Create organization-level [personal access tokens](administration-overview.md#personal-access-tokens-pats)
-* `organization:pats:read` - View every organization member's personal access tokens
-* `organization:pats:manage` - Deactivate, reactivate, or delete any organization member's personal access token
+| Permission | Grants |
+| - | - |
+| `organization:manage` | Full control over organization settings, SSO, security, and billing |
+| `organization:read` | Read access to all organization information |
+| `organization:pats:create` | Create organization-level [personal access tokens](administration-overview.md#personal-access-tokens-pats) |
+| `organization:pats:read` | View every organization member's personal access tokens |
+| `organization:pats:manage` | Deactivate, reactivate, or delete any organization member's personal access token |
 
-For a comprehensive list of required permissions along with the operations and roles that can perform them, refer to the [Organization and workspace reference](organization-workspace-operations.md).
+**Key capabilities**:
 
-**Key Capabilities**:
+* Manage [organization settings](set-up-hierarchy.md#set-up-an-organization) and branding.
+* Configure [SSO and authentication methods](user-management.md#set-up-saml-sso-for-your-organization).
+* Manage [billing](billing.md) and subscription plans.
+* Create and delete workspaces.
+* Invite and remove organization members.
+* View, deactivate, reactivate, and delete any member's personal access tokens.
+* Assign organization and workspace roles to members.
+* Create and manage [custom roles](#custom-roles).
+* Configure RBAC and [attribute-based access control (ABAC)](abac.md) policies.
+* View organization [usage](usage-and-billing.md#usage-limits) and analytics.
+* View [audit logs](audit-logs.md) (Enterprise).
 
-* Manage [organization settings](set-up-hierarchy.md#set-up-an-organization) and branding
-* Configure [SSO and authentication methods](user-management.md#set-up-saml-sso-for-your-organization)
-* Manage [billing](billing.md) and subscription plans
-* Create and delete [workspaces](set-up-hierarchy.md)
-* Invite and remove organization members
-* View, deactivate, reactivate, and delete any member's [personal access tokens](administration-overview.md#personal-access-tokens-pats)
-* Assign organization and workspace roles to members
-* Create and manage [custom roles](#custom-roles)
-* Configure RBAC and ABAC (Attribute-Based Access Control) policies
-* View organization [usage](usage-and-billing.md#usage-limits) and analytics
-* View [audit logs](audit-logs.md) (Enterprise)
-
-For details on setting up and managing your organization, refer to the [Administration Overview](administration-overview.md#organizations).
+For details on setting up and managing your organization, see the [Administration overview](administration-overview.md#organizations).
 
 ### Organization Operator
 
-Management access for day-to-day operations including workspace and user management, but cannot manage Organization Admins or create organization-wide service keys.
+The Organization Operator role has management access for day-to-day operations, including workspace and user management, but cannot manage Organization Admins or create organization-wide service keys.
 
-**Permissions:**
+**Key permissions**:
 
-* `organization:manage` - Control over organization settings, workspaces, and non-admin users
-* `organization:read` - Read access to all organization information
-* `organization:pats:create` - Create personal access tokens
-* `organization:pats:read` - View every organization member's personal access tokens
-* `organization:pats:manage` - Deactivate, reactivate, or delete any organization member's personal access token
+| Permission | Grants |
+| - | - |
+| `organization:manage` | Control over organization settings, workspaces, and non-admin users |
+| `organization:read` | Read access to all organization information |
+| `organization:pats:create` | Create personal access tokens |
+| `organization:pats:read` | View every organization member's personal access tokens |
+| `organization:pats:manage` | Deactivate, reactivate, or delete any organization member's personal access token |
 
-For a comprehensive list of required permissions along with the operations and roles that can perform them, refer to the [Organization and workspace reference](organization-workspace-operations.md).
+**Key capabilities**:
 
-**Key Capabilities:**
+* Create and manage [workspaces](set-up-hierarchy.md#set-up-a-workspace).
+* Invite organization members with any role except Organization Admin.
+* Modify and remove Organization Users, Viewers, and Operators.
+* View, deactivate, reactivate, and delete any member's personal access tokens.
+* Assign workspace roles to members.
+* Create workspace-scoped service keys and service accounts.
+* Manage organization billing and subscription plans.
+* Create, edit, and delete custom roles.
+* Configure SSO and authentication methods.
+* View organization usage and analytics.
+* View audit logs (Enterprise).
 
-* Create and manage [workspaces](set-up-hierarchy.md#set-up-a-workspace)
-* Invite organization members (all roles except Organization Admin)
-* Manage non-admin organization members (modify and remove Organization Users, Viewers, and Operators)
-* View, deactivate, reactivate, and delete any member's [personal access tokens](administration-overview.md#personal-access-tokens-pats)
-* Assign workspace roles to members
-* Create workspace-scoped service keys and service accounts
-* Manage organization [billing](billing.md) and subscription plans
-* Create, edit, and delete [custom roles](#custom-roles)
-* Configure [SSO and authentication methods](user-management.md#set-up-saml-sso-for-your-organization)
-* View organization [usage](usage-and-billing.md#usage-limits) and analytics
-* View [audit logs](audit-logs.md) (Enterprise)
+**Restrictions**:
 
-**Restrictions:**
-
-* Cannot invite, modify, or remove Organization Admins
-* Cannot assign the Organization Admin role to users
-* Cannot create organization-wide (non-workspace-specific) service keys
-* Not automatically added to existing workspaces (only added to workspaces they create or are explicitly invited to)
+* Cannot invite, modify, or remove Organization Admins.
+* Cannot assign the Organization Admin role to users.
+* Cannot create organization-wide (non-workspace-specific) service keys.
+* Is not automatically added to existing workspaces. An Organization Operator joins only the workspaces they create or are explicitly invited to.
 
 ### Organization User
 
-**Description**: Read access to organization information and ability to create personal access tokens.
+The Organization User role has read access to organization information and can create personal access tokens.
 
-**Permissions**:
+**Key permissions**:
 
-* `organization:read` - Read access to organization information
-* `organization:pats:create` - Create personal access tokens
+| Permission | Grants |
+| - | - |
+| `organization:read` | Read access to organization information |
+| `organization:pats:create` | Create personal access tokens |
 
-For a comprehensive list of required permissions along with the operations and roles that can perform them, refer to the [Organization and workspace reference](organization-workspace-operations.md).
+**Key capabilities**:
 
-**Key Capabilities**:
-
-* View organization members and workspaces
-* View organization settings (but not modify)
-* Create [personal access tokens](administration-overview.md#personal-access-tokens-pats) for API access
-* Join workspaces they're invited to
+* View organization members and workspaces.
+* View organization settings.
+* Create personal access tokens for API access.
+* Join workspaces they are invited to.
 
 **Restrictions**:
 
-* Cannot modify organization settings
-* Cannot manage billing or subscriptions
-* Cannot create or delete workspaces
-* Cannot invite or remove organization members
-* Cannot manage roles or permissions
+* Cannot modify organization settings.
+* Cannot manage billing or subscriptions.
+* Cannot create or delete workspaces.
+* Cannot invite or remove organization members.
+* Cannot manage roles or permissions.
 
-You can add an Organization User to a subset of workspaces and assigned workspace roles (if RBAC is enabled), which specify permissions at the workspace level.
+An Organization User can belong to a subset of workspaces, with a workspace role in each that sets their permissions there.
 
 ### Organization Viewer
 
-**Description**: Read-only access to organization information.
+The Organization Viewer role has read-only access to organization information.
 
-**Permissions**:
+**Key permissions**:
 
-* `organization:read` - Read access to organization information
+| Permission | Grants |
+| - | - |
+| `organization:read` | Read access to organization information |
 
-For a comprehensive list of required permissions along with the operations and roles that can perform them, refer to the [Organization and workspace reference](organization-workspace-operations.md).
+**Key capabilities**:
 
-**Key Capabilities**:
-
-* View organization members and workspaces
-* View organization settings
+* View organization members and workspaces.
+* View organization settings.
 
 **Restrictions**:
 
-* Cannot modify anything at the organization level
-* Cannot create personal access tokens
-* Cannot manage billing, workspaces, or members
+* Cannot modify anything at the organization level.
+* Cannot create personal access tokens.
+* Cannot manage billing, workspaces, or members.
 
 ### Organization Restricted
 
-Organization Restricted permits access to assigned workspaces without organization-wide read access. Assign it to users who should work in their own workspaces without seeing other organization members or organization-level details.
+The Organization Restricted role grants access to assigned workspaces without organization-wide read access. Assign it to users who should work in their own workspaces without seeing other organization members or organization-level details.
 
-Assign Organization Restricted to a user the same way as any other organization role: through a member invite, a [SCIM group](user-management.md#group-naming-convention), or an [SSO Groups Sync](user-management.md#sso-groups-sync-alternative) group match. [Just-in-time (JIT) provisioning](jit-invite-sso.md) cannot assign it: new users created through JIT receive Organization User, and the SSO default role setting applies only to workspace roles.
+**Key permissions**:
 
-The role includes `organization:read-metadata`, but not `organization:read`. Users and keys with this role cannot list organization members or service keys. Organization role metadata remains visible. What a user or key can do inside an assigned workspace, including viewing that workspace's members, depends on its workspace role.
+| Permission | Grants |
+| - | - |
+| `organization:read-metadata` | Read access to organization metadata, including organization roles |
+
+**Key capabilities**:
+
+* View organization metadata and role definitions.
+* Work in assigned workspaces, with permissions set by the workspace role in each.
+
+**Restrictions**:
+
+* Does not include `organization:read`, so cannot list organization members or service keys.
+* Cannot be assigned through [just-in-time (JIT) provisioning](jit-invite-sso.md). New users created through JIT receive Organization User, and the SSO default role setting applies only to workspace roles.
+
+Assign Organization Restricted the same way as any other organization role: through a member invite, a [SCIM group](user-management.md#group-naming-convention), or an [SSO Groups Sync](user-management.md#sso-groups-sync-alternative) group match.
 
 Workspace-scoped [service keys](administration-overview.md#service-keys) can also hold this role. When creating or editing a service key scoped to **Specific Workspaces**, choose Organization Viewer (the default) or Organization Restricted. This choice does not change who can create or edit service keys.
 
 ## Workspace roles
 
-Workspace roles are part of the **Enterprise RBAC feature** and control what users can do with resources inside a workspace:
+Workspace roles control what users and API keys can do with resources inside a workspace.
 
 | Role | Description |
 | - | - |
 | [Workspace Admin](#workspace-admin) | Full permissions for all resources, including workspace settings and member management |
 | [Workspace Editor](#workspace-editor) | Full permissions for most resources, cannot manage workspace settings or delete certain resources |
 | [Workspace Viewer](#workspace-viewer) | Read-only access to all workspace resources |
+| [Fleet User](#fleet-roles) | Use and rate Fleet agents shared with them, with no access to traces |
+| [Fleet Builder](#fleet-roles) | Fleet User permissions plus creating, editing, and deleting Fleet agents and skills |
+| [Fleet Admin](#fleet-roles) | Fleet Builder permissions plus Fleet administration, workspace integrations and secrets, deployments, read access to traces, and workspace management |
+| [Workspace Member Only](#workspace-member-only) | Workspace membership with no permissions of its own |
 
 > [!NOTE]
 >
-> RBAC (Role-Based Access Control) is a feature that is only available to [Enterprise](https://langchain.com/pricing) customers. If you are interested in this feature, [contact our sales team](https://www.langchain.com/contact-sales). Other plans default to using the Admin role for all users.
+> LangSmith also defines workspace roles for the [keys LangSmith creates](#roles-for-keys-that-langsmith-creates). These roles appear in role lists, such as the role selector for a service key, but are not meant for users.
 
 ### Workspace Admin
 
-**Description**: Role with full permissions for all resources and ability to manage workspace.
+The Workspace Admin role has full permissions for all resources in the workspace and can manage the workspace itself.
 
-**Permissions**:
+**Key permissions**:
 
-* All create, read, update, delete, and share permissions for all resource types
-* Workspace management capabilities
-
-For a comprehensive list of required permissions along with the operations and roles that can perform them, refer to the [Organization and workspace reference](organization-workspace-operations.md).
+* All create, read, update, delete, and share permissions for all resource types.
+* Workspace management, including `workspaces:manage` and `workspaces:manage-members`.
 
 ### Workspace Editor
 
-**Description**: Role with full permissions for most resources. Cannot manage workspace settings or delete certain critical resources.
+The Workspace Editor role has full permissions for most resources in the workspace, but cannot manage workspace settings or delete certain critical resources.
 
-**Key Differences from Admin**:
+**Restrictions**:
 
-* Cannot delete [runs](observability-concepts.md#runs)
-* Cannot manage workspace settings (change workspace name, etc.)
-* Cannot manage workspace members (add, remove, or update member roles)
+* Cannot delete [runs](observability-concepts.md#runs).
+* Cannot manage workspace settings, such as the workspace name.
+* Cannot manage workspace members (add, remove, or update member roles).
 
 ### Workspace Viewer
 
-**Description**: Read-only access to all workspace resources.
+The Workspace Viewer role has read-only access to all resources in the workspace.
 
-**Permissions**: Read-only access to all resource types.
+**Key permissions**:
 
-For a comprehensive list of required permissions along with the operations and roles that can perform them, refer to the [Organization and workspace reference](organization-workspace-operations.md).
+* Read-only access to all resource types.
 
-> [!TIP]
->
-> For step-by-step instructions on assigning workspace roles to users, refer to the [User Management guide](user-management.md#assign-a-role-to-a-user).
+### Fleet roles
+
+The Fleet roles grant access to [Fleet](fleet/index.md) without the broader access of the Workspace Editor or Workspace Admin role. Each role includes the permissions of the one above it in this table:
+
+| Role | Permissions |
+| - | - |
+| Fleet User | `fleet-agents:read`, `fleet-agents:invoke`, `fleet-skills:read`, `mcp-servers:read`, `mcp-servers:invoke`, `deployments:read`, `prompts:read`, `workspaces:read`, `feedback:read`, `feedback:update`, and `feedback:delete`. No access to traces. |
+| Fleet Builder | Fleet User permissions, plus `fleet-agents:create`, `fleet-agents:update`, `fleet-agents:delete`, `fleet-skills:create`, `fleet-skills:update`, and `fleet-skills:delete`. |
+| Fleet Admin | Fleet Builder permissions, plus: • Fleet administration: `fleet:read-admin-config`, `fleet:write-admin-config`, and `workspaces:fleet-feedback:read-all` • MCP servers and integrations: `mcp-servers:create`, `mcp-servers:update`, `mcp-servers:delete`, and `workspaces:integrations:manage` • Deployments, sandboxes, and snapshots: `deployments:create`, `deployments:update`, `deployments:delete`, `sandboxes:read`, `snapshots:create`, and `snapshots:delete` • Traces: `projects:read` and `runs:read` • Workspace management: `workspaces:manage` and `workspaces:manage-secrets` |
+
+Fleet Admin includes `workspaces:manage`, which also covers workspace settings outside Fleet. It does not include `workspaces:manage-members`. For what each Fleet permission allows, see [Fleet access and oversight](fleet/access-and-oversight.md#configure-a-fleet-role).
+
+### Workspace Member Only
+
+The Workspace Member Only role makes a user a member of a workspace without granting any permissions. The user's access in that workspace comes from the roles of their [user groups](user-groups.md).
+
+### Roles for keys that LangSmith creates
+
+These workspace roles belong to API keys that LangSmith creates for its own features, such as deployments, [Engine](engine.md), and taskset runs. Their descriptions in the LangSmith UI start with `(System)`.
+
+| Role | Used for | Permissions |
+| - | - | - |
+| Deployment Runtime | Keys that LangSmith creates for a deployment's runtime | Workspace Editor permissions, without `simulations:create`, `tasksets:run`, or `workspaces:tracing-keys:create`, plus `gateway:invoke`, `sandboxes:exec`, `snapshots:update`, `functions:update`, and `agent-auth-credentials:use` |
+| Gateway Invoker | Keys that LangSmith creates to call the [LLM Gateway](llm-gateway.md) | `gateway:invoke` and `workspaces:read` |
+| Taskset Agent | Keys that write traces for a taskset trial's Agent Server | `projects:create`, `projects:read`, `runs:create`, `prompts:read`, and `workspaces:read` |
+| Issues Agent | Short-lived keys that Engine creates to analyze traces and record issues | Read access to traces, feedback, issues, prompts, rules, charts, and model prices, plus `issues:create`, `issues:update`, and `gateway:invoke` |
+| Issues Agent (Replica) | Short-lived keys for Engine | Issues Agent permissions, without `gateway:invoke` |
+| Issues Agent Data Tenant Reader | Short-lived keys for Engine | Read-only access to traces, feedback, issues, prompts, rules, charts, and model prices |
+| Issues Agent Trace Writer | Short-lived keys that write Engine's own traces | `projects:read`, `workspaces:read`, `runs:create`, `feedback:create`, `feedback:update`, and `agent-auth-connections:read` |
+
+Do not assign these roles to users. You can assign Gateway Invoker to a service key that only calls the LLM Gateway. For details, see [Grant permission to call the LLM gateway](llm-gateway-authentication.md#grant-permission-to-call-the-gateway).
 
 ## Custom roles
 
@@ -287,7 +324,15 @@ To unrestrict a role, follow the same steps and clear the **Restricted** checkbo
 
 > [!NOTE]
 >
-> Role restriction applies to both system roles (Workspace Admin, Workspace Editor, Workspace Viewer) and custom roles. It is available on LangSmith [Cloud](cloud.md) and [Self-hosted](self-hosted.md).
+> Role restriction applies to both system roles, such as Workspace Admin, Workspace Editor, and Workspace Viewer, and custom roles. It is available on LangSmith [Cloud](cloud.md) and [Self-hosted](self-hosted.md).
+
+## See also
+
+* [Organization and workspace operations reference](organization-workspace-operations.md)
+* [User management](user-management.md)
+* [User groups](user-groups.md)
+* [Attribute-based access control](abac.md)
+* [Administration overview](administration-overview.md)
 
 ***
 

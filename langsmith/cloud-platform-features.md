@@ -98,6 +98,8 @@ The platform checks for scheduled runs and enabled [cron jobs](cron-jobs.md) due
 
 The replica does not scale out. Its queue worker handles up to 10 concurrent runs by default, configurable with [`N_JOBS_PER_WORKER`](env-var-cloud.md#n_jobs_per_worker); additional runs queue.
 
+Serverless deployments store checkpoints in the shared PostgreSQL database and do not support the [MongoDB checkpointer](configure-checkpointer.md#set-up-mongodb-checkpointing).
+
 > [!NOTE]
 >
 > Scale to zero is in [beta](release-stages.md) and is initially available only for deployments on usage-based pricing. See [Manage billing](billing.md#langsmith-deployment-billing) for pricing and the transition timeline.

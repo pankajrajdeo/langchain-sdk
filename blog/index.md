@@ -14,7 +14,11 @@ Thank you! Your submission has been received!Oops! Something went wrong while su
 
 ## LangChain Raises $300M to Enable Every Company to Own Its Intelligence
 
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a056ea05f3880a1361b47cf_Harrison.avif)Harrison ChaseNovember 13, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)3min![How to Build a Knowledge Factory: scattered messages and notes feed through a press and come out as a stack of SKILL.md files](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b01ca8aa227073b426bacc3_6b01ca11b67276120ea47ed9_knowledge-factory-cover.png)Harrison's In the LoopDeep Agents
+![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a056ea05f3880a1361b47cf_Harrison.avif)Harrison ChaseNovember 13, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)3min![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b0510da8c773799da085909_The%20Agent%20Lake.png)No items found.
+
+## The Agent Lake
+
+![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69ebb0ba47307bda72996a96_sam-crowder.png)Sam CrowderNovember 24, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)8min![How to Build a Knowledge Factory: scattered messages and notes feed through a press and come out as a stack of SKILL.md files](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b01ca8aa227073b426bacc3_6b01ca11b67276120ea47ed9_knowledge-factory-cover.png)Harrison's In the LoopDeep Agents
 
 ## How to build a knowledge factory
 
@@ -22,15 +26,19 @@ Thank you! Your submission has been received!Oops! Something went wrong while su
 
 ## From tasks to goals
 
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a056ea05f3880a1361b47cf_Harrison.avif)Harrison ChaseNovember 16, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)5min![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6afb4ca64506aba208c3894f_we-rebuilt-langsmith-cover-centered-bird-left.png)LangSmith
-
-## We rebuilt LangSmith around the agent
-
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69ebb0ba47307bda72996a96_sam-crowder.png)Sam CrowderNovember 16, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)8min
+![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a056ea05f3880a1361b47cf_Harrison.avif)Harrison ChaseNovember 16, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)5min
 
 ### Recent stories
 
-![How to Build a Knowledge Factory: scattered messages and notes feed through a press and come out as a stack of SKILL.md files](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b01ca8aa227073b426bacc3_6b01ca11b67276120ea47ed9_knowledge-factory-cover.png)Harrison's In the LoopDeep Agents
+![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b0510da8c773799da085909_The%20Agent%20Lake.png)No items found.
+
+## The Agent Lake
+
+![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69ebb0ba47307bda72996a96_sam-crowder.png)Sam CrowderNovember 24, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)8min![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b062b0fff4e6f595f859d34_iso%20governance%20blog.png)LangSmith
+
+## How We Achieved ISO 42001 with LangSmith
+
+![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b062c4270da19905c95ffdd_Ashwin%20Amardeep.jpg)![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b062c5e92e68b7b77a5544e_Arthur%20Stromquist.png)Ashwin AmardeepArthur StromquistNovember 24, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)10min![How to Build a Knowledge Factory: scattered messages and notes feed through a press and come out as a stack of SKILL.md files](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b01ca8aa227073b426bacc3_6b01ca11b67276120ea47ed9_knowledge-factory-cover.png)Harrison's In the LoopDeep Agents
 
 ## How to build a knowledge factory
 
@@ -86,15 +94,7 @@ Thank you! Your submission has been received!Oops! Something went wrong while su
 
 ## Agents Are Going Async
 
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69dcee60745f0e15b18ad4d5_sydney-runkle.png)![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a9f9d4551b6d04251e14de9_T04F8K3FZB5-U0B7C5VFFL0-081c39c8d8b6-512.png)Sydney RunkleThushanth BengreNovember 5, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)5min![LangSmith Bring Your Own Cloud, now on AWS, Azure, and Google Cloud](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6aea10da672af68b149a7fc2_6aea100d5e02bf39048b42b8_byoc-multicloud-cover.png)LangSmith
-
-## LangSmith BYOC is now available on AWS, Azure, and Google Cloud
-
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6ab43e723b026a19d87bf6d2_Karthic%20S.jpg)Karthic SubramanianNovember 3, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)5min![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6aea568fd31846818794bb75_human-insight-blog-cover-review-3840x2160.png)Deep AgentsConceptual Guide
-
-## Why human insight is a strategic advantage for building better agents
-
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6aea4e72ef65359ca164ecec_Gowri%20Harish.jpg)![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6aea4e9a64b26074425af028_Sineha%20Manivannan.jpg)Gowri HarishSineha ManivannanNovember 3, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)8min1...1 / 36
+![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69dcee60745f0e15b18ad4d5_sydney-runkle.png)![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a9f9d4551b6d04251e14de9_T04F8K3FZB5-U0B7C5VFFL0-081c39c8d8b6-512.png)Sydney RunkleThushanth BengreNovember 5, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)5min1...1 / 36
 
 #### We couldn't find anything matching that.
 

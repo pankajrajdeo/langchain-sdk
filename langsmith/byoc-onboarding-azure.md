@@ -14,7 +14,7 @@ tags: [docs, langsmith, byoc-onboarding-azure]
 >
 > BYOC on Azure is in **[beta](release-stages.md)**. To get started, [contact our sales team](https://www.langchain.com/contact-sales).
 
-This page describes how to create a LangSmith BYOC data plane in your Azure subscription. Each data plane runs in its own resource group. A Terraform module gives LangSmith access to that resource group only, and LangChain then creates and operates the data plane in it. For the design, see [BYOC architecture on Azure](byoc-architecture-azure.md). For AWS, see [BYOC onboarding](byoc-onboarding-aws.md).
+This page describes how to create a LangSmith BYOC data plane in your Azure subscription. Each data plane runs in its own resource group. A Terraform module gives LangSmith access to that resource group only, and LangChain then creates and operates the data plane in it. For the design, see [BYOC architecture on Azure](byoc-architecture-azure.md). For AWS, see [BYOC onboarding on AWS](byoc-onboarding-aws.md).
 
 ## Before you start
 

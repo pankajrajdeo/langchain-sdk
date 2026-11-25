@@ -1,13 +1,13 @@
 ---
 title: "langsmith"
-description: "Index of 560 pages and 6 subdirectories under langsmith."
+description: "Index of 562 pages and 6 subdirectories under langsmith."
 category: "index"
 tags: [index, langsmith]
 ---
 
 # langsmith
 
-560 pages here, 1383 pages including subdirectories.
+562 pages here, 1385 pages including subdirectories.
 
 ## Directories
 
@@ -65,11 +65,11 @@ tags: [index, langsmith]
 - [Manage billing in your account](billing.md) - This page describes how to manage billing for your LangSmith organization:
 - [Automatically run evaluators on experiments](bind-evaluator-to-dataset.md) - LangSmith supports two ways to grade experiments created via the SDK:
 - [Build an agent with LangSmith Studio](build-an-agent.md) - Describe an agent in Studio, let LangSmith Chat draft its configuration, then review, save, and test it without writing code.
-- [BYOC architecture](byoc-architecture-aws.md) - How a LangSmith BYOC deployment is structured across the LangChain control plane and the data plane in your AWS account.
+- [BYOC architecture on AWS](byoc-architecture-aws.md) - How a LangSmith BYOC deployment is structured across the LangChain control plane and the data plane in your AWS account.
 - [BYOC architecture on Azure](byoc-architecture-azure.md) - What LangSmith BYOC deploys in your Azure subscription, how the data plane connects to the LangChain control plane, the access LangSmith gets, and how your data is protected.
 - [BYOC architecture on GCP](byoc-architecture-gcp.md) - What LangSmith BYOC deploys in your GCP project, how the data plane connects to the LangChain control plane, and the access LangSmith gets in your project.
-- [BYOC architecture](byoc-architecture.md) - How a LangSmith BYOC deployment is structured across the LangChain control plane and the data plane in your AWS account.
-- [BYOC billing](byoc-billing-aws.md) - How LangSmith BYOC is billed across your AWS account and your LangSmith contract, which AWS services carry cost, and the account quotas to check before you deploy.
+- [BYOC architecture on AWS](byoc-architecture.md) - How a LangSmith BYOC deployment is structured across the LangChain control plane and the data plane in your AWS account.
+- [BYOC billing on AWS](byoc-billing-aws.md) - How LangSmith BYOC is billed across your AWS account and your LangSmith contract, which AWS services carry cost, and the account quotas to check before you deploy.
 - [Bring your own IAM roles (AWS)](byoc-byoiam-aws.md) - Create customer-managed IAM roles for LangSmith BYOC, remove IAM management permissions from the provisioning role, and deploy with existing roles.
 - [Bring your own keys (CMK)](byoc-byok-aws.md) - Encrypt a new LangSmith BYOC data plane on AWS with your own AWS KMS keys, using one key for every service or a separate key per service.
 - [Bring your own VPC on AWS](byoc-byovpc-aws.md) - Create a customer-managed VPC for LangSmith BYOC, configure a reduced-permission IAM role, and supply your VPC and subnet IDs.
@@ -79,10 +79,10 @@ tags: [index, langsmith]
 - [BYOC FAQ](byoc-faq.md) - Answers to common questions about LangSmith BYOC, covering data residency, access, setup, the data plane model, and ongoing operations.
 - [Migrate to BYOC](byoc-migration.md) - Copy users, datasets, prompts, experiments, Fleet resources, and other data from an existing LangSmith instance into a BYOC data plane.
 - [BYOC networking on GCP](byoc-networking-gcp.md) - The network that LangSmith BYOC creates in your GCP project, how to connect your network to it, and the traffic that leaves the data plane.
-- [BYOC onboarding](byoc-onboarding-aws.md) - Set up a LangSmith BYOC data plane, from enabling BYOC on your organization to creating workspaces and connecting privately.
+- [BYOC onboarding on AWS](byoc-onboarding-aws.md) - Set up a LangSmith BYOC data plane in your AWS account, from enabling BYOC on your organization to creating workspaces and connecting privately.
 - [BYOC onboarding on Azure](byoc-onboarding-azure.md) - Set up a LangSmith BYOC data plane in your Azure subscription, from granting LangSmith access to a resource group to creating, changing, and deleting the data plane.
 - [BYOC onboarding on GCP](byoc-onboarding-gcp.md) - Set up a LangSmith BYOC data plane in your GCP project, from the provisioner service account to creating, changing, and deleting the data plane with the API.
-- [BYOC operations](byoc-operations-aws.md) - How LangChain operates a LangSmith BYOC data plane, which operations you manage in your own AWS account, and how break-glass access works.
+- [BYOC operations on AWS](byoc-operations-aws.md) - How LangChain operates a LangSmith BYOC data plane, which operations you manage in your own AWS account, and how break-glass access works.
 - [BYOC operations on Azure](byoc-operations-azure.md) - How LangChain scales, upgrades, and maintains a LangSmith BYOC data plane on Azure, including instance sizes, maintenance windows, and auditing.
 - [BYOC shared responsibility model](byoc-shared-responsibility.md) - How LangChain and your organization divide responsibility for a LangSmith BYOC deployment across operations, security, support, and compliance.
 - [BYOC usage](byoc-usage.md) - Route tracing and API traffic to a LangSmith BYOC data plane, including tracing to multiple endpoints and the path prefixes for each service.
@@ -144,7 +144,7 @@ tags: [index, langsmith]
 - [Monitor and troubleshoot bulk exports](data-export-monitor.md) - Monitor bulk export status, manage running exports, and troubleshoot failures.
 - [Bulk export trace data](data-export.md) - Export LangSmith trace data to an S3-compatible bucket in Parquet format.
 - [LangSmith data plane](data-plane.md) - The data plane consists of your Agent Servers (deployments), their supporting infrastructure, and the listener application that continuously polls for updates from the LangSmith control plane.
-- [Data purging for compliance](data-purging-compliance.md) - This guide covers the various features available after data reaches LangSmith Cloud servers to help you achieve your privacy goals.
+- [Data purging for compliance](data-purging-compliance.md) - This guide covers retention and deletion controls for data stored in LangSmith.
 - [Data storage and privacy](data-storage-and-privacy.md) - This document describes how data is processed in the LangGraph CLI and the Agent Server for both the in-memory server (langgraph dev) and the local Docker server (langgraph up). It also describes...
 - [Dataset prebuilt JSON schema types](dataset-json-types.md) - LangSmith recommends that you set a schema on the inputs and outputs of your dataset schemas to ensure data consistency and that your examples are in the right format for downstream processing, like...
 - [Dataset transformations](dataset-transformations.md) - LangSmith allows you to attach transformations to fields in your dataset's schema that apply to your data before it is added to your dataset, whether that be from UI, API, or run rules.
@@ -352,7 +352,7 @@ tags: [index, langsmith]
 - [How to run evaluations with pytest](pytest.md) - The LangSmith pytest plugin lets Python developers define their datasets and evaluations as pytest test cases.
 - [Query threads using the SDK](query-threads.md) - Programmatically fetch and inspect multi-turn conversation threads from your LangSmith agent environments.
 - [Get started with Studio](quick-start-studio.md) - Studio in the LangSmith Agent Server UI supports connecting to two types of graphs:
-- [Role-based access control](rbac.md) - This reference explains LangSmith's Role-Based Access Control (RBAC) system for managing organization-level and workspace-level permissions.
+- [Role-based access control](rbac.md) - Reference for LangSmith organization and workspace roles, the permissions each role grants, and how to create and restrict custom roles.
 - [How to read experiment results locally](read-local-experiment-results.md) - When running evaluations, you may want to process results programmatically in your script rather than viewing them in the LangSmith UI. This is useful for scenarios like:
 - [Redact secrets from traces](redact-secrets.md) - Prevent API keys, tokens, and other secrets from appearing in LangSmith traces using marked secrets and the SDK anonymizer.
 - [LangSmith reference](reference.md) - The following sections provide API references and SDK documentation for LangSmith:
@@ -393,6 +393,7 @@ tags: [index, langsmith]
 - [Generate query stats](script-generate-query-stats.md) - As part of troubleshooting your self-hosted instance of LangSmith, the LangChain team may ask you to generate LangSmith query statistics that will help us understand the performance of various...
 - [Run support queries against ClickHouse](script-running-ch-support-queries.md) - This Helm repository contains queries to produce output that the LangSmith UI does not currently support directly (e.g. obtaining query exception logs from Clickhouse).
 - [Run support queries against PostgreSQL](script-running-pg-support-queries.md) - This Helm repository contains queries to produce output that the LangSmith UI does not currently support directly (e.g. obtaining trace counts for multiple organizations in a single query).
+- [LangSmith security overview](security-overview.md) - Review LangSmith compliance certifications, deployment models, and the security controls for identity, access, API keys, auditing, data protection, and agent governance.
 - [Configure additional self-hosted features](self-host-additional-features.md) - Choose which optional self-hosted LangSmith features to install, such as Sandboxes, Engine, Fleet, and Agent Server hosting, and in what order.
 - [What changes in LangSmith v0.18](self-host-agent-migration.md) - How self-hosted LangSmith v0.18 moves existing tracing projects to agents and environments, the migration timeline, and what changes in each workspace.
 - [Basic authentication with email and password](self-host-basic-auth.md) - Basic authentication lets users log in to LangSmith Self-hosted with an email and password, without configuring an external identity provider. Organization Admins manage users directly from...
@@ -400,7 +401,7 @@ tags: [index, langsmith]
 - [Configure custom TLS certificates](self-host-custom-tls-certificates.md) - Use this guide to configure TLS in LangSmith. Start by mounting internal certificate authorities (CAs) so your deployment trusts the right roots system‑wide, for database or external service calls...
 - [Minimum versions for self-hosting dependencies](self-host-dependency-versions.md) - Minimum supported versions for the databases, tools, and infrastructure required to self-host LangSmith.
 - [Disaster recovery for self-hosted LangSmith](self-host-disaster-recovery.md) - Plan, configure, and test disaster recovery for self-hosted LangSmith, including backups, replication, and restore procedures for each data store.
-- [Egress for billing and operational telemetry](self-host-egress.md) - This page only applies to customers who are not running in offline (air-gapped) mode and assumes you are using a self-hosted LangSmith instance serving version 0.9.0 or later.
+- [Egress for billing and operational telemetry](self-host-egress.md) - Learn what billing, operational, and usage telemetry a self-hosted LangSmith instance sends to LangChain, and how to disable the optional telemetry.
 - [Configure environment variables in the Helm chart](self-host-environment-variables.md) - How to use commonEnv and extraEnv to configure environment variables across LangSmith services in the Helm chart.
 - [Connect to an external ClickHouse database](self-host-external-clickhouse.md) - ClickHouse is a high-performance, column-oriented database system. It allows for fast ingestion of data and is optimized for analytical queries.
 - [Connect to an external PostgreSQL database](self-host-external-postgres.md) - LangSmith uses a PostgreSQL database as the primary data store for transactional workloads and operational data (almost everything besides runs). By default, LangSmith Self-Hosted will use an...
@@ -579,4 +580,5 @@ tags: [index, langsmith]
 - [How to run evaluations with Vitest/Jest](vitest-jest.md) - LangSmith provides integrations with Vitest and Jest that allow JavaScript and TypeScript developers to define their datasets and evaluate using familiar syntax.
 - [Configure webhook notifications for rules](webhooks.md) - Configure webhook notifications to receive POST requests when automation rules match new runs or threads in LangSmith.
 - [Workload isolation](workload-isolation.md) - LangSmith uses a hierarchical structure to organize your work: organizations, workspaces, agents, and resources. This structure lets you balance collaboration with access control, allowing you to...
+- [Workspace secrets](workspace-secrets.md) - Find, add, edit, and delete the workspace secrets that LangSmith uses to call model providers and tools on LangSmith Cloud and self-hosted LangSmith.
 - [Write your prompt with AI](write-prompt-with-ai.md) - The prompt canvas makes it easy to edit a prompt with the help of an LLM. This allows you to iterate faster on long prompts and also makes it easier to make overarching stylisting or tonal changes to...

@@ -14,6 +14,8 @@ LangSmith is a multi-tenant SaaS product. Under the shared responsibility model,
 
 For the Bring Your Own Cloud (BYOC) equivalent, see the [BYOC shared responsibility model](byoc-shared-responsibility.md).
 
+For LangSmith's certifications and the security controls available to administrators, see the [security overview](security-overview.md).
+
 ## Responsibility matrix
 
 | Domain | LangChain responsibility (provider) | Customer responsibility (user) |

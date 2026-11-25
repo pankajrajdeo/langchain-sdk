@@ -110,9 +110,13 @@ Track and limit spending across your organization.
 
 Review LangSmith's security posture and compliance certifications.
 
+> [card] [Security overview](security-overview.md)
+>
+> Review certifications, deployment models, and the security controls for access, API keys, auditing, and data protection.
+
 > [card] [Shared responsibility model](shared-responsibility-model.md)
 >
-> Review the security responsibilities shared between LangChain and your organization. LangSmith holds SOC 2 Type II, HIPAA, and GDPR certifications.
+> Review the security responsibilities shared between LangChain and your organization.
 
 > [card] [Scalability & resilience](scalability-and-resilience.md)
 >

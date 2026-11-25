@@ -14,7 +14,7 @@ tags: [docs, langsmith, online-evaluations-composite]
 
 > [!NOTE]
 >
-> When an online evaluator runs on any run within a trace, the trace will be auto-upgraded to [extended data retention](usage-and-billing.md#data-retention-auto-upgrades). This ensures that traces meeting your evaluation criteria (typically those most valuable for analysis) are preserved for investigation.
+> Online evaluators extend trace retention by default. You can [opt out for an individual evaluator](evaluators.md#manage-evaluator-trace-retention) when the agent environment uses base retention. Other actions can still extend those traces. If [extended retention is disabled for the workspace](data-purging-compliance.md#disable-extended-trace-retention), evaluations continue without new retention upgrades, regardless of saved environment defaults.
 
 ## View online evaluators
 

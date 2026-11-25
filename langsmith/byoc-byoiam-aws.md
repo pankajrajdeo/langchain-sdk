@@ -16,7 +16,7 @@ If you want LangChain to manage IAM resources, follow the standard [BYOC onboard
 
 ## Before you begin
 
-Complete the [BYOC prerequisites](byoc.md#prerequisites) to have a LangSmith org, with BYOC enabled.
+Complete the [BYOC prerequisites](byoc-onboarding-aws.md#before-you-start) to have a LangSmith org, with BYOC enabled.
 
 ## Create the IAM resources
 

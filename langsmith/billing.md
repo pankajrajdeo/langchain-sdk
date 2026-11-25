@@ -147,6 +147,8 @@ Besides spend limits, the following settings control how long traces are kept an
 
 You set the default retention tier for each [agent environment](agent-environments.md) separately, choosing base or extended. To set the tier for a whole agent, set it on each environment. To customize the extended duration, use [workspace-level configuration](data-purging-compliance.md#customize-extended-retention-policy) (Enterprise only).
 
+If [extended retention is disabled for the workspace](data-purging-compliance.md#disable-extended-trace-retention), new traces use base retention regardless of saved environment defaults. You cannot change an environment's default from base to extended while the restriction is active.
+
 To change an environment's default retention:
 
 1. In the [agent switcher](navigate-agents.md), select your agent, go to **Tracing**, and select the environment.
@@ -170,7 +172,7 @@ To configure this:
 
 > [!NOTE]
 >
-> When an automation rule matches any [run](observability-concepts.md#runs) within a [trace](observability-concepts.md#traces), then all runs within the trace are upgraded to [extended data retention](usage-and-billing.md#retention-periods).
+> When an automation rule with retention extension enabled matches a [run](observability-concepts.md#runs), it upgrades the entire [trace](observability-concepts.md#traces) to [extended data retention](usage-and-billing.md#retention-periods). These upgrades require the workspace to allow extended retention.
 
 For example, this is the expected configuration to keep 10% of all traces for extended data retention:
 

@@ -24,6 +24,8 @@ The gateway accepts OpenAI Chat Completions, Anthropic Messages, and OpenAI Resp
 
 LangChain chat models and Deep Agents reach the gateway through the `LANGSMITH_GATEWAY` environment variable, which uses [direct model access](llm-gateway-direct-model-access.md) in each provider's native format, so no translation applies.
 
+For OpenAI, Azure Foundry, and Gemini Enterprise Agent Platform (Vertex AI) embeddings, use the provider-specific [embeddings endpoints](llm-gateway-direct-model-access.md#create-embeddings). These routes keep each provider's native embeddings format.
+
 ## Choose how credentials are managed
 
 The gateway calls each provider with a credential that LangSmith holds: your own provider key, stored as a workspace secret, or [Gateway Credits](llm-gateway-credits.md), which LangChain bills to your LangSmith account. For every credential source and who bills it, see [Provider authentication](llm-gateway-provider-authentication.md#choose-a-credential-source).

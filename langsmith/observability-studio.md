@@ -158,12 +158,7 @@ Before running an experiment, ensure you have the following:
 
 > [!NOTE]
 >
-> Studio experiments follow the same [data retention](usage-and-billing.md#data-retention) rules as other experiments. By default, traces have base tier retention. However, traces will automatically upgrade to extended tier retention if feedback is added to them. Feedback can be added in one of two ways:
->
-> * The [dataset has evaluators configured](bind-evaluator-to-dataset.md).
-> * [Feedback](observability-concepts.md#feedback) is manually added to a trace.
->
-> This auto-upgrade increases both the retention period and the cost of the trace. For more details, refer to [Data retention auto-upgrades](usage-and-billing.md#data-retention-auto-upgrades).
+> Studio experiments follow the same [data retention](usage-and-billing.md#data-retention) rules as other experiments: runs are created at extended retention by default. If the workspace [disables extended trace retention](data-purging-compliance.md#disable-extended-trace-retention), experiment runs use base retention. For more details, refer to [How retention affects downstream features](usage-and-billing.md#how-retention-affects-downstream-features).
 
 ### Experiment setup
 

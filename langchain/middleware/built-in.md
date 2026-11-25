@@ -629,10 +629,6 @@ agent = create_agent(
 >
 > Maximum number of tokens to include when generating the summary. Messages will be trimmed to fit this limit before summarization.
 >
-> **summary\_prefix** `string` *deprecated*
->
-> **Deprecated:** Use `summary_prompt` to provide the full prompt instead.
->
 > **max\_tokens\_before\_summary** `number` *deprecated*
 >
 > **Deprecated:** Use `trigger: ("tokens", value)` instead. Token threshold for triggering summarization.
@@ -1168,6 +1164,22 @@ agent = create_agent(
 > **always\_include** `list[string]`
 >
 > Tool names to always include regardless of selection. These do not count against the max\_tools limit.
+>
+> **max\_retries** `number` (default: 1)
+>
+> Maximum number of retry attempts after the initial call if the selection model returns a malformed response (not a dict with a `tools` list). Must be `>= 0`.
+>
+> **on\_parsing\_failure** `'error' | 'none' | 'all' | list[string] | callable` (default: error)
+>
+> Behavior once `max_retries` is exhausted and the response is still malformed:
+>
+> * `'error'`: Raise a `ValueError`.
+> * `'none'`: Select no tools.
+> * `'all'`: Select every available tool.
+> * A list of tool names to fall back to.
+> * A callable that takes the last (malformed) response and returns the tool names to use.
+>
+> Fallback tools are not capped by `max_tools`.
 
 ### Model router
 
@@ -1398,6 +1410,10 @@ agent = create_agent(
 > **tool\_description** `str | None`
 >
 > Optional override for the registered shell tool description
+>
+> **tool\_name** `str` (default: shell)
+>
+> Name for the registered shell tool.
 >
 > **shell\_command** `Sequence[str] | str | None`
 >

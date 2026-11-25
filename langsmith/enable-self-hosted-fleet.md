@@ -23,7 +23,7 @@ Fleet provisions an API server, task queue, PostgreSQL, Redis, tool server, and 
 Generate a Fernet encryption key for Fleet:
 
 ```bash
-python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
+openssl rand -base64 32 | tr '+/' '-_'
 ```
 
 Store it as `agent_builder_encryption_key` in your [existing LangSmith app secret](self-host-using-an-existing-secret.md#parameters). Add the following to your [`langsmith_config.yaml`](kubernetes.md#configure-your-helm-charts):
