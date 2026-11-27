@@ -16,7 +16,7 @@ It is included with the `managed-deepagents` npm package.
 
 > [!NOTE]
 >
-> Managed Deep Agents is in **public [beta](../release-stages.md)** on [LangSmith Cloud](../cloud.md) and [Bring Your Own Cloud (BYOC)](../byoc.md). Use Managed Deep Agents CLI and SDK v0.10 or later for BYOC.
+> Managed Deep Agents is in [beta](../release-stages.md) on [LangSmith Cloud](../cloud.md) and [Bring Your Own Cloud (BYOC)](../byoc.md). Use Managed Deep Agents CLI and SDK v0.10 or later for BYOC.
 
 For the fastest end-to-end path, see the [quickstart](managed-deep-agents-quickstart.md). For workflow guidance, see [Identity](managed-deep-agents-identity.md), [Memory](managed-deep-agents-memory.md), [Evals](managed-deep-agents-evals.md), [Custom tools](managed-deep-agents-tools.md), [Connections](managed-deep-agents-connections.md), [Custom middleware](managed-deep-agents-middleware.md), [Sandboxes](managed-deep-agents-sandboxes.md), [Channels](managed-deep-agents-channels.md), [Schedules](managed-deep-agents-schedules.md), and [Deploy an agent](managed-deep-agents-deploy.md).
 
@@ -55,13 +55,15 @@ The package provides agent, identity, schedule, and sandbox authoring APIs.
 
 ## Authentication
 
-`mda deploy` reads API keys in this order:
+`mda deploy` authenticates with `LANGSMITH_API_KEY`. It looks for the key in this order:
 
-1. `LANGGRAPH_HOST_API_KEY`
-2. `LANGSMITH_API_KEY`
-3. `LANGCHAIN_API_KEY`
+1. Shell environment
+2. Project `.env`
+3. Cached browser sign-in
 
-The CLI reads those values from the project `.env` file first, then from the process environment. If no key is found in an interactive terminal, `mda deploy` prompts for a LangSmith API key and saves it to the project `.env` file.
+If none is set, an interactive terminal prompts you to paste a key, which the CLI saves to `.env`, or to press Enter and sign in through the browser.
+
+Shell variables win over `.env` for every setting the CLI reads, including `LANGSMITH_ENDPOINT` and `LANGSMITH_WORKSPACE_ID`. If the two differ, the CLI uses the shell value and prints a warning.
 
 **.env**
 

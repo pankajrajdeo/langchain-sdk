@@ -132,4 +132,4 @@ Deprecated since version 1.6.4. Will be removed in version 2.0.0. See the short-
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langchain/blob/d4dafe5839c4a6b07d71cc78697df0de9e627e21/libs/core/langchain_core/chat_history.py#L23)
+[View source on GitHub](https://github.com/langchain-ai/langchain/blob/a2d98c255a705e577019bd7b747c5073747e25b5/libs/core/langchain_core/chat_history.py#L23)

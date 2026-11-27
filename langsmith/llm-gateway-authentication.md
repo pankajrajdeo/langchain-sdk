@@ -40,10 +40,16 @@ To call the gateway, an API key needs both `gateway:invoke` and `workspaces:read
 
 Which roles include them depends on your plan:
 
-* **Plans without [workspace roles](rbac.md#workspace-roles)**: every user has the Workspace Admin role, which includes both permissions. No setup is needed.
-* **Enterprise plan**: the Workspace Admin role includes both permissions. The built-in Workspace Editor and Workspace Viewer roles include neither, and built-in roles cannot be edited. To grant gateway access without full admin rights, create a [custom role](rbac.md#custom-roles) with `gateway:invoke` and `workspaces:read`, and assign it to the users who call the gateway.
+* **Plans without [workspace roles](rbac.md#workspace-roles)**: Every user has the Workspace Admin role, which includes both permissions. No setup is needed.
+* **Enterprise plan**: The built-in Workspace Admin and Workspace Editor roles include both permissions. Built-in roles cannot be edited. To grant gateway access to users with any other role, create a [custom role](rbac.md#custom-roles) with `gateway:invoke` and `workspaces:read`, and assign it to them.
+
+> [!NOTE]
+>
+> On self-hosted LangSmith, the Workspace Editor role does not include `gateway:invoke` yet. To let Workspace Editors call the gateway, assign them a custom role with both permissions.
 
 For a service key with its own role, assign the built-in [Gateway Invoker](rbac.md#roles-for-keys-that-langsmith-creates) role, which has exactly these two permissions, or a custom role that includes them. A service key whose role lacks `gateway:invoke` gets a `403` with `missing permission gateway:invoke`.
+
+A role controls whether a key can call the gateway, not how much it uses. To cap spend or restrict which models a key can call, set [spend limits](llm-gateway-spend-policies.md) and [model access policies](llm-gateway-model-access-policies.md).
 
 ## Use a workspace-scoped key
 

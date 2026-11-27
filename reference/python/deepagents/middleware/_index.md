@@ -1,13 +1,13 @@
 ---
 title: "reference/python/deepagents/middleware"
-description: "Index of 10 pages and 19 subdirectories under reference/python/deepagents/middleware."
+description: "Index of 10 pages and 20 subdirectories under reference/python/deepagents/middleware."
 category: "index"
 tags: [index, reference, python, deepagents, middleware]
 ---
 
 # reference/python/deepagents/middleware
 
-10 pages here, 372 pages including subdirectories.
+10 pages here, 387 pages including subdirectories.
 
 ## Directories
 
@@ -16,8 +16,9 @@ tags: [index, reference, python, deepagents, middleware]
 - [_message_eviction/](_message_eviction/_index.md) - 5 pages
 - [_parent_notifier/](_parent_notifier/_index.md) - 1 page
 - [_prompt_caching/](_prompt_caching/_index.md) - 5 pages
-- [_skill_tools/](_skill_tools/_index.md) - 5 pages
+- [_skill_tools/](_skill_tools/_index.md) - 2 pages
 - [_state/](_state/_index.md) - 2 pages
+- [_tool_disclosure/](_tool_disclosure/_index.md) - 17 pages
 - [_utils/](_utils/_index.md) - 2 pages
 - [_video/](_video/_index.md) - 12 pages
 - [async_subagents/](async_subagents/_index.md) - 60 pages
@@ -26,7 +27,7 @@ tags: [index, reference, python, deepagents, middleware]
 - [patch_tool_calls/](patch_tool_calls/_index.md) - 3 pages
 - [permissions/](permissions/_index.md) - 1 page
 - [rubric/](rubric/_index.md) - 34 pages
-- [skills/](skills/_index.md) - 43 pages
+- [skills/](skills/_index.md) - 44 pages
 - [subagents/](subagents/_index.md) - 37 pages
 - [summarization/](summarization/_index.md) - 43 pages
 - [unsupported_content/](unsupported_content/_index.md) - 4 pages

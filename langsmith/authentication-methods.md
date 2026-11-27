@@ -1,6 +1,6 @@
 ---
 title: "Authentication methods"
-description: "LangSmith supports multiple authentication methods for easy sign-up and login."
+description: "Compare the sign-in methods LangSmith supports on Cloud, BYOC, and self-hosted deployments, including SAML SSO, OIDC SSO, and basic auth."
 source: "https://docs.langchain.com/langsmith/authentication-methods"
 category: "docs"
 tags: [docs, langsmith, authentication-methods]
@@ -8,21 +8,18 @@ tags: [docs, langsmith, authentication-methods]
 
 # Authentication methods
 
+> Compare the sign-in methods LangSmith supports on Cloud, BYOC, and self-hosted deployments, including SAML SSO, OIDC SSO, and basic auth.
+
 LangSmith supports multiple authentication methods for easy sign-up and login.
 
 ## Cloud
 
-### Email/Password
+LangSmith Cloud supports the following sign-in methods. [BYOC](byoc.md) organizations sign in through the LangSmith Cloud control plane, so these methods apply to them too.
 
-Users can use an email address and password to sign up and login to LangSmith.
-
-### Social providers
-
-Users can alternatively use their credentials from GitHub or Google.
-
-### SAML SSO
-
-Enterprise customers can configure [SAML SSO](user-management.md) and [SCIM](user-management.md). [Get a demo](https://www.langchain.com/contact-sales) to learn more.
+* **Email and password**: Users sign up and sign in to LangSmith with an email address and password.
+* **Social providers**: Users sign in with their GitHub or Google credentials.
+* **SAML SSO**: Enterprise customers can configure [SAML SSO](user-management.md#set-up-saml-sso-for-your-organization) and [SCIM](user-management.md#set-up-scim-for-your-organization). [Get a demo](https://www.langchain.com/contact-sales) to learn more.
+* **OIDC SSO**: Enterprise customers can request [OIDC SSO](user-management.md#set-up-oidc-sso-for-your-organization) to sign in with their own OpenID Connect identity provider. [Contact support](https://support.langchain.com) to enable it.
 
 ## Self-Hosted
 
@@ -43,6 +40,14 @@ This auth method requires very little configuration as it does not require an ex
 > This authentication mode will be removed after the launch of Basic Auth.
 
 If zero authentication methods are enabled, a self-hosted installation does not require any login/sign-up. This configuration should only be used for verifying installation at the infrastructure level, as the feature set supported in this mode is restricted with only a single organization and workspace.
+
+## See also
+
+* [User management](user-management.md): Set up access control, SAML or OIDC SSO, and SCIM on LangSmith Cloud.
+* [Manage user access in SSO organizations](jit-invite-sso.md): Control JIT provisioning and invites for SSO users.
+* [Set up SSO with OAuth2.0 and OIDC](self-host-sso.md): Configure SSO for a self-hosted installation.
+* [Basic authentication with email and password](self-host-basic-auth.md): Configure basic auth for a self-hosted installation.
+* [Bring Your Own Cloud (BYOC)](byoc.md): Learn which data stays in the LangSmith control plane and which stays in your data plane.
 
 ***
 

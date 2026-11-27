@@ -38,4 +38,4 @@ A copy of the model.
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langchain/blob/d4dafe5839c4a6b07d71cc78697df0de9e627e21/libs/core/langchain_core/tracers/_compat.py#L83)
+[View source on GitHub](https://github.com/langchain-ai/langchain/blob/a2d98c255a705e577019bd7b747c5073747e25b5/libs/core/langchain_core/tracers/_compat.py#L83)

@@ -199,7 +199,7 @@ astream_events(
 |------|------|----------|-------------|
 | `input` | `Any` | Yes | The input to the `Runnable`. |
 | `config` | `RunnableConfig \| None` | No | The config to use for the `Runnable`. (default: `None`) |
-| `version` | `Literal['v1', 'v2', 'v3']` | No | The version of the schema to use. One of `'v1'`, `'v2'`, or `'v3'`.  Most callers should use `'v2'` (the default), which yields `StreamEvent` dicts and supports custom events.  `'v3'` selects the typed, content-block-centric streaming protocol and is only supported on `Runnable` subclasses that implement it (currently `BaseChatModel` and `langgraph.CompiledGraph`); on a generic `Runnable` it raises `NotImplementedError`. The `'v3'` API is in beta and may change. See the subclass override (e.g. `BaseChatModel.astream_events`) for the v3 return shape.  `'v1'` is retained for backwards compatibility and will be deprecated in `0.4.0`. Custom events are only surfaced in `'v2'` / `'v3'`. (default: `'v2'`) |
+| `version` | `Literal['v1', 'v2', 'v3']` | No | The version of the schema to use. One of `'v1'`, `'v2'`, or `'v3'`.  Most callers should use `'v2'` (the default), which yields `StreamEvent` dicts and supports custom events.  `'v3'` selects the typed, content-block-centric streaming protocol and is only supported on `Runnable` subclasses that implement it (currently `BaseChatModel` and `langgraph.CompiledGraph`); on a generic `Runnable` it raises `NotImplementedError`. The `'v3'` API is deprecated; use `astream()` or `astream_events(version="v2")` instead. See the subclass override (e.g. `BaseChatModel.astream_events`) for the v3 return shape.  `'v1'` is retained for backwards compatibility and will be deprecated in `0.4.0`. Custom events are only surfaced in `'v2'` / `'v3'`. (default: `'v2'`) |
 | `include_names` | `Sequence[str] \| None` | No | Only include events from `Runnable` objects with matching names. (default: `None`) |
 | `include_types` | `Sequence[str] \| None` | No | Only include events from `Runnable` objects with matching types. (default: `None`) |
 | `include_tags` | `Sequence[str] \| None` | No | Only include events from `Runnable` objects with matching tags. (default: `None`) |
@@ -210,4 +210,4 @@ astream_events(
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langchain/blob/d4dafe5839c4a6b07d71cc78697df0de9e627e21/libs/core/langchain_core/runnables/base.py#L1432)
+[View source on GitHub](https://github.com/langchain-ai/langchain/blob/a2d98c255a705e577019bd7b747c5073747e25b5/libs/core/langchain_core/runnables/base.py#L1432)

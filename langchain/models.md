@@ -778,6 +778,10 @@ Below, we show some common ways you can use tool calling.
 ```python
 > model_with_tools = model.bind_tools([tool_1], tool_choice="tool_1")
 ```
+>
+> > [!WARNING]
+> >
+> > A forced call makes the model call a bound tool even when none of them fits the request. If the tool a request needs is not bound, for example because a tool filter or router left it out, the model may call a tool that changes state instead, such as one that closes a ticket when the user only asked for its status. Force a call only when the bound tools include the one the request needs. Otherwise, let the model choose.
 
 > [accordion] Parallel tool calls
 >

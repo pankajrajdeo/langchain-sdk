@@ -10,7 +10,7 @@ tags: [docs, langsmith, trace-with-pipecat]
 
 > [!NOTE]
 >
-> This integration is in beta, so its API may change.
+> This integration is in [beta](release-stages.md), so its API may change.
 
 Trace your [Pipecat](https://pipecat.ai/) voice agents to LangSmith with the LangSmith Pipecat integration. For high-level conventions, see [Voice tracing fundamentals](trace-voice-fundamentals.md).
 

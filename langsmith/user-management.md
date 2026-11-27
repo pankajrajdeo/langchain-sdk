@@ -1,6 +1,6 @@
 ---
 title: "User management"
-description: "Configure role-based access control, SAML SSO, and SCIM user provisioning for your LangSmith organization."
+description: "Configure role-based access control, SAML or OIDC SSO, and SCIM user provisioning for your LangSmith organization."
 source: "https://docs.langchain.com/langsmith/user-management"
 category: "docs"
 tags: [docs, langsmith, user-management]
@@ -8,15 +8,15 @@ tags: [docs, langsmith, user-management]
 
 # User management
 
-> Configure role-based access control, SAML SSO, and SCIM user provisioning for your LangSmith organization.
+> Configure role-based access control, SAML or OIDC SSO, and SCIM user provisioning for your LangSmith organization.
 
 Organization Admins control who can sign in to a LangSmith organization and what each user can do in its workspaces. This page covers three independent features, all available on the Enterprise plan:
 
 * [Access control](#set-up-access-control): Create custom roles and assign roles to workspace members. Without it, every user has the `Admin` role.
-* [SAML SSO](#set-up-saml-sso-for-your-organization): Let users sign in through your identity provider (IdP) on LangSmith Cloud. Self-hosted deployments use [OAuth2.0 and OIDC](self-host-sso.md) instead.
+* [SAML SSO](#set-up-saml-sso-for-your-organization) or [OIDC SSO](#set-up-oidc-sso-for-your-organization): Let users sign in through your identity provider (IdP) on LangSmith Cloud. Self-hosted deployments use [OAuth2.0 and OIDC](self-host-sso.md) instead.
 * [SCIM provisioning](#set-up-scim-for-your-organization): Add, update, and remove users and their roles automatically from your IdP.
 
-To use all three, set them up in the order listed. SCIM group names reference role names. On cloud, SCIM requires SAML SSO.
+To use all three, set them up in the order listed. SCIM group names reference role names. On cloud, SCIM requires SAML or OIDC SSO.
 
 ## Set up access control
 
@@ -96,16 +96,16 @@ Once you have completed your configuration of SAML SSO for your organization, us
 
 > [!NOTE]
 >
-> User invites are not supported in organizations enforcing SAML SSO only. Initial workspace membership and role is determined by [JIT provisioning](jit-invite-sso.md#jit-provisioning), and changes afterwards can be managed in the UI.
+> User invites are supported in organizations enforcing SAML SSO only when [invites are enabled](jit-invite-sso.md#invites). Invited users claim their invite by signing in through SAML SSO.
 > For additional flexibility in automated user management, LangSmith supports SCIM.
 
-To ensure users can only access the organization when logged in using SAML SSO and no other method, check the **Allow Invites** checkbox. Once this happens, users accessing the organization that are logged-in via a non-SSO login method are required to log back in using SAML SSO. This setting can be switched back to allow all login methods by unselecting the checkbox.
+To ensure users can only access the organization when logged in using SAML SSO and no other method, turn on **SSO-Only Login** in **Settings** > **Login & Provisioning** > **SSO**. Once this happens, users accessing the organization that are logged-in via a non-SSO login method are required to log back in using SAML SSO. This setting can be switched back to allow all login methods by turning it off.
 
 > [!NOTE]
 >
-> You must be logged in via SAML SSO in order to update this setting to `Only SAML SSO`. This is to ensure the SAML settings are valid and avoid locking users out of your organization.
+> You must be logged in via SAML SSO in order to turn on **SSO-Only Login**. This is to ensure the SAML settings are valid and avoid locking users out of your organization.
 
-For troubleshooting, refer to the [SAML SSO FAQs](faq.md#saml-sso-faqs). If you have issues setting up SAML SSO, contact the LangChain support team via [support.langchain.com](https://support.langchain.com).
+For troubleshooting, refer to the [SSO FAQs](faq.md#sso-faqs). If you have issues setting up SAML SSO, contact the LangChain support team via [support.langchain.com](https://support.langchain.com).
 
 ### Prerequisites
 
@@ -113,7 +113,6 @@ For troubleshooting, refer to the [SAML SSO FAQs](faq.md#saml-sso-faqs). If you 
 >
 > SAML SSO is available for organizations on the [Enterprise plan](https://www.langchain.com/pricing-langsmith). [Contact our sales team](https://www.langchain.com/contact-sales) to learn more.
 
-* Your organization must be on an Enterprise plan.
 * Your Identity Provider (IdP) must support the SAML 2.0 standard.
 * Only [`Organization Admins`](organization-workspace-operations.md#sso-and-authentication) can configure SAML SSO.
 
@@ -243,7 +242,7 @@ For instructions on using SCIM along with SAML for user provisioning and deprovi
 
    5. Required claims: `sub` and `email`.
 
-2. In LangSmith: Go to **Settings** > **SSO Configuration**. Fill in the required information and submit to activate SSO login:
+2. In LangSmith: Go to **Settings** > **Login & Provisioning** > **SSO** and click **Set up** next to **SAML**. Fill in the required information and submit to activate SSO login:
 
    1. Fill in either the `SAML metadata URL` or `SAML metadata XML`.
    2. Select the `Default workspace role` and `Default workspaces`. New users logging in via SSO will be added to the specified workspaces with the selected role.
@@ -269,7 +268,7 @@ The attribute name is preserved end-to-end: the IdP attribute name, the SAML Att
 
 #### Configuration
 
-In **Settings** > **SSO Configuration**, scroll to the **SAML Attribute Mapping** section and add one row per non-standard attribute you want to forward:
+In **Settings** > **Login & Provisioning** > **SSO**, scroll to the **SAML Attribute Mapping** section and add one row per non-standard attribute you want to forward:
 
 | Column | Description |
 | - | - |
@@ -439,7 +438,7 @@ Follow the instructions under [initial configuration](#initial-configuration) in
       2. Search for the user you want to assign to the enterprise application, and then click **Select**.
       3. Verify that the user is selected, and click **Assign**.
 
-2. Have the user sign in via the unique login URL from the **SSO configuration** page, or go to **Manage** > **Single sign-on** and select **Test single sign-on with (application name)**.
+2. Have the user sign in via the unique login URL from **Settings** > **Login & Provisioning** > **SSO**, or go to **Manage** > **Single sign-on** and select **Test single sign-on with (application name)**.
 
 ### Google
 
@@ -596,7 +595,7 @@ Follow the instructions under [initial configuration](#initial-configuration) in
 
 **Step 4: Verify the SSO setup**
 
-Have a user with access sign in via the unique login URL from the **SSO configuration** page, or go to the SAML application page in Google and click **TEST SAML LOGIN**.
+Have a user with access sign in via the unique login URL from **Settings** > **Login & Provisioning** > **SSO**, or go to the SAML application page in Google and click **TEST SAML LOGIN**.
 
 ### Okta
 
@@ -883,11 +882,11 @@ Follow the instructions under [initial configuration](#initial-configuration) in
 
 **Step 4: Verify the SSO setup**
 
-Have a user with access sign in via the unique login URL from the `SSO configuration` page, or have a user select the application from their Okta dashboard.
+Have a user with access sign in via the unique login URL from **Settings** > **Login & Provisioning** > **SSO**, or have a user select the application from their Okta dashboard.
 
 #### SP-initiated SSO
 
-Once service-provider-initiated SSO is configured, users can sign in using a unique login URL. You can find this in the LangSmith UI in **Settings** > **SSO configuration**.
+Once service-provider-initiated SSO is configured, users can sign in using a unique login URL. You can find this in the LangSmith UI in **Settings** > **Login & Provisioning** > **SSO**.
 
 To send a user to a specific page after sign-in, add a URL-encoded `redirect_to` path to the login URL:
 
@@ -902,6 +901,134 @@ Encode the path. An unencoded path that contains its own query string or fragmen
 > [!NOTE]
 >
 > Most links do not need this parameter. Opening a LangSmith URL directly, then signing in through **SSO** with a work email, already returns the user to that page. Use `redirect_to` when the link must start SAML sign-in itself, such as a link generated by a script or shared with users who all sign in through the same identity provider.
+
+## Set up OIDC SSO for your organization
+
+LangSmith Cloud, including [BYOC](byoc.md) organizations, supports Single Sign-On with OpenID Connect (OIDC) as an alternative to [SAML SSO](#set-up-saml-sso-for-your-organization). Each organization connects its own OIDC identity provider (IdP), such as Okta or Microsoft Entra ID. An organization can have one OIDC and one SAML configuration at the same time. It can [switch between them](#switch-between-saml-and-oidc-sso) without locking out members.
+
+> [!NOTE]
+>
+> OIDC SSO is available on request for organizations on the [Enterprise plan](https://www.langchain.com/pricing-langsmith). To request it, contact [LangChain support](https://support.langchain.com).
+
+### Prerequisites
+
+* Your IdP must support the OIDC authorization code flow with a client secret, publish a discovery document and signing keys, and return each user's email address.
+* Only [`Organization Admins`](organization-workspace-operations.md#sso-and-authentication) and [`Organization Operators`](rbac.md#organization-operator) can configure OIDC SSO.
+
+### Request OIDC SSO
+
+Contact [LangChain support](https://support.langchain.com) with your organization ID and every email domain your users sign in with, for example `example.com`. LangSmith accepts an OIDC sign-in only from these domains, matched exactly. Once support enables OIDC SSO, **Settings** > **Login & Provisioning** > **SSO** shows the OIDC form and lists your trusted email domains.
+
+### Initial configuration
+
+1. In your IdP: Register LangSmith as an OIDC web application that uses the authorization code flow, with the scopes `openid` and `email` and the redirect URI for your region:
+
+   <table>
+     <thead>
+       <tr>
+         <th>Region</th>
+
+         <th>
+           URL
+         </th>
+       </tr>
+     </thead>
+
+     <tbody>
+       <tr>
+         <td>GCP US</td>
+
+         <td>
+           `https://api.smith.langchain.com/oauth/oidc-sso/callback`
+         </td>
+       </tr>
+
+       <tr>
+         <td>GCP EU</td>
+
+         <td>
+           `https://eu.api.smith.langchain.com/oauth/oidc-sso/callback`
+         </td>
+       </tr>
+
+       <tr>
+         <td>GCP APAC</td>
+
+         <td>
+           `https://apac.api.smith.langchain.com/oauth/oidc-sso/callback`
+         </td>
+       </tr>
+
+       <tr>
+         <td>AWS US</td>
+
+         <td>
+           `https://aws.api.smith.langchain.com/oauth/oidc-sso/callback`
+         </td>
+       </tr>
+
+       <tr><td>Azure US</td>
+       <td>`https://azure.api.smith.langchain.com/oauth/oidc-sso/callback`</td></tr>
+     </tbody>
+   </table>
+
+   LangSmith does not use a sign-out redirect URI.
+2. In LangSmith: Go to **Settings** > **Login & Provisioning** > **SSO**. If your organization already has SAML SSO, select the **OIDC** tab. Fill in the `Issuer URL`, `Client ID`, and `Client secret` from your IdP. Select the `Default workspace role` and `Default workspaces` for new users, then save.
+   * `Scopes` is optional and defaults to `openid email`. LangSmith always adds `openid`. If the IdP does not return the user's email, sign-in fails.
+   * LangSmith never shows the client secret again. To rotate it, enter a new secret and save.
+   * The issuer URL and client ID cannot be changed after you save. To use a different IdP application, delete the configuration and set up a new one.
+3. Check that the `Redirect URI` shown on the page matches the one registered in your IdP.
+
+### Link existing accounts
+
+**Link to Existing Accounts** is a toggle in the **Access** section of the OIDC SSO settings. It controls what happens when someone signs in through OIDC for the first time with an email that already has a LangSmith account, for example from email and password, Google, or SAML SSO:
+
+* **On**: The OIDC sign-in joins that account, and LangSmith notifies the account owner.
+* **Off** (default): The sign-in fails.
+
+Turn it on only if your IdP is the authority for every email in your trusted email domains. Switching from SAML SSO requires it.
+
+### Sign in
+
+Users sign in from the SSO login URL shown on the **SSO** settings page, in the form `https://smith.langchain.com/sso/login/<slug>`. After a user's first OIDC sign-in, they can also select **SSO** on the login page and enter their work email.
+
+### Add users
+
+OIDC SSO supports JIT provisioning, invites, [SSO Groups Sync](#sso-groups-sync-alternative), and [SCIM](#set-up-scim-for-your-organization) in the same way as SAML SSO. Refer to [Manage user access in SSO organizations](jit-invite-sso.md).
+
+To require SSO for the organization, turn on **SSO-Only Login** after a test user signs in successfully. You must be signed in through SSO to turn it on.
+
+### Switch between SAML and OIDC SSO
+
+An organization on SAML SSO can move to OIDC SSO without members losing access. SAML sign-in keeps working until you delete the SAML configuration.
+
+To switch from SAML to OIDC:
+
+1. [Request OIDC SSO](#request-oidc-sso), then set it up on the **OIDC** tab with the [**Link to Existing Accounts**](#link-existing-accounts) toggle on.
+2. Under **Sign-in protocol**, open the OIDC test login URL in a private window and sign in.
+3. Select **OIDC**, then **Switch to OIDC**. The SSO login URL, the **SSO** option on the login page, and new invites now use OIDC.
+4. Ask members to sign in through OIDC once. The **SAML** tab lists members who have not done so yet.
+5. Delete the SAML configuration. LangSmith blocks this while any active member has not signed in through OIDC. Have those members sign in, or remove members who no longer need access.
+
+While both configurations exist, you can switch back to SAML the same way. **Link to Existing Accounts** cannot be turned off while the organization uses OIDC and still has a SAML configuration.
+
+If your organization uses SCIM, switching copies each member's SSO sign-in to the new protocol, so SCIM keeps managing the same users.
+
+### Delete the OIDC configuration
+
+Deleting the configuration removes members' OIDC sign-ins. Members keep their access to the organization and can sign in another way. You cannot delete an SSO configuration while signed in through SSO, or delete the last one while **SSO-Only Login** is on.
+
+### Troubleshoot OIDC sign-in
+
+| Message or symptom | Check |
+| - | - |
+| The IdP rejects the redirect | The redirect URI in your IdP matches the one on the **SSO** settings page. |
+| "Your email domain isn't allowed for this organization's SSO." | The user's email domain was in your request to support. |
+| "An account with your email already exists, and this organization's SSO isn't set up to link to it." | **Link to Existing Accounts** is on. |
+| "You aren't an active member of this organization." | JIT provisioning is on, or the user has an invite. |
+| "You are not a member of any authorized groups for this organization." | The user's groups follow the [naming convention](#group-naming-convention), or the SSO Groups Sync [login gate](#behavior) is off. |
+
+For other issues, contact [LangChain support](https://support.langchain.com).
 
 ## Set up SCIM for your organization
 
@@ -933,7 +1060,7 @@ SCIM eliminates the need for manual user management and ensures that user access
 * Your organization must be on an Enterprise plan.
 * Your Identity Provider (IdP) must support SCIM 2.0.
 * Only [Organization Admins](administration-overview.md#organization-roles) can configure SCIM.
-* For cloud customers: [SAML SSO](#set-up-saml-sso-for-your-organization) must be configurable for your organization.
+* For cloud customers: [SAML SSO](#set-up-saml-sso-for-your-organization) or [OIDC SSO](#set-up-oidc-sso-for-your-organization) must be configurable for your organization.
 * For self-hosted customers: [OAuth with Client Secret](self-host-sso.md#with-client-secret-recommended) authentication mode must be enabled.
 * For self-hosted customers, network traffic must be allowed from the identity provider to LangSmith:
   * Microsoft Entra ID supports allowlisting IP ranges or an agent-based solution to provide connectivity.
@@ -1071,6 +1198,8 @@ The link expires in 24 hours, and can be resent if needed by removing and re-add
 
 ### Step 1 - configure SAML SSO (Cloud only)
 
+If your organization uses [OIDC SSO](#set-up-oidc-sso-for-your-organization) instead, set it up first, then continue to [Step 2](#step-2-disable-jit-provisioning). The NameID requirements below apply to SAML only.
+
 There are two scenarios for [SAML SSO](#set-up-saml-sso-for-your-organization) configuration:
 
 1. If SAML SSO is already configured for your organization, you should skip the steps to initially add the application ([Add application from Okta Integration Network](#add-application-okta-oin) or [Create a new Entra ID application integration](#create-application-entra-id)), as you already have an application configured and just need to enable provisioning.
@@ -1089,6 +1218,8 @@ The NameID must:
 The NameID should not be an email address or username because email addresses and usernames are more likely to change over time and can be case-sensitive.
 
 The NameID format must be `Persistent`, unless you are using a field, like email, that requires a different format.
+
+<a id="step-2-disable-jit-provisioning"></a>
 
 ### Step 2 - disable JIT provisioning
 
@@ -1271,7 +1402,7 @@ Set **Target Object Actions** to `Create` and `Update` only (start with `Delete`
 2. Monitor the initial sync to ensure users and groups are provisioned correctly.
 3. Once verified, enable `Delete` actions for both User and Group mappings.
 
-For troubleshooting, refer to the [SAML SSO FAQs](faq.md#saml-sso-faqs). If you have issues setting up SCIM, contact the LangChain support team via [support.langchain.com](https://support.langchain.com).
+For troubleshooting, refer to the [SSO FAQs](faq.md#sso-faqs). If you have issues setting up SCIM, contact the LangChain support team via [support.langchain.com](https://support.langchain.com).
 
 <a id="via-okta-integration-network"></a>
 
@@ -1404,7 +1535,7 @@ Other identity providers have not been tested but may function depending on thei
 
 > [!NOTE]
 >
-> SSO Groups Sync is available for organizations on the [Enterprise plan](https://docs.langchain.com/langsmith/pricing-plans.md) with SAML SSO (cloud) or OIDC (self-hosted) configured. [Contact our sales team](https://www.langchain.com/contact-sales) to learn more.
+> SSO Groups Sync is available for organizations on the [Enterprise plan](https://docs.langchain.com/langsmith/pricing-plans.md) with SAML or OIDC SSO (cloud) or OIDC (self-hosted) configured. [Contact our sales team](https://www.langchain.com/contact-sales) to learn more.
 
 SSO Groups Sync is a simpler alternative to [SCIM](#set-up-scim-for-your-organization) for organizations that can't or prefer not to configure SCIM group push. Instead of pushing groups from your IdP to LangSmith on a separate sync interval, LangSmith reads group memberships directly from a configurable claim in the SSO token at login time and applies org-level and workspace-level role assignments using the same [naming convention](#group-naming-convention) as SCIM.
 
@@ -1425,7 +1556,7 @@ Choose **SSO Groups Sync** when IdP admin involvement is minimal and reactive (l
 #### Configuration
 
 1. In your IdP: add the user's group memberships to the SSO token claim (default claim name: `groups`). Group names must follow the [SCIM naming convention](#group-naming-convention).
-2. In LangSmith: go to **Settings** > **SSO Configuration** > **SSO Groups Sync** and configure the following:
+2. In LangSmith: go to **Settings** > **Login & Provisioning** > **SSO**, scroll to the **SSO Groups Sync** section, and configure the following:
 
    | Setting | Description |
    | - | - |
@@ -1434,7 +1565,7 @@ Choose **SSO Groups Sync** when IdP admin involvement is minimal and reactive (l
    | **Sync workspace/role assignments** | Update workspace memberships and roles from group names on each SSO login. |
    | **Require matching group to sign in** | Block login if the SSO token contains no groups matching the naming convention. |
 
-You can also configure these settings via the API by sending a `PATCH` to the SSO settings endpoint:
+For a SAML SSO configuration, you can also configure these settings via the API by sending a `PATCH` to the SSO settings endpoint:
 
 ```bash
 curl -X PATCH $LANGCHAIN_ENDPOINT/api/v1/orgs/current/sso-settings/$SSO_PROVIDER_ID \
@@ -1456,7 +1587,7 @@ curl -X PATCH $LANGCHAIN_ENDPOINT/api/v1/orgs/current/sso-settings/$SSO_PROVIDER
 
 > [!NOTE]
 >
-> This section applies to **enterprise cloud** only. Self-hosted customers configure groups directly in their OIDC IdP, see [SSO Groups Sync on self-hosted](self-host-sso.md#sso-groups-sync).
+> This section applies to SAML SSO on **enterprise cloud** only. With [OIDC SSO](#set-up-oidc-sso-for-your-organization) on cloud, add the groups claim to your IdP's OIDC application instead. Self-hosted customers configure groups directly in their OIDC IdP, see [SSO Groups Sync on self-hosted](self-host-sso.md#sso-groups-sync).
 
 To make a user's group memberships visible to LangSmith at login, you need to do two things:
 

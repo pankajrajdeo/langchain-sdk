@@ -18,7 +18,7 @@ This page walks an admin through preparing the [LLM Gateway](llm-gateway.md) for
 
 > [!TIP]
 >
-> Some users can start without this setup. A [Workspace Admin](rbac.md#workspace-admin) can already call the gateway, and can add a provider key from the Simulator's **Needs key** prompt. If you are the only user in your organization, go to [Send your first LLM Gateway request](llm-gateway-first-request.md) instead.
+> This page is for admins preparing the gateway for other users. To try the gateway yourself first, go to [Send your first LLM Gateway request](llm-gateway-first-request.md). The Simulator prompts for a missing provider key as you go.
 
 ## Enable the gateway on self-hosted LangSmith
 
@@ -34,13 +34,11 @@ Skip this section if you route requests only to [Gateway Credits](llm-gateway-cr
 
 For the steps and the secret name each provider uses, see [Add a provider key](llm-gateway-provider-authentication.md#add-a-provider-key).
 
-## Grant permission to call the gateway
+## Decide who can call the gateway
 
-An API key needs the `gateway:invoke` and `workspaces:read` permissions to call the gateway. On plans without workspace roles, every user has the Workspace Admin role, which includes both, so no action is needed.
+An API key needs the `gateway:invoke` and `workspaces:read` permissions to call the gateway. On plans without workspace roles, every user has both, so skip this section.
 
-On the Enterprise plan, the built-in Workspace Editor and Workspace Viewer roles include neither permission. As an [Organization Admin](rbac.md#organization-admin), create a [custom role](rbac.md#custom-roles) with both permissions and assign it to the users who call the gateway, or assign them the Workspace Admin role.
-
-For more information, see [Grant permission to call the gateway](llm-gateway-authentication.md#grant-permission-to-call-the-gateway).
+On the Enterprise plan, as an [Organization Admin](rbac.md#organization-admin), give each user who calls the gateway a role that includes both permissions. For which built-in roles include them and how to create a custom role, see [Grant permission to call the gateway](llm-gateway-authentication.md#grant-permission-to-call-the-gateway).
 
 ## Decide how developers get API keys
 

@@ -10,7 +10,7 @@ tags: [docs, langsmith, trace-with-livekit]
 
 > [!NOTE]
 >
-> This integration is in beta, so its API may change.
+> This integration is in [beta](release-stages.md), so its API may change.
 
 Use the LangSmith LiveKit integration to trace your [LiveKit Agents](https://docs.livekit.io/agents/) voice agents, including their transcripts and audio recordings. For high-level conventions, see [Voice tracing fundamentals](trace-voice-fundamentals.md).
 

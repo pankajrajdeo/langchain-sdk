@@ -308,7 +308,8 @@ When `subgraphs` is enabled, each streaming event includes a **namespace** that 
 | - | - |
 | `()` (empty) | Main agent |
 | `("tools:abc123",)` | A subagent spawned by the main agent's `task` tool call `abc123` |
-| `("tools:abc123", "model_request:def456")` | The model request node inside a subagent |
+
+Within each update chunk, the dict keys are [graph node names](#inspect-graph-nodes) such as `tools` and the model node (`model_request`).
 
 Use namespaces to route events to the correct UI component:
 
@@ -337,6 +338,31 @@ for await (const [namespace, chunk] of await agent.stream(
 > [card] [View example trace](https://smith.langchain.com/public/66d8b479-5487-4ab4-ab3f-06a8f49f9374/r)
 >
 > Open a public LangSmith run for this example.
+
+## Inspect graph nodes
+
+`createDeepAgent` returns a DeepAgent. Access the compiled LangGraph graph via `agent.graph`.
+
+With `streamMode: "updates"`, each chunk is keyed by node name, so you need those names to filter or render progress.
+
+Prefer [event streaming](event-streaming.md) when you do not need the raw update keys.
+
+To list the nodes for your agent configuration:
+
+```typescript
+import { createDeepAgent } from "deepagents";
+
+const agent = createDeepAgent({
+  model: "openai:gpt-6.1-sol",
+});
+console.log(Object.keys(agent.graph.nodes));
+```
+
+Every deep agent includes the core loop nodes `model_request` and `tools`. Middleware that implements `before_agent`, `before_model`, `after_model`, or `after_agent` hooks adds nodes named `{MiddlewareName}.{hook}`, for example `patchToolCallsMiddleware.before_agent`.
+
+The exact set depends on the middleware the harness and your configuration attach.
+
+For LangChain agent progress streaming that filters on these same keys, see [Agent progress](../langchain/streaming.md#agent-progress).
 
 ## Subagent progress
 
@@ -739,18 +765,14 @@ for await (const [namespace, chunk] of await agent.stream(
 > Open a public LangSmith run for this example.
 
 ```shell
-Main agent step: model_request
+[main agent] step: model_request
   [tools:call_abc123] step: model_request
   [tools:call_abc123] step: tools
   [tools:call_abc123] step: model_request
+
 Subagent complete: task
-Result: ## AI Safety Report...
-Main agent step: model_request
-  [tools:call_def456] step: model_request
-  [tools:call_def456] step: model_request
-Subagent complete: task
-Result: # Comprehensive Report on AI Safety...
-Main agent step: model_request
+  Result: ## AI Safety Report...
+[main agent] step: model_request
 ```
 
 ## LLM tokens

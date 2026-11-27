@@ -668,7 +668,9 @@ Requests to the [LLM Gateway](llm-gateway.md).
 
 | Operation | Workspace Admin | Workspace Editor | Workspace Viewer | Required Permission |
 | - | :-: | :-: | :-: | - |
-| Call the LLM Gateway | ✓ | ✗ | ✗ | `gateway:invoke` + `workspaces:read` |
+| Call the LLM Gateway | ✓ | ✓ | ✗ | `gateway:invoke` + `workspaces:read` |
+
+On self-hosted LangSmith, the Workspace Editor role does not include `gateway:invoke` yet.
 
 The built-in [Gateway Invoker](rbac.md#roles-for-keys-that-langsmith-creates) role includes both permissions. For how to grant them, see [LLM Gateway authentication](llm-gateway-authentication.md#grant-permission-to-call-the-gateway).
 

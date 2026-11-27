@@ -1,13 +1,13 @@
 ---
 title: "langsmith"
-description: "Index of 562 pages and 6 subdirectories under langsmith."
+description: "Index of 563 pages and 6 subdirectories under langsmith."
 category: "index"
 tags: [index, langsmith]
 ---
 
 # langsmith
 
-562 pages here, 1385 pages including subdirectories.
+563 pages here, 1386 pages including subdirectories.
 
 ## Directories
 
@@ -57,7 +57,7 @@ tags: [index, langsmith]
 - [Forward audit logs to a SIEM](audit-logs-siem.md) - Pull LangSmith audit log events on a schedule and send them to a SIEM, with a worked example for Splunk.
 - [Audit logs](audit-logs.md) - Track and review administrative actions across your LangSmith organization for security, compliance, and operational visibility.
 - [Authentication & access control](auth.md) - LangSmith provides a flexible authentication and authorization system that can integrate with most authentication schemes.
-- [Authentication methods](authentication-methods.md) - LangSmith supports multiple authentication methods for easy sign-up and login.
+- [Authentication methods](authentication-methods.md) - Compare the sign-in methods LangSmith supports on Cloud, BYOC, and self-hosted deployments, including SAML SSO, OIDC SSO, and basic auth.
 - [Self-hosted LangSmith on AWS](aws-self-hosted.md) - When running LangSmith on Amazon Web Services (AWS), self-hosted mode deploys a complete LangSmith platform with observability functionality.
 - [Self-hosted LangSmith on Azure](azure-self-hosted.md) - When running LangSmith on Microsoft Azure, self-hosted mode deploys a complete LangSmith platform with observability functionality.
 - [How to kick off background runs](background-run.md) - This guide covers how to kick off background runs for your agent. This can be useful for long running jobs.
@@ -220,7 +220,7 @@ tags: [index, langsmith]
 - [Experiment configuration](experiment-configuration.md) - LangSmith supports several configuration options for experiments:
 - [Export LangSmith telemetry to your observability backend](export-backend.md) - This section is only applicable for Kubernetes deployments.
 - [Query traces using the SDK](export-traces.md) - The recommended way to query runs (the span data in LangSmith traces) is to use the runs.query method in the SDK or the POST /api/v2/runs/query endpoint in the API. LangSmith stores traces in a...
-- [Frequently asked questions](faq.md) - You have likely deployed LangSmith without setting up SSO. LangSmith requires SSO to manage users and API keys. You can find more information on setting up SSO in the configuration section.
+- [Frequently asked questions](faq.md) - Answers to common questions about self-hosting LangSmith, SSO, SCIM, and deploying LangGraph applications with LangSmith.
 - [Feedback data format](feedback-data-format.md) - Before diving into this content, it might be helpful to read the following:
 - [How to fetch performance metrics for an experiment](fetch-perf-metrics-experiment.md) - Tracing projects and experiments use the same underlying data structure in our backend, which is called a "session."
 - [How to filter experiments in the UI](filter-experiments-ui.md) - LangSmith lets you filter your previous experiments by feedback scores and metadata to make it easy to find only the experiments you care about.
@@ -422,8 +422,9 @@ tags: [index, langsmith]
 - [Run self-hosted Sandboxes in a separate cluster](self-host-sandbox-separate-cluster.md) - Run the self-hosted LangSmith Sandbox runtime in a dedicated Kubernetes cluster with the langsmith-sandbox Helm chart, connected to the LangSmith control plane in another cluster.
 - [Configure LangSmith for scale](self-host-scale.md) - Scale a self-hosted LangSmith instance for trace ingestion, evaluation workloads, and concurrent users, with example configurations for different load patterns.
 - [Connect self-hosted and BYOC LangSmith to Slack](self-host-slack.md) - Configure your own Slack app for Engine and alert notifications on self-hosted LangSmith or a BYOC data plane.
+- [Recommended SmithDB alerts](self-host-smithdb-alerts.md) - Alerts that detect lost runs, failed writes, failed or slow queries, and late compaction on self-hosted LangSmith with SmithDB.
 - [SmithDB architecture](self-host-smithdb-architecture.md) - How SmithDB and LangSmith components depend on each other on self-hosted LangSmith.
-- [Common SmithDB issues to monitor](self-host-smithdb-common-issues.md) - The first metrics to check on self-hosted LangSmith, and how to detect and fix the SmithDB issues that occur most often in production.
+- [Diagnose common SmithDB issues](self-host-smithdb-common-issues.md) - How to find the cause of the SmithDB issues that occur most often in production on self-hosted LangSmith, and what to change.
 - [How SmithDB handles data](self-host-smithdb-data-paths.md) - How SmithDB writes runs, answers queries, applies feedback and deletes, and compacts stored data on self-hosted LangSmith.
 - [SmithDB feature availability](self-host-smithdb-features.md) - LangSmith features that are unavailable on self-hosted installations that query ClickHouse, and what still works without SmithDB.
 - [Prepare SmithDB supporting infrastructure](self-host-smithdb-infrastructure.md) - Provide a dedicated PostgreSQL metastore, object storage, and cache storage before enabling SmithDB.
@@ -573,7 +574,7 @@ tags: [index, langsmith]
 - [Use tools in a prompt](use-tools.md) - Tools allow language models to interact with external systems and perform actions beyond just generating text. In the Playground, you can use two types of tools:
 - [Use webhooks](use-webhooks.md) - This page covers LangGraph API webhooks, a way to receive a POST callback when a specific run completes. If you are looking for LangSmith automation webhooks (triggered when automation rules match...
 - [User Groups](user-groups.md) - Put organization members into user groups, then give each user group a role and access policies in the workspaces it can access.
-- [User management](user-management.md) - Configure role-based access control, SAML SSO, and SCIM user provisioning for your LangSmith organization.
+- [User management](user-management.md) - Configure role-based access control, SAML or OIDC SSO, and SCIM user provisioning for your LangSmith organization.
 - [Track users](users.md) - Record the end user of each trace with the user_id metadata key, then view, filter, chart, and add traits to users in LangSmith.
 - [View traces](view-traces.md) - Inspect agent threads in LangSmith using the Trajectory view or Details view.
 - [View usage](view-usage.md) - What usage data is available in LangSmith, what each metric means, and what differs for Self-hosted.

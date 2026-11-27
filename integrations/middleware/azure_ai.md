@@ -22,14 +22,17 @@ These middleware classes live in the `langchain-azure-ai` package and are export
 
 | Middleware | Description |
 | - | - |
+| [Guardrail policy](#guardrail-policy) | Enforce a Content Safety guardrail policy across agent, model, and tool boundaries |
 | [Text moderation](#text-moderation) | Screen input and output text for harmful content and blocklist matches |
 | [Image moderation](#image-moderation) | Screen image inputs and outputs using Azure AI Content Safety image analysis |
 | [Prompt shield](#prompt-shield) | Detect direct and indirect prompt injection attempts |
 | [Protected material](#protected-material) | Detect copyrighted or otherwise protected text or code |
 | [Groundedness](#groundedness) | Evaluate model outputs against grounding sources and flag hallucinations |
+| [Microsoft Foundry memory](#microsoft-foundry-memory) | Extract cross-session memories into a Foundry Memory store and expose a retrieval tool |
 
 ### Features
 
+* Unified guardrail policy enforcement with `AzureContentSafetyPolicyMiddleware` across agent, model, and tool hooks.
 * Text moderation for harmful content and custom blocklists.
 * Image moderation for data URLs and public HTTP(S) image inputs.
 * Prompt injection detection with Prompt Shield.
@@ -131,6 +134,57 @@ agent = create_agent(
 > If `AZURE_AI_PROJECT_ENDPOINT` is already set, you can usually omit `project_endpoint` during instantiation.
 
 ## Azure AI Content Safety
+
+### Guardrail policy
+
+> [!NOTE]
+>
+> `AzureContentSafetyPolicyMiddleware` is in preview and requires `azure-ai-contentsafety>=1.1.0b1`.
+
+Use `AzureContentSafetyPolicyMiddleware` to enforce an Azure AI Content Safety guardrail policy across agent, model, and tool input and output hooks in `create_agent` or `create_deep_agent`. The guardrail policy controls each intervention point; the same text may be evaluated at both agent and model boundaries.
+
+Unlike the sibling Content Safety middleware classes, this middleware has no `exit_behavior`, `apply_to_input`, or `apply_to_output` settings: a blocked verdict always raises `ContentSafetyViolationError`. Allowed verdicts apply service-provided transforms, and non-blocking findings are attached as annotations readable via `get_content_safety_annotations` from `langchain_azure_ai.agents.middleware`. Agent and model hooks screen text; tool hooks screen JSON-encoded arguments and results.
+
+```python
+from langchain.agents import create_agent
+from langchain_azure_ai.agents.middleware import AzureContentSafetyPolicyMiddleware
+
+agent = create_agent(
+    model=model,
+    middleware=[
+        AzureContentSafetyPolicyMiddleware(
+            policy_id="your-guardrail-id",
+            endpoint="https://<resource>.cognitiveservices.azure.com",
+        )
+    ],
+)
+```
+
+> [accordion] Configuration options
+>
+> **policy\_id** `string` *required*
+>
+> Guardrail policy ID configured on your Content Safety resource.
+>
+> **endpoint** `string`
+>
+> Content Safety resource URL. Falls back to `AZURE_CONTENT_SAFETY_ENDPOINT`. Mutually exclusive with `project_endpoint`.
+>
+> **project\_endpoint** `string`
+>
+> Microsoft Foundry project endpoint. Falls back to `AZURE_AI_PROJECT_ENDPOINT` when `endpoint` is not set.
+>
+> **credential** `TokenCredential | AzureKeyCredential | str | None`
+>
+> Azure credential or API key. Defaults to `DefaultAzureCredential()`.
+>
+> **context** `UnifiedModerateContext | None`
+>
+> Optional SDK context carrying agent, session, or correlation metadata for each moderation request.
+>
+> **name** `string`
+>
+> Middleware name. Defaults to `azure_unified_moderation`.
 
 ### Text moderation
 
@@ -352,6 +406,55 @@ middleware = AzureGroundednessMiddleware(
 > **context\_extractor** `Callable | None`
 >
 > Optional callable that extracts the answer, grounding sources, and optional question from agent state and runtime.
+
+## Microsoft Foundry memory
+
+> [!NOTE]
+>
+> `AzureAIMemoryMiddleware` is marked experimental. Create the target memory store in your Microsoft Foundry project before using this middleware.
+
+Use `AzureAIMemoryMiddleware` to persist long-term user and conversation memories into a Microsoft Foundry Memory store after agent turns and expose a retrieval tool via `get_retriever_tool()`.
+
+```python
+from azure.identity import DefaultAzureCredential
+from langchain.agents import create_agent
+from langchain.chat_models import init_chat_model
+from langchain_azure_ai.agents.middleware import AzureAIMemoryMiddleware
+
+memory_middleware = AzureAIMemoryMiddleware(
+    project_endpoint="https://<resource>.services.ai.azure.com/api/projects/<project>",
+    credential=DefaultAzureCredential(),
+    store_name="my-memory-store",
+    scope="user:123",
+    roles=["user", "assistant"],
+)
+
+agent = create_agent(
+    model=init_chat_model("azure_ai:gpt-6.1-sol"),
+    tools=[memory_middleware.get_retriever_tool()],
+    middleware=[memory_middleware],
+)
+```
+
+`memory_middleware.get_retriever_tool()` does not forward a custom `credential` from `AzureAIMemoryMiddleware`. When not using `DefaultAzureCredential`, pass `memory_middleware.get_retriever_tool(credential=...)`.
+
+> [accordion] Configuration options
+>
+> **store\_name** `string` *required*
+>
+> Name of an existing Microsoft Foundry Memory store in your project.
+>
+> **scope** `string` *required*
+>
+> Memory partition key (for example, a stable user ID) used to isolate stored memories.
+>
+> **update\_every\_n\_turns** `int` (default: 1)
+>
+> Number of agent turns to buffer before flushing memories to the store.
+>
+> **roles** `Sequence[Literal['user', 'assistant']]` (default: ('user',))
+>
+> Message roles to extract into long-term memory. Pass `['user', 'assistant']` to remember both turns.
 
 ## API reference
 

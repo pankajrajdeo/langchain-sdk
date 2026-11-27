@@ -1,13 +1,13 @@
 ---
 title: "reference/python/deepagents/middleware/skills"
-description: "Index of 17 pages and 4 subdirectories under reference/python/deepagents/middleware/skills."
+description: "Index of 18 pages and 4 subdirectories under reference/python/deepagents/middleware/skills."
 category: "index"
 tags: [index, reference, python, deepagents, middleware, skills]
 ---
 
 # reference/python/deepagents/middleware/skills
 
-17 pages here, 43 pages including subdirectories.
+18 pages here, 44 pages including subdirectories.
 
 ## Directories
 
@@ -32,6 +32,7 @@ tags: [index, reference, python, deepagents, middleware, skills]
 - [SkillsState](SkillsState.md) - State for the skills middleware.
 - [SkillsStateUpdate](SkillsStateUpdate.md) - State update for the skills middleware.
 - [append_to_system_message](append_to_system_message.md) - Append text to a system message.
+- [disclose_tools](disclose_tools.md) - Return request disclosing disclosure's tools.
 - [disclosed_skill_tool_names](disclosed_skill_tool_names.md) - Return the names of the skill tools disclosed to the latest model call.
 - [logger](logger.md) - View source on GitHub
 - [to_posix_path](to_posix_path.md) - Normalize backslash separators to forward slashes for PurePosixPath use.

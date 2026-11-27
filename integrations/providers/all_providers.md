@@ -28,6 +28,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Checks each agent tool call against ACGS constitution rules before it runs: blocked calls are denied, review rules pause the agent with an interrupt.
 
+> [card] [Abe](https://fjp.flowinfo.co/abe)
+>
+> Deterministic ACT / BLOCK / ESCALATE gate on every tool call, with a tamper-evident audit record. Local, free, open source.
+
 > [card] [Abso](https://github.com/lunary-ai/langchain-abso)
 >
 > Custom AI integration platform for enterprise workflows.
@@ -156,6 +160,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Cryptographic policy guard and grant verification middleware for Python AI agent tools.
 
+> [card] [AgentHintsMiddleware](https://github.com/evan7ang/langchain-agent-hints#readme)
+>
+> AgentHintsMiddleware attaches per-request serving hints (X-Agent-Hint) for cache-aware inference gateways.
+
 > [card] [AgentLair](https://agentlair.dev/docs)
 >
 > Persistent agent identity with email, encrypted vault, and audit trail.
@@ -271,6 +279,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [AnyToMarkdownLoader](https://pypi.org/project/langchain-anytomarkdown/)
 >
 > Loads PDF, Word, Excel, PowerPoint, e-mail, and web pages as Markdown through the AnyToMarkdown API, with OCR for scanned files.
+
+> [card] [AperiodicToolkit](https://github.com/aperiodic-io/langchain-aperiodic#readme)
+>
+> Point-in-time market data for Binance, OKX, and Hyperliquid perpetual futures.
 
 > [card] [Apertis](https://docs.apertis.ai)
 >
@@ -399,6 +411,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [Bastion Prompt Protection](https://bastionsoft.com)
 >
 > Local prompt-injection and jailbreak detection for LLM apps and agents.
+
+> [card] [bf16.ai](https://bf16.ai/docs)
+>
+> Open-weight 1M-context uncensored LLM API (`pip install langchain-bf16` / `ChatBF16`) with strict JSON tool calling, prompt caching, Streamable HTTP MCP, and Zero Data Retention (ZDR).
 
 > [card] [BhivedMiddleware](https://bhived.ai/docs/integrations/langchain)
 >
@@ -567,6 +583,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [ChatSovereignEG](https://sovereigneg.com/docs/langchain)
 >
 > Egyptian sovereign AI platform with an OpenAI-compatible API for local and international models, billed in EGP.
+
+> [card] [ChatStraitly](https://github.com/Straitly-ai/langchain-straitly#readme)
+>
+> Straitly is an AI gateway: one OpenAI-compatible API key for 150+ models including Claude, GPT, Gemini, Grok and DeepSeek.
 
 > [card] [ChopperCompressor](https://github.com/wiiiktor/chopper_demo/tree/main/integrations/chopper-rag)
 >
@@ -1352,6 +1372,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Connect LangChain chat models to KServe inference services on Kubernetes.
 
+> [card] [KtemiaToolkit](https://www.ktemia.com/docs/langchain/)
+>
+> Flight, hotel and car rental search tools that compare prices across airlines, booking sites and rental companies.
+
 > [card] [Kubernetes](https://gitlab.com/bitkaio/langchain/kubernetes-sandbox)
 >
 > Kubernetes sandbox provider for deepagents.
@@ -1959,6 +1983,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [PlatinumSandbox](https://www.platinum.dev/docs/sdk/deepagents)
 >
 > Deep Agents sandbox backend that runs the agent's execute and file tools in a Platinum microVM; a stopped sandbox starts again on the next call.
+
+> [card] [Plimsoll](https://plimsollmark.github.io/plimsoll/integrations/langchain/index.html)
+>
+> Runs Python and JavaScript tool calls in Plimsoll sandboxes and supplies a persistent shell and file workspace for Deep Agents.
 
 > [card] [Plivo](https://github.com/plivo-dev/langchain-plivo-tools)
 >
@@ -2887,6 +2915,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [Web2MDLoader](https://github.com/kanavsingla28/web2md-clients/tree/main/python#readme)
 >
 > Hosted API that converts web pages to clean Markdown and heading-aware, token-bounded chunks; `Web2MDLoader` yields one Document per chunk or per page.
+
+> [card] [WebciteToolkit](https://github.com/strategyconnect/langchain-webcite#readme)
+>
+> Webcite tools to verify claims with citations bound to source passages, search sources and parse documents to Markdown.
 
 > [card] [WebCrawlerAPILoader](https://webcrawlerapi.com/docs/sdk/langchain)
 >

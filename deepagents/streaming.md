@@ -262,7 +262,8 @@ When `subgraphs` is enabled, each streaming event includes a **namespace** that 
 | - | - |
 | `()` (empty) | Main agent |
 | `("tools:abc123",)` | A subagent spawned by the main agent's `task` tool call `abc123` |
-| `("tools:abc123", "model_request:def456")` | The model request node inside a subagent |
+
+Within each update chunk, the dict keys are [graph node names](#inspect-graph-nodes) such as `tools` and the model node (`model`).
 
 Use namespaces to route events to the correct UI component:
 
@@ -288,6 +289,31 @@ for chunk in agent.stream(
         else:
             print(f"Main agent: {chunk['data']}")
 ```
+
+## Inspect graph nodes
+
+`create_deep_agent` returns a compiled LangGraph graph.
+
+With `stream_mode="updates"`, each chunk is keyed by node name, so you need those names to filter or render progress.
+
+Prefer [event streaming](event-streaming.md) when you do not need the raw update keys.
+
+To list the nodes for your agent configuration:
+
+```python
+from deepagents import create_deep_agent
+
+agent = create_deep_agent(
+    model="google_genai:gemini-4-hydrogen",
+)
+print(list(agent.get_graph().nodes))
+```
+
+Every deep agent includes the core loop nodes `model` and `tools`. Middleware that implements `before_agent`, `before_model`, `after_model`, or `after_agent` hooks adds nodes named `{MiddlewareName}.{hook}`, for example `PatchToolCallsMiddleware.before_agent`.
+
+The exact set depends on the middleware the harness and your configuration attach.
+
+For LangChain agent progress streaming that filters on these same keys, see [Agent progress](../langchain/streaming.md#agent-progress).
 
 ## Subagent progress
 
@@ -644,14 +670,14 @@ for chunk in agent.stream(
 ```
 
 ```shell
-[main agent] step: model_request
-  [tools:call_abc123] step: model_request
+[main agent] step: model
+  [tools:call_abc123] step: model
   [tools:call_abc123] step: tools
-  [tools:call_abc123] step: model_request
+  [tools:call_abc123] step: model
 
 Subagent complete: task
   Result: ## AI Safety Report...
-[main agent] step: model_request
+[main agent] step: model
 ```
 
 ## LLM tokens

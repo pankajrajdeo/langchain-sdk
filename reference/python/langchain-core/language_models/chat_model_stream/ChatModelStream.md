@@ -33,7 +33,7 @@ has finished.
     `.output.content` is always a list of v1 protocol blocks
     (text, reasoning, tool_call, image, …), regardless of the
     underlying model's `output_version` setting. That attribute
-    only controls the legacy `stream()` / `astream()` / `invoke()`
+    only controls the `stream()` / `astream()` / `invoke()`
     paths; `ChatModelStream` is built on the content-block
     protocol and emits v1 shapes by construction.
 
@@ -91,4 +91,4 @@ __init__(
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langchain/blob/d4dafe5839c4a6b07d71cc78697df0de9e627e21/libs/core/langchain_core/language_models/chat_model_stream.py#L1200)
+[View source on GitHub](https://github.com/langchain-ai/langchain/blob/a2d98c255a705e577019bd7b747c5073747e25b5/libs/core/langchain_core/language_models/chat_model_stream.py#L1200)

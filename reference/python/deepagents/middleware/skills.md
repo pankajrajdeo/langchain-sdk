@@ -126,9 +126,10 @@ middleware = SkillsMiddleware(
 ## Methods
 
 - [`to_posix_path()`](https://reference.langchain.com/python/deepagents/middleware/skills/to_posix_path)
+- [`disclose_tools()`](https://reference.langchain.com/python/deepagents/middleware/skills/disclose_tools)
 - [`append_to_system_message()`](https://reference.langchain.com/python/deepagents/middleware/skills/append_to_system_message)
 - [`disclosed_skill_tool_names()`](https://reference.langchain.com/python/deepagents/middleware/skills/disclosed_skill_tool_names)
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/5568767515b7edc6b106e92d3de4cc65886c1eca/libs/deepagents/deepagents/middleware/skills.py)
+[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/bbda2294c784600b507551eb7858d42de44b75d8/libs/deepagents/deepagents/middleware/skills.py)

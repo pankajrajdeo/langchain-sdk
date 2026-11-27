@@ -7,11 +7,11 @@ tags: [index, reference, python, deepagents, middleware, skill_tools]
 
 # reference/python/deepagents/middleware/_skill_tools
 
-1 page here, 5 pages including subdirectories.
+1 page here, 2 pages including subdirectories.
 
 ## Directories
 
-- [_Disclosure/](_Disclosure/_index.md) - 4 pages
+- [_Disclosure/](_Disclosure/_index.md) - 1 page
 
 ## Files
 

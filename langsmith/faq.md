@@ -1,12 +1,14 @@
 ---
 title: "Frequently asked questions"
-description: "You have likely deployed LangSmith without setting up SSO. LangSmith requires SSO to manage users and API keys. You can find more information on setting up SSO in the configuration section."
+description: "Answers to common questions about self-hosting LangSmith, SSO, SCIM, and deploying LangGraph applications with LangSmith."
 source: "https://docs.langchain.com/langsmith/faq"
 category: "docs"
 tags: [docs, langsmith, faq]
 ---
 
 # Frequently asked questions
+
+> Answers to common questions about self-hosting LangSmith, SSO, SCIM, and deploying LangGraph applications with LangSmith.
 
 ## Observability
 
@@ -21,9 +23,9 @@ tags: [docs, langsmith, faq]
 
 ### *How can we authenticate to the application?*
 
-* Currently, our self-hosted solution supports SSO with OAuth2.0 and OIDC as an authn solution. Note, we do offer a no-auth solution but highly recommend setting up oauth before moving into production.
+* Currently, our self-hosted solution supports SSO with OAuth2.0 and OIDC, or email and password (basic auth), for authentication. Note, we do offer a no-auth solution but highly recommend setting up SSO or basic auth before moving into production.
 
-You can find more information on setting up SSO in the [configuration section.](self-host-sso.md)
+You can find more information in the [SSO configuration section](self-host-sso.md) and the [basic auth guide](self-host-basic-auth.md).
 
 ### *Can I use external storage services?*
 
@@ -55,7 +57,7 @@ Your VPC can set up rules to limit any other access. Note: We require the `X-Org
 * For Redis, we recommend 4GB of RAM and 2 CPUs.
 * For Clickhouse, we recommend 32GB of RAM and 8 CPUs.
 
-### SAML SSO FAQs
+### SSO FAQs
 
 #### *How do I change a SAML SSO user's email address?*
 
@@ -69,7 +71,7 @@ Changing email address via SCIM or otherwise is not currently supported for user
 
 #### *Can I change identity providers?*
 
-Reach out to the LangChain support team through our portal at [https://support.langchain.com](https://support.langchain.com) for support on migration.
+To move between SAML SSO and OIDC SSO, refer to [Switch between SAML and OIDC SSO](user-management.md#switch-between-saml-and-oidc-sso). For other migrations, reach out to the LangChain support team through our portal at [https://support.langchain.com](https://support.langchain.com).
 
 #### *How do I fix "405 method not allowed"?*
 
@@ -79,8 +81,8 @@ Ensure you're using the correct ACS URL: [https://auth.langchain.com/auth/v1/sso
 
 #### *Can I use SCIM without SAML SSO?*
 
-* **Cloud**: No, SAML SSO is required for SCIM in cloud deployments
-* **Self-hosted**: Yes, SCIM works with OAuth with Client Secret authentication mode
+* **Cloud**: Yes, if your organization uses [OIDC SSO](user-management.md#set-up-oidc-sso-for-your-organization) instead. SCIM in cloud deployments requires either SAML SSO or OIDC SSO.
+* **Self-hosted**: Yes, SCIM works with OAuth with Client Secret authentication mode.
 
 #### *What happens if I have both JIT provisioning and SCIM enabled?*
 

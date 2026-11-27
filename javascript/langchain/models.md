@@ -735,6 +735,10 @@ Below, we show some common ways you can use tool calling.
 ```typescript
 > const modelWithTools = model.bindTools([tool_1], { toolChoice: "tool_1" })
 ```
+>
+> > [!WARNING]
+> >
+> > A forced call makes the model call a bound tool even when none of them fits the request. If the tool a request needs is not bound, for example because a tool filter or router left it out, the model may call a tool that changes state instead, such as one that closes a ticket when the user only asked for its status. Force a call only when the bound tools include the one the request needs. Otherwise, let the model choose.
 
 > [accordion] Parallel tool calls
 >
@@ -1132,7 +1136,7 @@ Many models are capable of performing multi-step reasoning to arrive at a conclu
 **Stream reasoning output**
 
 ```typescript
-const stream = model.stream("Why do parrots have colorful feathers?");
+const stream = await model.stream("Why do parrots have colorful feathers?");
 for await (const chunk of stream) {
     const reasoningSteps = chunk.contentBlocks.filter(b => b.type === "reasoning");
     console.log(reasoningSteps.length > 0 ? reasoningSteps : chunk.text);

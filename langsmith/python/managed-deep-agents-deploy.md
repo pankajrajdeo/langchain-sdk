@@ -14,7 +14,7 @@ Deploying a Managed Deep Agent compiles a code-first project into a managed Lang
 
 > [!NOTE]
 >
-> Managed Deep Agents is in **public [beta](../release-stages.md)** on [LangSmith Cloud](../cloud.md) and [Bring Your Own Cloud (BYOC)](../byoc.md). Use Managed Deep Agents CLI and SDK v0.10 or later for BYOC.
+> Managed Deep Agents is in [beta](../release-stages.md) on [LangSmith Cloud](../cloud.md) and [Bring Your Own Cloud (BYOC)](../byoc.md). Use Managed Deep Agents CLI and SDK v0.10 or later for BYOC.
 
 This page covers secrets routing and deploy options. To test the agent before deploying, see [Develop locally with LangSmith Studio](managed-deep-agents-local-development.md). For command flags, the deploy step list, and troubleshooting, see the [CLI reference](managed-deep-agents-cli.md). To deploy a finished open-source project instead, see the [design agent](managed-deep-agents-design-agent.md) and [paid media agent](managed-deep-agents-paid-media-agent.md) templates.
 
@@ -147,7 +147,7 @@ A target that `requires-python` excludes fails the build. One that depends on th
 
 ## Secrets and environment files
 
-`mda deploy` reads project `.env` values before shell environment variables. Use `.env` for the LangSmith API key that authenticates the deploy and for runtime secrets the hosted deployment needs:
+Shell variables win over the project `.env` for every setting `mda deploy` reads, such as `LANGSMITH_API_KEY` and `LANGSMITH_ENDPOINT`. Use `.env` for the LangSmith API key that authenticates the deploy and for runtime secrets the hosted deployment needs:
 
 **.env**
 
@@ -161,7 +161,7 @@ MDA_INGRESS_SECRET=<MDA_INGRESS_SECRET>
 
 `MDA_INGRESS_SECRET` is required only when the project declares [backend identity](managed-deep-agents-identity.md#configure-identity-with-your-own-backend). Deploy fails preflight when that declaration is present and the value is missing.
 
-`LANGSMITH_API_KEY`, `LANGGRAPH_HOST_API_KEY`, `LANGCHAIN_API_KEY`, and other platform variables are reserved. They can authenticate the deploy, but they are not uploaded as user-managed deployment secrets.
+`LANGSMITH_API_KEY`, `LANGGRAPH_HOST_API_KEY`, `LANGCHAIN_API_KEY`, and other platform variables are reserved. `LANGSMITH_API_KEY` authenticates the deploy. None of them are uploaded as user-managed deployment secrets.
 
 Non-reserved `.env` entries, such as model provider keys, MCP tokens, and custom tool credentials, are forwarded as hosted deployment secrets when `mda deploy` creates or updates the deployment. If the configured model requires a provider key, deploy fails before upload unless that key is available from `.env`, the shell environment, or LangSmith workspace secrets. When the provider key is only in the shell environment, `mda deploy` forwards it as a secret for that deploy.
 

@@ -36,7 +36,7 @@ You can update these settings in the LangSmith UI or with the LangSmith API:
 >
 > 1. Navigate to **Settings** > **Organization** > **Access and Security** > **General**.
 > 2. Toggle **Enable JIT provisioning** and **Allow invites** as needed.
-> 3. [Configure SSO default workspaces and roles](#configure-default-sso-settings) in **Settings** > **SSO configuration**.
+> 3. [Configure SSO default workspaces and roles](#configure-default-sso-settings) in **Settings** > **Login & Provisioning** > **SSO**.
 
 > [tab] API
 >
@@ -196,7 +196,7 @@ When [JIT provisioning](#jit-provisioning) is enabled, configure default setting
 
 2. Default workspaces. Select one or more workspaces that users are automatically added to. Users receive the same role in all selected workspaces. To configure:
 
-   1. Go to **Settings** > **SSO configuration**.
+   1. Go to **Settings** > **Login & Provisioning** > **SSO**.
    2. Set **Default workspace role**.
    3. Select **Default workspaces**.
    4. Save your configuration.
@@ -225,6 +225,7 @@ We recommend choosing one of SCIM or SSO Groups Sync per organization, not both,
 
 * [Set up SSO with OAuth2.0 and OIDC](self-host-sso.md) (Self-hosted)
 * [Set up SAML SSO](user-management.md#set-up-saml-sso-for-your-organization) (Cloud)
+* [Set up OIDC SSO](user-management.md#set-up-oidc-sso-for-your-organization) (Cloud)
 * [Set up SCIM](user-management.md#set-up-scim-for-your-organization)
 * [User management](user-management.md)
 * [Role-based access control](rbac.md)
