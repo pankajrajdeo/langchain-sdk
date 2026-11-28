@@ -90,7 +90,7 @@ Judge prompts get the attention because that work is visible. But the harder pro
 
 We learned this on [Chat LangChain](https://chat.langchain.com/), our documentation assistant, which screens incoming questions with a guardrail that went stale during a product launch. When we shipped [Deep Agents](https://www.langchain.com/deep-agents), users came to Chat LangChain asking how to build with it, but the guardrail hadn't been updated and blocked them. Monitoring clustered the blocked requests under one failure mode, and once the traces showed the guardrail firing on legitimate questions, the fix was a prompt update. Without the loop, that signal arrives as scattered complaints days later.
 
-Every failure caught this way belongs in a dataset, and the dataset can be small and still be effective. Offline evals use those examples to test known scenarios before release; online evals monitor production traces without ground truth, flagging quality and safety patterns you did not know to test yet. Together, they turn production behavior into the next round of evals.
+Every failure caught this way belongs in a dataset, and the dataset can be small and still be effective. Offline evals use those examples to test known scenarios before release; online evals monitor production traces without ground truth, flagging quality and safety patterns you did not know to test yet. [LangChain Tuned Evaluators](../langsmith/tuned-evaluators.md) give conversational agents a managed starting point here, with Perceived Error flagging threads where the user appears to perceive a mistake (beta, LangSmith Cloud US). Together, they turn production behavior into the next round of evals.
 
 ## The runtime layer evals can't see
 
@@ -100,7 +100,7 @@ This layer of LLMOps runs in line with production traffic, and LangSmith covers 
 
 Sandboxes are isolated environments where agents can execute risky operations, like running arbitrary code or touching a filesystem, without affecting your main infrastructure. They are the staging environment for code that writes itself: a code-executing agent gets evaluated inside the same isolation it can later run in, which narrows the gap between the behavior your evals certified and the behavior production gets.
 
-The LLM Gateway is a proxy that sits between your agents and the model providers they call. Provider API keys are stored in LangSmith as provider secrets rather than on every client, and each request passing through the gateway moves through five steps:
+The LLM Gateway is a proxy that sits between your agents and the model providers they call. Provider credentials stay in LangSmith, either as your own keys stored as workspace secrets or as Gateway Credits billed to your LangSmith account, rather than on every client, and each request passing through the gateway moves through five steps:
 
 1. Authenticate the caller with a LangSmith API key.
 2. Resolve the actual provider key from the workspace's provider secrets.
@@ -110,11 +110,11 @@ The LLM Gateway is a proxy that sits between your agents and the model providers
 
 ![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a38a22b235f0819a1e9169b_blog2.png)
 
-Three policies run on every request:
+Policies apply to every request in their scope, and the gateway also handles rate limits and model fallbacks. Three of them address the failures above:
 
 - **Spend limits** hard-block at the organization, workspace, API key, or user level. A caller that hits a cap receives a 402 response with an actionable error message, which turns the weekend budget burn from a postmortem into a blocked request.
-- **PII protection** detects and redacts names, places, nationality, religion, political affiliation, and ages before a request ever reaches the model.
-- **Secrets redaction** does the same for US phone numbers, US SSNs, API keys, tokens, and credentials.
+- **PII protection** detects and redacts personal information, such as names and US Social Security numbers, before a request ever reaches the model. It is enabled per organization on request.
+- **Secrets redaction** does the same for common API keys and access tokens.
 
 Governance feeds the same observability that the evals run on. Every gateway-proxied call appears as a trace, and when a policy fires, the event flows into [LangSmith Engine](https://www.langchain.com/langsmith/engine) for triage: a blocked request leads to the trace that triggered it, and the trace leads to the fix, without leaving the product. In traditional software, we didn’t need to control each request at runtime. With agents, we do, because each request can create cost, privacy, or security risk.
 

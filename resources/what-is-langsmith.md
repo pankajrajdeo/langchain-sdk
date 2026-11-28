@@ -38,13 +38,13 @@ The table below maps LangChain’s main products and LangSmith capabilities to t
 | [Prompt & Context Hub](../langsmith/prompt-context-hub.md) | Build, Deploy | Prompt and agent context management | Teams need version control, review, and environment promotion for prompts, instructions, skills, and tools. |
 | [LangSmith Evaluation](../langsmith/evaluation.md) | Test, Monitor | Offline and online evaluation | You need datasets, evaluators, experiments, regression tests, or automated scoring on production traces. |
 | [LangSmith Sandboxes](https://www.langchain.com/langsmith/sandboxes) | Test, Deploy | Secure execution environments | Agents need isolated code execution, file work, dependency installs, or sandbox-backed tools. |
-| [LangSmith Deployment](https://www.langchain.com/langsmith/deployment) | Deploy | Managed agent runtime | You need durable execution, state, streaming, scaling, or human approval workflows in production. |
+| [LangSmith Agent Server](https://www.langchain.com/langsmith/agent-server) | Deploy | Managed agent runtime | You need durable execution, state, streaming, scaling, or human approval workflows in production. |
 | [Managed Deep Agents](https://www.langchain.com/blog/introducing-managed-deep-agents) | Deploy | Hosted Deep Agents runtime | You need durable threads, streaming, memory, files, sandbox execution, and tracing around the open-source Deep Agents harness. |
 | [LLM Gateway](../langsmith/llm-gateway.md) | Deploy, Monitor | Model access and governance | You need centralized provider credentials, spend and rate limits, data-protection policies, and model-call tracing. |
 | [LangSmith Observability](https://www.langchain.com/langsmith/observability) | Monitor | Tracing and production monitoring | You need to inspect model calls, retrieved context, tool use, latency, feedback, and evaluator scores. |
-| [Annotation Queues](https://www.langchain.com/langsmith/annotation-queues) | Monitor | Human review workflows | Domain experts need to review traces, correct outputs, and create feedback or dataset examples. |
-| [Insights](https://www.langchain.com/langsmith/insights) | Monitor | Usage and failure analysis | You need recurring usage patterns and failure modes surfaced across many traces. |
-| [LangSmith Chat](https://www.langchain.com/langsmith/chat) | Test, Monitor | Interactive trace and experiment analysis | Developers need to investigate long traces, conversation threads, experiments, or prompts. |
+| [Annotation Queues](../langsmith/annotation-queues.md) | Monitor | Human review workflows | Domain experts need to review traces, correct outputs, and create feedback or dataset examples. |
+| [Insights](../langsmith/insights.md) | Monitor | Usage and failure analysis | You need recurring usage patterns and failure modes surfaced across many traces. |
+| [LangSmith Chat](../langsmith/chat.md) | Test, Monitor | Interactive trace and experiment analysis | Developers need to investigate long traces, conversation threads, experiments, or prompts. |
 | [LangSmith Engine](https://www.langchain.com/langsmith/engine) | Monitor → Build and Test | Agent improvement | You need production failures clustered and diagnosed, with proposed fixes and new eval coverage. |
 | [SmithDB](https://www.langchain.com/blog/introducing-smithdb) | Test, Monitor | Agent observability data layer | Large, nested, multimodal traces need fast ingestion, filtering, and search. |
 
@@ -62,7 +62,7 @@ Use[Deep Agents](https://www.langchain.com/deep-agents) when the agent needs to 
 
 Use[LangGraph](https://www.langchain.com/langgraph) when a standard agent loop no longer describes the workflow. A rental application system, for example, might use a model to extract income and rental history, fixed code to score the application, and human review for borderline cases. LangGraph makes those steps and transitions explicit while providing durable execution, streaming, persistence, and human-in-the-loop control.
 
-Building an agent also means defining the workflows, permissions, and instructions that govern how it behaves.[Fleet](https://www.langchain.com/langsmith/fleet) lets workflow owners build and run agents without code, with permissions and approvals around their work. [Context Hub](../langsmith/prompt-context-hub.md) gives teams version control, review, and environment promotion for the instructions, skills, tools, and agent configurations that determine what an agent can do and how it responds.
+Building an agent also means defining the workflows, permissions, and instructions that govern how it behaves.[Fleet](https://www.langchain.com/langsmith/fleet) lets workflow owners build and run agents without code, with permissions and approvals around their work. [Prompt & Context Hub](../langsmith/prompt-context-hub.md) gives teams version control, review, and environment promotion for the instructions, skills, tools, and agent configurations that determine what an agent can do and how it responds.
 
 Once the agent runs, the next question is whether it behaves the way it should before it reaches users.
 
@@ -78,13 +78,13 @@ Once the agent passes its evals, it needs a runtime that can hold state, handle 
 
 ## Deploy
 
-[LangSmith Deployment](../langsmith/deployment.md) is the managed runtime for agents built with LangGraph or LangChain. It also supports Google ADK and other frameworks through documented SDK and wrapping approaches.
+[LangSmith Agent Server](../langsmith/deploy-overview.md) is the managed runtime for agents built with LangGraph or LangChain. It also supports Google ADK and other frameworks through documented SDK and wrapping approaches.
 
-[Managed Deep Agents](https://www.langchain.com/blog/introducing-managed-deep-agents) is currently in private beta as an API-first hosted runtime for the open-source Deep Agents harness, adding durable threads, streaming, memory, file access, sandbox execution, and tracing.
+[Managed Deep Agents](https://www.langchain.com/blog/introducing-managed-deep-agents) is in public beta on LangSmith Cloud as an API-first hosted runtime for the open-source Deep Agents harness, adding durable threads, streaming, memory, file access, sandbox execution, and tracing.
 
 In production, Sandboxes give agents hardware-virtualized microVMs for code execution, file inspection, dependency installs, or sandbox-backed tools without giving that work direct access to the main infrastructure.
 
-Agents need controls around the model calls they make in production.[LLM Gateway](../langsmith/llm-gateway.md) is currently in beta and proxies those calls through LangSmith, giving teams a single place to enforce spend limits, redact PII before requests reach a model provider, centralize credentials, and see model costs alongside the rest of the agent run.
+Agents need controls around the model calls they make in production.[LLM Gateway](../langsmith/llm-gateway.md) is currently in beta and proxies those calls through LangSmith, giving teams a single place to enforce spend limits, redact PII before requests reach a model provider, centralize credentials, and see model costs alongside the rest of the agent run. [Tool Gateway](../langsmith/tool-gateway.md), also in beta, governs the tool calls agents make.
 
 Once an agent is live, real traffic can reveal patterns and failures that did not appear in pre-release evals. Monitor is where teams find and investigate them.
 
@@ -94,7 +94,7 @@ In live traffic, an agent can return a response while using the wrong tool, skip
 
 For multi-turn agents, thread-level views and online evaluators grade behavior after a conversation completes rather than treating each run as an isolated event.
 
-Online evals can run across production traces or use filters and sampling to focus on selected traffic. Because live interactions often have no reference answer, grading criteria focus on policy misses, task completion, drift, escalation quality, unsafe tool use, and recurring failure patterns.
+Online evals can run across production traces or use filters and sampling to focus on selected traffic. [Tuned Evaluators](../langsmith/tuned-evaluators.md) add LangChain-managed judges, starting with Perceived Error, that attach quality feedback to those traces. Because live interactions often have no reference answer, grading criteria focus on policy misses, task completion, drift, escalation quality, unsafe tool use, and recurring failure patterns.
 
 Automated scoring does not cover every production judgment. When human review is needed,[Annotation Queues](../langsmith/annotation-queues.md) let product managers, lawyers, clinicians, analysts, support leads, and other domain experts review traces. Their feedback can include corrected outputs or examples added to a dataset for future evals.
 
@@ -108,7 +108,7 @@ At production volume, human review covers the traces that need judgment.[Insight
 
 ## How production feedback informs the next Build cycle
 
-After a team identifies an issue in the Monitor stage, that finding can inform the next Build stage in several ways. A trace can be added to an eval dataset, and a recurring failure identified by Engine can lead to a proposed fix and new eval coverage. A policy miss may call for a new LLM Gateway rule, an instruction update in[Context Hub](../langsmith/prompt-context-hub.md), or a human-in-the-loop checkpoint in LangGraph. A sandbox failure can become a behavioral test for future changes to a coding agent.
+After a team identifies an issue in the Monitor stage, that finding can inform the next Build stage in several ways. A trace can be added to an eval dataset, and a recurring failure identified by Engine can lead to a proposed fix and new eval coverage. A policy miss may call for a new LLM Gateway rule, an instruction update in [Prompt & Context Hub](../langsmith/prompt-context-hub.md), or a human-in-the-loop checkpoint in LangGraph. A sandbox failure can become a behavioral test for future changes to a coding agent.
 
 The diagram below shows where each product sits across the ADLC and how production evidence flows back into the next build cycle.
 

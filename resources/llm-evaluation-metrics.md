@@ -63,7 +63,7 @@ An LLM-as-a-judge evaluator checking whether a response is concise doesn't need 
 
 ### Code/functional evaluators
 
-Code/functional evaluators use deterministic logic. Unlike [LLM-as-a-judge evaluators](https://docs.smith.langchain.com/evaluation/how_to_guides/prebuilt_evaluators) that are inherently variable, code evaluators return the exact same result every time for the same input. They fit perfectly for checks with clear right or wrong answers. Examples include valid JSON, required format matching, and token limit compliance.
+Code/functional evaluators use deterministic logic. Unlike [LLM-as-a-judge evaluators](../langsmith/evaluators.md#prebuilt-evaluator-templates) that are inherently variable, code evaluators return the exact same result every time for the same input. They fit perfectly for checks with clear right or wrong answers. Examples include valid JSON, required format matching, and token limit compliance.
 
 ## Metrics as structured feedback
 
@@ -350,7 +350,7 @@ Not every evaluation problem needs a custom LLM-as-a-judge evaluator. Before you
 
 **Use standard deterministic checks when the criterion is binary.** If you need to verify that output is valid JSON, that a response stays under a token limit, or that no PII appears in a customer-facing message, a code evaluator is faster, cheaper, and perfectly consistent. Writing an LLM-as-a-judge prompt for something you can check with a regex or schema validator adds cost and variability for no benefit.
 
-**Use pre-built evaluators when the criterion is well-established.** We maintain a set of pre-built evaluators in [`openevals`](https://github.com/langchain-ai/openevals) for common criteria like correctness, conciseness, and hallucination detection. If your quality dimension maps cleanly to one of these, start there. You can always fork and customize later if you need tighter alignment with your domain.
+**Use pre-built evaluators when the criterion is well-established.** We maintain a set of pre-built evaluators in [`openevals`](https://github.com/langchain-ai/openevals) for common criteria like correctness, conciseness, and hallucination detection. If your quality dimension maps cleanly to one of these, start there. For conversational agents in production, [LangChain Tuned Evaluators](../langsmith/tuned-evaluators.md) go a step further: LangChain writes, tests and maintains the judge, and the first one, Perceived Error, flags threads where the user appears to perceive a mistake. You can always fork and customize later if you need tighter alignment with your domain.
 
 **Use human review when you're still defining "good."** Custom evaluators encode a rubric, but writing a good rubric requires knowing what quality looks like for your use case. If your team can't yet articulate the difference between a 0.6 and a 0.8 on a given criterion, start with human annotation through LangSmith's Annotation Queues. Collect labeled examples first, then use them to build and calibrate your automated evaluator.
 
@@ -393,7 +393,7 @@ Evaluation becomes actionable when it closes a loop. The goal is building a syst
 
 ### How the agent improvement loop works
 
-Production traces surface real user interactions and failure modes. LangSmith’s [Insights Agent](../langsmith/insights.md) identifies usage pattern insights from these traces. You can add interesting or problematic traces to datasets manually or automatically via [LangSmith Automations](../langsmith/rules.md). These datasets become the ground truth for offline evaluation.
+Production traces surface real user interactions and failure modes. LangSmith [Insights](../langsmith/insights.md) sorts these traces into usage patterns and failure modes. You can add interesting or problematic traces to datasets manually or automatically via [LangSmith Automations](../langsmith/rules.md). These datasets become the ground truth for offline evaluation.
 
 You run evaluations against these datasets using LLM-as-a-judge, code-based, or custom evaluators. The evaluation results reveal what works and what needs improvement. This insight drives iteration on prompts, retrieval strategies, or AI agent architecture. Fine-tuning your approach based on evaluation data creates a faster cycle of improvement.
 

@@ -18,7 +18,7 @@ When agents reason through non-deterministic paths and call tools across multipl
 
 - **Agent-Native Observability:** token usage, cost, latency, and model parameters auto-captured per trace, thread, and subagent.
 - **Memory & Human-in-the-Loop Built In:** short and long-term memory ship with LangGraph; HITL is a single `interrupt()` call
-- **Full Agent Lifecycle in One Platform:** Studio, Prompt Hub, Playground, Annotation Queues, Deployments, monitoring, plus A2A/MCP/Agent Protocol support
+- **Full Agent Lifecycle in One Platform:** LangSmith Studio, Prompt & Context Hub, Playground, Annotation Queues, Agent Server deployments, monitoring, plus A2A/MCP/Agent Protocol support
 
 > [Get a demo of LangSmith's agent engineering platform](https://www.langchain.com/contact-sales)
 
@@ -50,13 +50,13 @@ Temporal is strong infrastructure. These are scope boundaries that matter when y
 - **HITL and streaming need custom infra: **Human approval flows require custom signal handlers and state machines. Streaming requires a bespoke pub/sub layer on top. Temporal has no supported path for either.
 - **No LLM observability or evals:** Temporal's workflow history shows step completion — nothing about token cost, prompt quality, or which inputs produce bad outputs. There's no eval framework and no annotation queue in Temporal.
 - Reddit threads consistently frame Temporal as a[durability layer](https://www.reddit.com/r/node/comments/1rqyqos/why_are_we_still_building_ai_agents_as_if_state/), not a full agent framework. That scope means[agent-level tracing and evaluation tooling aren't part of the offering](https://www.reddit.com/r/devops/comments/1oyh93l/productizing_langgraph_agents/).
-- Structurally limited to 2 MB payloads due to gRPC architecture: Document processing, multimedia, and large context windows force teams using Temportal to store payloads externally, return an ID from one activity, then re-fetch in the next. LangGraph Cloud routinely handles payloads in the hundreds of megabytes.
+- Structurally limited to 2 MB payloads due to gRPC architecture: Document processing, multimedia, and large context windows force teams using Temporal to store payloads externally, return an ID from one activity, then re-fetch in the next. LangSmith Agent Server routinely handles payloads in the hundreds of megabytes.
 
 ## Why choose LangGraph over Temporal?
 
 Temporal is a general-purpose runtime that can run AI workloads. LangGraph is an orchestration framework designed for how AI agents actually work.
 
-Your team gets graph-based state management and [cognitive architecture](https://blog.langchain.com/what-is-a-cognitive-architecture/) primitives, plus an integrated platform for tracing and evaluating agents with built-in deployment. You don't need to stitch together separate tools for each stage of the application's lifecycle.
+Your team gets graph-based state management and [cognitive architecture](https://www.langchain.com/blog/what-is-a-cognitive-architecture) primitives, plus an integrated platform for tracing and evaluating agents with built-in deployment. You don't need to stitch together separate tools for each stage of the application's lifecycle.
 
 ### Graph-based agent orchestration
 
@@ -80,13 +80,13 @@ Traditional workflow monitoring shows execution state and workflow history, but 
 
 LangSmith closes the gap between authoring and running. Instead of stitching together separate tools for each stage, you get a single platform organized around a continuous loop.
 
-**Build.** Studio, Playground, and Prompt Hub give your team a fast iteration environment. Author graph logic, test prompts against eval datasets, and refine agent behavior before anything hits production.
+**Build.** LangSmith Studio, Playground, and Prompt & Context Hub give your team a fast iteration environment. Author graph logic, test prompts against eval datasets, and refine agent behavior before anything hits production.
 
 **Observe.** Once agents are running, LangSmith automatically captures LLM traces, token usage, cost, and latency per span, thread, and subagent. No manual instrumentation required. I[nsights](../langsmith/insights.md)surfaces patterns across production traces automatically.
 
 **Evaluate.** Online evaluators score live traffic in real time. Annotation Queues let domain experts review and correct outputs. LLM-as-a-judge runs scoring at scale.
 
-**Deploy.** Agent Fleet manages long-running, stateful agents in production. A2A, MCP, and Agent Protocol connect your agents to external systems. A no-code builder and agent registry make it possible for non-engineers to ship and discover agents across the organization.
+**Deploy.** LangSmith Agent Server runs long-running, stateful agents in production. A2A, MCP, and Agent Protocol connect your agents to external systems. LangSmith Fleet lets non-engineers build no-code agents for the whole company.
 
 Each stage feeds the next. Production traces from Observe generate eval datasets for Evaluate. Eval results inform prompt and graph changes in Build. Improved agents roll out through Deploy.
 
@@ -102,7 +102,7 @@ Temporal's tooling is developer-centric. It requires understanding of activities
 
 ## How Klarna orchestrates AI agents at production scale
 
-Klarna's AI assistant has handled 2.5 million conversations to date across its 85 million active users. The team built a[controllable agent architecture using LangGraph for routing and task handling](https://blog.langchain.com/customers-klarna/), with step-by-step tracing and test-driven iteration through LangSmith.
+Klarna's AI assistant has handled 2.5 million conversations to date across its 85 million active users. The team built a[controllable agent architecture using LangGraph for routing and task handling](https://www.langchain.com/blog/customers-klarna), with step-by-step tracing and test-driven iteration through LangSmith.
 
 Klarna's scale is exactly where orchestration choices become visible. Their agents handle production traffic that demands tracing and evaluation general workflow runtimes don't provide.
 
@@ -169,7 +169,7 @@ Teams can build a working LangGraph prototype within days. Full production migra
 
 ### What does LangGraph cost compared to Temporal?
 
-[LangSmith plans](https://www.langchain.com/pricing) start at $0/month for the Developer plan, with usage-based pricing as you scale. Temporal Cloud starts at $100/month for Essentials and $500/month for Business.
+[LangSmith plans](https://www.langchain.com/pricing) start at $0/month for the Developer plan, with usage-based pricing as you scale. Temporal Cloud is pay-as-you-go with no base monthly fee, starting at $50 per million actions with $150 in free credits for 90 days; the Business support add-on starts at $500/month.
 
 ### Will I lose observability data during migration?
 
@@ -177,7 +177,7 @@ LangSmith begins capturing traces as soon as you instrument your agents. Histori
 
 ### Does LangGraph support long-running agents?
 
-Yes, we built LangSmith Deployment for long-running, stateful agent workloads. Your agents can run for hours or days with pause and resume capabilities.
+Yes, we built LangSmith Agent Server for long-running, stateful agent workloads. Your agents can run for hours or days with pause and resume capabilities.
 
 ### Is LangGraph locked into specific LLM providers?
 
@@ -193,4 +193,4 @@ Short-term memory (within a run) and long-term memory (across sessions) are buil
 
 ### Can LangGraph handle large documents, images, and context windows?
 
-Yes. LangSmith Deployment routinely handles payloads in the hundreds of megabytes. Document processing, multimedia, and large context windows all work natively. Temporal has a structural 2 MB payload limit from its gRPC architecture; any larger payload must be stored externally, with an ID returned from one activity, then re-fetched in the next. This is a fundamental architectural constraint, not a config option.
+Yes. LangSmith Agent Server routinely handles payloads in the hundreds of megabytes. Document processing, multimedia, and large context windows all work natively. Temporal Cloud enforces a 2 MB limit on each payload and a 4 MB limit on each gRPC request, and self-hosted clusters default to the same 2 MB payload limit; any larger payload must be stored externally, with an ID returned from one activity, then re-fetched in the next.

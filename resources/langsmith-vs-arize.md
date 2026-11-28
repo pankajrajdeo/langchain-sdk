@@ -24,7 +24,7 @@ tags: [resources, langsmith-vs-arize]
 
 Arize earns G2 praise for intuitive navigation and responsive support. Its OpenTelemetry (aka OTel)-native instrumentation is strong, making it a capable monitoring platform for teams that span generative AI and classical ML.
 
-In August 2026, Dynatrace announced a definitive agreement to acquire Arize. Dynatrace says that after the acquisition closes, the two companies will continue to operate independently. The comparison below reflects Arize as it stands today.
+Dynatrace completed its acquisition of Arize on October 1, 2026. Dynatrace says Arize AX remains available as a standalone offering and Phoenix remains open source, with Arize capabilities integrated into Dynatrace over time. The comparison below reflects Arize as it stands today.
 
 The differences show up when you need more than monitoring.
 
@@ -56,7 +56,7 @@ Arize is a capable platform. These are scope boundaries that matter as your AI a
 - **Token counts not surfaced in REST API:** An open GitHub issue notes that Phoenix tracks token counts but doesn't expose them in project-level REST endpoints, it only exposes them via span attributes and GraphQL. (Source:[Phoenix #12349](https://github.com/Arize-ai/phoenix/issues/12349))
 - **Latency and custom instrumentation friction:** A G2 enterprise reviewer from June 2025 cited latency and custom instrumentation as the platform's main downside. (Source:[G2](https://www.g2.com/products/arize-ai/reviews/arize-ai-review-11330759))
 - **Agent workflow depth perception:** community commenters noted that Phoenix feels more oriented toward model monitoring than productized agent workflows. (Source:[r/LLMDevs discussion, 2025](https://www.reddit.com/r/LLMDevs/comments/1nofqco/what_are_the_best_platforms_for_ai_evaluations/))
-- **Platform direction now runs through an acquirer:** Dynatrace announced plans to acquire Arize in August 2026. Dynatrace says that after the acquisition closes, Arize and Dynatrace will continue to operate independently, with no immediate changes to existing products, relationships, or commitments. But the longer-term picture is still unclear. The announcements do not explain whether or how Arize AX’s packaging and pricing will change after closing, or how Phoenix governance and roadmap decisions will work longer term. For multi-year agent platform decisions, ask Arize directly. (Sources: [Dynatrace press release](https://www.dynatrace.com/news/press-release/dynatrace-to-acquire-arize/) and [blog](https://www.dynatrace.com/news/blog/dynatrace-intends-to-acquire-arize/), August 2026)
+- **Platform direction now runs through an acquirer:** Dynatrace completed its acquisition of Arize on October 1, 2026. Arize AX and Phoenix remain available, and Dynatrace says Arize capabilities will be integrated into its platform over time. But the longer-term picture is still unclear. The announcements do not explain whether or how Arize AX’s packaging and pricing will change after closing, or how Phoenix governance and roadmap decisions will work longer term. For multi-year agent platform decisions, ask Arize directly. (Sources: [Dynatrace press release](https://www.dynatrace.com/news/press-release/dynatrace-to-acquire-arize/) and [blog](https://www.dynatrace.com/news/blog/dynatrace-intends-to-acquire-arize/), August 2026)
 
 ## Why choose LangSmith over Arize?
 
@@ -78,7 +78,7 @@ We designed LangSmith to cover the full application lifecycle without forcing yo
 
 Most observability platforms stop at surfacing data. LangSmith goes a step further by turning that data into a repeatable improvement cycle we call the [Agent Development Lifecycle](https://www.langchain.com/blog/the-agent-development-lifecycle).
 
-Production traces flow into [Insights](../langsmith/insights.md), which identifies usage patterns and failure modes. Those insights become datasets. The datasets power evals. The evals then guide the next round of changes.
+Production traces flow into [Insights](../langsmith/insights.md), which identifies usage patterns and failure modes. Those insights become datasets, the datasets power evals, and the evals guide the next round of changes. [LangSmith Engine](https://www.langchain.com/langsmith/engine) runs much of that loop on its own, turning production failures into tracked issues with proposed fixes and new eval coverage.
 
 LangSmith also removes friction from iteration. You can pull traces straight into the Playground to test and refine prompts. In Arize, you typically need to add a trace to a dataset before you can test with it, which slows the debug and iterate loop.
 
@@ -96,7 +96,7 @@ LangSmith evaluators also self-improve through human corrections. When domain ex
 
 ## Deploy stateful AI agents without a separate platform
 
-AI agents are long-running and stateful by nature. A deep research agent runs for hours, pauses for human feedback, then resumes with full context. [LangSmith Deployment](https://www.langchain.com/langsmith-platform) has purpose-built infrastructure for these workloads: persistence and durable checkpointing, with LangSmith Studio for visual debugging. Arize does not position itself as a deployment solution, so teams using Arize typically pair it with separate hosting infrastructure.
+AI agents are long-running and stateful by nature. A deep research agent runs for hours, pauses for human feedback, then resumes with full context. [LangSmith Agent Server](https://www.langchain.com/langsmith/agent-server) has purpose-built infrastructure for these workloads: persistence and durable checkpointing, with LangSmith Studio for visual debugging. Arize does not position itself as a deployment solution, so teams using Arize typically pair it with separate hosting infrastructure.
 
 ![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a24f61770869dce2c9ccf9a_Group%202147239551.png)
 
@@ -124,7 +124,7 @@ Moving from Arize doesn't require a rebuild, and if your team can navigate Arize
 | Want production traces to feed directly into evals and improvements | Prefer OpenTelemetry-native instrumentation as your observability standard |
 | Need thread-level evaluation across full conversations | Need a free, self-hosted option. |
 | Require CI/CD quality gates on agent behavior | Want business-facing dashboards accessible to non-technical stakeholders |
-| Want a neutral platform for the full agent development lifecycle today | Already use Dynatrace and want AI evaluation alongside its application and infrastructure observability after the acquisition closes |
+| Want a neutral platform for the full agent development lifecycle today | Already use Dynatrace and want AI evaluation alongside its application and infrastructure observability |
 
 ## Where LangSmith pulls ahead
 
@@ -158,17 +158,17 @@ You keep any datasets you export from Arize. LangSmith starts collecting new tra
 
 Plans start at $0/month on the Developer plan: one user seat and 5,000 base traces included.
 
-The Plus plan is $39/seat/month with 10,000 base traces and one dev-sized deployment, which we’ve optimized for testing and low-concurrency workloads. For organizations requiring high-volume throughput and higher resource limits, we offer a tailored Enterprise tier. Enterprise pricing is custom. [See full pricing details.](https://www.langchain.com/pricing)
+The Plus plan is $39/seat/month with 10,000 base traces and one Small Agent Server on serverless hosting included. For organizations requiring high-volume throughput and higher resource limits, we offer a tailored Enterprise tier. Enterprise pricing is custom. [See full pricing details.](https://www.langchain.com/pricing)
 
 ### Does Arize offer anything LangSmith doesn't?
 
 Yes: Arize supports traditional ML and computer vision monitoring alongside generative AI. If your team monitors classical models and LLM agents on one platform, that's a big benefit of Arize.
 
-Arize also offers Phoenix as a free, self-hosted source-available tool. It’s worth noting that Phoenix and Arize’s enterprise product (AX) have incompatible SDKs, so there is no seamless migration path from the free tool to the paid platform. Phoenix also lacks production-grade capabilities like online evals and monitoring. Teams who start on Phoenix expecting a smooth upgrade to AX will need to re-instrument. And if you already run Dynatrace for application monitoring, the pending acquisition may eventually make Arize a natural fit inside your existing observability stack.
+Arize also offers Phoenix as a free, self-hosted source-available tool. It’s worth noting that Phoenix and Arize’s enterprise product (AX) have incompatible SDKs, so there is no seamless migration path from the free tool to the paid platform. Phoenix also lacks production-grade capabilities like online evals and monitoring. Teams who start on Phoenix expecting a smooth upgrade to AX will need to re-instrument. And if you already run Dynatrace for application monitoring, the acquisition may eventually make Arize a natural fit inside your existing observability stack.
 
 ### What does the Dynatrace acquisition mean if we're evaluating Arize?
 
-Dynatrace announced a definitive agreement to acquire Arize on August 13, 2026. At the time of publishing, the deal is pending regulatory approval and has not closed, and both companies have said they will continue to operate independently after the acquisition closes. Dynatrace has stated that nothing changes immediately for existing customers, products, and commitments, and that it intends to support Phoenix and contribute to the continued stewardship of OpenInference.
+Dynatrace announced a definitive agreement to acquire Arize on August 13, 2026, and completed the acquisition on October 1, 2026. Dynatrace says Arize AX remains available as a standalone offering and Phoenix remains open source while Arize capabilities are integrated into Dynatrace over time. Dynatrace has stated that nothing changes immediately for existing customers, products, and commitments, and that it intends to support Phoenix and contribute to the continued stewardship of OpenInference.
 
 What hasn't been published is how Arize AX will be packaged and priced within the Dynatrace platform after close, or how Phoenix governance and roadmap decisions will work longer term. If you're committing to a platform for the next several years, it's worth asking Arize for specifics on post-close packaging, pricing, and open-source governance.
 

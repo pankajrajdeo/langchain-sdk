@@ -15,7 +15,7 @@ This guide covers retention and deletion controls for data stored in LangSmith.
 LangSmith provides automatic data retention capabilities to help with compliance and storage management. Data retention policies can be configured at two levels:
 
 * **Workspace level**: Enterprise customers with the required permissions can set extended retention as the workspace default and customize the retention duration. See [Customize extended retention policy](#customize-extended-retention-policy).
-* **Environment level**: Customers with the required permissions can set the default retention tier for each [agent environment](agent-environments.md), choosing between base or extended retention. See [Change default retention for an environment](billing.md#change-default-retention-for-an-environment).
+* **Environment level**: Customers with the required permissions can set the default retention tier for each [agent environment](agent-environments.md), choosing between base or extended retention. See [Change default retention for an environment](billing.md#change-default-retention-for-an-environment). On self-hosted, administrators can turn on per-project retention so a project can use its own extended period. See [Project-level extended retention for self-hosted](#project-level-extended-retention-for-self-hosted).
 
 For the retention period of each tier on Cloud, BYOC, and self-hosted, see [Retention periods](usage-and-billing.md#retention-periods).
 
@@ -90,9 +90,31 @@ Self-hosted [Enterprise](https://docs.langchain.com/langsmith/pricing-plans.md) 
 
 > [!WARNING]
 >
-> If you use blob storage, you **must** add a lifecycle rule for each custom retention period you configure. For example, setting a workspace to 90-day retention means blob data is written to the `ttl_90d/` prefix, which requires a matching lifecycle rule to be cleaned up automatically. See [blob storage TTL configuration](self-host-blob-storage.md#custom-workspace-level-retention-prefixes) for details and examples.
+> If you use blob storage, you **must** add a lifecycle rule for each custom retention period you configure. For example, setting a workspace to 90-day retention means blob data is written to the `ttl_90d/` prefix, which requires a matching lifecycle rule to be cleaned up automatically. See [blob storage TTL configuration](self-host-blob-storage.md#custom-retention-prefixes) for details and examples.
 
 To configure this for self-hosted deployments, refer to the [self-hosted TTL documentation](self-host-ttl.md) for the legacy system-wide approach or contact [support](https://support.langchain.com).
+
+On self-hosted, your administrator chooses the periods users can pick. See [Choose the extended retention periods users can pick](self-host-ttl.md#choose-the-extended-retention-periods-users-can-pick).
+
+### Project-level extended retention for self-hosted
+
+> [!NOTE]
+>
+> Per-project extended retention requires LangSmith v0.18.0 or later and is disabled by default. To enable it, see [Requirements](self-host-ttl.md#requirements).
+
+Self-hosted customers can also set extended retention per tracing project, from the same periods as workspaces. A project without its own period uses the workspace period.
+
+When a workspace [disables extended trace retention](#disable-extended-trace-retention), new traces in its projects use base retention, even if a project has its own extended period.
+
+To set it, open the project's data retention setting, select **Extended**, and pick a period, or **Workspace default** to follow the workspace. Through the API, set `longlived_ttl_days` with `PATCH /api/v1/sessions/<project-id>`, or `null` to follow the workspace again.
+
+Lengthening a project's period requires the `projects:increase-trace-tier` permission. Shortening it requires `projects:decrease-trace-tier`. Resetting a project to the workspace default can require either, depending on whether the workspace period is longer or shorter. See [RBAC permissions](rbac.md).
+
+A new period applies only to traces ingested after the change. Existing traces keep the period they were written with.
+
+In a Base project, traces upgraded to extended retention, for example after feedback, use the workspace period. The UI does not set a period on Base projects, but the API can. A Base project with its own `longlived_ttl_days` applies that period to its upgraded traces instead.
+
+If an administrator turns per-project retention off after projects have saved their own periods, those projects use the workspace period again.
 
 ## Disable extended trace retention
 

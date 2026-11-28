@@ -36,7 +36,7 @@ During prototyping, print statements are sufficient. You're testing locally, wat
 
 Pre-production shifts your requirements. Your agent starts encountering edge cases you didn't anticipate, like ambiguous queries, retrieval failures, and tool timeouts. Print statements can't keep up when you're running regression tests after every prompt change. At this stage, you need structured traces that capture tool calls, prompt versions, and model outputs. These traces let you compare how your agent behaves across different test runs without having to manually rerun everything.
 
-Production makes observability non-negotiable. When a user reports 'the agent gave me the wrong answer,' you cannot reproduce the issue locally without access to the full execution context: conversation history, retrieval results, and model reasoning. Traces eliminate the guesswork. Observability also serves as your cost control mechanism. It tracks per-step token usage and latency, allowing you to identify expensive patterns before they drain your budget. For teams that have committed to SLAs, [traces](https://www.langchain.com/conceptual-guides/traces-start-agent-improvement-loop) provide the only reliable way to prove compliance or diagnose violations when they occur.
+Production makes observability non-negotiable. When a user reports 'the agent gave me the wrong answer,' you cannot reproduce the issue locally without access to the full execution context: conversation history, retrieval results, and model reasoning. Traces eliminate the guesswork. Observability also serves as your cost control mechanism. It tracks per-step token usage and latency, allowing you to identify expensive patterns before they drain your budget. For teams that have committed to SLAs, [traces](https://www.langchain.com/blog/traces-start-agent-improvement-loop) provide the only reliable way to prove compliance or diagnose violations when they occur.
 
 As your production scale increases beyond 1,000 daily runs, you face a different challenge: volume overwhelms human capacity. You can no longer manually review every trace to spot problems. Automated pattern detection becomes essential to identify systemic issues, such as which retrieval queries consistently return low-quality results or which tool call sequences correlate with failures. Sampling strategies determine which traces to retain for deep analysis, while retention policies manage storage costs without losing critical debugging data. At this scale, observability infrastructure shifts from operational nice-to-have to a critical feature, enabling you to detect degradation before users report it.
 
@@ -70,7 +70,7 @@ Capturing rich metadata alongside each step enables filtering and analysis. Tags
 
 Observability makes agent execution fully inspectable. [Deep Agents](../deepagents/overview.md) may execute hundreds of intermediate steps before producing a final answer. Without visibility into each step, you cannot determine where failures occur. Whether a customer support agent enters an infinite loop or a research agent confidently returns incorrect information, tracing tells you the exact sequence of decisions that led to the problem.
 
-[Multi-agent applications](https://blog.langchain.com/building-multi-agent-applications-with-deep-agents/) introduce additional complexity because failures can cascade across agent boundaries. Tracing needs to capture handoffs between agents and the full graph of execution across the system.
+[Multi-agent applications](https://www.langchain.com/blog/building-multi-agent-applications-with-deep-agents) introduce additional complexity because failures can cascade across agent boundaries. Tracing needs to capture handoffs between agents and the full graph of execution across the system.
 
 [LangSmith](https://www.langchain.com/langsmith-platform), our framework agnostic observability platform traces show the full execution tree: every LLM call, tool invocation, retrieval step, and the reasoning that connected them. It goes beyond simple inputs and outputs to reveal the internal monologue of the agent and the exact parameters passed to the model at every step.
 
@@ -116,7 +116,7 @@ At production scale, evaluating your AI agents requires both [LLM-as-a-judge](ht
 - **LLM-as-a-judge**: Define criteria like "Is the response concise?" or "Does it contain PII?" and have an LLM automatically grade thousands of historical runs. This scales quality assurance beyond human limitations while capturing subjective dimensions that code can't measure.
 - **Code evaluations**: For objective criteria, write programmatic checks. Path convergence measurement provides a quantitative way to ensure AI agents follow efficient pathways.
 - **Multi-turn evaluations**: Evaluate whether your agent achieved the user's goal across an entire conversation. These automatically score semantic intent, outcomes, and agent trajectory including tool calls. They run once a thread completes using your LLM-as-a-judge prompt.
-- [**Online evaluations**](https://docs.smith.langchain.com/observability/how_to_guides/online_evaluations): Run evaluators on a sampled subset of live production traffic. This enables real-time detection of drift or quality degradation, acting as an early warning system for agent performance.
+- [**Online evaluations**](../langsmith/online-evaluations-llm-as-judge.md): Run evaluators on a sampled subset of live production traffic. This enables real-time detection of drift or quality degradation, acting as an early warning system for agent performance.
 
 ### Building robust evaluation datasets
 
@@ -130,23 +130,23 @@ Production evaluations also serve as guardrails. They catch model responses that
 
 ![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69e9d1b28fecafa9a3d8d9bf_69cbaf9b36fa879bcd7ab227_agent-improvement-loop.svg)
 
-The most effective teams build a [continuous improvement cycle](https://www.langchain.com/conceptual-guides/traces-start-agent-improvement-loop) that connects observability to action. Production traces flow into the [Insights Agent](../langsmith/insights.md), which analyzes usage patterns and surfaces key insights about agent behavior. These insights guide the creation of evaluation datasets that test real-world scenarios. Evaluations then drive targeted improvements to prompts, tools, and reasoning strategies. Each improvement generates new production traces, completing the cycle. Regression testing locks in these gains by ensuring that once you fix a bug, it stays fixed.
+The most effective teams build a [continuous improvement cycle](https://www.langchain.com/blog/traces-start-agent-improvement-loop) that connects observability to action. Production traces flow into [Insights](../langsmith/insights.md), which sorts traces into categories so teams can see usage patterns and failure modes over time. These insights guide the creation of evaluation datasets that test real-world scenarios. Evaluations then drive targeted improvements to prompts, tools, and reasoning strategies. Each improvement generates new production traces, completing the cycle. Regression testing locks in these gains by ensuring that once you fix a bug, it stays fixed.
 
 You can configure rules that automatically add traces matching specific criteria to datasets, route problematic cases to [Annotation Queues](../langsmith/annotation-queues.md) for review by domain experts, or trigger online evaluations when quality thresholds are breached
 
 ### Real-world application
 
-[Harmonic](https://blog.langchain.com/customers-harmonic/) demonstrates this flywheel in practice. They track every model invocation with direct integration into a playground environment, linking execution traces to specific models and inputs. This visibility allows their team to analyze performance patterns and make data-driven adjustments. When they identify a problematic trace, they can add it to their evaluation dataset with a single click, immediately converting production failures into permanent regression tests that prevent the same issue from recurring.
+[Harmonic](https://www.langchain.com/blog/customers-harmonic) demonstrates this flywheel in practice. They track every model invocation with direct integration into a playground environment, linking execution traces to specific models and inputs. This visibility allows their team to analyze performance patterns and make data-driven adjustments. When they identify a problematic trace, they can add it to their evaluation dataset with a single click, immediately converting production failures into permanent regression tests that prevent the same issue from recurring.
 
 This approach transforms debugging from reactive firefighting into systematic quality improvement. Teams capture failures automatically, understand root causes through trace analysis, and ensure each issue becomes part of their ongoing quality assurance process.
 
 ## AI-assisted debugging with natural language queries
 
-As trace volume grows, the bottleneck shifts from generating data to extracting insights fast enough to act on them. [Polly](https://blog.langchain.com/introducing-polly-your-ai-agent-engineer/), LangSmith's embedded AI assistant, lets you ask "Why did the agent enter this loop?" or "Did the model hallucinate in step 3?" and get answers in seconds by analyzing traces on your behalf.
+As trace volume grows, the bottleneck shifts from generating data to extracting insights fast enough to act on them. [LangSmith Chat](../langsmith/chat.md), the assistant built into LangSmith, lets you ask "Why did the agent enter this loop?" or "Did the model hallucinate in step 3?" and get answers in seconds by analyzing traces on your behalf.
 
-For example, when a customer support agent starts giving incorrect policy information, you ask Polly "What caused the policy citation to be incorrect?" Polly traces through the execution tree, identifies that the retrieval step returned an outdated document version, and surfaces the specific step where the failure originated.
+For example, when a customer support agent starts giving incorrect policy information, you ask Chat "What caused the policy citation to be incorrect?" Chat traces through the execution tree, identifies that the retrieval step returned an outdated document version, and surfaces the specific step where the failure originated.
 
-Traditional observability tools are often too reactive, requiring too much manual log inspection. Proactive detection and automated root-cause identification turn trace data into actionable insights without manual investigation.
+Traditional observability tools are often too reactive, requiring too much manual log inspection. [LangSmith Engine](https://www.langchain.com/langsmith/engine) covers the proactive side. It turns production traces into tracked issues and drafts code and prompt fixes for the team to review.
 
 ## Getting started with LangSmith tracing
 
@@ -155,7 +155,7 @@ LangSmith works with any orchestration stack. Whether you're using LangChain, La
 ```
 export LANGSMITH_TRACING=true
 export LANGSMITH_API_KEY="<your-langsmith-api-key>"
-export CLAUDE_API_KEY="<your-claude-api-key>"
+export ANTHROPIC_API_KEY="<your-anthropic-api-key>"
 export LANGSMITH_WORKSPACE_ID="<your-workspace-id>"
 ```
 
@@ -192,4 +192,4 @@ Three principles separate teams that ship reliable AI agents at scale from those
 
 Start simple. Configure LangSmith tracing and run a few production requests. Once you can see step-by-step execution, identify one recurring failure pattern and add it to a dataset. That single action starts the flywheel turning.
 
-The gap between prototype and production-ready AI agents is measured in observability. Teams that close this gap fastest treat every production trace as an opportunity to improve. [Get started with LangSmith](https://www.langchain.com/langsmith).
+The gap between prototype and production-ready AI agents is measured in observability. Teams that close this gap fastest treat every production trace as an opportunity to improve. [Get started with LangSmith](https://www.langchain.com/langsmith/observability).

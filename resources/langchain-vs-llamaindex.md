@@ -44,13 +44,13 @@ If your app lives or dies by retrieval quality, LlamaIndex could be a good fit. 
 
 | Capability | LangChain | LlamaIndex |
 | --- | --- | --- |
-| File format coverage | Document loaders + first-class LlamaIndex retriever integration | 130+ formats via LlamaParse, 100+ languages, layout-aware parsing with LLM/VLM modes |
+| File format coverage | Document loaders + first-class LlamaIndex retriever integration | 130+ formats via LlamaParse, 80+ languages, layout-aware parsing with LLM/VLM modes |
 | Total integrations | 1,000+ integrations across the stack (models, vector stores, tools, embeddings, document loaders) | 300+ integration packages across the stack (158 reader packages plus the LlamaHub registry, verified May 2026) |
 | Retrieval primitives | EnsembleRetriever, ContextualCompressionRetriever, ParentDocumentRetriever, MultiVectorRetriever | Hybrid search, recursive retrieval, query decomposition, sub-question generation, hierarchical node parsing, auto-merging |
 | Index and retrieval types | VectorStore, GraphRAG (knowledge graph), self-query, multi-query, time-weighted vector, parent-document, multi-vector, contextual-compression | VectorStoreIndex, SummaryIndex, TreeIndex, KeywordTableIndex, PropertyGraphIndex |
-| Managed deployment | LangSmith Deployment | LlamaCloud (paid, separate product) |
+| Managed deployment | LangSmith Agent Server | LlamaCloud (paid, separate product) |
 
-[LlamaParse](https://www.llamaindex.ai/pricing) is the differentiator. It automates document processing that used to take hours of manual cleanup, with multimodal parsing that handles charts, tables, and images alongside text. The combination of [130+ file formats](https://www.llamaindex.ai/pricing), 100+ languages, and layout-aware parsing (with precise bounding-box layout detection plus dedicated chart, graph, and table extraction) lets teams extract structured information from messy real-world documents, not just clean PDFs. The [158 reader integration packages](https://github.com/run-llama/llama_index) (verified May 2026) extend ingestion to sources like Google Drive, Notion, SQL, audio, and more.
+[LlamaParse](https://www.llamaindex.ai/pricing) is the differentiator. It automates document processing that used to take hours of manual cleanup, with multimodal parsing that handles charts, tables, and images alongside text. The combination of [130+ file formats](https://www.llamaindex.ai/pricing), 80+ languages, and layout-aware parsing (with precise bounding-box layout detection plus dedicated chart, graph, and table extraction) lets teams extract structured information from messy real-world documents, not just clean PDFs. The [158 reader integration packages](https://github.com/run-llama/llama_index) (verified May 2026) extend ingestion to sources like Google Drive, Notion, SQL, audio, and more.
 
 The [dev.to](http://dev.to) comparison notes LlamaIndex’s advanced retrieval capabilities:
 
@@ -81,7 +81,7 @@ In a multi-agent setup, you want two guarantees: (1) each specialist can work in
 
 Multi-agent systems justify their overhead when the work can be decomposed into parts that are (a) independent, (b) benefit from specialization, and (c) would otherwise force one agent into long, fragile reasoning chains. If the task is straightforward, a single agent with good tools is usually simpler and more reliable.
 
-[Anthropic's 2025 research on multi-agent systems](https://www.anthropic.com/engineering/multi-agent-research-system) found that a multi-agent system using Claude Opus 4 as the lead and Claude Sonnet 4 as subagents outperformed a single-agent Claude Opus 4 setup by 90% on Anthropic's internal research eval.
+[Anthropic's 2025 research on multi-agent systems](https://www.anthropic.com/research/multi-agent-research-system) found that a multi-agent system using Claude Opus 4 as the lead and Claude Sonnet 4 as subagents outperformed a single-agent Claude Opus 4 setup by 90% on Anthropic's internal research eval.
 
 However, as [Sydney Runkle wrote on our blog](https://www.langchain.com/blog/choosing-the-right-multi-agent-architecture), many agentic tasks are best handled by a single agent with well-designed tools. Start there: single agents are simpler to build, reason about, and debug.
 
@@ -115,7 +115,7 @@ LangSmith [Insights](../langsmith/insights.md) analyzes traces to surface common
 
 [Chat](../langsmith/chat.md), LangSmith's embedded AI debugging assistant, reads across traces to answer questions in natural language. A developer asks LangSmith Chat a question in natural language ("Why did the agent enter this loop?" or "Did the model hallucinate in step 3?"), and Chat replaces hours of manual trace inspection with a targeted root-cause analysis.
 
-LangSmith’s evaluation layer closes the loop on improving agents. For [LLM evals](https://www.langchain.com/articles/llm-evals), the scoring approach is usually not the limiting factor. The bigger constraint is the workflow that turns production failures into reproducible test cases. [LangSmith Evaluation](https://www.langchain.com/langsmith/evaluation) supports offline evals on curated datasets and online evals on production traffic, scored by [LLM-as-judge](https://www.langchain.com/articles/llm-as-a-judge), code-based, or pairwise evaluators. Align Evals then calibrates judges against human corrections so the evaluators better match your team’s judgment over time.
+LangSmith’s evaluation layer closes the loop on improving agents. For [LLM evals](https://www.langchain.com/resources/llm-evals), the scoring approach is usually not the limiting factor. The bigger constraint is the workflow that turns production failures into reproducible test cases. [LangSmith Evaluation](https://www.langchain.com/langsmith/evaluation) supports offline evals on curated datasets and online evals on production traffic, scored by [LLM-as-judge](https://www.langchain.com/resources/llm-as-a-judge), code-based, or pairwise evaluators. Align Evals then calibrates judges against human corrections so the evaluators better match your team’s judgment over time. Teams that want a managed judge to start from can use [LangChain Tuned Evaluators](../langsmith/tuned-evaluators.md), beginning with Perceived Error.
 
 [Annotation Queues](../langsmith/annotation-queues.md) are where that judgment enters the agent engineering loop. They give labelers, SMEs, product managers, and domain experts a structured place to review traces, correct outputs, and turn those corrections into datasets that catch regressions. AI agents work best when they reflect the knowledge and judgment your team has built over time. A production trace that surfaced a failure becomes a reproducible test case in one step, then joins the dataset that catches regressions in the next deployment.
 
@@ -141,6 +141,6 @@ LangChain is the higher-level framework for shipping AI agents fast: standardize
 
 ### Do I need LlamaCloud to use LlamaIndex?
 
-No. The LlamaIndex framework itself is open source and runs on its own. LlamaCloud is the separate managed service for parsing (LlamaParse), indexing, and retrieval. You can use it as a SaaS or, on enterprise plans, [self-host the LlamaCloud platform](https://developers.llamaindex.ai/python/cloud/self_hosting/architecture/) on your own infrastructure. The free tier comes with 10,000 credits per month; paid tiers start at $50/month per the [LlamaIndex pricing page](https://www.llamaindex.ai/pricing). If your parsing and retrieval can be served by the open-source LlamaIndex framework, LlamaCloud is optional. If your team needs managed parsing for unstructured data at production scale, you can get that with LlamaCloud.
+No. The LlamaIndex framework itself is open source and runs on its own. LlamaCloud is the separate managed service for parsing (LlamaParse), indexing, and retrieval. You can use it as a SaaS or, on enterprise plans, [self-host the LlamaCloud platform](https://developers.llamaindex.ai/llamaparse/self_hosting/architecture/) on your own infrastructure. The free tier comes with 10,000 credits per month; paid plans start with Pro at $500/month per the [LlamaIndex pricing page](https://www.llamaindex.ai/pricing). If your parsing and retrieval can be served by the open-source LlamaIndex framework, LlamaCloud is optional. If your team needs managed parsing for unstructured data at production scale, you can get that with LlamaCloud.
 
 ‍

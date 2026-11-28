@@ -95,16 +95,16 @@ We reviewed official product pages, docs, pricing pages, GitHub repositories (wh
 
 - Type: Agent engineering platform
 - Company: LangChain
-- Pricing: Developer $0/seat/mo; Plus $39/seat/mo; Enterprise custom; Engine priced as an add-on by usage
+- Pricing: Developer $0/seat/mo; Plus $39/seat/mo; Enterprise custom; Engine included on Plus and metered in LSUs
 - Website: [smith.langchain.com](https://smith.langchain.com)
 
 [LangSmith](https://www.langchain.com/langsmith-platform) is our framework-agnostic observability and evaluation platform for LLM applications and AI agents. It works with [Deep Agents](https://www.langchain.com/deep-agents),[LangGraph](https://www.langchain.com/langgraph), and the LangChain framework, as well as other frameworks or custom code. LangSmith is **not** limited to those in the LangChain/LangGraph ecosystem.
 
-LangSmith is the best choice when observability needs to connect directly to the [agent improvement loop](https://www.langchain.com/conceptual-guides/traces-start-agent-improvement-loop). Traces can become datasets, offline evals, online evals, annotation queues, monitoring views, and production debugging work.
+LangSmith is the best choice when observability needs to connect directly to the [agent improvement loop](https://www.langchain.com/blog/traces-start-agent-improvement-loop). Traces can become datasets, offline evals, online evals, annotation queues, monitoring views, and production debugging work.
 
 [Engine](https://www.langchain.com/langsmith/engine) is the clearest reason to choose LangSmith when your team needs observability to turn into action. It analyzes production traces, clusters failure patterns, prioritizes issues, suggests or opens targeted fixes, and drafts evals so the same regression does not recur. [SmithDB](https://www.langchain.com/blog/introducing-smithdb) is the purpose-built database underneath LangSmith Observability. It is built for long, nested agent traces and is 12-15x faster on core LangSmith workloads depending on the operation, with P50 trace tree loads around 92ms and P50 single run loads around 71ms.
 
-[LangSmith Evaluations](../langsmith/evaluation.md) are a core part of that loop. Teams can run evals over known datasets before shipping and score production traffic online. They can use [LLM-as-a-judge evals](https://www.langchain.com/resources/llm-as-a-judge) where judgment is needed, then use Code/functional evaluators where exact checks are possible.
+[LangSmith Evaluations](../langsmith/evaluation.md) are a core part of that loop. Teams can run evals over known datasets before shipping and score production traffic online. They can use [LLM-as-a-judge evals](https://www.langchain.com/resources/llm-as-a-judge) where judgment is needed, then use Code/functional evaluators where exact checks are possible. [Tuned Evaluators](../langsmith/tuned-evaluators.md) add LangChain-managed judges, starting with Perceived Error, for scoring production traces.
 
 ### Who should use LangSmith?
 
@@ -342,7 +342,7 @@ Gateway-level observability sees what passes through the gateway, but it won't a
 | --- | --- |
 | Fast path to request-level observability | Less visibility into full agent state unless metadata is passed through carefully |
 | Strong fit for cost, latency, caching, and provider analytics | Feature-level ROI requires disciplined tagging |
-| Good gateway option for teams that want minimal application changes | Mintlify acquisition and [maintenance-mode](https://helicone.ai/blog/joining-mintlify#:~:text=foreseeable%20future%20in-,maintenance%20mode,-.%20This%20means%20security) language deserve roadmap diligence |
+| Good gateway option for teams that want minimal application changes | Mintlify acquisition and [maintenance-mode](https://www.mintlify.com/blog/mintlify-acquires-helicone) language deserve roadmap diligence |
 
 ### FAQ
 
@@ -365,7 +365,7 @@ Ask about roadmap, support, managed hosting, self-hosting, security updates, and
 **Quick facts**
 
 - Type: AI gateway with observability
-- Company: Portkey
+- Company: Portkey, acquired by Palo Alto Networks (now part of Prisma AIRS)
 - Pricing: Developer (free) with 10,000 recorded logs; Production $49/month; Enterprise custom
 - Website: [portkey.ai](https://portkey.ai)
 

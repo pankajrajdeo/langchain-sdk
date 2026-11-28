@@ -19,7 +19,7 @@ LangSmith takes a different approach than Datadog, it is built specifically for 
 - **Agent-native tracing** across every reasoning step
 - **Offline and online evals** built into your production loop
 - **Framework-agnostic** instrumentation that fits your stack
-- **Prompt Hub & Registry** for versioned prompt management
+- **Prompt & Context Hub** for versioned prompts and agent context
 
 > [Get a demo of LangSmith's agent engineering platform](https://www.langchain.com/contact-sales)
 
@@ -59,7 +59,7 @@ Infrastructure-first platforms like Datadog tend to treat AI outputs the same wa
 | Framework-agnostic instrumentation | ✓ | ✓ |
 | AI-powered trace analysis & autonomous insights | ✓ | ✗ |
 
-Datadog capability assessments based on 2026 Datadog LLM Observability documentation. Features marked ✗ were not documented as available at the time of review.
+Datadog capability assessments based on 2026 Datadog Agent Observability documentation. Features marked ✗ were not documented as available at the time of review.
 
 ## Where teams hit friction with Datadog for AI agent work
 
@@ -67,7 +67,7 @@ Datadog is a strong infrastructure platform. These friction points surface speci
 
 ### Cost predictability at scale
 
-[G2 reviewers](https://www.g2.com/products/datadog/reviews) have flagged unpredictable costs as a pain point when combining multiple Datadog products. LangSmith pricing starts at $0/month and scales on usage without cross-product bundling surprises.
+[G2 reviewers](https://www.g2.com/products/datadog/reviews) have flagged unpredictable costs as a pain point when combining multiple Datadog products. LangSmith pricing starts at $0/month and scales on usage without cross-product bundling surprises. Teams that route model calls through [LLM Gateway](../langsmith/llm-gateway.md) can also set spend and rate limits on those calls.
 
 ### Learning curve for agent-focused teams
 
@@ -93,7 +93,7 @@ Tracing, evals, and human review aren’t layered on, but are the foundation.
 
 ## See every reasoning step your agent takes
 
-Both platforms offer solid tracing UIs, but the real difference is what you can do with the data after a trace is captured. LangSmith turns traces into an improvement loop by connecting them to evals, Annotation Queues, Insights Agent, Prompt Hub, and Deployments.
+Both platforms offer solid tracing UIs, but the real difference is what you can do with the data after a trace is captured. LangSmith turns traces into an improvement loop by connecting them to evals and the rest of LangSmith, through Agent Server in production.
 
 LangSmith also renders the full execution tree for every agent run, including prompts, intermediate reasoning steps, tool calls, and outputs, so your team can see exactly why an agent made a given decision. If you want to observe the[cognitive architecture](https://www.langchain.com/blog/what-is-a-cognitive-architecture) in action, LangSmith shows it natively.
 
@@ -156,7 +156,7 @@ Align Evals converts those corrections into automated scoring criteria that run 
 
 ### Deploying stateful agents that run for hours
 
-[LangSmith Deployment](https://www.langchain.com/langsmith-platform) handles persistence, task queues, and state across interruptions for long-running agents. It supports Assistants, Runtime Config, MCP, A2A, horizontal scaling, and 30+ API endpoints.
+[LangSmith Agent Server](https://www.langchain.com/langsmith/agent-server) handles persistence, task queues, and state across interruptions for long-running agents. It supports Assistants, Runtime Config, MCP, A2A, horizontal scaling, and 30+ API endpoints.
 
 Human-in-the-loop workflows let agents pause for approval and resume without losing context. LangSmith Studio provides visual debugging for stateful execution, which can be harder to implement in serverless architectures without additional infrastructure.
 
@@ -180,11 +180,11 @@ LangSmith is framework-agnostic. It works with the LangChain framework, LangGrap
 
 ### What does LangSmith cost compared to Datadog?
 
-LangSmith starts at $0/month on the Developer plan with a fully functional free tier. Datadog LLM Observability starts at $8 per 10K monitored requests per month (billed annually), with a 100K request monthly minimum. This puts the floor at $80 per month after the free trial. Datadog bills per individual LLM call, not per user interaction, so multi-step agents that trigger 10-15 LLM calls per request will see costs multiply quickly.[See LangSmith pricing](https://www.langchain.com/pricing).
+LangSmith starts at $0/month on the Developer plan with a fully functional free tier. Datadog Agent Observability has a free tier with up to 40,000 LLM spans per month. Its Pro tier starts at $160 per month on an annual commitment for the first 100,000 LLM spans, with additional spans at $3.50 per 10,000. Datadog bills per LLM span, not per user interaction, so multi-step agents that make 10-15 model calls per request will see costs multiply quickly.[See LangSmith pricing](https://www.langchain.com/pricing).
 
 ### Do LangSmith and Datadog support sensitive data handling?
 
-Both platforms support sensitive data handling. LangSmith provides PII masking via `LANGSMITH_HIDE_INPUTS/LANGSMITH_HIDE_OUTPUTS` env vars, rule-based regex anonymization, per-field handlers, and integrations with Microsoft Presidio and Amazon Comprehend. Datadog LLM Observability bundles sensitive data scanning and redaction through its Sensitive Data Scanner.
+Both platforms support sensitive data handling. LangSmith provides PII masking via `LANGSMITH_HIDE_INPUTS/LANGSMITH_HIDE_OUTPUTS` env vars, rule-based regex anonymization, per-field handlers, and integrations with Microsoft Presidio and Amazon Comprehend. Datadog Agent Observability bundles sensitive data scanning and redaction through its Sensitive Data Scanner. For model calls routed through [LLM Gateway](../langsmith/llm-gateway.md), currently in beta, LangSmith can also redact PII and secrets before a request reaches the model provider.
 
 ## Start building with agent-native observability
 

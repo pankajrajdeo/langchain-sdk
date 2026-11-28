@@ -75,7 +75,7 @@ Every node in an agent's execution graph has a cost (tokens consumed) and a late
 
 Unlike a fixed API call, an agent accumulates cost at every node across a multi-step task, and that spend is rarely distributed evenly. One sub-task might consume the vast majority of total tokens while contributing a small fraction of the value. The aggregate dashboard gives you a total, not the step that drove it.
 
-The problem compounds in agent loops. Each iteration adds tokens to the context window, so the cost of every subsequent pass grows. A loop that runs three extra iterations before exiting can cost significantly more than projected, and nothing in the infrastructure layer flags it.
+The problem compounds in agent loops. Each iteration adds tokens to the context window, so the cost of every subsequent pass grows. A loop that runs three extra iterations before exiting can cost significantly more than projected, and nothing in the infrastructure layer flags it. Routing model calls through [LangSmith LLM Gateway](https://www.langchain.com/langsmith/llm-gateway) adds spend caps that block further requests once a scope hits its limit, with each call traced in LangSmith.
 
 Step-level tracing turns cost from a monolithic budget line into a per-node engineering decision. Three metrics make that possible:
 
@@ -141,7 +141,7 @@ The two channels become most powerful when connected. Here is how we set it up:
 1. Online evaluators run on sampled production traffic and score each trace
 2. Traces that score below a threshold, or where the evaluator's confidence is low, route automatically to an annotation queue
 3. Domain experts review those flagged traces and provide corrections
-4. Those corrections feed into [Align Evals](https://blog.langchain.com/introducing-align-evals/), which lets teams iterate on the evaluator prompt against a golden set of human-graded examples until the LLM-as-a-judge's scores align with human judgment
+4. Those corrections feed into [Align Evals](https://www.langchain.com/blog/introducing-align-evals), which lets teams iterate on the evaluator prompt against a golden set of human-graded examples until the LLM-as-a-judge's scores align with human judgment
 5. The recalibrated evaluator runs on the next batch of production traffic with criteria updated against expert judgment
 
 The LLM judge is continuously calibrated against human judgment on the cases that matter most. Over time, the evaluator reflects the domain expertise that experts encode through their labels, and human reviewers focus their limited time on genuinely ambiguous cases.
@@ -156,10 +156,10 @@ Model drift is the failure mode that most often surfaces only after a user compl
 
 Every production failure is either a one-time fix or the first entry in a regression suite. The teams whose agents improve fastest treat it as the latter.
 
-[LangSmith](https://www.langchain.com/langsmith-platform) serves more than 300 enterprise customers and has processed more than 15 billion traces. The pattern we see in the fastest-improving teams follows five steps:
+More than 7,000 organizations rely on [LangSmith](https://www.langchain.com/langsmith-platform). The pattern we see in the fastest-improving teams follows five steps:
 
 1. **Trace collection:** Every agent interaction is captured as a trace rendering the full execution tree, including model calls, tool invocations, intermediate outputs, cost, and latency at each step.
-2. **Pattern detection:** [Insights](../langsmith/insights.md) surfaces recurring patterns across production traffic, identifying which query types produce low-quality responses, which tool call sequences correlate with failures, and which user intents the agent handles poorly.
+2. **Pattern detection:** [Insights](../langsmith/insights.md) surfaces recurring patterns across production traffic, identifying which query types produce low-quality responses, which tool call sequences correlate with failures, and which user intents the agent handles poorly. [LangSmith Engine](https://www.langchain.com/langsmith/engine) turns recurring failures into tracked issues and drafts code and prompt fixes for the team to review.
 3. **Dataset creation:** Problematic traces become test cases with one click, preserving the input, the incorrect output, and, where available, the correct output. Over time, these grow into regression suites covering the failure modes a team has actually encountered.
 4. **Evaluation:** Offline evals run against those datasets to verify the proposed changes fix identified problems without introducing regressions. Online evals continue running on production traffic to detect new issues and quality drift.
 5. **Targeted improvement:** The fix might be a prompt change, a model swap in a specific sub-task, a tool configuration adjustment, or a caching layer on a slow retrieval step. The trace data from step one tells you exactly where to intervene.

@@ -64,7 +64,7 @@ Snapshots provide a repeatable starting point for repositories, dependencies, an
 
 Many coding tasks need network access so an agent can fetch dependencies, call a model, read an issue, or push a branch. Because unrestricted egress gives generated code a path to exfiltrate data or contact arbitrary services, that access still needs a policy.
 
-For production, use deny-by-default or allowlisted outbound access. When a request needs authentication, route it through an [auth proxy](https://www.langchain.com/blog/how-auth-proxy-secures-network-access-for-langsmith-agent-sandboxes). The proxy adds credentials after the request leaves the sandbox and only for approved external services. The agent can then call an approved API without reading the underlying secret from an environment variable or file. This keeps credentials outside the sandbox but allows the agent to complete approved work.
+For production, use deny-by-default or allowlisted outbound access. When a request needs authentication, route it through an [auth proxy](https://www.langchain.com/blog/how-auth-proxy-secures-network-access-for-langsmith-agent-sandboxes). The proxy adds credentials after the request leaves the sandbox and only for approved external services. The agent can then call an approved API without reading the underlying secret from an environment variable or file. This keeps credentials outside the sandbox but allows the agent to complete approved work. For the agent's own model calls, [LangSmith LLM Gateway](https://www.langchain.com/langsmith/llm-gateway) sits between coding agents and model providers to apply cost controls and redact secrets.
 
 ### Resource limits
 
@@ -124,14 +124,14 @@ This turns sandboxed execution into part of the evaluation harness. The same pol
 
 Sandboxes are useful not only for coding agents, but any production agent that benefits from the ability to write and execute code. This includes data analysis, document parsing, and calling APIs within an agent workflow. Agents that perform these tasks benefit from the same sandbox requirements as coding agents.
 
-[LangSmith Sandboxes](https://www.langchain.com/langsmith-platform) are secure, isolated environments in LangSmith for running agents and agent-generated code. Sandboxes provides agents with ephemeral microVMs that they can use without affecting your main infrastructure. Sandboxes use the same SDK and API key as the rest of LangSmith and work with any framework or custom code.
+[LangSmith Sandboxes](https://www.langchain.com/langsmith/sandboxes) are secure, isolated environments in LangSmith for running agents and agent-generated code. Sandboxes provides agents with ephemeral microVMs that they can use without affecting your main infrastructure. Sandboxes use the same SDK and API key as the rest of LangSmith and work with any framework or custom code.
 
-Sandboxes are most effective when they work within a managed, integrated platform that supports every phase of [the Agent Development Lifecycle](https://www.langchain.com/blog/the-agent-development-lifecycle) (ALDC). This loop has four main parts that creates a repeatable system for shipping, learning, and improving overtime.
+Sandboxes are most effective when they work within a managed, integrated platform that supports every phase of [the Agent Development Lifecycle](https://www.langchain.com/blog/the-agent-development-lifecycle) (ADLC). This loop has four main parts that create a repeatable system for shipping, learning, and improving over time.
 
 ![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6ad0fbe88854a2bcde23bce8_agent%20development%20lifecycle%20loop.png)
 
 The Deploy stage is where an agent moves from a tested workflow into an environment where it needs to do real work safely. For code-running agents, sandboxes provide that boundary: a place to execute code, inspect files, and maintain working state without exposing the host application or production infrastructure.
 
-LangSmith Sandboxes are more useful than standalone sandboxes because they provide out-of-the-box monitoring through LangSmith tracing and evals. The sandbox reduces risk by giving the agent a protected place to run code, while traces show what happened during the run and evals turn failures into test cases for future iterations. That gives teams a way to prevent incidents, debug failures, and make the next version of the agent better.
+LangSmith Sandboxes are more useful than standalone sandboxes because they provide out-of-the-box monitoring through LangSmith tracing and evals. The sandbox reduces risk by giving the agent a protected place to run code, while traces show what happened during the run and evals turn failures into test cases for future iterations. That gives teams a way to prevent incidents, debug failures, and make the next version of the agent better. [LangSmith Engine](https://www.langchain.com/langsmith/engine) can review those traces on its own and turn recurring failures into tracked issues with recommended fixes.
 
 [Get started with LangSmith Sandboxes](../langsmith/sandboxes.md) through the LangSmith SDK.

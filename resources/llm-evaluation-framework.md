@@ -144,13 +144,13 @@ For each test case, annotate the expected trajectory. If your AI agent should ve
 
 ### Getting domain expertise into your datasets
 
-Building these datasets is time-consuming and typically requires domain expertise. Domain experts understand what correct behavior looks like for specialized use cases in ways that engineers may not. [Annotation queues](https://docs.smith.langchain.com/evaluation/how_to_guides/annotation_queues) streamline this process by routing traces to the right reviewers and capturing their corrections in a structured format that feeds back into your test sets.
+Building these datasets is time-consuming and typically requires domain expertise. Domain experts understand what correct behavior looks like for specialized use cases in ways that engineers may not. [Annotation queues](../langsmith/annotation-queues.md) streamline this process by routing traces to the right reviewers and capturing their corrections in a structured format that feeds back into your test sets.
 
 Start by seeding your datasets from production traces. When you identify a failure in production, convert that trace into a test case with the corrected trajectory as ground truth. This approach ensures your test coverage reflects actual user interactions rather than synthetic scenarios that may not capture real-world complexity.
 
 ## How to evaluate RAG and context-dependent AI agents
 
-[Retrieval-augmented generation](https://docs.smith.langchain.com/evaluation/tutorials/rag) (RAG) agents add a layer of complexity to trajectory evaluation. Failures can originate in retrieval, reasoning, or the interaction between them. RAG evaluation requires decomposing quality into retrieval metrics and response faithfulness. Did we find the right documents? Did we reason correctly over them?
+[Retrieval-augmented generation](../langsmith/evaluate-rag-tutorial.md) (RAG) agents add a layer of complexity to trajectory evaluation. Failures can originate in retrieval, reasoning, or the interaction between them. RAG evaluation requires decomposing quality into retrieval metrics and response faithfulness. Did we find the right documents? Did we reason correctly over them?
 
 ### Retrieval vs. reasoning failures
 
@@ -188,6 +188,7 @@ Effective production monitoring includes:
 - Dashboards that display aggregate evaluation results over time, grouped by metadata like models and inputs or user segments
 - Alerts that trigger when metrics deviate from baselines
 - Automations that route anomalous traces to review queues for human investigation
+- Managed judges such as [LangChain Tuned Evaluators](../langsmith/tuned-evaluators.md), whose Perceived Error evaluator flags threads where the user appears to perceive a mistake
 
 ### From monitoring to regression tests
 
@@ -199,12 +200,12 @@ Now, every future change to your AI agent runs against this test case. If the ch
 
 This loop accelerates over time. Early in development, your test datasets are small and synthetic. As you observe production behavior, you accumulate real-world examples that reflect actual failure modes. Your evaluation coverage grows organically to match the complexity of your AI agent's interactions.
 
-We call this pattern the agent improvement loop. Production traces flow into the [Insights Agent](https://docs.smith.langchain.com/observability/how_to_guides/insights). This surfaces usage pattern insights that inform dataset creation. Those datasets feed [evals](https://docs.smith.langchain.com/evaluation). Evals drive improvements that generate new traces. This creates a reinforcing cycle: each iteration expands your evaluation coverage and strengthens your AI agent's reliability throughout the development lifecycle.
+We call this pattern the agent improvement loop. Production traces flow into [Insights](../langsmith/insights.md). This surfaces usage pattern insights that inform dataset creation. Those datasets feed [evals](../langsmith/evaluation-concepts.md). Evals drive improvements that generate new traces. This creates a reinforcing cycle: each iteration expands your evaluation coverage and strengthens your AI agent's reliability throughout the development lifecycle. [LangSmith Engine](https://www.langchain.com/langsmith/engine) now runs much of this loop from production traces, grouping recurring failures into tracked issues and proposing fixes and dataset examples for review.
 
 ## **Build your AI agent evaluation framework**
 
 Evaluating AI agents requires capturing the full execution path. Customer support agents, research assistants, and multi-step workflows with tool use make dozens of decisions before producing final answers. Unlike unit testing in traditional software or `pytest` assertions that check deterministic outputs, AI agent evaluation must handle the nondeterministic nature of agent behavior.
 
-[LangSmith](https://www.langchain.com/langsmith/observability) captures the full execution tree so you can score trajectories. [Multi-turn online evaluators](../langsmith/online-evaluations-multi-turn.md#set-up-multi-turn-online-evaluators) score entire conversations including tool calls and reasoning steps. [Online evaluations](https://docs.smith.langchain.com/observability/how_to_guides/online_evaluations) run judges on sampled production traffic. Annotation queues route complex traces to domain experts for human review. The automated trace-to-dataset workflow turns production failures into regression tests without manual recreation. Teams using models from any provider can instrument their AI agents with Python and start capturing the traces needed for trajectory evaluation, whether they orchestrate with LangGraph or any other framework.
+[LangSmith](https://www.langchain.com/langsmith/observability) captures the full execution tree so you can score trajectories. [Multi-turn online evaluators](../langsmith/online-evaluations-multi-turn.md) score entire conversations including tool calls and reasoning steps. [Online evaluations](../langsmith/online-evaluations-llm-as-judge.md) run judges on sampled production traffic. Annotation queues route complex traces to domain experts for human review. The automated trace-to-dataset workflow turns production failures into regression tests without manual recreation. Teams using models from any provider can instrument their AI agents with Python and start capturing the traces needed for trajectory evaluation, whether they orchestrate with LangGraph or any other framework.
 
 Teams succeeding with AI agents treat evaluation as continuous work, not a pre-launch checkbox. If you're watching your agents fail in production and still reconstructing what happened from logs, that's the gap LangSmith closes. [Explore LangSmith](https://www.langchain.com/langsmith/observability), or [talk with our team](https://www.langchain.com/contact-sales), to see how trajectory evaluation works in practice.

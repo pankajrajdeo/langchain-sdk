@@ -11,11 +11,11 @@ tags: [resources, langsmith-vs-galileo]
 
 **Key takeaways**
 
-- LangSmith is a framework agnostic platform that helps teams turn real production failures into tests for the next release. Galileo focuses on checking and controlling agent behavior while the agent is running.
+- LangSmith is a framework agnostic platform that helps teams turn real production failures into tests for the next release. Galileo, now part of Splunk after Cisco's 2026 acquisition, focuses on checking and controlling agent behavior while the agent is running.
 - Both platforms support LangChain, LangGraph, Deep Agents, and non-LangChain stacks through direct integrations and OpenTelemetry. LangSmith emphasizes low-friction tracing with its `traceable` decorator, while Galileo offers broad OTel-based coverage and Agent Graph for visual debugging, though parts of its native tracing path remain in beta.
 - Before choosing, run a representative production workflow through both platforms. Compare how easily your team can instrument it, diagnose a failure, and turn the result into either a regression test or a runtime control.
 
-Since [LangSmith](https://www.langchain.com/langsmith-platform) and [Galileo](https://galileo.ai/) both offer tracing, evaluations, and dashboards, their feature lists can look similar. The more useful question is what happens after an agent makes a mistake in production.
+Since [LangSmith](https://www.langchain.com/langsmith-platform) and [Galileo](https://www.splunk.com/en_us/about-splunk/acquisitions/galileo.html) both offer tracing, evaluations, and dashboards, their feature lists can look similar. Cisco completed its acquisition of Galileo on May 22, 2026, and Splunk now sells the product as Splunk Agent Observability. The more useful question is what happens after an agent makes a mistake in production.
 
 Do you want to collect that failure, turn it into a test, and prevent it from recurring in the next release? Or do you need to evaluate and control the agent while it is running? LangSmith is built around the first workflow. Galileo places more emphasis on the second.
 
@@ -25,7 +25,7 @@ When deciding between LangSmith and Galileo, choose based on four factors: how e
 
 When an agent gives a bad answer, both platforms capture a trace that lets teams track the steps that led to it. LangSmith is designed to turn that failure into a test before the next release, while Galileo is designed to assess or constrain the agent as it runs.
 
-That shared trace is where the comparison starts. The platforms differ in what they turn it into. LangSmith can send selected production traces to datasets and review queues, where teams use them to build regression tests for the next release. Galileo can score traces with prebuilt or team-configured evaluators, then use [Agent Control](https://galileo.ai/blog/announcing-agent-control) to run checks while an agent is live.
+That shared trace is where the comparison starts. The platforms differ in what they turn it into. LangSmith can send selected production traces to datasets and review queues, where teams use them to build regression tests for the next release. Galileo can score traces with prebuilt or team-configured evaluators, then use [Agent Control](https://github.com/agentcontrol/agent-control) to run checks while an agent is live.
 
 The practical difference is how much of that workflow each platform packages for you. LangSmith includes datasets, evaluators, prompt management, annotation queues, automations, and deployment alongside tracing. Its rules can route selected traces to a dataset, review queue, or webhook without custom scripting. Galileo does not currently offer the same rule-based routing, so teams that want a similar production-to-test feedback loop need to assemble it with custom SDK code.
 
@@ -66,7 +66,7 @@ LangSmith supports this more customized evaluation work through two core capabil
 
 LangSmith treats [LLM-as-a-judge](https://www.langchain.com/resources/llm-as-a-judge) as a first-class evaluator within its evaluation layer. Judges return structured JSON that the evaluator can parse without having to post-process free-form text. Teams can version and manage judge prompts in LangSmith alongside application prompts. [Align Evals](https://www.langchain.com/blog/introducing-align-evals) calibrates each judge against human-graded baselines before it gates a deploy. The methodology stays under the same versioning and review discipline as the dataset it runs against.
 
-Online evaluators in LangSmith continuously score sampled production traffic. [Insights](../langsmith/insights.md) automatically analyzes the trace stream to surface usage patterns and failure modes that the team did not preregister. Together they form a five-part feedback loop:
+Online evaluators in LangSmith continuously score sampled production traffic. [Insights](../langsmith/insights.md) automatically analyzes the trace stream to surface usage patterns and failure modes that the team did not preregister. [LangSmith Engine](https://www.langchain.com/langsmith/engine) can run much of the loop below on its own, turning production traces into tracked issues with proposed fixes and dataset examples. Together they form a five-part feedback loop:
 
 - Insights surfaces a pattern.
 - The team adds the matching trace to a dataset.
@@ -146,7 +146,7 @@ The tables below summarize how LangSmith and Galileo compare across the capabili
 | Pairwise-preference LLM judges | Yes | Partial | Galileo supports preference-ranking judge types and side-by-side experiment comparison; LangSmith differentiates on pairwise as a first-class evaluator surface. |
 | Dataset schemas, tagging, splits | Yes | Partial | Galileo has dataset versioning; LangSmith adds deeper schemas, tagging, and splits primitives. |
 | Team-defined structured judge outputs | Yes | Partial | Galileo supports five typed output formats (Boolean, Categorical, Count, Discrete, Percentage) plus custom-metric code; LangSmith differentiates on arbitrary team-defined JSON schemas. |
-| LLM-as-a-judge prompts via prompt hub | Yes | Partial | Galileo supports prompt creation, versioning, and retrieval in the Console; LangSmith differentiates by managing judge prompts in the same Prompt Hub as application prompts. |
+| LLM-as-a-judge prompts via prompt hub | Yes | Partial | Galileo supports prompt creation, versioning, and retrieval in the Console; LangSmith differentiates by managing judge prompts in the same Prompt & Context Hub as application prompts. |
 | Align Evals (calibrate against human baselines) | Yes | Partial | Galileo's Autotune workflow accepts human-corrected expected values and retunes judge prompts; LangSmith differentiates on packaging within the evaluations layer. |
 
 **Automations and feedback loops**
@@ -177,7 +177,7 @@ LangSmith provides a more complete built-in workflow for turning production trac
 
 ## Which platform fits your team?
 
-The right choice depends on the job you need the platform to do in production. Galileo is geared toward runtime governance and controls. LangSmith is geared toward tracing production failures and using them to improve future releases.
+The right choice depends on the job you need the platform to do in production. Galileo is geared toward runtime governance and controls. LangSmith is geared toward tracing production failures and using them to improve future releases, and it now adds governance at the call layer: [LLM Gateway](../langsmith/llm-gateway.md) applies cost controls and PII redaction to model calls, and [Tool Gateway](../langsmith/tool-gateway.md) governs tool calls. Both are in beta.
 
 The situations below show where each option fits best:
 

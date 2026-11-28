@@ -72,7 +72,7 @@ An LLM-as-a-judge evaluator has four core components:
 - **Evidence.** The response, user request, reference answer, retrieved documents, tool calls, or trace data the judge needs to make the judgment.
 - **Score.** The output fields the evaluator returns.
 
-[LangSmith](https://www.langchain.com/langsmith-platform) has [evaluator templates](../langsmith/llm-as-judge.md#evaluator-templates) that provide a helpful starting point for common workflows. You can customize the instructions, connect the right inputs, define score fields, and record explanations alongside evaluator scores. This lets teams start with a template, then refine the judge for their application.
+[LangSmith](https://www.langchain.com/langsmith-platform) has [evaluator templates](../langsmith/llm-as-judge.md#evaluator-templates) that provide a helpful starting point for common workflows. You can customize the instructions, connect the right inputs, define score fields, and record explanations alongside evaluator scores. This lets teams start with a template, then refine the judge for their application. For conversational agents, [LangChain Tuned Evaluators](../langsmith/tuned-evaluators.md) are another option: LangChain writes, tests and maintains the prompt and judge model. The first one, Perceived Error, returns true or false with an explanation when a user appears to perceive a mistake, and it is in beta on LangSmith Cloud US.
 
 ### How to design an LLM judge rubric
 
@@ -122,7 +122,7 @@ LangSmith supports offline evaluation workflows with [datasets and experiments](
 
 ### Online evaluation: monitoring production traffic
 
-Online evaluation applies evaluators to production traffic once an agent is live in production. These evals can target particular types of responses and sample a percentage of production traffic, allowing teams to monitor quality while managing evaluation costs.
+Online evaluation applies evaluators to production traffic once an agent is live in production. These evals can target particular types of responses and sample a percentage of production traffic, allowing teams to monitor quality while managing evaluation costs. When monitoring turns up a recurring failure, [LangSmith Engine](https://www.langchain.com/langsmith/engine) can group the related traces into a tracked issue and propose a fix and dataset examples for review.
 
 Online evals help surface quality issues that do not appear in curated datasets. When scores dip, traces help explain what changed. Adding representative production failures back into offline test datasets verifies whether later changes resolve them.
 

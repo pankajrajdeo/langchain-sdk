@@ -6,8 +6,6 @@ category: "docs"
 tags: [docs, langsmith, insights]
 ---
 
-<a id="discover-errors-and-usage-patterns-with-insights"></a>
-
 # Discover usage patterns and failure modes with Insights
 
 > Use LangSmith Insights to continuously sort your agent's traces into categories, track how usage patterns and failure modes change over time, and share the results.

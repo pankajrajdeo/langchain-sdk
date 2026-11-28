@@ -68,7 +68,7 @@ These three levels work together. Full-turn and multi-turn evals show us *whethe
 
 Knowing what to evaluate at each level solves only half the problem. The other half is deciding *when* to evaluate.
 
-Offline evaluations run against curated datasets with reference outputs. We control the examples and can check correctness against ground truth because we've defined what correct looks like for each input. This is where [regression testing](https://www.langchain.com/articles/llm-evals) happens. We build a dataset of known scenarios, run the agent against it, then verify that changes don't break existing behavior. [monday.com](http://monday.com)[built a code-first evaluation strategy on LangSmith](https://www.langchain.com/blog/customers-monday), and they describe offline evals as "the safety net," testing core logic like groundedness, retrieval accuracy, and tool-calling, plus edge cases like knowledge base conflicts.
+Offline evaluations run against curated datasets with reference outputs. We control the examples and can check correctness against ground truth because we've defined what correct looks like for each input. This is where [regression testing](https://www.langchain.com/resources/llm-evals) happens. We build a dataset of known scenarios, run the agent against it, then verify that changes don't break existing behavior. [monday.com](http://monday.com)[built a code-first evaluation strategy on LangSmith](https://www.langchain.com/blog/customers-monday), and they describe offline evals as "the safety net," testing core logic like groundedness, retrieval accuracy, and tool-calling, plus edge cases like knowledge base conflicts.
 
 Online evaluations monitor production traffic without reference outputs. They reveal what an AI agent actually does when real users interact with it. Online evaluation catches issues a test suite can’t anticipate:
 
@@ -80,7 +80,7 @@ Neither approach works on its own. When teams over-index on offline testing, the
 
 In practice, offline evals validate known scenarios before deployment, and online evals surface unknown issues after deployment. A typical setup runs offline checks on every change, then monitors key metrics in production to catch what slipped through.
 
-For online evaluation, cost management is important to take into consideration. Start with a 10% sampling rate on production traces to control LLM-as-a-judge costs, and trigger LLM-based checks only when deterministic checks show drops in quality. This keeps costs manageable while still catching subjective issues.
+For online evaluation, cost management is important to take into consideration. Start with a 10% sampling rate on production traces to control LLM-as-a-judge costs, and trigger LLM-based checks only when deterministic checks show drops in quality. This keeps costs manageable while still catching subjective issues. For conversational agents, [LangChain Tuned Evaluators](../langsmith/tuned-evaluators.md) add a LangChain-managed judge that needs no prompt writing. The first one, Perceived Error, flags threads where the user appears to perceive a mistake, and it is currently in beta on LangSmith Cloud US.
 
 Production does more than surface missed bugs. It shows us what to test for offline. A problematic trace caught in production can seed a dataset, and that dataset becomes the ground truth for regression testing, turning production failures into future test coverage.
 
@@ -96,13 +96,13 @@ Production does more than surface missed bugs. It shows us what to test for offl
 
 When eval costs creep up to more than running the agent itself and the judges are still unreliable, the common temptation is to skip evaluation entirely. The better path forward is to make the judges trustworthy.
 
-[LLM-as-a-judge](https://www.langchain.com/articles/llm-as-a-judge) is the practical default for agent evaluation at scale. Human reviewers can meaningfully assess 50-100 traces per hour, so at 1,000 requests per day, full manual review would require 10-20 dedicated hours daily. LLM judges fill the gap, but they carry well-documented failure modes:
+[LLM-as-a-judge](https://www.langchain.com/resources/llm-as-a-judge) is the practical default for agent evaluation at scale. Human reviewers can meaningfully assess 50-100 traces per hour, so at 1,000 requests per day, full manual review would require 10-20 dedicated hours daily. LLM judges fill the gap, but they carry well-documented failure modes:
 
 - Verbosity bias, where longer outputs score higher regardless of quality
 - Scoring drift over time as model behavior shifts
 - Contradictory results depending on whether outputs are scored individually or side-by-side
 
-[Academic benchmarks](https://www.langchain.com/resources/llm-evaluation-benchmarks) like[MT-Bench](https://arxiv.org/abs/2402.14762) found that strong LLM judges achieve over 80% agreement with human evaluators, comparable to the agreement rate between human annotators themselves. In practice, that baseline erodes on domain-specific agent tasks that fall outside what MT-Bench measures. Calibration against your own labeled examples is what closes the gap.
+[Academic benchmarks](https://www.langchain.com/resources/llm-evaluation-benchmarks) like[MT-Bench](https://arxiv.org/abs/2306.05685) found that strong LLM judges achieve over 80% agreement with human evaluators, comparable to the agreement rate between human annotators themselves. In practice, that baseline erodes on domain-specific agent tasks that fall outside what MT-Bench measures. Calibration against your own labeled examples is what closes the gap.
 
 The right evaluator type depends on the check:
 
@@ -148,7 +148,7 @@ After working with hundreds of organizations deploying AI agents, we've seen one
 
 When an online evaluator flags a problematic trace, they can add it to a dataset with a single click. That dataset becomes the ground truth for regression testing. Once a bug is fixed, it stays fixed because the failing scenario is now permanently in the test suite. Automations can trigger this workflow without manual intervention, auto-triggering dataset updates, routing traces to Annotation Queues, and running online evaluations on incoming trace data.
 
-Picture a cluster of production traces where users keep hitting the same outdated guardrail, scattered across millions of unrelated traces. Insights groups those traces into a recognizable pattern, the team identifies the issue, and the fix ships. Without automated clustering, that failure mode stays buried.
+Picture a cluster of production traces where users keep hitting the same outdated guardrail, scattered across millions of unrelated traces. Insights groups those traces into a recognizable pattern, the team identifies the issue, and the fix ships. Without automated clustering, that failure mode stays buried. [LangSmith Engine](https://www.langchain.com/langsmith/engine) works from the same production traces, turning a recurring failure into a tracked issue with a proposed fix and ground truth dataset examples for the team to review.
 
 For teams starting from scratch, three implementation phases build on each other:
 

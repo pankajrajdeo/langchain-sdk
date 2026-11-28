@@ -134,13 +134,13 @@ HTTP and HTTPS can reach any host until you set access controls, but other raw T
 
 All usage is[billed per second](https://www.langchain.com/pricing). At published rates:
 
-- **Compute:** about $0.0576 per vCPU-hour
-- **Memory:** about $0.01845 per GiB-hour
-- **Storage:** about $0.000123 per GiB-hour
+- **Compute:** 0.0576 LSU (about $0.0576) per vCPU-hour
+- **Memory:** 0.01845 LSU (about $0.01845) per GiB-hour
+- **Storage:** 0.000123 LSU (about $0.000123) per GiB-hour
 
 **Plans**
 
-- **Developer:** Free; includes $7.50 in compute and memory credit and $1 in storage credit each month; limited to 10 sandboxes
+- **Developer:** Free; includes 8 LSU of sandbox usage each month (1 LSU = $1); limited to 10 sandboxes
 - **Plus:** $39 per seat; includes the same monthly credits
 - **Enterprise:** Custom pricing
 
@@ -185,10 +185,10 @@ E2B combines plan limits with separate usage charges.[Compute and memory are bil
 
 **Plans**
 
-- **Hobby:** $0 base price plus usage; includes a one-time $100 usage credit, 20 concurrent sandboxes, and a 10 GiB maximum disk size
+- **Hobby:** $0 base price plus usage; includes a one-time $100 usage credit, 10 concurrent sandboxes, and a 10 GiB maximum disk size
 - **Pro:** $150 per month plus usage; 100 concurrent sandboxes and a 20+ GiB maximum disk size
 - **Additional concurrency:** Paid add-ons can raise the limit to 1,100 concurrent sandboxes
-- **Enterprise: **[$3,000 per month minimum](https://pricing.e2b.dev/)
+- **Enterprise: **[starts at a $2,000 per month commit with 500 concurrent sandboxes included](https://e2b.dev/pricing)
 
 #### Limitations
 
@@ -278,13 +278,13 @@ Modal Secrets are passed to the sandbox as environment variables, which means co
 
 **Pricing:** Modal bills sandbox CPU and memory by the second. At published Sandbox and Notebooks rates, CPU costs $0.00003942 per physical core-second, where a physical core is two vCPUs with a minimum of 0.125 cores per container, and memory costs $0.00000667 per GiB-second; GPUs use Modal’s standard rates.
 
-**Regional pricing:** Choosing a region increases the base price by 1.5x for a broad region or 1.75x for a narrower one.
+**Regional pricing:** Choosing a region increases the base price by 1.15x to 1.75x.
 
 #### Limitations
 
 [Modal Secrets](https://modal.com/docs/guide/secrets) are environment variables, and[outbound access](https://modal.com/docs/guide/sandbox-networking) starts open, so users should not pair long-lived credentials with untrusted or model-generated code without restricting network access.
 
-The beta[VM Sandbox](https://modal.com/docs/guide/vm-sandboxes) provides a real Linux kernel for Docker-style work, but it does not support GPUs or runtime Volume reloads, and VM memory snapshots are limited to customers Modal has enabled.
+The beta[VM Sandbox](https://modal.com/docs/guide/sandboxes#runtimes) provides a real Linux kernel for Docker-style work, but it does not support GPUs or runtime Volume reloads, and VM memory snapshots are limited to customers Modal has enabled.
 
 Taking a memory snapshot terminates the current sandbox and closes open TCP connections. You cannot take one while a `Sandbox.exec` command is running, and background processes launched through `Sandbox.exec` do not restore reliably.
 

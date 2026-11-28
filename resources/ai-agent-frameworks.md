@@ -110,7 +110,7 @@ LangChain works in production, but teams often find that the abstraction layers 
 
 **Q: How does LangSmith relate to LangChain?**
 
-[LangSmith](https://www.langchain.com/langsmith-platform) is a standalone observability platform built by LangChain that works with any LLM framework, not just LangChain and LangGraph. It provides tracing, evaluation, and debugging for production AI applications regardless of whether the underlying application uses[LangChain](https://www.langchain.com/langchain),[LangGraph](https://www.langchain.com/langgraph),[Deep Agents](https://www.langchain.com/deep-agents), the OpenAI Agents SDK, or custom code. Teams using[LangChain](https://www.langchain.com/langchain) get native integration, but[LangSmith](https://www.langchain.com/langsmith-platform) doesn't require it and is framework agnostic.
+[LangSmith](https://www.langchain.com/langsmith-platform) is a framework-agnostic agent engineering platform built by LangChain that works with any LLM framework, not just LangChain and LangGraph. It provides tracing, evaluation, and debugging for production AI applications regardless of whether the underlying application uses[LangChain](https://www.langchain.com/langchain),[LangGraph](https://www.langchain.com/langgraph),[Deep Agents](https://www.langchain.com/deep-agents), the OpenAI Agents SDK, or custom code. Teams using[LangChain](https://www.langchain.com/langchain) get native integration, but[LangSmith](https://www.langchain.com/langsmith-platform) doesn't require it and is framework agnostic.
 
 ## CrewAI
 
@@ -155,7 +155,7 @@ Yes, but with varying reliability. CrewAI supports Ollama for local runtimes, an
 - **Type:** Multi-agent orchestration framework and SDK
 - **Company:** Microsoft
 - **Open Source:** Yes (MIT)
-- **GitHub:** ~9.6k stars at `github.com/microsoft/agent-framework`
+- **Docs:** `learn.microsoft.com/en-us/agent-framework` (the GitHub repository has been private since November 18, 2026, while Microsoft investigates a PyPI supply-chain incident)
 
 Microsoft Agent Framework is the unified successor to[AutoGen](https://github.com/microsoft/autogen) and[Semantic Kernel](https://github.com/microsoft/semantic-kernel), built by the same teams and announced in October 2025 as Microsoft's single orchestration SDK going forward. It combines AutoGen's conversational multi-agent abstractions with Semantic Kernel's enterprise features (session-based state management, middleware, telemetry, and type safety) and adds graph-based workflows for explicit control over multi-agent execution paths.
 
@@ -186,7 +186,7 @@ New development is directed to Agent Framework, and Microsoft publishes migratio
 
 **Q: Is Microsoft Agent Framework production-ready for non-Microsoft stacks?**
 
-The 1.0 release stabilizes the core single-agent abstraction, middleware, memory, graph-based workflows, and multi-agent orchestration patterns across Python and .NET, and supports non-Microsoft providers including Anthropic, Bedrock, Gemini, and Ollama. That said, community-reported issues cluster in orchestration design trade-offs such as[sequential context handling](https://github.com/microsoft/agent-framework/issues/4580) and[function-approval scoping](https://github.com/microsoft/agent-framework/issues/3534), and in provider adapters outside the Azure OpenAI happy path (see[#5008](https://github.com/microsoft/agent-framework/issues/5008),[#2524](https://github.com/microsoft/agent-framework/issues/2524)). Teams shipping on non-Azure infrastructure should validate provider integration thoroughly and plan for additional work on edge cases that the Azure-first testing path hasn't exercised.
+The 1.0 release stabilizes the core single-agent abstraction, middleware, memory, graph-based workflows, and multi-agent orchestration patterns across Python and .NET, and supports non-Microsoft providers including Anthropic, Bedrock, Gemini, and Ollama. That said, community-reported issues cluster in orchestration design trade-offs such as sequential context handling and function-approval scoping, and in provider adapters outside the Azure OpenAI happy path. Teams shipping on non-Azure infrastructure should validate provider integration thoroughly and plan for additional work on edge cases that the Azure-first testing path hasn't exercised.
 
 **Q: Can Microsoft Agent Framework be monitored with LangSmith?**
 
@@ -293,7 +293,7 @@ The OpenAI Agents SDK fits developers building tightly scoped assistants or dele
 
 **Q: What are the real costs of running the OpenAI Agents SDK in production?**
 
-The SDK itself is free, but production costs are driven entirely by OpenAI API usage. At the time of publication, GPT-5.4 input tokens start at $2.50 per million tokens, with GPT-5.4 nano as the lowest-cost option at $0.20 per million input tokens. Multi-agent workflows that chain multiple model calls can accumulate costs quickly, and teams should instrument token usage per trace early to avoid surprises at scale.
+The SDK itself is free, but production costs are driven entirely by OpenAI API usage. At the time of publication, GPT-5.4 input tokens start at $2.50 per million tokens, with GPT-5.4 nano as the lowest-cost option at $0.20 per million input tokens. Multi-agent workflows that chain multiple model calls can accumulate costs quickly, and teams should instrument token usage per trace early to avoid surprises at scale. [LangSmith LLM Gateway](https://www.langchain.com/langsmith/llm-gateway) can also cap spend and rate-limit those model calls before costs run away.
 
 ## Mastra
 
@@ -340,7 +340,7 @@ We built the LangChain ecosystem to cover an AI agent's entire application lifec
 - [**LangChain**](https://www.langchain.com/langchain)**: **our open-source framework for LLM applications with 1,000+ integrations, composable primitives, and one-line model provider swapping for rapid prototyping
 - [**LangGraph**](https://www.langchain.com/langgraph)**: **a separate orchestration framework for stateful, cyclic multi-agent systems that need loops, persistent memory, and human-in-the-loop control
 - [**Deep Agents**](https://www.langchain.com/deep-agents)**: **our open source agent harness built for long-running tasks. It handles planning, context management, and multi-agent orchestration for complex work like research and coding
-- [**LangSmith**](https://www.langchain.com/langsmith-platform)**: **our framework-agnostic agent engineering platform for observability, evaluation, and deployment that works with the LangChain framework, LangGraph, Deep Agents, or any other stack. [LangSmith Engine](https://www.langchain.com/langsmith/engine) analyzes production traces, groups related failures, and recommends fixes so your team can improve agent quality faster.
+- [**LangSmith**](https://www.langchain.com/langsmith-platform)**: **our framework-agnostic agent engineering platform for observability, evaluation, and deployment that works with the LangChain framework, LangGraph, Deep Agents, or any other stack. [LangSmith Engine](https://www.langchain.com/langsmith/engine) analyzes production traces, groups related failures, and recommends fixes so your team can improve agent quality faster. [LangSmith Agent Server](https://www.langchain.com/langsmith/agent-server) is the runtime for shipping and scaling those agents in production.
 
 [**LangSmith**](https://www.langchain.com/langsmith-platform) closes the loop on what we call the[**Agent Development Lifecycle**](https://www.langchain.com/blog/the-agent-development-lifecycle)**: **traces feed datasets, datasets feed evals, evals feed improvements, and the new traces start the cycle again. Run offline evals on curated datasets and online evals on production traffic using LLM-as-a-judge evaluators. [Insights](../langsmith/insights.md) categorizes traces into actionable patterns and surfaces failure modes you wouldn't have caught through manual review.
 

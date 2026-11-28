@@ -157,7 +157,7 @@ Some production failures look fine in the metrics but are still wrong to a domai
 
 ### Use human review for high-judgment cases
 
-Human review cannot cover every trace, and it should not attempt to. Automated evals can handle routine checks, and [LLM-as-a-judge](https://www.langchain.com/resources/llm-as-a-judge) evaluators can handle rubric-based scoring.
+Human review cannot cover every trace, and it should not attempt to. Automated evals can handle routine checks, and [LLM-as-a-judge](https://www.langchain.com/resources/llm-as-a-judge) evaluators can handle rubric-based scoring. [LangChain Tuned Evaluators](../langsmith/tuned-evaluators.md), in beta, add a managed Perceived Error judge that flags threads where the user appears to notice a mistake.
 
 Annotation Queues are for the cases where judgment is costly and worth it. High-stakes workflows, negative user ratings, known drift patterns, and unresolved Engine issues are all good candidates to route to expert review.
 
@@ -181,7 +181,7 @@ An** **[LLM Gateway](../langsmith/llm-gateway.md) sits between agents and the LL
 
 ### Redact sensitive data before model calls
 
-LangSmith LLM Gateway supports PII protection and secrets redaction before requests reach the model. It can redact common sensitive data types, including personal identifiers and credentials (for example, names, locations, religious or political attributes, ages, phone numbers, Social Security numbers, API keys, tokens, and private keys). This moves protection earlier in the request path, before sensitive data reaches the provider.
+LangSmith LLM Gateway supports PII protection and secrets redaction before requests reach the model. It can redact common sensitive data types, including personal identifiers and credentials (for example, names, locations, emails, US phone numbers, US Social Security numbers, and provider API keys and tokens). This moves protection earlier in the request path, before sensitive data reaches the provider.
 
 ### Connect policy events to traces
 

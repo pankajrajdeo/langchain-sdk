@@ -12,11 +12,11 @@ tags: [resources, langsmith-vs-langfuse]
 
 **Key Takeaways**
 
-- LangSmith covers the full agent engineering lifecycle; Langfuse covers part of it. Langfuse handles tracing and prompt management, useful for early-stage LLM apps. LangSmith adds production evals automation rules, production alerting, and managed deployment for long-running agents.
+- LangSmith covers the full agent engineering lifecycle; Langfuse covers part of it. Langfuse handles tracing and prompt management, useful for early-stage LLM apps. LangSmith adds production evals automation rules and managed deployment for long-running agents.
 - Several capabilities teams rely on at production scale are either missing or on the roadmap in Langfuse. LangSmith ships all of these, mentioned above, today—and adds a 30+ evaluator template library that covers trajectory evals, safety checks, and multimodal outputs that Langfuse doesn't address.
 - Switching from Langfuse to LangSmith typically takes one to two weeks. LangSmith supports OpenTelemetry ingestion, so existing instrumentation carries over without modification. Most teams have their first traces running in LangSmith within a day. Dataset migration is a direct export/import, and LangSmith's Plus and Enterprise tiers include support throughout the process.
 
-Langfuse traces your LLM calls. [LangSmith](https://www.langchain.com/langsmith) traces and evaluates your AI agents, covering the complete [agent engineering](https://blog.langchain.com/agent-engineering-a-new-discipline/) lifecycle: tracing, production evals, and managed deployment. This creates a data flywheel where production traces feed directly into datasets and evals, driving continuous improvement of your agents by enabling:
+Langfuse traces your LLM calls. [LangSmith](https://www.langchain.com/langsmith-platform) traces and evaluates your AI agents, covering the complete [agent engineering](https://www.langchain.com/blog/agent-engineering-a-new-discipline) lifecycle: tracing, production evals, and managed deployment. This creates a data flywheel where production traces feed directly into datasets and evals, driving continuous improvement of your agents by enabling:
 
 - End-to-end observability with automated production insights
 - Offline and online evaluators
@@ -30,31 +30,27 @@ Langfuse traces your LLM calls. [LangSmith](https://www.langchain.com/langsmith)
 
 Langfuse fits teams that need tracing and prompt management for early-stage LLM applications. As your AI agents grow more complex, gaps emerge in evaluation depth and deployment infrastructure.
 
-[LangSmith](https://www.langchain.com/langsmith) gives you full lifecycle coverage from day one. LangSmith is framework agnostic: it requires neither the LangChain or [LangGraph](https://www.langchain.com/langgraph) framework but works alongside both.
+[LangSmith](https://www.langchain.com/langsmith-platform) gives you full lifecycle coverage from day one. LangSmith is framework agnostic: it requires neither the LangChain or [LangGraph](https://www.langchain.com/langgraph) framework but works alongside both.
 
 | Category | LangSmith | Langfuse |
 | --- | --- | --- |
 | Observability + Tracing | ✅ | ✅ |
 | Automated production insights | ✅ [Insights](../langsmith/insights.md), [Chat](../langsmith/chat.md) | ❌ |
 | LLM-as-Judge evals | ✅ | ✅ |
-| Online deterministic evals | ✅ | ❌ On roadmap ([docs](https://langfuse.com/docs/evaluation/core-concepts)) |
+| Online deterministic evals | ✅ | ✅ |
 | Annotation queues | ✅ | ✅ |
 | Queue routing + auto-assignment | ✅ | ❌ Not documented ([docs](https://langfuse.com/docs/evaluation/evaluation-methods/annotation-queues)) |
 | Automation rules | ✅ | ❌ |
-| Production alerting | ✅ | ❌ |
+| Production alerting | ✅ | ✅ |
 | Custom RBAC | ✅ | ❌ Fixed roles only |
 | Prompt management | ✅ | ✅ |
-| Managed agent deployment | ✅ LangSmith Deployment | Not offered |
+| Managed agent deployment | ✅ LangSmith Agent Server | Not offered |
 | Self-hosting | Enterprise tier | All tiers ([docs](https://langfuse.com/docs/self-hosting)) |
 | Starting price | $0/seat/mo | Free (50k units, 2 users) |
 
 ## Where Langfuse reaches its limits
 
 Langfuse works well for tracing and prompt management in early development. However, as your AI agents grow and reach production scale, certain limitations can slow down agent engineering.
-
-**Online deterministic evals are not yet available.**
-
-[Langfuse's documentation confirms](https://langfuse.com/docs/evaluation/core-concepts) deterministic checks for online evaluation are "on the roadmap" but not in GA. However, LangSmith can run both LLM-as-judge and rule-based evals on live production traffic today.
 
 **No automation rules for the iteration flywheel**
 
@@ -63,10 +59,6 @@ Without automation rules, routing traces to annotation queues or datasets requir
 **No routing or assignment logic in annotation queues.**
 
 Langfuse's [annotation queues documentation](https://langfuse.com/docs/evaluation/evaluation-methods/annotation-queues) describes creating queues and processing tasks. It does not mention routing rules or priority-based distribution. As review volume grows, manual queue management can become a bottleneck.
-
-**No production alerting**
-
-Langfuse has no alerting functionality. LangSmith lets you configure custom alerts on run count, latency, and feedback scores—with webhook delivery and a PagerDuty integration. For teams monitoring live agents, the inability to get notified when error rates spike or latency degrades means catching issues reactively rather than proactively.
 
 **Fixed permission roles with no customization**
 
@@ -99,7 +91,7 @@ This integrated approach moves teams from "vibes-based" development to metric-dr
 
 ### Production evals that go beyond tracing
 
-Langfuse's evaluation roadmap has significant gaps. Online deterministic checks are still in development, which LangSmith provides [out-of-the-box](../langsmith/evaluation-types.md#online-evaluation-types), giving you production-ready evaluation tools from day one.
+LangSmith provides online LLM-as-a-judge and rule-based evaluators [out of the box](../langsmith/evaluation-types.md#online-evaluation-types), so production traffic can be scored from day one.
 
 LangSmith runs offline evals on curated datasets, giving you regression testing before every deploy. You can run experiments and compare results across different prompt versions or model configurations to ensure quality improvements are real.
 
@@ -107,15 +99,15 @@ Online evals monitor your production traffic in real-time. As your agents respon
 
 ### Human review workflows that scale with your team
 
-👉 Learn how [Podium reduced engineering intervention by 90% after building systematic evaluation workflows in LangSmith](https://blog.langchain.com/customers-podium/).
+👉 Learn how [Podium reduced engineering intervention by 90% after building systematic evaluation workflows in LangSmith](https://www.langchain.com/blog/customers-podium).
 
-LangSmith's [annotation queues](https://www.langchain.com/langsmith) fill the gaps in Langfuse's routing and consensus capabilities. PMs and domain experts get structured workflows instead of manual queue management.
+LangSmith's [annotation queues](../langsmith/annotation-queues.md) fill the gaps in Langfuse's routing and consensus capabilities. PMs and domain experts get structured workflows instead of manual queue management.
 
 Your team defines routing rules that direct queue items where they need to go. High-risk outputs get reviewed first through priority scoring. Load balancing spreads work evenly across all annotators.
 
 ### Production alerting that catches issues before users do
 
-LangSmith's alerting lets you define thresholds on latency, error rates, run count, and feedback scores, then route notifications to your existing incident management stack—including PagerDuty and custom webhooks. When a production agent starts degrading, your team knows immediately rather than discovering it through user complaints. Langfuse has no equivalent capability.
+LangSmith's alerting lets you define thresholds on latency, error rates, run count, and feedback scores, then route notifications to your existing incident management stack—including PagerDuty and custom webhooks. When a production agent starts degrading, your team knows immediately rather than discovering it through user complaints.
 
 ### Enterprise RBAC for teams with multiple stakeholders
 
@@ -125,19 +117,19 @@ LangSmith's role-based access control lets you define granular, custom permissio
 
 Langfuse's Score Analytics limits analysis to two-score comparisons. At production scale, teams need pattern discovery to happen automatically. LangSmith's Insights Agent automatically analyzes your trace data to surface patterns you wouldn't find through manual review. The system identifies failure clusters across millions of traces and detects tool-call anomalies without requiring human intervention.
 
-LangSmith feeds those insights directly into new evaluations. When you discover an unknown failure mode, you can translate it into an evaluation criterion and monitor for it in future production runs. This creates a continuous improvement cycle where production data strengthens your quality checks.
+LangSmith feeds those insights directly into new evaluations, and [LangSmith Engine](https://www.langchain.com/langsmith/engine) can do that work on its own, turning recurring production failures into tracked issues with proposed fixes and datasets. When you discover an unknown failure mode, you can translate it into an evaluation criterion and monitor for it in future production runs. This creates a continuous improvement cycle where production data strengthens your quality checks.
 
 ### Managed deployment for long-running AI agents
 
 Langfuse does not offer infrastructure for running your AI agents in production. LangSmith does.
 
-LangSmith Deployment provides managed runtime for stateful agents. The platform handles task queues and persistence automatically. It includes built-in human-in-the-loop pauses and horizontal scaling to handle bursty workloads.
+LangSmith Agent Server provides managed runtime for stateful agents. The platform handles task queues and persistence automatically. It includes built-in human-in-the-loop pauses and horizontal scaling to handle bursty workloads.
 
 One-click GitHub deploys remove the infrastructure overhead.
 
 ## Switching from Langfuse to LangSmith
 
-LangSmith preserves your existing instrumentation because the platform is framework agnostic and [supports OpenTelemetry ingestion](../langsmith/trace-with-opentelemetry.md#trace-with-opentelemetry). Your current traces transfer without modification. Simply add the traceable wrapper to any Python or JS/TS application to start capturing traces immediately, regardless of which framework you use.
+LangSmith preserves your existing instrumentation because the platform is framework agnostic and [supports OpenTelemetry ingestion](../langsmith/trace-with-opentelemetry.md). Your current traces transfer without modification. Simply add the traceable wrapper to any Python or JS/TS application to start capturing traces immediately, regardless of which framework you use.
 
 Your evaluation datasets migrate just as easily. Export datasets from Langfuse and import them into LangSmith to maintain your existing test coverage. Most teams capture their first traces in LangSmith within a day, while full migration typically takes one to two weeks. This timeline includes transferring datasets and configuring evaluations to match your quality criteria.
 
@@ -200,7 +192,7 @@ Self-hosting is available on LangSmith's Enterprise tier, which also includes de
 
 ### Does LangSmith have production alerting?
 
-Yes. LangSmith lets you configure custom alerts on run count, latency, and feedback scores, with delivery to PagerDuty or any webhook endpoint. Langfuse does not currently offer alerting.
+Yes. LangSmith lets you configure custom alerts on run count, latency, and feedback scores, with delivery to PagerDuty or any webhook endpoint.
 
 ### How does LangSmith handle permissions for large teams?
 

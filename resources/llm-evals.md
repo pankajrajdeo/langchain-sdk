@@ -54,7 +54,7 @@ Offline evals run against datasets where you control the examples. Online evals 
 | Test | Curated datasets with expected behavior | Version quality against a baseline | Reference-based LLM-as-a-judge, code/functional evaluators, human review |
 | Monitor | Production traces and conversation threads, plus failing traces promoted into datasets | Drift, safety issues, recurring failure modes, and regression coverage for fixes | Reference-free LLM-as-a-judge, policy checks, online evaluators, and offline evals for promoted cases |
 
-Once the system is deployed as a production agent, [thread-level evaluation](../langsmith/evaluation-concepts.md) catches failures a single run can miss. One message can look acceptable while the full conversation fails the user's goal, loses context, or takes a wasteful trajectory, so evaluating the whole thread lets the monitor stage score the outcome rather than an isolated reply.
+Once the system is deployed as a production agent, [thread-level evaluation](../langsmith/evaluation-concepts.md) catches failures a single run can miss. One message can look acceptable while the full conversation fails the user's goal, loses context, or takes a wasteful trajectory, so evaluating the whole thread lets the monitor stage score the outcome rather than an isolated reply. [LangChain Tuned Evaluators](../langsmith/tuned-evaluators.md) provide a managed thread-level judge for this, starting with Perceived Error, which flags conversations where the user appears to perceive a mistake.
 
 [LangSmith Evaluation](../langsmith/evaluation.md)supports both offline and online evals because each stage has a different job. Because [LangSmith](https://www.langchain.com/langsmith-platform) is framework agnostic, this approach works whether you build on LangChain, LangGraph, Deep Agents, another framework, or custom code.
 
@@ -106,13 +106,13 @@ After a production failure, Engine keeps the issue tied to the proposed fix and 
 
 ## Many eval failures are really context failures
 
-Plenty of eval failures don't trace back to the model at all. They come from stale instructions, a missing policy example, an unclear tool description, or a skill that no longer matches how the team works. [Context Hub](../langsmith/context-hub.md) gives those context fixes a versioned home.
+Plenty of eval failures don't trace back to the model at all. They come from stale instructions, a missing policy example, an unclear tool description, or a skill that no longer matches how the team works. [Prompt & Context Hub](../langsmith/prompt-context-hub.md) gives those context fixes a versioned home.
 
-Context Hub manages the context files agents rely on (instructions, skills, examples, and policies) with version control and environment tags, where a context can be a single skill or a full agent that a team promotes across environments. That versioning makes eval fixes reusable: if an online eval flags a recurring policy miss, the fix can be a new example or instruction.
+Prompt & Context Hub manages the context files agents rely on (instructions, skills, examples, and policies) with version control and environment tags, where a context can be a single skill or a full agent that a team promotes across environments. That versioning makes eval fixes reusable: if an online eval flags a recurring policy miss, the fix can be a new example or instruction.
 
-If offline evals show that a new prompt passes only with a certain context file, that context version should move with the release. Context Hub gives those changes file history and environment promotion instead of leaving them in an untracked document.
+If offline evals show that a new prompt passes only with a certain context file, that context version should move with the release. Prompt & Context Hub gives those changes file history and environment promotion instead of leaving them in an untracked document.
 
-Context Hub also widens who can help. Product managers and subject matter experts often know the policy, escalation rule, or example that makes the agent better.
+Prompt & Context Hub also widens who can help. Product managers and subject matter experts often know the policy, escalation rule, or example that makes the agent better.
 
 Versioned context lets a PM or domain expert submit the corrected policy or example as a tracked change that engineers review and promote like any other release artifact, so the people who know the rule can fix it without touching the deployment.
 
@@ -148,7 +148,7 @@ You don't need a finished eval suite to begin. Pick a trace that has negative us
 - Decide whether the right evaluator is code/functional, LLM-as-a-judge, or human review
 - Add the trace to an offline dataset with the expected behavior
 - Create one online evaluator that watches for recurrence
-- Version the context change in Context Hub if the fix changes instructions, policies, skills, or examples
+- Version the context change in Prompt & Context Hub if the fix changes instructions, policies, skills, or examples
 - Use LangSmith Engine to keep finding related traces and proposed coverage
 
 From there, let [LangSmith Engine](https://www.langchain.com/langsmith/engine) run the loop for you, surfacing the next failures and proposing their coverage automatically.
