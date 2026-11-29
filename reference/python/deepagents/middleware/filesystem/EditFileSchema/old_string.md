@@ -20,4 +20,4 @@ old_string: str = Field(description='The exact text to find and replace. Must be
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/bbda2294c784600b507551eb7858d42de44b75d8/libs/deepagents/deepagents/middleware/filesystem.py#L1501)
+[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/f64ab00614b641e5d939222103456c29b16f6215/libs/deepagents/deepagents/middleware/filesystem.py#L1507)

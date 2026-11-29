@@ -32,4 +32,4 @@ pinned_skills: NotRequired[Annotated[list[str], OmitFromOutput, _append_skill_na
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/bbda2294c784600b507551eb7858d42de44b75d8/libs/deepagents/deepagents/middleware/skills.py#L354)
+[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/f64ab00614b641e5d939222103456c29b16f6215/libs/deepagents/deepagents/middleware/skills.py#L354)

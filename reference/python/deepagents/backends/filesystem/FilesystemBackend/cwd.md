@@ -20,4 +20,4 @@ cwd = Path(root_dir).resolve() if root_dir else Path.cwd()
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/bbda2294c784600b507551eb7858d42de44b75d8/libs/deepagents/deepagents/backends/filesystem.py#L179)
+[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/f64ab00614b641e5d939222103456c29b16f6215/libs/deepagents/deepagents/backends/filesystem.py#L179)

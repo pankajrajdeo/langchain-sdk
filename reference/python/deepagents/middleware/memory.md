@@ -62,7 +62,8 @@ Common sections include:
 
 HTML comments (`<!-- ... -->`) are stripped before content is injected into the
 system prompt. They can be used for authoring notes or machine-managed markers
-without exposing them to the model.
+without exposing them to the model. Comment syntax inside Markdown code spans
+and fenced blocks is literal text and is left intact.
 
 ## Properties
 
@@ -76,4 +77,4 @@ without exposing them to the model.
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/bbda2294c784600b507551eb7858d42de44b75d8/libs/deepagents/deepagents/middleware/memory.py)
+[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/f64ab00614b641e5d939222103456c29b16f6215/libs/deepagents/deepagents/middleware/memory.py)
