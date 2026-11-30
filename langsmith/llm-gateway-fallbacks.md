@@ -162,7 +162,7 @@ Invoking the pulled prompt sends requests through the gateway, which applies the
 ## See also
 
 * [Add a provider key](llm-gateway-provider-authentication.md#add-a-provider-key): give each model in a chain a provider key.
-* [Monitor LLM Gateway spend](llm-gateway-monitoring.md): review the cost of primary and fallback attempts by model.
+* [Monitor LLM Gateway activity](llm-gateway-monitoring.md): review the cost of primary and fallback attempts by model.
 * [Spend policies](llm-gateway-spend-policies.md): apply cost limits alongside fallback routing.
 
 ***

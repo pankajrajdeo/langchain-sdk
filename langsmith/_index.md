@@ -7,12 +7,12 @@ tags: [index, langsmith]
 
 # langsmith
 
-563 pages here, 1386 pages including subdirectories.
+563 pages here, 1387 pages including subdirectories.
 
 ## Directories
 
 - [agent-server-api/](agent-server-api/_index.md) - 74 pages
-- [fleet/](fleet/_index.md) - 24 pages
+- [fleet/](fleet/_index.md) - 25 pages
 - [javascript/](javascript/_index.md) - 38 pages
 - [python/](python/_index.md) - 39 pages
 - [smith-api/](smith-api/_index.md) - 618 pages
@@ -218,7 +218,7 @@ tags: [index, langsmith]
 - [Event streaming API](event-streaming.md) - Stream LangSmith deployments with typed projections for messages, state, tool calls, subgraphs, and custom transformers.
 - [Example data format](example-data-format.md) - Before diving into this content, it might be helpful to read the following:
 - [Experiment configuration](experiment-configuration.md) - LangSmith supports several configuration options for experiments:
-- [Export LangSmith telemetry to your observability backend](export-backend.md) - This section is only applicable for Kubernetes deployments.
+- [Export LangSmith telemetry to your observability backend](export-backend.md) - Collect logs, metrics, and traces from a self-hosted LangSmith deployment on Kubernetes and export them to your observability collector or backend.
 - [Query traces using the SDK](export-traces.md) - The recommended way to query runs (the span data in LangSmith traces) is to use the runs.query method in the SDK or the POST /api/v2/runs/query endpoint in the API. LangSmith stores traces in a...
 - [Frequently asked questions](faq.md) - Answers to common questions about self-hosting LangSmith, SSO, SCIM, and deploying LangGraph applications with LangSmith.
 - [Feedback data format](feedback-data-format.md) - Before diving into this content, it might be helpful to read the following:
@@ -275,7 +275,7 @@ tags: [index, langsmith]
 - [Gateway Credits](llm-gateway-langchain-provider.md) - Use Gateway Credits to access models without a provider key, just authenticate with LangSmith.
 - [Model access policies](llm-gateway-model-access-policies.md) - Control which model providers and models are accessible through the LLM Gateway.
 - [Custom model configurations](llm-gateway-model-configurations.md) - Call saved model configurations through the LLM Gateway to reach custom endpoints and use them in fallback chains.
-- [Monitor LLM Gateway spend](llm-gateway-monitoring.md) - View and analyze LLM Gateway costs by user, API key, model, provider, and request header.
+- [Monitor LLM Gateway activity](llm-gateway-monitoring.md) - Track LLM Gateway spend and visualize gateway traffic, latency, errors, cost, and tokens.
 - [Provider authentication](llm-gateway-provider-authentication.md) - Choose how the LLM Gateway authenticates to each model provider, add provider keys as workspace secrets, and fix provider credential errors.
 - [Send your first LLM Gateway request](llm-gateway-quickstart.md) - Send your first request through the LLM Gateway from the Simulator, call the gateway from your code, and view the request's trace.
 - [Rate limit policies](llm-gateway-rate-limit-policies.md) - Limit the number of requests or tokens that can pass through the LLM Gateway in a rolling time window.
@@ -501,7 +501,7 @@ tags: [index, langsmith]
 - [Configure threads](threads.md) - Many LLM applications have a chatbot-like interface in which the user and the LLM application engage in a multi-turn conversation. In order to track these conversations, you can use threads in...
 - [Tool Gateway API reference](tool-gateway-api-ref.md) - Browse the Tool Gateway API for MCP servers, credentials, tool kits, profiles, and MCP calls.
 - [Call tools through Tool Gateway](tool-gateway-call-tools.md) - Send MCP requests to Tool Gateway tool kits and servers over HTTP, handle connection and approval prompts, and fix common errors.
-- [Connect an MCP client to a tool kit](tool-gateway-clients.md) - Connect Claude Code, Cursor, Managed Deep Agents, or another MCP client to a Tool Gateway tool kit, and turn on search mode for large kits.
+- [Connect an MCP client to a tool kit](tool-gateway-clients.md) - Connect Claude Code, Cursor, Managed Deep Agents, or another MCP client to a Tool Gateway tool kit, and use search mode for large kits.
 - [Connect accounts to Tool Gateway](tool-gateway-connect-accounts.md) - Store the credentials Tool Gateway uses to call MCP servers, for yourself, for an agent, for a profile, or for the whole workspace.
 - [How Tool Gateway works](tool-gateway-how-it-works.md) - Learn how Tool Gateway authenticates callers, chooses the credential for each call, divides work between tool kits and policies, and the limits that apply.
 - [Act as users and agents](tool-gateway-identity.md) - Choose whose credentials each Tool Gateway call uses, so agents can call tools as each end user, as themselves, or with shared profile credentials.

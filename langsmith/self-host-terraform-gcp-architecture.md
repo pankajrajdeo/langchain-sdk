@@ -131,7 +131,7 @@ GCS Bucket (Workload Identity, no static keys)
 
 > [!NOTE]
 >
-> [SmithDB](https://www.langchain.com/blog/introducing-smithdb?utm_source=docs) is LangSmith's purpose-built observability backend, available for Self-hosted starting with self-hosted version 0.16.0 (see [self-hosted support](smithdb-sdk-migration.md#about-self-hosted)). Set `enable_smithdb = true` to provision its metastore, object-store bucket, and node pools. SmithDB runs alongside ClickHouse, so the ClickHouse guidance in the previous sections still applies. Refer to [SmithDB](self-host-terraform-gcp-deploy.md#smithdb) in the deployment guide for the staged rollout.
+> [SmithDB](https://www.langchain.com/blog/introducing-smithdb?utm_source=docs) is LangSmith's purpose-built observability backend, available for Self-hosted starting with Helm chart 0.16.14 (see [SmithDB version requirements](self-host-smithdb.md#cloud-support)). Set `enable_smithdb = true` to provision its metastore, object-store bucket, and node pools. SmithDB runs alongside ClickHouse, so the ClickHouse guidance in the previous sections still applies. Refer to [SmithDB](self-host-terraform-gcp-deploy.md#smithdb) in the deployment guide for the staged rollout.
 
 ### One-time jobs
 

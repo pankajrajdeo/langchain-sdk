@@ -1,12 +1,14 @@
 ---
 title: "Export LangSmith telemetry to your observability backend"
-description: "This section is only applicable for Kubernetes deployments."
+description: "Collect logs, metrics, and traces from a self-hosted LangSmith deployment on Kubernetes and export them to your observability collector or backend."
 source: "https://docs.langchain.com/langsmith/export-backend"
 category: "docs"
 tags: [docs, langsmith, export-backend]
 ---
 
 # Export LangSmith telemetry to your observability backend
+
+> Collect logs, metrics, and traces from a self-hosted LangSmith deployment on Kubernetes and export them to your observability collector or backend.
 
 > [!WARNING]
 >
@@ -74,12 +76,13 @@ The LangSmith Backend, Platform Backend, Playground and LangSmith Queue deployme
 
 ```yaml
 config:
-  tracing:
-    enabled: true
-    endpoint: "<your_collector_endpoint>"
-    useTls: true # / false
-    env: "ls_self_hosted" # This value will be set as an "env" attribute in your spans
-    exporter: "http" # must be either http or grpc
+  observability:
+    tracing:
+      enabled: true
+      endpoint: "<your_collector_endpoint>"
+      useTls: true # / false
+      env: "ls_self_hosted" # This value will be set as an "env" attribute in your spans
+      exporter: "http" # must be either http or grpc
 ```
 
 ***

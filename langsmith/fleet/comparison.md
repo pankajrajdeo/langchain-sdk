@@ -55,6 +55,7 @@ tags: [docs, langsmith, fleet, comparison]
 | Skills system | ✅ [Skills](skills.md) | ✅ | ❌ | ❌ | — |
 | Human-in-the-loop | ✅ [Central approvals inbox](essentials.md#human-in-the-loop) | ✅ | ✅ | ⚠️ | ⚠️ |
 | MCP client | ✅ [Remote MCP servers](remote-mcp-servers.md) | ✅ | ✅ | ❌ | ✅ |
+| Call agents over MCP and A2A | ✅ [Call over MCP and A2A](mcp-a2a-endpoints.md) | ❓ | ❓ | ❓ | ❓ |
 | Web search | ✅ (via Exa, Tavily) | ✅ | ✅ | ✅ | ✅ |
 
 ### Enterprise controls and access

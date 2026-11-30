@@ -1,6 +1,6 @@
 ---
 title: "Connect an MCP client to a tool kit"
-description: "Connect Claude Code, Cursor, Managed Deep Agents, or another MCP client to a Tool Gateway tool kit, and turn on search mode for large kits."
+description: "Connect Claude Code, Cursor, Managed Deep Agents, or another MCP client to a Tool Gateway tool kit, and use search mode for large kits."
 source: "https://docs.langchain.com/langsmith/tool-gateway-clients"
 category: "docs"
 tags: [docs, langsmith, tool-gateway-clients]
@@ -8,7 +8,7 @@ tags: [docs, langsmith, tool-gateway-clients]
 
 # Connect an MCP client to a tool kit
 
-> Connect Claude Code, Cursor, Managed Deep Agents, or another MCP client to a Tool Gateway tool kit, and turn on search mode for large kits.
+> Connect Claude Code, Cursor, Managed Deep Agents, or another MCP client to a Tool Gateway tool kit, and use search mode for large kits.
 
 > [!NOTE]
 >
@@ -185,7 +185,7 @@ To nest each tool call under your agent's trace, see [Nest tool calls under your
 
 Many clients put every tool a server lists into the model's prompt. A kit with many tools can fill the prompt with tool definitions and make tool choice less accurate. In search mode, the kit lists three tools instead, and the model uses them to find and call the tools it needs.
 
-To turn on search mode, add `?mode=search` to the kit's URL, or turn on **Search mode** in the kit's panel:
+Search mode is not a kit setting. A client uses it when it connects to the kit's URL with `?mode=search` added. The **Search mode** switch in the kit's panel only adds it to the URL and snippets that the panel shows:
 
 ```txt
 https://api.smith.langchain.com/v1/managed-tools/kits/<kit-id>/mcp?mode=search

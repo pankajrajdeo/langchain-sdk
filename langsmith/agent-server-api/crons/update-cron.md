@@ -210,6 +210,8 @@ components:
                   - events
                   - debug
                   - custom
+                  - tools
+                  - lifecycle
               type: array
             - type: string
               enum:
@@ -222,8 +224,12 @@ components:
                 - events
                 - debug
                 - custom
+                - tools
+                - lifecycle
           title: Stream Mode
-          description: The stream mode(s) to use.
+          description: >-
+            The stream mode(s) of each run the cron starts. See `stream_mode` on
+            run create for what `tools` and `lifecycle` send.
           default:
             - values
         stream_subgraphs:

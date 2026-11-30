@@ -24,7 +24,7 @@ This guide enables it on a self-hosted Kubernetes install using the Helm chart. 
 
 > [!NOTE]
 >
-> The [Spend Monitoring dashboard](llm-gateway-monitoring.md) is available with SmithDB, but not ClickHouse.
+> The LLM Gateway [**Usage** tab](llm-gateway-monitoring.md#track-llm-spend) is available with SmithDB, but not ClickHouse.
 
 ## Enable the gateway
 

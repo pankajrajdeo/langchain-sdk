@@ -60,7 +60,7 @@ For more information on regions, see the [Regions FAQ](../regions-faq.md).
 
 > [!NOTE]
 >
-> LangSmith managed tools are available in GCP US only.
+> [Tool Gateway](../tool-gateway.md) tools, including built-in [web search](managed-deep-agents-search.md), are available only in the regions Tool Gateway supports.
 
 ## Select a BYOC data plane
 

@@ -1,13 +1,13 @@
 ---
 title: "langsmith/fleet"
-description: "Index of 24 pages and 0 subdirectories under langsmith/fleet."
+description: "Index of 25 pages and 0 subdirectories under langsmith/fleet."
 category: "index"
 tags: [index, langsmith, fleet]
 ---
 
 # langsmith/fleet
 
-24 pages here.
+25 pages here.
 
 ## Files
 
@@ -23,6 +23,7 @@ tags: [index, langsmith, fleet]
 - [Essentials](essentials.md) - Fleet's core features
 - [No-code agents with LangSmith Fleet](index.md) - Create helpful AI agents without code. Start from a template, connect your accounts, and let the agent handle routine work while you stay in control.
 - [Manage agent settings](manage-agent-settings.md) - Manage your agents in Fleet.
+- [Call Fleet agents over MCP and A2A](mcp-a2a-endpoints.md) - Connect MCP clients such as Claude Code and Cursor, or A2A clients and other agents, to a Fleet agent through its MCP and A2A endpoints.
 - [LangSmith Tool Server](mcp-framework.md) - The LangSmith Tool Server is a standalone MCP framework for building and deploying tools with built-in authentication and authorization. Use the Tool Server when you want to:
 - [Quickstart](quickstart.md) - Build an agent from a template
 - [Remote MCP servers](remote-mcp-servers.md) - Connect Fleet to popular remote MCP servers

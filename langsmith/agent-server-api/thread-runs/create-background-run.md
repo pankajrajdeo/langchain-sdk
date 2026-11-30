@@ -416,6 +416,13 @@ components:
           description: >-
             Queue priority level of the run, from -5 to 5. When all workers are
             busy, runs at a lower level start first.
+        refused_resume:
+          type: boolean
+          title: Refused Resume
+          description: >-
+            Whether strict resume refused the run's answer to an interrupt
+            before anything ran. False for runs that finished before this field
+            was recorded.
       type: object
       required:
         - run_id

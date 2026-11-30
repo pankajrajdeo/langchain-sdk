@@ -12,9 +12,17 @@ tags: [docs, langsmith, smithdb-sdk-migration]
 
 ## Context
 
-In May 2026, we released [SmithDB](https://www.langchain.com/blog/introducing-smithdb?utm_source=docs), a new observability database built for modern AI agents. SmithDB delivers industry-leading performance across every key observability workload, making core LangSmith experiences dramatically faster.
+In May 2026, LangChain released [SmithDB](https://www.langchain.com/blog/introducing-smithdb?utm_source=docs), a new observability database built for modern AI agents. SmithDB delivers industry-leading performance across every key observability workload, making core LangSmith experiences dramatically faster.
 
 New SDK methods are required to query your traces with SmithDB. This guide helps you migrate your codebase.
+
+> [!NOTE]
+>
+> On self-hosted, the new methods require LangSmith version 0.16 or later, whether your deployment stores traces in ClickHouse or SmithDB. You do not need to install SmithDB first. Start migrating your code as soon as you upgrade to 0.16. Some operations require a later release or an extra parameter:
+>
+> * **Annotation queue items**: The items endpoints need v0.16.14 to v0.17.1, depending on the method. See [Annotation queues: add runs](smithdb-sdk-migration-feedback.md#annotation-queues-add-runs) and [Annotation queues: read runs](smithdb-sdk-migration-feedback.md#annotation-queues-read-runs).
+> * **`runs.retrieve`**: On SmithDB-only deployments below v0.18, pass `start_time`. See [Runs: retrieve](smithdb-sdk-migration-runs.md#runs-retrieve).
+> * **Feedback creation**: On SmithDB-only deployments below v0.18, pass the run's `start_time`. See [Feedback: create](smithdb-sdk-migration-feedback.md#feedback-create).
 
 ## Why migrate
 
@@ -125,7 +133,6 @@ The [LangSmith CLI](langsmith-cli.md) queries the same SmithDB-backed endpoints 
 
 ## About self-hosted
 
-* The new methods documented in this guide require self-hosted version 0.16 or later, independent of the data store used.
 * The deprecated methods stop working once ClickHouse is disabled.
 * Where possible, the SDK raises a warning or error identifying the version to upgrade to, instead of failing without explanation.
 
@@ -260,6 +267,10 @@ The annotation queue run endpoints move to the queue items API under `/api/v1/pl
 | `DELETE /{queue_id}/runs/{queue_run_id}`, `POST /{queue_id}/runs/delete` | `POST /{queue_id}/items/delete` |
 | `GET /{queue_id}/size`, `GET /{queue_id}/total_size`, `GET /{queue_id}/total_archived` | `GET /{queue_id}/items/count` |
 | `POST /status/{annotation_queue_run_id}` | `POST /items/{queue_item_id}/status` |
+
+The v2 endpoints take a project ID, not a name. To resolve a name, call `GET /api/v2/sessions?name=<project-name>` and read `items[0].id`.
+
+If you call the API with an organization-scoped service key, send the target workspace on every request. Pass the `X-Tenant-Id` header, set `LANGSMITH_WORKSPACE_ID` for the SDK, or pass the workspace ID to the client (`Client(workspace_id=...)` in Python, `new Client({ workspaceId })` in TypeScript). Without it, every v2 call returns `403 Forbidden`. For more on key scopes, see [Administration overview](administration-overview.md).
 
 ## Exceptions
 

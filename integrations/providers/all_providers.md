@@ -60,6 +60,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > LangChain tool for fetching rendered public webpages via AdsCrawl’s /html API in HTML, Markdown, or article-JSON mode.
 
+> [card] [AICheckerHumanizerToolkit](https://aicheckerhumanizer.com/docs/langchain)
+>
+> AI Checker Humanizer can score up to 10,000 words for AI writing and rewrite up to 3,000 words in standard, academic, casual or concise mode.
+
 > [card] [Aidress](https://aidress.ai)
 >
 > Discovery and trust registry tools for verifying counterpart AI agents before they transact.
@@ -883,6 +887,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [EcoTraceLangChainCallback](https://ecotrace.readthedocs.io/en/latest/)
 >
 > Hardware energy (Joules/kWh), execution duration, and carbon footprint profiler for LLM calls and agents.
+
+> [card] [EdgeSignalsTokenVerdict](https://github.com/konstantinbozukov/edge-signals-kits/tree/main/langchain)
+>
+> LangChain tools for Edge Signals Token Verdict, a \$0.01 x402-paid ERC-20 risk check on Base that returns a grade, band, and reasons.
 
 > [card] [Emaki](https://emaki.readthedocs.io/en/latest/integrations/langchain/)
 >
@@ -1728,6 +1736,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > x402-gated web surface markdown parser for token-efficient LLM ingestion.
 
+> [card] [NodeRingsToolkit](https://docs.noderings.com/docs/client-guides/langchain)
+>
+> Toolkit for the NodeRings hosting marketplace: search VM plans, order and manage virtual machines, DNS records and SSH keys.
+
 > [card] [NoMacSandbox](https://github.com/NoMac-app/langchain-nomac#readme)
 >
 > Cloud macOS VMs with Xcode as a Deep Agents sandbox: shell commands and file upload and download on a NoMac Mac, billed per minute.
@@ -2084,6 +2096,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > ProvaredMiddleware checks LangChain tool calls against passkey-signed permissions and writes signed, hash-chained receipts.
 
+> [card] [Provenza](https://github.com/kironovlaziz-del/provenza/blob/main/docs/integrations.md#langchain)
+>
+> Wraps LangChain tools so each call is checked against a Provenza policy before it runs, then recorded and signed in an audit log.
+
 > [card] [Proxmint](https://proxmint.com/docs/langchain)
 >
 > Proxmint residential, datacenter and mobile proxies: a page-fetch tool and a document loader with country, city and ASN targeting and sticky sessions.
@@ -2131,6 +2147,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [RAGDefenderCompressor](https://github.com/SecAI-Lab/RAGDefender/blob/main/docs/integrations.md#langchain)
 >
 > Post-retrieval document compressor that drops poisoned passages from RAG retrieval results (ACSAC 2025 paper, no LLM calls)
+
+> [card] [RAGLineageRetriever](https://github.com/PranavMotarwar/langchain-raglineage/blob/main/README.md)
+>
+> Retriever for RAGLineage that preserves source references and transformation history, with opt-in LangSmith tracing.
 
 > [card] [Ray Serve](ray_serve.md)
 >
@@ -2552,6 +2572,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Persistent Firecracker microVM sandboxes for Deep Agents.
 
+> [card] [Suprsonic](https://github.com/founden-bot/langchain-suprsonic#readme)
+>
+> Suprsonic provides LangChain tools for loading public source pages as Markdown and finding official links with web search.
+
 > [card] [SurrealDB](https://surrealdb.com/docs/cloud/getting-started)
 >
 > Multi-model database for modern applications.
@@ -2848,6 +2872,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Reliability and observability callback handler for AI agent operators.
 
+> [card] [Verfy](https://verfy.dev/docs#frameworks)
+>
+> VerfyCallbackHandler records signed, hash-chained receipts for agent tool calls that can be verified offline.
+
 > [card] [VerictoSQLCheck](https://vericto.com/docs/langchain)
 >
 > Database guardrails for AI agents: checks each SQL statement against deterministic AST rules (such as DELETE without WHERE) before it runs.
@@ -2923,6 +2951,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [WebCrawlerAPILoader](https://webcrawlerapi.com/docs/sdk/langchain)
 >
 > Document loader that crawls a website or a single page with WebCrawlerAPI and returns one Document per page as markdown or HTML.
+
+> [card] [WebRouter](https://docs.webrouter.net/integrations#langchain)
+>
+> WebRouter provides LangChain tools for web search and page extraction with provider fallback and no provider API key required.
 
 > [card] [Webz](https://docs.webz.io/docs/webz/news-search-api-mcp)
 >

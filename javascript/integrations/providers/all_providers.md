@@ -482,6 +482,10 @@ Connect LangGraph agents to front ends and observability platforms.
 >
 > Code execution and analysis with Decodo.
 
+> [card] [EdgeSignalsTokenVerdict](https://github.com/konstantinbozukov/edge-signals-kits/tree/main/langchain)
+>
+> LangChain tools for Edge Signals Token Verdict, a \$0.01 x402-paid ERC-20 risk check on Base that returns a grade, band, and reasons.
+
 > [card] [Exa Search](../tools/exa_search.md)
 >
 > AI-powered search engine for better results.
@@ -593,6 +597,10 @@ Connect LangGraph agents to front ends and observability platforms.
 > [card] [Sato Hub](https://github.com/satohubai/sato-hub-integrations/tree/main/packages/satohub-langchain-tools#readme)
 >
 > Keyless tools over Sato Hub's index of onchain-agent building blocks: search listings, Preflight lookups, swap venues, and build plans.
+
+> [card] [SliceSandbox](https://slicevm.com/docs/integrations/langchain/)
+>
+> Run model-written JavaScript and TypeScript in a Slice sandbox, locally or on Slice Cloud, with no network or file access unless granted and hard limits.
 
 > [card] [SnapRender](https://github.com/User0856/snaprender-integrations/tree/main/langchain)
 >
@@ -751,6 +759,10 @@ Connect LangGraph agents to front ends and observability platforms.
 > [card] [newmean-pii](https://github.com/newmean-ai/pii/blob/main/js/README.md#langchainjs)
 >
 > On-device PII masking for agent messages: a small multilingual model (54 languages) in WebAssembly masks what each model call receives.
+
+> [card] [OnchainCheckRecipientScreen](https://github.com/lx1112/token-safety-check#use-it-in-langchain-js)
+>
+> createAgent middleware that screens the recipient of money-sending tool calls (OFAC, drainers) before they run, plus token-safety tools.
 
 > [card] [RecallChatMessageHistory](https://recallmem.dev/guides/langchain)
 >

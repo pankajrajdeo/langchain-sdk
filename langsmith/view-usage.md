@@ -136,7 +136,7 @@ For programmatic access to trace counts, see [View trace counts across your orga
 * [Manage billing](billing.md)
 * [Data retention and usage limits](usage-and-billing.md#data-retention)
 * [Track and limit evaluator spend](evaluator-spend.md)
-* [Monitor LLM Gateway spend](llm-gateway-monitoring.md)
+* [Monitor LLM Gateway activity](llm-gateway-monitoring.md)
 * [Organization and workspace operations](organization-workspace-operations.md)
 
 ***

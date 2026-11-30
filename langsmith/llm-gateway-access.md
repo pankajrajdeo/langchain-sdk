@@ -18,7 +18,7 @@ Each LLM Gateway request, including those that are blocked or fail, produces one
 
 ## Find gateway traces
 
-Every gateway request is traced to a project named `gateway` in the [workspace](administration-overview.md#workspaces) associated with the caller's API key. To view gateway requests, go to **LLM Gateway** and select the **Traces** tab. The Simulator's **View trace** button opens its request in this tab. To see the requests behind one user's or API key's spend, select that user or key in the [**Usage** tab](llm-gateway-monitoring.md#analyze-the-chart-and-table), and click **View traces**. On the Developer plan, open the `gateway` tracing project in your workspace instead.
+Every gateway request is traced to a project named `gateway` in the [workspace](administration-overview.md#workspaces) associated with the caller's API key. To view gateway requests, go to **LLM Gateway** and select the **Traces** tab. The Simulator's **View trace** button opens its request in this tab. To see the requests behind one user's or API key's spend, select that user or key in the [**Usage** tab](llm-gateway-monitoring.md#analyze-the-chart-and-table), and click **View traces**. To chart trends across all gateway requests, use the [**Monitoring** tab](llm-gateway-monitoring.md#visualize-gateway-metrics). On the Developer plan, open the `gateway` tracing project in your workspace instead.
 
 Trace content (request and response bodies) is off by default for all organizations, so gateway traces record only metadata, such as token counts, policy outcomes, and caller identity. These traces have `ls_metadata_only` set to `true`. Traces without content are not billed against your LangSmith trace quota. To store content, select **Store trace content** in a [data policy](llm-gateway-data-policy.md#store-trace-content). A content-logged request counts once toward your plan's trace volume, regardless of how many provider attempts it makes.
 
@@ -96,7 +96,7 @@ From an Engine issue, you can:
 
 ## See also
 
-* [Monitor LLM Gateway spend](llm-gateway-monitoring.md): track spend by user, API key, model, and provider.
+* [Monitor LLM Gateway activity](llm-gateway-monitoring.md): track spend by user group, user, API key, model, and provider, and visualize gateway traffic.
 * [Spend policies](llm-gateway-spend-policies.md): attach cost limits to API keys and users.
 * [Data policies](llm-gateway-data-policy.md): configure data policies.
 

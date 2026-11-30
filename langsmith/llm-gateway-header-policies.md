@@ -349,7 +349,7 @@ Spend caps and rate limits are separate families, so an end customer can hold on
 * [Spend policies](llm-gateway-spend-policies.md): set cost caps for organizations, user groups, workspaces, users, and API keys.
 * [Rate limit policies](llm-gateway-rate-limit-policies.md): limit requests and tokens in a rolling window.
 * [Model access policies](llm-gateway-model-access-policies.md): control which models each subject can call.
-* [Monitor LLM Gateway spend](llm-gateway-monitoring.md): break down spend by header value and attribute it for chargebacks.
+* [Monitor LLM Gateway activity](llm-gateway-monitoring.md): break down spend by header value and attribute it for chargebacks.
 * [View LLM Gateway traces](llm-gateway-traces.md): understand where gateway traces land and who can configure policies.
 
 ***
