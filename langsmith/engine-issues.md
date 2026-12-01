@@ -10,7 +10,7 @@ tags: [docs, langsmith, engine-issues]
 
 > Review the issues LangSmith Engine detects, open pull requests with its proposed fixes, and turn failing traces into dataset examples.
 
-The **Engine** page lists the issues [LangSmith Engine](engine.md) detects in a tracing project, each with a diagnosis, the traces that support it, and a proposed fix. Work through them to ship fixes and to turn real failures into evaluation datasets. If Engine is not running on your project yet, see [Set up Engine](engine-setup.md).
+The **Engine** page lists the issues [LangSmith Engine](engine.md) detects in an [agent environment](agent-environments.md), each with a diagnosis, the traces that support it, and a proposed fix. Work through them to ship fixes and to turn real failures into evaluation datasets. If Engine is not running on your agent environment yet, see [Set up Engine](engine-setup.md).
 
 Click any issue to open its detail panel. At the top, a diagnosis describes the problem and its impact. Each issue has a toolbar for setting its priority, closing or reopening it, opening a pull request, creating a Linear issue, and watching it.
 
@@ -22,7 +22,7 @@ The **Evidence** section contains traces that support a diagnosis, including a s
 
 * **View a trace**: Click **Open trace** to open an evidence trace. When Engine identifies the child run that caused the issue, it opens that exact run. The trace view includes a **View issue** link back to the Engine issue.
 * **Create offline examples**: Click [**Engine proposed N examples**](#add-offline-examples) to generate custom ground truth [dataset examples](manage-datasets.md) from the production trace inputs for offline evaluation.
-* **View project evidence**: Click **View all in project** to view the evidence in the tracing project.
+* **View all evidence**: Click **View all in tracing** to view the evidence on the environment's **Tracing** page.
 
 For more information, see [Manage a trace](manage-trace.md).
 
@@ -49,7 +49,7 @@ You can reopen a closed issue at any time. Click **Reopen** to clear any fix in 
 
 To open a pull request with the proposed code change, first [connect a repository](engine-repositories.md), then click **Open PR**. On GitLab, Engine opens a merge request, but the buttons keep their names, **Open PR** and **View PR**. Once a pull request exists, Engine replaces **Open PR** with **View PR**. Click **View PR** to open the pull request in GitHub or the merge request in GitLab. Engine reflects the PR's status (open, merged, or closed) throughout the issue.
 
-You can also copy the issue's fix context to your clipboard for use with an LLM or coding assistant. Engine can propose code changes to any connected repository, including agents built with [Deep Agents](../deepagents/overview.md), [LangChain](../langchain/overview.md), and [LangGraph](../langgraph/overview.md).
+You can also copy the issue's fix context to your clipboard for use with an LLM or coding assistant. Engine can propose code changes to any connected repository, whichever framework or SDK your agent is built with.
 
 ## Create a Linear issue
 
@@ -92,7 +92,7 @@ To flag a trace:
 2. (Optional) Add a note describing what went wrong or what Engine should look for.
 3. Click **Flag for Engine** in the popover.
 
-The button changes to **Queued** and stays that way until Engine links the trace to an issue. Click **Queued** to update your note, or click **Unflag** in the popover to remove the flag. When Engine links the trace to an issue, the trace view hides the button and shows a **View issue** link to that issue. If Engine is not set up yet for the tracing project or [agent environment](agent-environments.md) that contains the trace, the popover offers **Flag and set up Engine**, which saves the flag and opens its **Engine** tab to [finish setup](engine-setup.md).
+The button changes to **Queued** and stays that way until Engine links the trace to an issue. Click **Queued** to update your note, or click **Unflag** in the popover to remove the flag. When Engine links the trace to an issue, the trace view hides the button and shows a **View issue** link to that issue. If Engine is not set up yet for the [agent environment](agent-environments.md) that contains the trace, the popover offers **Flag and set up Engine**, which saves the flag and opens its **Engine** tab to [finish setup](engine-setup.md).
 
 ## Filter and sort issues
 
@@ -112,17 +112,17 @@ If no issues appear after setup completes, Engine found no recurring patterns in
 
 ### With the CLI
 
-Use `langsmith project issues list` in the [LangSmith CLI](cli.md) to list a project's issues. Filter with `--status` (`open`, `fixing`, `watching`, `completed`, or `ignored`) and `--priority` (`urgent`, `high`, `medium`, or `low`), and page with `--limit` and `--offset`.
+Use `langsmith project issues list` in the [LangSmith CLI](cli.md) to list an agent environment's issues. Filter with `--status` (`open`, `fixing`, `watching`, `completed`, or `ignored`) and `--priority` (`urgent`, `high`, `medium`, or `low`), and page with `--limit` and `--offset`.
 
 ```bash
-# List open, high-priority issues for a project
-langsmith project issues list --project <project-name> --status open --priority high
+# List open, high-priority issues for an agent environment
+langsmith project issues list --project <environment-tracer-session-name> --status open --priority high
 ```
 
 ## See also
 
 * [LangSmith Engine](engine.md): How Engine detects issues and learns from your actions on them.
-* [Set up Engine](engine-setup.md): Turn on Engine for a tracing project and configure what it focuses on.
+* [Set up Engine](engine-setup.md): Turn on Engine for an agent environment and configure what it focuses on.
 * [Validate fixes automatically](engine-fix-validation.md): Confirm that an issue reproduces and that Engine's fix resolves it.
 * [Engine notifications](engine-notifications.md): Get alerted in Slack, Jira, or a webhook when Engine finds issues.
 * [Manage datasets](manage-datasets.md), [Use annotation queues](annotation-queues.md), and [Use assertions](assertions.md): Work with the offline examples Engine generates.

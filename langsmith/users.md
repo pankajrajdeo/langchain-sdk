@@ -95,9 +95,9 @@ Click a user ID to copy the full value. For more information on these views, see
 
 > [!NOTE]
 >
-> Tracing projects have two filtering experiences. Check the top of your project to see which one applies to you:
+> LangSmith has two filtering experiences, and the one you see can differ between pages. Check the filter controls on the page you are using to see which one applies:
 >
-> * **A single search bar with a scope selector to its left**: Refer to [Filter traces](filter-traces.md).
+> * **A search bar where you type a query, usually with a scope selector to its left**: Refer to [Filter traces](filter-traces.md).
 > * **An Add filter button that builds filter chips**: Refer to [Filter traces (ClickHouse)](filter-traces-in-application.md).
 
 The `user_id` shorthand works in the search bar experience. In the **Add filter** experience, filter on the `user_id` metadata key.
@@ -166,8 +166,8 @@ The traits API is not available in an environment where an [access policy](abac.
 
 The API provides these operations:
 
-* **[Create a user](smith-api/users/create-a-user.md)**: `POST /api/v1/platform/sessions/{session_id}/users` with a `user_id` and optional `traits`. Returns `201` with the new user, or `409` if the user already exists. To create a user or update an existing user, send a create request, then send an update request when the create request returns `409`.
-* **[Update traits](smith-api/users/update-a-users-traits.md)**: `PATCH /api/v1/platform/sessions/{session_id}/users/{user_id}` with a `traits` object. LangSmith merges the `traits` object into the stored traits: keys you send overwrite existing values, keys you omit are kept, and a `null` value removes a key. Returns `200` with the stored user, or `404` if the user does not exist.
+* **[Create a user](https://docs.langchain.com/langsmith/smith-api/users/create-a-user)**: `POST /api/v1/platform/sessions/{session_id}/users` with a `user_id` and optional `traits`. Returns `201` with the new user, or `409` if the user already exists. To create a user or update an existing user, send a create request, then send an update request when the create request returns `409`.
+* **[Update traits](https://docs.langchain.com/langsmith/smith-api/users/update-a-users-traits)**: `PATCH /api/v1/platform/sessions/{session_id}/users/{user_id}` with a `traits` object. LangSmith merges the `traits` object into the stored traits: keys you send overwrite existing values, keys you omit are kept, and a `null` value removes a key. Returns `200` with the stored user, or `404` if the user does not exist.
 * **[Get a user](smith-api/users/get-a-user.md)**: `GET /api/v1/platform/sessions/{session_id}/users/{user_id}`. Returns `404` if the user does not exist.
 * **[List users](smith-api/users/list-users.md)**: `GET /api/v1/platform/sessions/{session_id}/users`, ordered by most recently updated. The optional `page_size` parameter defaults to 20, with a maximum of 100. Pass the `next_cursor` value from a response as `cursor` to get the next page. On the last page, `next_cursor` is `null`. Use `user_id_prefix` for a case-sensitive prefix match on the user ID.
 

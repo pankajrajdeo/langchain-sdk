@@ -492,6 +492,10 @@ To check your file, compare it with the full example:
 >   console.log(`[${message.type}]: ${message.text}`);
 > }
 ```
+>
+> > [card] [View example trace](https://smith.langchain.com/public/000c8e3b-4af4-47fb-bb34-48f82ff376a3/r)
+> >
+> > Open a public LangSmith run for this example.
 
 ## Next steps
 

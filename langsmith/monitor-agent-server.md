@@ -70,6 +70,8 @@ To forward Agent Server logs to Datadog, configure these environment variables o
 
 To correlate logs with traces, also set `DD_LOGS_INJECTION=true`. For all supported Datadog variables, see [Supported Datadog environment variables](env-var.md#dd_api_key).
 
+With [`LS_APM_DATADOG_USE_EXTERNAL_AGENT`](env-var-self-hosted.md#ls_apm_datadog_use_external_agent), collect logs with your own Datadog Agent instead.
+
 ## View Agent Server metrics
 
 To view Agent Server metrics:

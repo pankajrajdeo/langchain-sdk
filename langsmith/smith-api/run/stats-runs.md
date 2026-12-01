@@ -1,6 +1,6 @@
 ---
 title: "Stats runs"
-description: "Get all runs by query in body payload."
+description: "GET with body payload — no resources created. Returns the run statistics matching the query passed as the request payload."
 source: "https://docs.langchain.com/langsmith/smith-api/run/stats-runs"
 category: "docs"
 tags: [docs, langsmith, smith-api, run, stats-runs]
@@ -8,7 +8,7 @@ tags: [docs, langsmith, smith-api, run, stats-runs]
 
 # Stats runs
 
-> Get all runs by query in body payload.
+> GET with body payload — no resources created. Returns the run statistics matching the query passed as the request payload.
 
 ## OpenAPI
 
@@ -164,6 +164,7 @@ tags:
     x-group: System
   - name: agents
     x-hidden: true
+  - name: custom-apps
   - name: fleet orgs
   - name: fleet secrets
   - name: fleet tenants
@@ -184,7 +185,9 @@ paths:
       tags:
         - run
       summary: Stats runs
-      description: Get all runs by query in body payload.
+      description: >-
+        GET with body payload — no resources created. Returns the run statistics
+        matching the query passed as the request payload.
       operationId: stats_runs_api_v1_runs_stats_post
       requestBody:
         content:
@@ -198,12 +201,7 @@ paths:
           content:
             application/json:
               schema:
-                anyOf:
-                  - $ref: '#/components/schemas/RunStats'
-                  - additionalProperties:
-                      $ref: '#/components/schemas/RunStats'
-                    type: object
-                title: Response Stats Runs Api V1 Runs Stats Post
+                $ref: '#/components/schemas/RunStatsResponse'
         '422':
           description: Validation Error
           content:
@@ -363,6 +361,110 @@ components:
         - session
       title: RunStatsQueryParams
       description: Query params for run stats.
+    RunStatsResponse:
+      anyOf:
+        - $ref: '#/components/schemas/RunStats'
+        - additionalProperties:
+            $ref: '#/components/schemas/RunStats'
+          type: object
+      title: RunStatsResponse
+      description: |-
+        Run statistics: one object for an ungrouped query, or an object keyed by
+        group value or bucket start time when the query groups or buckets runs.
+    HTTPValidationError:
+      properties:
+        detail:
+          items:
+            type: string
+          type: array
+          title: Detail
+      type: object
+      title: HTTPValidationError
+    RunTypeEnum:
+      type: string
+      enum:
+        - tool
+        - chain
+        - llm
+        - retriever
+        - embedding
+        - prompt
+        - parser
+      title: RunTypeEnum
+      description: Enum for run types.
+    RunsFilterDataSourceTypeEnum:
+      type: string
+      enum:
+        - current
+        - historical
+        - lite
+        - root_lite
+        - runs_feedbacks_rmt_wide
+      title: RunsFilterDataSourceTypeEnum
+      description: Enum for run data source types.
+    RunStatsGroupBy:
+      properties:
+        attribute:
+          type: string
+          enum:
+            - name
+            - run_type
+            - tag
+            - metadata
+          title: Attribute
+        path:
+          anyOf:
+            - type: string
+            - type: 'null'
+          title: Path
+        max_groups:
+          type: integer
+          title: Max Groups
+          default: 5
+      type: object
+      required:
+        - attribute
+      title: RunStatsGroupBy
+      description: Group by param for run stats.
+    RunStatsSelect:
+      type: string
+      enum:
+        - run_count
+        - latency_p50
+        - latency_p99
+        - latency_avg
+        - first_token_p50
+        - first_token_p99
+        - total_tokens
+        - prompt_tokens
+        - completion_tokens
+        - median_tokens
+        - completion_tokens_p50
+        - prompt_tokens_p50
+        - tokens_p99
+        - completion_tokens_p99
+        - prompt_tokens_p99
+        - last_run_start_time
+        - feedback_stats
+        - thread_feedback_stats
+        - run_facets
+        - error_rate
+        - streaming_rate
+        - total_cost
+        - prompt_cost
+        - completion_cost
+        - cost_p50
+        - cost_p99
+        - session_feedback_stats
+        - all_run_stats
+        - all_token_stats
+        - group_count
+        - prompt_token_details
+        - completion_token_details
+        - prompt_cost_details
+        - completion_cost_details
+      title: RunStatsSelect
+      description: Metrics you can select from run stats endpoint.
     RunStats:
       properties:
         run_count:
@@ -516,100 +618,6 @@ components:
           title: Completion Cost Details
       type: object
       title: RunStats
-    HTTPValidationError:
-      properties:
-        detail:
-          items:
-            type: string
-          type: array
-          title: Detail
-      type: object
-      title: HTTPValidationError
-    RunTypeEnum:
-      type: string
-      enum:
-        - tool
-        - chain
-        - llm
-        - retriever
-        - embedding
-        - prompt
-        - parser
-      title: RunTypeEnum
-      description: Enum for run types.
-    RunsFilterDataSourceTypeEnum:
-      type: string
-      enum:
-        - current
-        - historical
-        - lite
-        - root_lite
-        - runs_feedbacks_rmt_wide
-      title: RunsFilterDataSourceTypeEnum
-      description: Enum for run data source types.
-    RunStatsGroupBy:
-      properties:
-        attribute:
-          type: string
-          enum:
-            - name
-            - run_type
-            - tag
-            - metadata
-          title: Attribute
-        path:
-          anyOf:
-            - type: string
-            - type: 'null'
-          title: Path
-        max_groups:
-          type: integer
-          title: Max Groups
-          default: 5
-      type: object
-      required:
-        - attribute
-      title: RunStatsGroupBy
-      description: Group by param for run stats.
-    RunStatsSelect:
-      type: string
-      enum:
-        - run_count
-        - latency_p50
-        - latency_p99
-        - latency_avg
-        - first_token_p50
-        - first_token_p99
-        - total_tokens
-        - prompt_tokens
-        - completion_tokens
-        - median_tokens
-        - completion_tokens_p50
-        - prompt_tokens_p50
-        - tokens_p99
-        - completion_tokens_p99
-        - prompt_tokens_p99
-        - last_run_start_time
-        - feedback_stats
-        - thread_feedback_stats
-        - run_facets
-        - error_rate
-        - streaming_rate
-        - total_cost
-        - prompt_cost
-        - completion_cost
-        - cost_p50
-        - cost_p99
-        - session_feedback_stats
-        - all_run_stats
-        - all_token_stats
-        - group_count
-        - prompt_token_details
-        - completion_token_details
-        - prompt_cost_details
-        - completion_cost_details
-      title: RunStatsSelect
-      description: Metrics you can select from run stats endpoint.
   securitySchemes:
     API Key:
       type: apiKey

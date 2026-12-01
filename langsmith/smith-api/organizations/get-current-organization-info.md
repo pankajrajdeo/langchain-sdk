@@ -164,6 +164,7 @@ tags:
     x-group: System
   - name: agents
     x-hidden: true
+  - name: custom-apps
   - name: fleet orgs
   - name: fleet secrets
   - name: fleet tenants
@@ -240,6 +241,8 @@ components:
           type: boolean
         can_export_usage_backfill:
           type: boolean
+        can_manage_sandbox_clusters:
+          type: boolean
         config:
           $ref: '#/components/schemas/authn.OrganizationConfig'
         default_sso_provision:
@@ -264,6 +267,9 @@ components:
 
             minimum of this and the finance/plan limits carried on Config.
           type: string
+        gateway_auto_mode_approval_enabled:
+          type: boolean
+          default: false
         id:
           type: string
         invites_enabled:
@@ -593,6 +599,17 @@ components:
             Metronome custom fields. nil or negative means unlimited; 0 blocks
             all runs.
           type: number
+        fleet_user_model_keys_required:
+          description: >-
+            FleetUserModelKeysRequired requires Fleet agents to call models only
+            with a key
+
+            an agent editor attached from their own credentials, never workspace
+            or org secrets.
+
+            The general-purpose agent does not support this yet and still uses
+            workspace keys.
+          type: boolean
         free_deployment_ttl_days:
           description: >-
             FreeDeploymentTTLDays is the lifetime in days of the free
@@ -735,6 +752,22 @@ components:
             MaxSandboxCpu is the total CPU cores allowed for sandboxes (e.g.,
             "4", "8").
           type: string
+        max_sandbox_create_burst:
+          description: >-
+            MaxSandboxCreateBurst is how many sandbox creates a workspace may
+            make at
+
+            once before MaxSandboxCreatesPerSecond paces them. 0 means one
+            second's worth.
+          type: integer
+        max_sandbox_creates_per_second:
+          description: >-
+            MaxSandboxCreatesPerSecond is the sustained rate of sandbox creates
+            allowed
+
+            per workspace. 0 or -1 means unlimited; use -1 to lift a non-zero
+            default.
+          type: integer
         max_sandbox_memory:
           description: >-
             MaxSandboxMemory is the total memory allowed for sandboxes (e.g.,
@@ -798,11 +831,33 @@ components:
             PremierPlanApprovalDate is the date when the org was approved for
             the premier plan in YYYY-MM-DD format.
           type: string
+        private_network_connections_enabled:
+          type: boolean
         prompt_optimization_jobs_enabled:
           description: >-
             PromptOptimizationJobsEnabled indicates whether the org can use the
             prompt optimization jobs feature.
           type: boolean
+        sandbox_create_rate_limits:
+          description: >-
+            SandboxCreateRateLimits sets the create rate for a service creating
+            sandboxes
+
+            on a workspace's behalf, keyed by service identity (e.g.
+            "sandbox-evals").
+
+            Each service is paced separately from the workspace's own creates;
+            one not
+
+            listed uses MaxSandboxCreatesPerSecond and MaxSandboxCreateBurst.
+            Entries from
+
+            the org, plan and customer layers merge, a later layer replacing an
+            earlier
+
+            one's entry for the same service.
+          allOf:
+            - $ref: '#/components/schemas/authn.SandboxCreateRateLimits'
         sandbox_enabled:
           description: SandboxEnabled indicates whether this org can use sandboxes.
           type: boolean
@@ -864,6 +919,17 @@ components:
         - OrganizationRoleViewer
         - OrganizationRoleRestricted
         - OrganizationRoleCustom
+    authn.SandboxCreateRateLimits:
+      type: object
+      additionalProperties:
+        $ref: '#/components/schemas/authn.SandboxCreateRateLimit'
+    authn.SandboxCreateRateLimit:
+      type: object
+      properties:
+        burst:
+          type: integer
+        per_second:
+          type: integer
   securitySchemes:
     API Key:
       type: apiKey

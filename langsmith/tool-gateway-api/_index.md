@@ -7,11 +7,11 @@ tags: [index, langsmith, tool-gateway-api]
 
 # langsmith/tool-gateway-api
 
-0 pages here, 30 pages including subdirectories.
+0 pages here, 33 pages including subdirectories.
 
 ## Directories
 
-- [adding-tools/](adding-tools/_index.md) - 4 pages
+- [adding-tools/](adding-tools/_index.md) - 7 pages
 - [calling-tools/](calling-tools/_index.md) - 7 pages
 - [connecting-tools/](connecting-tools/_index.md) - 13 pages
 - [exposing-tools/](exposing-tools/_index.md) - 6 pages

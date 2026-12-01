@@ -74,6 +74,18 @@ The root run and provider LLM runs record who made the request. The keys below a
 * **`gateway.user_id`**: The user who made the request. Set only for personal access tokens, so service-key requests have no user.
 * **`gateway.<name>`**: Each `X-Gateway-*` request header. For how names are normalized, see [Matchable headers](llm-gateway-header-policies.md#matchable-headers).
 
+> [!NOTE]
+>
+> LangSmith has two filtering experiences, and the one you see can differ between pages. Check the filter controls on the page you are using to see which one applies:
+>
+> * **A search bar where you type a query, usually with a scope selector to its left**: Refer to [Filter traces](filter-traces.md).
+> * **An Add filter button that builds filter chips**: Refer to [Filter traces (ClickHouse)](filter-traces-in-application.md).
+
+On the **Traces** tab:
+
+* **With the search bar**: Filter on these keys with a `metadata` clause, as described in [Match a JSON key](filter-traces.md#match-a-json-key), and choose [what the query matches](filter-traces.md#choose-what-a-filter-matches). Select **Traces** to list one row per request, or **Runs** to include child runs. To reuse a filter, [save it as a view](filter-traces.md#save-a-filter).
+* **With filter chips**: Click **Add filter** and filter on the metadata key and value.
+
 ## Restrict trace visibility
 
 Gateway traces are runs in a workspace project, so the same permissions govern them as other runs in the workspace. Any user with `runs:read` (and `projects:read` to see the project itself) on the workspace can view traces in that workspace's gateway project. The built-in Workspace Admin, Workspace Editor, and Workspace Viewer [roles](rbac.md#workspace-roles) all include both permissions by default.

@@ -83,8 +83,7 @@ Now you can instantiate the model:
 import { ChatOpenRouter } from "@langchain/openrouter";
 
 const model = new ChatOpenRouter({
-  model: "anthropic/claude-sonnet-4.5",
-  temperature: 0,
+  model: "anthropic/claude-sonnet-5.5",
   maxTokens: 1024,
   // other params...
 });
@@ -349,7 +348,7 @@ Use `order` to set a preferred provider sequence. OpenRouter tries each provider
 
 ```typescript
 const model = new ChatOpenRouter({
-  model: "anthropic/claude-sonnet-4.5",
+  model: "anthropic/claude-sonnet-5.5",
   provider: {
     order: ["Anthropic", "Google"],
     allow_fallbacks: true,
@@ -393,7 +392,7 @@ If your use case requires that providers do not store or train on your data, set
 
 ```typescript
 const model = new ChatOpenRouter({
-  model: "anthropic/claude-sonnet-4.5",
+  model: "anthropic/claude-sonnet-5.5",
   provider: { data_collection: "deny" },
 });
 ```
@@ -436,7 +435,7 @@ OpenRouter supports routing requests across multiple models. Pass a `models` arr
 ```typescript
 const model = new ChatOpenRouter({
   model: "openai/gpt-4o",
-  models: ["openai/gpt-4o", "anthropic/claude-sonnet-4.5"],
+  models: ["openai/gpt-4o", "anthropic/claude-sonnet-5.5"],
   route: "fallback",
 });
 ```
@@ -466,7 +465,7 @@ OpenRouter supports app attribution via HTTP headers. Set these through construc
 
 ```typescript
 const model = new ChatOpenRouter({
-  model: "anthropic/claude-sonnet-4.5",
+  model: "anthropic/claude-sonnet-5.5",
   siteUrl: "https://myapp.com",
   siteName: "My App",
 });

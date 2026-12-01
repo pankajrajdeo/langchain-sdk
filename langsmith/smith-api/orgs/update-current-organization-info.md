@@ -162,6 +162,7 @@ tags:
     x-group: System
   - name: agents
     x-hidden: true
+  - name: custom-apps
   - name: fleet orgs
   - name: fleet secrets
   - name: fleet tenants
@@ -316,6 +317,10 @@ components:
             - type: boolean
             - type: 'null'
           title: Restrict Browser Secrets
+        gateway_auto_mode_approval_enabled:
+          type: boolean
+          title: Gateway Auto Mode Approval Enabled
+          default: false
         byoc_create_saas_workspace_enabled:
           anyOf:
             - type: boolean
@@ -508,6 +513,10 @@ components:
           type: boolean
           title: Can Access Instance Admin
           default: false
+        can_manage_sandbox_clusters:
+          type: boolean
+          title: Can Manage Sandbox Clusters
+          default: false
         llm_auth_proxy_enabled:
           type: boolean
           title: Llm Auth Proxy Enabled
@@ -538,6 +547,10 @@ components:
         restrict_browser_secrets:
           type: boolean
           title: Restrict Browser Secrets
+          default: false
+        gateway_auto_mode_approval_enabled:
+          type: boolean
+          title: Gateway Auto Mode Approval Enabled
           default: false
         llm_auth_proxy_allowed_urls:
           anyOf:
@@ -636,6 +649,10 @@ components:
         can_use_teams:
           type: boolean
           title: Can Use Teams
+        can_use_per_resource_grants:
+          type: boolean
+          title: Can Use Per Resource Grants
+          default: false
         can_add_seats:
           type: boolean
           title: Can Add Seats
@@ -676,6 +693,10 @@ components:
             - type: integer
             - type: 'null'
           title: Free Deployment Ttl Days
+        private_network_connections_enabled:
+          type: boolean
+          title: Private Network Connections Enabled
+          default: false
         sandbox_enabled:
           type: boolean
           title: Sandbox Enabled
@@ -696,6 +717,19 @@ components:
           type: string
           title: Max Sandbox Memory
           default: 400Gi
+        max_sandbox_creates_per_second:
+          type: integer
+          title: Max Sandbox Creates Per Second
+          default: 0
+        max_sandbox_create_burst:
+          type: integer
+          title: Max Sandbox Create Burst
+          default: 0
+        sandbox_create_rate_limits:
+          additionalProperties:
+            $ref: '#/components/schemas/SandboxCreateRateLimit'
+          type: object
+          title: Sandbox Create Rate Limits
         can_use_saml_sso:
           type: boolean
           title: Can Use Saml Sso
@@ -863,6 +897,10 @@ components:
           type: boolean
           title: Fleet Builtin Models Enabled
           default: false
+        fleet_user_model_keys_required:
+          type: boolean
+          title: Fleet User Model Keys Required
+          default: false
         models_connect_via_langsmith_enabled:
           type: boolean
           title: Models Connect Via Langsmith Enabled
@@ -998,6 +1036,20 @@ components:
         - ORGANIZATION_RESTRICTED
         - CUSTOM
       title: OrganizationRoles
+    SandboxCreateRateLimit:
+      properties:
+        per_second:
+          type: integer
+          title: Per Second
+          default: 0
+        burst:
+          type: integer
+          title: Burst
+          default: 0
+      additionalProperties: false
+      type: object
+      title: SandboxCreateRateLimit
+      description: A sandbox create rate.
   securitySchemes:
     API Key:
       type: apiKey

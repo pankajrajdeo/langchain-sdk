@@ -1,12 +1,17 @@
 ---
 title: "List tags"
-description: "/langsmith/langsmith-platform-openapi.json get /api/v1/workspaces/current/tags"
+description: "List the workspace's tag keys, each with its values."
 source: "https://docs.langchain.com/langsmith/smith-api/workspaces/list-tags"
 category: "docs"
 tags: [docs, langsmith, smith-api, workspaces, list-tags]
 ---
 
 # List tags
+
+> List the workspace's tag keys, each with its values.
+
+With resource_type, only values applied to at least one resource of that
+type are returned, and keys with no such values are left out.
 
 ## OpenAPI
 
@@ -162,6 +167,7 @@ tags:
     x-group: System
   - name: agents
     x-hidden: true
+  - name: custom-apps
   - name: fleet orgs
   - name: fleet secrets
   - name: fleet tenants
@@ -182,6 +188,11 @@ paths:
       tags:
         - workspaces
       summary: List tags
+      description: |-
+        List the workspace's tag keys, each with its values.
+
+        With resource_type, only values applied to at least one resource of that
+        type are returned, and keys with no such values are left out.
       operationId: list_tags_api_v1_workspaces_current_tags_get
       parameters:
         - name: resource_type
@@ -280,6 +291,7 @@ components:
         - id
         - created_at
         - updated_at
+        - values
       title: TagKeyWithValues
     ProblemDetails:
       properties:

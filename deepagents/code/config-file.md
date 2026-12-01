@@ -374,7 +374,7 @@ Do not put credentials (e.g., `api_key`) in `params`. Use [`api_key_env`](#provi
 
 **profile** `object`
 
-(Advanced) Override fields in the model's runtime [profile](../../langchain/models.md#model-profiles) (e.g., `max_input_tokens`). Flat keys apply to every model from this provider. Model-keyed sub-tables (e.g., `[profile."claude-sonnet-4-5"]`) override individual values for that model only; the merge is shallow (model wins on conflict). These overrides are applied after the model is created, so they take effect for context-limit display, auto-summarization, and any other feature that reads the profile. See [Profile overrides](#profile-overrides-advanced) for examples and the `--profile-override` flag.
+(Advanced) Override fields in the model's runtime [profile](../../langchain/models.md#model-profiles) (e.g., `max_input_tokens`). Flat keys apply to every model from this provider. Model-keyed sub-tables (e.g., `[profile."claude-sonnet-5-5"]`) override individual values for that model only; the merge is shallow (model wins on conflict). These overrides are applied after the model is created, so they take effect for context-limit display, auto-summarization, and any other feature that reads the profile. See [Profile overrides](#profile-overrides-advanced) for examples and the `--profile-override` flag.
 
 **class\_path** `string`
 
@@ -498,7 +498,7 @@ Per-model sub-tables work the same way as `params` — the model-level value win
 max_input_tokens = 4096
 
 # This model gets a higher limit
-[models.providers.anthropic.profile."claude-sonnet-4-5"]
+[models.providers.anthropic.profile."claude-sonnet-5-5"]
 max_input_tokens = 8192
 ```
 

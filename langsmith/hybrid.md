@@ -46,7 +46,7 @@ Agent Servers send traces to LangSmith based on the `LANGSMITH_ENDPOINT` environ
   <table>
     <thead>
       <tr>
-        <th>Region</th>
+        <th>LangSmith region</th>
 
         <th>
           URL

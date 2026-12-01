@@ -70,7 +70,7 @@ export LANGSMITH_WORKSPACE_ID=<your-workspace-id>
 > <table>
 >   <thead>
 >     <tr>
->       <th>Region</th>
+>       <th>LangSmith region</th>
 >
 >       <th>
 >         URL
@@ -325,7 +325,7 @@ export OPENAI_API_KEY=<your-openai-api-key>
 > <table>
 >   <thead>
 >     <tr>
->       <th>Region</th>
+>       <th>LangSmith region</th>
 >
 >       <th>
 >         URL

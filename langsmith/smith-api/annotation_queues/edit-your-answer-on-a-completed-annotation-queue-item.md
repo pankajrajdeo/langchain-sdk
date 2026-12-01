@@ -1,18 +1,18 @@
 ---
-title: "Update a user's traits"
-description: "Merges traits into the stored traits of an existing user of your application in a tracing project: keys you send overwrite stored values, keys you do not send are kept, and a key sent as null is..."
-source: "https://docs.langchain.com/langsmith/smith-api/users/update-a-users-traits"
+title: "Edit your answer on a completed annotation queue item"
+description: "Replace your own answer on one rubric key and update the item's agreement. Only a reviewer who completed the item can edit their answer. Multi-select keys take a list of category labels in values..."
+source: "https://docs.langchain.com/langsmith/smith-api/annotation_queues/edit-your-answer-on-a-completed-annotation-queue-item"
 category: "docs"
-tags: [docs, langsmith, smith-api, users, update-a-users-traits]
+tags: [docs, langsmith, smith-api, annotation_queues, edit-your-answer-on-a-completed-annotation-queue-item]
 ---
 
-# Update a user's traits
+# Edit your answer on a completed annotation queue item
 
-> Merges `traits` into the stored traits of an existing user of your application in a tracing project: keys you send overwrite stored values, keys you do not send are kept, and a key sent as `null` is removed. `traits` is a JSON object of at most 50 keys per request; `name` and `email` must be strings or null. The merged traits may be at most 16384 bytes as stored. Every successful update sets `updated_at`. Updating a user that does not exist returns 404 and never creates it. Because the response includes the stored traits, the caller needs permission to read runs as well as create them. URL-encode `user_id` in the path, so that a `/` in it is sent as `%2F`.
+> Replace your own answer on one rubric key and update the item's agreement. Only a reviewer who completed the item can edit their answer. Multi-select keys take a list of category labels in values; free-text keys take text in value. An empty body clears your answer.
 
 ## OpenAPI
 
-**/langsmith/langsmith-platform-openapi.json patch /api/v1/platform/sessions/{session_id}/users/{user_id}**
+**/langsmith/langsmith-platform-openapi.json put /api/v1/platform/annotation-queues/{queue_id}/items/{item_id}/reviews/{key}**
 
 ````yaml
 openapi: 3.1.0
@@ -164,6 +164,7 @@ tags:
     x-group: System
   - name: agents
     x-hidden: true
+  - name: custom-apps
   - name: fleet orgs
   - name: fleet secrets
   - name: fleet tenants
@@ -179,32 +180,31 @@ tags:
   - name: user-groups
   - name: users
 paths:
-  /api/v1/platform/sessions/{session_id}/users/{user_id}:
-    patch:
+  /api/v1/platform/annotation-queues/{queue_id}/items/{item_id}/reviews/{key}:
+    put:
       tags:
-        - users
-      summary: Update a user's traits
+        - annotation_queues
+      summary: Edit your answer on a completed annotation queue item
       description: >-
-        Merges `traits` into the stored traits of an existing user of your
-        application in a tracing project: keys you send overwrite stored values,
-        keys you do not send are kept, and a key sent as `null` is removed.
-        `traits` is a JSON object of at most 50 keys per request; `name` and
-        `email` must be strings or null. The merged traits may be at most 16384
-        bytes as stored. Every successful update sets `updated_at`. Updating a
-        user that does not exist returns 404 and never creates it. Because the
-        response includes the stored traits, the caller needs permission to read
-        runs as well as create them. URL-encode `user_id` in the path, so that a
-        `/` in it is sent as `%2F`.
+        Replace your own answer on one rubric key and update the item's
+        agreement. Only a reviewer who completed the item can edit their answer.
+        Multi-select keys take a list of category labels in values; free-text
+        keys take text in value. An empty body clears your answer.
       parameters:
-        - description: Tracing project ID
-          name: session_id
+        - description: Annotation queue ID
+          name: queue_id
           in: path
           required: true
           schema:
             type: string
-            format: uuid
-        - description: User ID, URL-encoded
-          name: user_id
+        - description: Annotation queue item ID
+          name: item_id
+          in: path
+          required: true
+          schema:
+            type: string
+        - description: Rubric feedback key
+          name: key
           in: path
           required: true
           schema:
@@ -214,18 +214,17 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/endusers.UpdateRequest'
+              $ref: '#/components/schemas/annotationqueues.SetItemReviewRequest'
       responses:
         '200':
           description: OK
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/endusers.User'
+                $ref: >-
+                  #/components/schemas/annotationqueues.AnnotationQueueItemKeyReviews
         '400':
-          description: >-
-            Invalid JSON, unknown field, body over 65536 bytes, invalid tracing
-            project ID, or invalid user ID encoding
+          description: Bad Request
           content:
             application/json:
               schema:
@@ -237,19 +236,19 @@ paths:
               schema:
                 $ref: '#/components/schemas/shared.ProblemDetails'
         '404':
-          description: User not found
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/shared.ProblemDetails'
+        '409':
+          description: Conflict
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/shared.ProblemDetails'
         '422':
-          description: user_id or traits break a rule; the detail names the field
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/shared.ProblemDetails'
-        '501':
-          description: Users are not enabled for this workspace
+          description: Unprocessable Entity
           content:
             application/json:
               schema:
@@ -260,34 +259,40 @@ paths:
         - Bearer Auth: []
 components:
   schemas:
-    endusers.UpdateRequest:
+    annotationqueues.SetItemReviewRequest:
       type: object
-      required:
-        - traits
       properties:
-        traits:
-          description: >-
-            Traits to merge into the stored traits. A key with a null value is
-            removed.
-          type: object
-    endusers.User:
+        score:
+          type: number
+        value:
+          type: string
+        values:
+          items:
+            type: string
+          type: array
+    annotationqueues.AnnotationQueueItemKeyReviews:
       type: object
-      required:
-        - created_at
-        - traits
-        - updated_at
-        - user_id
       properties:
-        created_at:
+        answer:
+          $ref: '#/components/schemas/agreement.Answer'
+        final:
+          $ref: '#/components/schemas/agreement.Answer'
+        final_set_at:
           type: string
           format: date-time
-        traits:
-          type: object
-        updated_at:
+        final_set_by:
           type: string
-          format: date-time
-        user_id:
+        has_final:
+          type: boolean
+        key:
           type: string
+        reviews:
+          type: array
+          items:
+            $ref: >-
+              #/components/schemas/annotationqueues.AnnotationQueueItemReviewAnswer
+        state:
+          $ref: '#/components/schemas/agreement.State'
     shared.ProblemDetails:
       description: RFC 7807 problem details returned on V2 API errors.
       type: object
@@ -319,6 +324,38 @@ components:
           type: string
         type:
           type: string
+    agreement.Answer:
+      type: object
+      properties:
+        score:
+          type: number
+        scores:
+          type: array
+          items:
+            type: number
+        value:
+          type: string
+        values:
+          items:
+            type: string
+          type: array
+    annotationqueues.AnnotationQueueItemReviewAnswer:
+      type: object
+      properties:
+        answer:
+          $ref: '#/components/schemas/agreement.Answer'
+        ls_user_id:
+          type: string
+    agreement.State:
+      type: string
+      enum:
+        - agreed
+        - disagreed
+        - none
+      x-enum-varnames:
+        - StateAgreed
+        - StateDisagreed
+        - StateNone
     shared.ParseErrorDetails:
       description: Structured fields describing an adapter parse failure.
       type: object

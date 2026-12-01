@@ -24,7 +24,7 @@ Use fixed credentials when:
 
 * The agent operates as a shared service (for example, a team Slack bot or a daily briefing agent).
 * You want a single set of authenticated accounts for all users.
-* The agent needs to run on [channels](channels.md) or [schedules](schedules.md), which require fixed credentials.
+* The agent needs to run on [channels](channels.md) or [schedules](schedules.md), which require fixed credentials. Microsoft Teams is the exception: it also runs agents with user credentials. See [Who the agent runs as](teams-app.md#who-the-agent-runs-as).
 
 With fixed credentials, all actions the agent takes (sending emails, posting messages, reading calendars) use the account that the agent owner connected during setup.
 

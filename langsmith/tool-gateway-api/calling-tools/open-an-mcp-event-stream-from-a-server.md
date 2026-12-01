@@ -68,7 +68,8 @@ info:
 
     `X-Tenant-Id` selects a workspace; it does not authenticate you. Service
     keys are not supported, except LangSmith's internal Agent Builder service
-    key, which may list servers and make MCP calls.
+    key, which may list servers and make MCP calls, and may change servers and
+    credentials only as the user it acts for.
 
     ## When you're not connected yet
 
@@ -87,6 +88,22 @@ info:
     through an MCP form elicitation on protocol 2026-07-28 or later and runs the
     call when you accept it on retry. A client that can't show the form gets
     403.
+
+    ## When a server asks you for input
+
+    On protocol 2026-07-28 or later, a tool kit passes the `elicitation`
+    capability your `tools/call` declares to the server behind the tool when
+    that server also uses 2026-07-28, and relays that server's `input_required`
+    result. An elicitation in a mode your request didn't declare returns a
+    -32021 MissingRequiredClientCapabilities error naming the mode, and any
+    other input request fails the call. Input request keys starting with
+    `langsmith_` are reserved for Tool Gateway's own prompts, so a server that
+    uses one fails the call. Answer its `inputRequests` and retry with your
+    `inputResponses` and the exact `requestState` you received. The
+    `requestState` works only for the same caller, tool and arguments, and
+    expires after 10 minutes. A server whose request state would seal to more
+    than 512 KiB, half a request, fails the call. A call you already approved
+    isn't asked again.
 
     ## Search mode
 
@@ -463,6 +480,11 @@ components:
         instance:
           description: URI reference of the request that caused the problem.
           type: string
+        kits:
+          description: 'LangSmith extension: tool kits you can see that block the change.'
+          type: array
+          items:
+            $ref: '#/components/schemas/ToolGatewayProblemKit'
         permission:
           description: 'LangSmith extension: the permission the operation requires.'
           type: string
@@ -519,6 +541,11 @@ components:
             - oauth
             - secret
           example: oauth
+        kits:
+          description: 'LangSmith extension: tool kits you can see that block the change.'
+          type: array
+          items:
+            $ref: '#/components/schemas/ToolGatewayProblemKit'
         permission:
           description: 'LangSmith extension: the permission the operation requires.'
           type: string
@@ -535,25 +562,6 @@ components:
         title:
           description: Short summary of the problem type.
           type: string
-        tools:
-          description: >-
-            Only in tools/list result._meta of an ALLOW_PARTIAL tool kit: the
-            linked
-
-            tools this credential unlocks, as MCP tool definitions. A linked
-            server's
-
-            come from the listing of the user who last saved or refreshed the
-            tool
-
-            kit, with their connection, and every user who can invoke the tool
-            kit
-
-            sees them. Calling one returns 428 until the credential is
-            connected.
-          type: array
-          items:
-            $ref: '#/components/schemas/MissingCredentialTool'
         type:
           description: URI reference that identifies the problem type.
           type: string
@@ -561,42 +569,16 @@ components:
           description: Browser URL where the user completes authorization.
           type: string
           example: https://smith.langchain.com/authorize/example
-    MissingCredentialTool:
-      description: An MCP tool definition, named as the tool kit exposes it.
+    ToolGatewayProblemKit:
+      description: A tool kit that blocks a change.
       type: object
-      required:
-        - inputSchema
-        - name
       properties:
-        _meta:
-          description: MCP metadata for the tool.
-          type: object
-          additionalProperties: {}
-        annotations:
-          description: MCP tool annotations, such as readOnlyHint.
-          type: object
-          additionalProperties: {}
-        description:
-          description: What the tool does.
+        id:
+          description: Tool kit ID.
           type: string
-        icons:
-          description: MCP icons for the tool.
-          type: array
-          items: {}
-        inputSchema:
-          description: JSON Schema of the tool's arguments.
-          type: object
-          additionalProperties: {}
+          format: uuid
         name:
-          description: Tool name you send in tools/call.
-          type: string
-          example: github_create_issue
-        outputSchema:
-          description: JSON Schema of the tool's structured result.
-          type: object
-          additionalProperties: {}
-        title:
-          description: Human-readable tool title.
+          description: Tool kit name.
           type: string
   securitySchemes:
     API Key:

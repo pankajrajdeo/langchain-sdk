@@ -1,6 +1,6 @@
 ---
 title: "Filter traces (ClickHouse)"
-description: "Filter threads, traces, and runs in a LangSmith tracing project backed by ClickHouse, using the filter bar, filter shortcuts, and saved filters."
+description: "Filter threads, traces, and runs in a LangSmith agent environment backed by ClickHouse, using the filter bar, filter shortcuts, and saved filters."
 source: "https://docs.langchain.com/langsmith/filter-traces-in-application"
 category: "docs"
 tags: [docs, langsmith, filter-traces-in-application]
@@ -8,17 +8,17 @@ tags: [docs, langsmith, filter-traces-in-application]
 
 # Filter traces (ClickHouse)
 
-> Filter threads, traces, and runs in a LangSmith tracing project backed by ClickHouse, using the filter bar, filter shortcuts, and saved filters.
+> Filter threads, traces, and runs in a LangSmith agent environment backed by ClickHouse, using the filter bar, filter shortcuts, and saved filters.
 
-Tracing projects can accumulate large amounts of data across [threads](observability-concepts.md#threads), [traces](observability-concepts.md#traces), and [runs](observability-concepts.md#runs). LangSmith's filtering tools let you navigate and analyze that data precisely.
+Agent environments can accumulate large amounts of data across [threads](observability-concepts.md#threads), [traces](observability-concepts.md#traces), and [runs](observability-concepts.md#runs). LangSmith's filtering tools let you navigate and analyze that data precisely.
 
 A filter applies to the [environment](agent-environments.md) you have open rather than to the agent as a whole. To filter across an agent's environments, filter each one in turn.
 
 > [!NOTE]
 >
-> Tracing projects have two filtering experiences. Check the top of your project to see which one applies to you:
+> LangSmith has two filtering experiences, and the one you see can differ between pages. Check the filter controls on the page you are using to see which one applies:
 >
-> * **A single search bar with a scope selector to its left**: Refer to [Filter traces](filter-traces.md).
+> * **A search bar where you type a query, usually with a scope selector to its left**: Refer to [Filter traces](filter-traces.md).
 > * **An Add filter button that builds filter chips**: Refer to [Filter traces (ClickHouse)](filter-traces-in-application.md).
 
 This page covers:
@@ -35,14 +35,14 @@ If you are programmatically exporting data for analysis via the [API](smith-api/
 
 ### Filter by run attributes
 
-There are two ways to filter data in a tracing project:
+There are two ways to filter data in an agent environment:
 
-1. **Filters**: Located at the top left of the **Tracing** project page. This is where you construct and manage filter criteria.
+1. **Filters**: Located at the top left of the environment's **Tracing** page. This is where you construct and manage filter criteria.
    * The first dropdown filters for default and [saved views](#save-a-filter).
    * Quick filter by **Threads**, **Traces**, or **Runs**.
    * **Add filter** to [configure a filter based](#specific-filtering-techniques) on an attribute or full-text search.
 
-2. **Filter Shortcuts**: Positioned on the right sidebar of the **Tracing** project page. The filter shortcuts bar provides quick access to filters based on the most frequently occurring attributes in your project's runs.
+2. **Filter Shortcuts**: Positioned on the right sidebar of the environment's **Tracing** page. The filter shortcuts bar provides quick access to filters based on the most frequently occurring attributes in the environment's runs.
 
 ### Filter operators
 

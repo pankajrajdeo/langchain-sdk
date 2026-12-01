@@ -1,6 +1,6 @@
 ---
 title: "Send an MCP message to a tool kit"
-description: "Serves a tool kit as one stateless MCP endpoint: initialize, server/discover, ping, tools/list, and tools/call. Requires mcp-servers:invoke. Tool lists are cached for 2 hours and served stale for up..."
+description: "Serves a tool kit as one stateless MCP endpoint: initialize, server/discover, ping, tools/list, tools/call, and resources/read. Requires mcp-servers:invoke. Tool lists are cached for 2 hours and..."
 source: "https://docs.langchain.com/langsmith/tool-gateway-api/calling-tools/send-an-mcp-message-to-a-tool-kit"
 category: "docs"
 tags: [docs, langsmith, tool-gateway-api, calling-tools, send-an-mcp-message-to-a-tool-kit]
@@ -8,7 +8,7 @@ tags: [docs, langsmith, tool-gateway-api, calling-tools, send-an-mcp-message-to-
 
 # Send an MCP message to a tool kit
 
-> Serves a tool kit as one stateless MCP endpoint: initialize, server/discover, ping, tools/list, and tools/call. Requires mcp-servers:invoke. Tool lists are cached for 2 hours and served stale for up to 30 more minutes while they refresh. tools/list includes tools from servers you haven't connected and names each missing credential in result._meta["com.langchain.langsmith/missingCredentials"]. The me kit holds every server you can use; pair it with search mode. The API overview covers connecting, approvals, and search mode.
+> Serves a tool kit as one stateless MCP endpoint: initialize, server/discover, ping, tools/list, tools/call, and resources/read. Requires mcp-servers:invoke. Tool lists are cached for 2 hours and served stale for up to 30 more minutes while they refresh. tools/list includes tools from servers you haven't connected, and calling one asks you to connect. GET /v1/managed-tools/kits/{kit_id}/connections lists the servers you still need to connect. For MCP Apps, a registered server's ui:// UI link is listed as ui://<server_id>/<path>, and resources/read on it returns the UI from that server if you can invoke it. On 2026-07-28, a server can ask for input through elicitation, and the kit relays its input_required result. The me kit holds every server you can use; pair it with search mode. The API overview covers connecting, approvals, and search mode.
 
 ## OpenAPI
 
@@ -68,7 +68,8 @@ info:
 
     `X-Tenant-Id` selects a workspace; it does not authenticate you. Service
     keys are not supported, except LangSmith's internal Agent Builder service
-    key, which may list servers and make MCP calls.
+    key, which may list servers and make MCP calls, and may change servers and
+    credentials only as the user it acts for.
 
     ## When you're not connected yet
 
@@ -87,6 +88,22 @@ info:
     through an MCP form elicitation on protocol 2026-07-28 or later and runs the
     call when you accept it on retry. A client that can't show the form gets
     403.
+
+    ## When a server asks you for input
+
+    On protocol 2026-07-28 or later, a tool kit passes the `elicitation`
+    capability your `tools/call` declares to the server behind the tool when
+    that server also uses 2026-07-28, and relays that server's `input_required`
+    result. An elicitation in a mode your request didn't declare returns a
+    -32021 MissingRequiredClientCapabilities error naming the mode, and any
+    other input request fails the call. Input request keys starting with
+    `langsmith_` are reserved for Tool Gateway's own prompts, so a server that
+    uses one fails the call. Answer its `inputRequests` and retry with your
+    `inputResponses` and the exact `requestState` you received. The
+    `requestState` works only for the same caller, tool and arguments, and
+    expires after 10 minutes. A server whose request state would seal to more
+    than 512 KiB, half a request, fails the call. A call you already approved
+    isn't asked again.
 
     ## Search mode
 
@@ -131,13 +148,18 @@ paths:
       summary: Send an MCP message to a tool kit
       description: >-
         Serves a tool kit as one stateless MCP endpoint: initialize,
-        server/discover, ping, tools/list, and tools/call. Requires
-        mcp-servers:invoke. Tool lists are cached for 2 hours and served stale
-        for up to 30 more minutes while they refresh. tools/list includes tools
-        from servers you haven't connected and names each missing credential in
-        result._meta["com.langchain.langsmith/missingCredentials"]. The me kit
-        holds every server you can use; pair it with search mode. The API
-        overview covers connecting, approvals, and search mode.
+        server/discover, ping, tools/list, tools/call, and resources/read.
+        Requires mcp-servers:invoke. Tool lists are cached for 2 hours and
+        served stale for up to 30 more minutes while they refresh. tools/list
+        includes tools from servers you haven't connected, and calling one asks
+        you to connect. GET /v1/managed-tools/kits/{kit_id}/connections lists
+        the servers you still need to connect. For MCP Apps, a registered
+        server's ui:// UI link is listed as ui://<server_id>/<path>, and
+        resources/read on it returns the UI from that server if you can invoke
+        it. On 2026-07-28, a server can ask for input through elicitation, and
+        the kit relays its input_required result. The me kit holds every server
+        you can use; pair it with search mode. The API overview covers
+        connecting, approvals, and search mode.
       operationId: postManagedKitMCP
       parameters:
         - description: Tool kit ID, or me for the kit of every server the caller can use
@@ -187,6 +209,7 @@ paths:
         content:
           application/json:
             schema:
+              $ref: '#/components/schemas/MCPMessage'
               example:
                 id: 2
                 jsonrpc: '2.0'
@@ -348,6 +371,33 @@ paths:
               --data '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"<tool-name>","arguments":{}}}'
 components:
   schemas:
+    MCPMessage:
+      description: >-
+        One MCP JSON-RPC 2.0 message: a request, or a notification without an
+        id.
+      type: object
+      required:
+        - jsonrpc
+        - method
+      properties:
+        id:
+          description: Request ID, a number or a string. Omit it for a notification.
+        jsonrpc:
+          description: JSON-RPC version. Always 2.0.
+          type: string
+          enum:
+            - '2.0'
+          example: '2.0'
+        method:
+          description: MCP method, such as initialize, tools/list, or tools/call.
+          type: string
+          example: tools/list
+        params:
+          description: >-
+            Method parameters. For tools/call, name is the tool to call and
+            arguments holds its input.
+          type: object
+          additionalProperties: {}
     ToolGatewayProblem:
       description: An RFC 7807 problem details error, with LangSmith extensions.
       type: object
@@ -367,6 +417,11 @@ components:
         instance:
           description: URI reference of the request that caused the problem.
           type: string
+        kits:
+          description: 'LangSmith extension: tool kits you can see that block the change.'
+          type: array
+          items:
+            $ref: '#/components/schemas/ToolGatewayProblemKit'
         permission:
           description: 'LangSmith extension: the permission the operation requires.'
           type: string
@@ -408,6 +463,11 @@ components:
         instance:
           description: URI reference of the request that caused the problem.
           type: string
+        kits:
+          description: 'LangSmith extension: tool kits you can see that block the change.'
+          type: array
+          items:
+            $ref: '#/components/schemas/ToolGatewayProblemKit'
         permission:
           description: 'LangSmith extension: the permission the operation requires.'
           type: string
@@ -422,6 +482,17 @@ components:
           type: string
         type:
           description: URI reference that identifies the problem type.
+          type: string
+    ToolGatewayProblemKit:
+      description: A tool kit that blocks a change.
+      type: object
+      properties:
+        id:
+          description: Tool kit ID.
+          type: string
+          format: uuid
+        name:
+          description: Tool kit name.
           type: string
     MissingCredential:
       description: A credential you must connect before the request can continue.
@@ -452,66 +523,10 @@ components:
           description: Credential connection slug.
           type: string
           example: github
-        tools:
-          description: >-
-            Only in tools/list result._meta of an ALLOW_PARTIAL tool kit: the
-            linked
-
-            tools this credential unlocks, as MCP tool definitions. A linked
-            server's
-
-            come from the listing of the user who last saved or refreshed the
-            tool
-
-            kit, with their connection, and every user who can invoke the tool
-            kit
-
-            sees them. Calling one returns 428 until the credential is
-            connected.
-          type: array
-          items:
-            $ref: '#/components/schemas/MissingCredentialTool'
         verification_url:
           description: Browser URL where the user completes authorization.
           type: string
           example: https://smith.langchain.com/authorize/example
-    MissingCredentialTool:
-      description: An MCP tool definition, named as the tool kit exposes it.
-      type: object
-      required:
-        - inputSchema
-        - name
-      properties:
-        _meta:
-          description: MCP metadata for the tool.
-          type: object
-          additionalProperties: {}
-        annotations:
-          description: MCP tool annotations, such as readOnlyHint.
-          type: object
-          additionalProperties: {}
-        description:
-          description: What the tool does.
-          type: string
-        icons:
-          description: MCP icons for the tool.
-          type: array
-          items: {}
-        inputSchema:
-          description: JSON Schema of the tool's arguments.
-          type: object
-          additionalProperties: {}
-        name:
-          description: Tool name you send in tools/call.
-          type: string
-          example: github_create_issue
-        outputSchema:
-          description: JSON Schema of the tool's structured result.
-          type: object
-          additionalProperties: {}
-        title:
-          description: Human-readable tool title.
-          type: string
   securitySchemes:
     API Key:
       description: >-

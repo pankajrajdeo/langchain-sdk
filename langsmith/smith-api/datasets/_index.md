@@ -23,7 +23,7 @@ tags: [index, langsmith, smith-api, datasets]
 - [Download dataset openai ft](download-dataset-openai-ft.md) - Download a dataset as OpenAI Jsonl format.
 - [Download dataset openai](download-dataset-openai.md) - Download a dataset as OpenAI Evals Jsonl format.
 - [Fetch experiment runs for dataset examples](fetch-experiment-runs-for-dataset-examples.md) - Returns a paginated page of dataset examples with runs from the requested experiments. Response uses the canonical {items, next_cursor} envelope.
-- [Fetch shared experiment runs for dataset examples](fetch-shared-experiment-runs-for-dataset-examples.md) - Public share-token variant of POST /v2/datasets/{dataset_id}/experiment-runs. Returns a paginated page of dataset examples with runs from the requested experiments.
+- [Fetch shared experiment runs for dataset examples](fetch-shared-experiment-runs-for-dataset-examples.md) - Public share-token variant of POST /v2/datasets/{dataset_id}/experiment-runs. Returns a paginated page of dataset examples with runs from the requested experiments. Selecting INSERTED_AT returns HTTP...
 - [Generate](generate.md) - Generate synthetic examples for a dataset.
 - [Get dataset splits](get-dataset-splits.md) - List the split names a dataset's examples belong to.
 - [Get dataset version](get-dataset-version.md) - Get dataset version by as_of or exact tag.

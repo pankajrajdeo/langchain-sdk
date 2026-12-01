@@ -145,7 +145,7 @@ Select your provider in the tabs on each step. The Anthropic and Gemini examples
    > <table>
    >   <thead>
    >     <tr>
-   >       <th>Region</th>
+   >       <th>LangSmith region</th>
    >
    >       <th>
    >         URL

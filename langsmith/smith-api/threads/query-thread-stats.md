@@ -10,6 +10,7 @@ tags: [docs, langsmith, smith-api, threads, query-thread-stats]
 
 > GET with body payload — no resources created. Returns aggregate statistics for threads in a tracing project.
 The response includes the thread counts, run counts, latency percentiles, rates, token totals, and cost totals requested in `select`.
+Set `stride` to return the statistics as a time series in `buckets`.
 
 Self-hosted deployments require LangSmith `v0.17` or later.
 
@@ -167,6 +168,7 @@ tags:
     x-group: System
   - name: agents
     x-hidden: true
+  - name: custom-apps
   - name: fleet orgs
   - name: fleet secrets
   - name: fleet tenants
@@ -193,6 +195,8 @@ paths:
 
         The response includes the thread counts, run counts, latency
         percentiles, rates, token totals, and cost totals requested in `select`.
+
+        Set `stride` to return the statistics as a time series in `buckets`.
 
         Self-hosted deployments require LangSmith `v0.17` or later.
       parameters: []
@@ -299,6 +303,13 @@ components:
             - TRACE_COUNT
             - TOTAL_TOKENS
             - TOTAL_COST
+        stride:
+          description: >-
+            `stride` returns the statistics as a time series in `buckets`. Each
+            thread counts once, in the bucket containing the start of its most
+            recent trace. Omit for a single aggregate over the whole window.
+          allOf:
+            - $ref: '#/components/schemas/query.StrideRequestBody'
         thread_filter:
           description: >-
             `thread_filter` narrows eligible threads using a LangSmith filter
@@ -320,6 +331,13 @@ components:
     threads.QueryThreadStatsResponseBody:
       type: object
       properties:
+        buckets:
+          description: >-
+            `buckets` holds the statistics for each time bucket in ascending
+            order. Populated only when `stride` is set.
+          type: array
+          items:
+            $ref: '#/components/schemas/threads.ThreadStatsBucket'
         completion_cost:
           description: >-
             `completion_cost` is the completion cost across matching traces in
@@ -497,6 +515,131 @@ components:
         - ThreadStatsSelectPromptCostDetails
         - ThreadStatsSelectCompletionCostDetails
         - ThreadStatsSelectThreadFeedbackStats
+    query.StrideRequestBody:
+      type: object
+      properties:
+        unit:
+          description: >-
+            `unit` is the unit of time used for each bucket. See the
+            `StrideUnit` enum for allowed values.
+          allOf:
+            - $ref: '#/components/schemas/query.StrideUnit'
+          example: HOUR
+        value:
+          description: '`value` is the number of time units per bucket. Must be at least 1.'
+          type: integer
+          minimum: 1
+          example: 1
+    threads.ThreadStatsBucket:
+      type: object
+      properties:
+        bucket_start_time:
+          description: '`bucket_start_time` is the start of the bucket (RFC3339 date-time).'
+          type: string
+          format: date-time
+          example: '2025-01-01T00:00:00Z'
+        completion_cost:
+          description: >-
+            `completion_cost` is the completion cost across matching traces in
+            USD.
+          type: number
+        completion_cost_details:
+          description: >-
+            `completion_cost_details` contains completion-cost totals by
+            category.
+          type: object
+          additionalProperties:
+            type: number
+            format: double
+        completion_token_details:
+          description: >-
+            `completion_token_details` contains completion-token totals by
+            category.
+          type: object
+          additionalProperties:
+            type: integer
+            format: int64
+        completion_tokens:
+          description: >-
+            `completion_tokens` is the sum of completion tokens across matching
+            traces.
+          type: integer
+        error_rate:
+          description: >-
+            `error_rate` is the fraction of matching traces that contain an
+            error.
+          type: number
+        first_token_p50_seconds:
+          description: >-
+            `first_token_p50_seconds` is the approximate median time to first
+            token in seconds. Populated when `FIRST_TOKEN_P50` is selected.
+          type: number
+        first_token_p99_seconds:
+          description: >-
+            `first_token_p99_seconds` is the approximate p99 time to first token
+            in seconds. Populated when `FIRST_TOKEN_P99` is selected.
+          type: number
+        latency_p50_seconds:
+          description: >-
+            `latency_p50_seconds` is the approximate median trace latency in
+            seconds. Populated when `LATENCY_P50` is selected.
+          type: number
+        latency_p99_seconds:
+          description: >-
+            `latency_p99_seconds` is the approximate p99 trace latency in
+            seconds. Populated when `LATENCY_P99` is selected.
+          type: number
+        median_tokens:
+          description: >-
+            `median_tokens` is the approximate median of total tokens across
+            matching traces. Populated when `MEDIAN_TOKENS` is selected.
+          type: integer
+        prompt_cost:
+          description: '`prompt_cost` is the prompt cost across matching traces in USD.'
+          type: number
+        prompt_cost_details:
+          description: '`prompt_cost_details` contains prompt-cost totals by category.'
+          type: object
+          additionalProperties:
+            type: number
+            format: double
+        prompt_token_details:
+          description: '`prompt_token_details` contains prompt-token totals by category.'
+          type: object
+          additionalProperties:
+            type: integer
+            format: int64
+        prompt_tokens:
+          description: '`prompt_tokens` is the sum of prompt tokens across matching traces.'
+          type: integer
+        streaming_rate:
+          description: >-
+            `streaming_rate` is the fraction of completed matching traces that
+            streamed tokens.
+          type: number
+        thread_count:
+          description: >-
+            `thread_count` is the number of distinct threads matching the query.
+            Populated when `THREAD_COUNT` is selected.
+          type: integer
+        thread_feedback_stats:
+          description: >-
+            `thread_feedback_stats` contains aggregate thread-level feedback
+            statistics keyed by feedback key. Populated when
+            `THREAD_FEEDBACK_STATS` is selected.
+          allOf:
+            - $ref: '#/components/schemas/query.RunFeedbackStats'
+        total_cost:
+          description: '`total_cost` is the total cost across matching traces in USD.'
+          type: number
+        total_tokens:
+          description: '`total_tokens` is the sum of all tokens across matching traces.'
+          type: integer
+        trace_count:
+          description: >-
+            `trace_count` is the number of traces in the matching threads.
+            Populated when `TRACE_COUNT` is selected.
+          type: integer
     query.RunFeedbackStats:
       type: object
       additionalProperties:
@@ -514,6 +657,18 @@ components:
           type: string
         run_id:
           type: string
+    query.StrideUnit:
+      type: string
+      enum:
+        - SECOND
+        - MINUTE
+        - HOUR
+        - DAY
+      x-enum-varnames:
+        - StrideUnitSecond
+        - StrideUnitMinute
+        - StrideUnitHour
+        - StrideUnitDay
     query.RunFeedbackStat:
       type: object
       properties:

@@ -24,7 +24,7 @@ Select your agent, go to **Tracing**, and select the environment. To view existi
 
 You can create composite evaluators on an [agent environment](agent-environments.md) for [online evaluations](evaluation-concepts.md#online-evaluations). With composite evaluators in the UI, you can compute a weighted average or weighted sum of multiple evaluator scores, with configurable weights.
 
-### 1. Navigate to the tracing project
+### 1. Navigate to the agent environment
 
 To start configuring a composite evaluator, select your agent, go to **Tracing**, and select the environment.
 

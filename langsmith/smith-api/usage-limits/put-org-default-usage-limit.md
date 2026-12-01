@@ -10,7 +10,7 @@ tags: [docs, langsmith, smith-api, usage-limits, put-org-default-usage-limit]
 
 > Set the organization's default monthly trace limit and alert thresholds for new workspaces; with `apply_to`, also update existing workspaces without their own limit.
 
-`alert_thresholds` replaces the stored list; omitting it clears the thresholds. To give workspaces alerts without enforcing a limit, set `limit_value` to -1 and send `COUNT` thresholds; `PERCENT` thresholds need a limit.
+`alert_thresholds` replaces the stored list; omitting it clears the thresholds. To give workspaces alerts without enforcing a limit, set `limit_value` to -1 and send `COUNT` thresholds; `PERCENT` thresholds need a limit, and with a limit a `COUNT` threshold must not exceed it.
 
 ## OpenAPI
 
@@ -166,6 +166,7 @@ tags:
     x-group: System
   - name: agents
     x-hidden: true
+  - name: custom-apps
   - name: fleet orgs
   - name: fleet secrets
   - name: fleet tenants
@@ -194,7 +195,7 @@ paths:
         `alert_thresholds` replaces the stored list; omitting it clears the
         thresholds. To give workspaces alerts without enforcing a limit, set
         `limit_value` to -1 and send `COUNT` thresholds; `PERCENT` thresholds
-        need a limit.
+        need a limit, and with a limit a `COUNT` threshold must not exceed it.
       operationId: put_org_default_usage_limit_api_v1_usage_limits_org_default_put
       requestBody:
         content:
@@ -285,7 +286,9 @@ components:
           maximum: 9007199254740991
           minimum: 1
           title: Value
-          description: 1-100 for `PERCENT`; a positive number for `COUNT`.
+          description: >-
+            1-100 for `PERCENT`; for `COUNT`, a positive number no greater than
+            the limit's `limit_value` when it has one.
       type: object
       required:
         - kind

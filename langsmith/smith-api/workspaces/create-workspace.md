@@ -164,6 +164,7 @@ tags:
     x-group: System
   - name: agents
     x-hidden: true
+  - name: custom-apps
   - name: fleet orgs
   - name: fleet secrets
   - name: fleet tenants
@@ -199,6 +200,12 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/TenantForUser'
+        '400':
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+          description: The request sets `id`. Only a BYOC data plane may set it.
         '409':
           content:
             application/problem+json:

@@ -10,7 +10,7 @@ tags: [docs, langsmith, cost-tracking]
 
 Building agents at scale introduces non-trivial, usage-based costs that can be difficult to track. LangSmith automatically records LLM token usage and costs for major providers, and also allows you to submit custom cost data for any additional components.
 
-This gives you a single, unified view of costs across your entire application, which makes it easy to monitor, understand, and debug your spend.
+This gives you a single, unified view of costs across your entire agent, which makes it easy to monitor, understand, and debug your spend.
 
 > [!NOTE]
 >
@@ -22,7 +22,7 @@ This gives you a single, unified view of costs across your entire application, w
 
 ## View costs in the LangSmith UI
 
-In the [LangSmith UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-cost-tracking), you can explore usage and spend three ways: as a breakdown within individual traces, as aggregated metrics in project stats, and in dashboards.
+In the [LangSmith UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-cost-tracking), you can explore usage and spend three ways: as a breakdown within individual traces, as aggregated metrics in agent environment stats, and in dashboards.
 
 ### Token and cost breakdowns
 
@@ -42,19 +42,19 @@ You can inspect these breakdowns throughout the LangSmith UI:
 
 The trace tree shows the most detailed view of token usage and cost (for a single trace). It displays the total usage for the entire trace, aggregated values for each parent run and token and cost breakdowns for each child run.
 
-Open any run inside a tracing project to view its trace tree.
+Open any run in an [agent environment](agent-environments.md) to view its trace tree.
 
 > [!NOTE]
 >
 > When tracking costs across threads, ensure that all child runs include the thread metadata (`session_id` or `thread_id`). Without thread metadata on child runs, token counts and costs from those runs won't be included in thread-level aggregations. Refer to [configuring threads](threads.md) for details on setting thread metadata.
 
-#### In project stats
+#### In agent environment stats
 
-The project stats panel shows the total token usage and cost for all traces in a project.
+The stats panel on an agent environment's **Tracing** page shows the total token usage and cost for all traces in that environment.
 
 #### In dashboards
 
-Dashboards help you explore cost and token usage trends over time. The [prebuilt dashboard](dashboards.md#prebuilt-dashboards) for a tracing project shows total costs and a cost breakdown by input and output tokens.
+Dashboards help you explore cost and token usage trends over time. The [prebuilt dashboard](dashboards.md#prebuilt-dashboards) for an agent environment shows total costs and a cost breakdown by input and output tokens.
 
 You may also configure custom cost tracking charts in [custom dashboards](dashboards.md#custom-dashboards).
 

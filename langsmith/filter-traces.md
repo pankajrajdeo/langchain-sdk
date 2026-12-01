@@ -1,6 +1,6 @@
 ---
 title: "Filter traces"
-description: "Find specific threads, traces, and runs in a LangSmith tracing project by writing filter queries in the search bar."
+description: "Find specific threads, traces, and runs in a LangSmith agent environment by writing filter queries in the search bar."
 source: "https://docs.langchain.com/langsmith/filter-traces"
 category: "docs"
 tags: [docs, langsmith, filter-traces]
@@ -8,15 +8,15 @@ tags: [docs, langsmith, filter-traces]
 
 # Filter traces
 
-> Find specific threads, traces, and runs in a LangSmith tracing project by writing filter queries in the search bar.
+> Find specific threads, traces, and runs in a LangSmith agent environment by writing filter queries in the search bar.
 
 Filtering narrows the [runs](observability-concepts.md#runs) in a [trace container](observability-concepts.md#trace-containers) to the ones that need attention, such as the conversations that errored, slow tool calls, or runs with low feedback scores. Write a query in the search bar, then choose which runs in the [trace](observability-concepts.md#traces) or [thread](observability-concepts.md#threads) hierarchy the query is matched against.
 
 > [!NOTE]
 >
-> Tracing projects have two filtering experiences. Check the top of your project to see which one applies to you:
+> LangSmith has two filtering experiences, and the one you see can differ between pages. Check the filter controls on the page you are using to see which one applies:
 >
-> * **A single search bar with a scope selector to its left**: Refer to [Filter traces](filter-traces.md).
+> * **A search bar where you type a query, usually with a scope selector to its left**: Refer to [Filter traces](filter-traces.md).
 > * **An Add filter button that builds filter chips**: Refer to [Filter traces (ClickHouse)](filter-traces-in-application.md).
 
 This page covers:
@@ -42,7 +42,7 @@ A query is made of clauses, and each clause pairs a field with an operator and a
 status:error
 ```
 
-![The search bar of a tracing project, with the scope selector reading 'in root run' and a status:error clause. The suggestion list below it is open, with AI search, marked Beta and described as Search in plain language, highlighted at the top, followed by fields grouped under Run attributes, Content, and Identity. Navigate, Select, and Docs hints run along the bottom of the list](https://mintcdn.com/langchain-5e9cc07a/MoWOdSpeRhP-SZId/langsmith/images/filter-search-bar-light.png?fit=max\&auto=format\&n=MoWOdSpeRhP-SZId\&q=85\&s=bf265b28335ab17802f0a5d1a25d8e0a)
+![The search bar on an agent environment's Tracing page, with the scope selector reading 'in root run' and a status:error clause. The suggestion list below it is open, with AI search, marked Beta and described as Search in plain language, highlighted at the top, followed by fields grouped under Run attributes, Content, and Identity. Navigate, Select, and Docs hints run along the bottom of the list](https://mintcdn.com/langchain-5e9cc07a/MoWOdSpeRhP-SZId/langsmith/images/filter-search-bar-light.png?fit=max\&auto=format\&n=MoWOdSpeRhP-SZId\&q=85\&s=bf265b28335ab17802f0a5d1a25d8e0a)
 
 To build a query, click the search bar and start typing:
 
@@ -58,7 +58,7 @@ Type `:` to see the operators the field supports, each with an example.
 
 **3. Enter a value**
 
-For fields whose values LangSmith indexes, such as run names and tags, the suggestion list offers the most common values in the project.
+For fields whose values LangSmith indexes, such as run names and tags, the suggestion list offers the most common values in the agent environment.
 
 Each completed clause becomes a chip in the bar. Click a chip to edit it, or click its remove icon to delete it. Keep typing after a chip to add another clause.
 
@@ -332,7 +332,7 @@ total_cost:>0.5
 
 ## Filter with shortcuts
 
-The **Shortcuts** panel to the left of the table lists the most common values in the project, grouped by **Status**, **Run Name**, **Run Type**, **Tag**, **Metadata**, and **Feedback**. These groups correspond to the `status`, `name`, `run_type`, `tags`, `metadata`, and `feedback` fields. Selecting a value adds the matching clause to the search bar, so the most common filters take one click instead of a typed query.
+The **Shortcuts** panel to the left of the table lists the most common values in the agent environment, grouped by **Status**, **Run Name**, **Run Type**, **Tag**, **Metadata**, and **Feedback**. These groups correspond to the `status`, `name`, `run_type`, `tags`, `metadata`, and `feedback` fields. Selecting a value adds the matching clause to the search bar, so the most common filters take one click instead of a typed query.
 
 Each group header shows how many of its values are active. Use the search box in the **Feedback** group to find a feedback key.
 
@@ -368,7 +368,7 @@ Matching runs are highlighted in place, and the rest of the trace stays visible 
 
 ![The Details view of a thread. The Turns pane on the left holds a filter reading input contains list, and the runs matching it are highlighted within the surrounding trace tree, which stays fully visible. The selected run is shown on the right](https://mintcdn.com/langchain-5e9cc07a/ehnk1iZnpoz5HhfY/langsmith/images/filter-trace-highlighting-light.png?fit=max\&auto=format\&n=ehnk1iZnpoz5HhfY\&q=85\&s=1638cfd18a0072c77491bb83a9afef53)
 
-This search bar accepts the same fields and syntax as the **Single run** scope on the project page. It has no scope selector, because it always matches individual runs within the open trace. To remove the filter, click the clear icon in the filter box.
+This search bar accepts the same fields and syntax as the **Single run** scope on the environment's **Tracing** page. It has no scope selector, because it always matches individual runs within the open trace. To remove the filter, click the clear icon in the filter box.
 
 The **Visibility** options behind the  icon above the run list, **Most relevant** and **Show All**, are disabled while a filter is applied.
 

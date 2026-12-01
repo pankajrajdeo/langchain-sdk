@@ -164,6 +164,7 @@ tags:
     x-group: System
   - name: agents
     x-hidden: true
+  - name: custom-apps
   - name: fleet orgs
   - name: fleet secrets
   - name: fleet tenants
@@ -340,6 +341,7 @@ components:
         - bulk-exports:manage
         - bulk-exports:read
         - charts:create
+        - charts:create-public-link
         - charts:delete
         - charts:read
         - charts:update
@@ -350,6 +352,7 @@ components:
         - custom-apps:update
         - datasets:clone
         - datasets:create
+        - datasets:create-public-link
         - datasets:delete
         - datasets:download
         - datasets:read
@@ -373,7 +376,10 @@ components:
         - fleet-agents:create
         - fleet-agents:delete
         - fleet-agents:invoke
+        - fleet-agents:manage
         - fleet-agents:read
+        - fleet-agents:share
+        - fleet-agents:share-with-workspace
         - fleet-agents:update
         - fleet-skills:create
         - fleet-skills:delete
@@ -393,7 +399,9 @@ components:
         - mcp-servers:create-personal
         - mcp-servers:delete
         - mcp-servers:invoke
+        - mcp-servers:manage
         - mcp-servers:read
+        - mcp-servers:share
         - mcp-servers:update
         - model-price-map:create
         - model-price-map:delete
@@ -427,6 +435,7 @@ components:
         - organization:pats:read
         - organization:read
         - organization:read-metadata
+        - organization:resources:share
         - organization:retention:manage
         - organization:scim-tokens:manage
         - organization:security-policy:manage
@@ -443,6 +452,7 @@ components:
         - projects:update
         - prompts:create
         - prompts:delete
+        - prompts:make-public
         - prompts:read
         - prompts:share
         - prompts:tag
@@ -454,6 +464,7 @@ components:
         - rules:read
         - rules:update
         - runs:create
+        - runs:create-public-link
         - runs:delete
         - runs:read
         - runs:read-inputs
@@ -466,6 +477,13 @@ components:
         - sandboxes:read
         - sandboxes:tag-on-create
         - sandboxes:update
+        - skills:create
+        - skills:delete
+        - skills:manage
+        - skills:read
+        - skills:share
+        - skills:share-with-workspace
+        - skills:update
         - snapshots:create
         - snapshots:delete
         - snapshots:update
@@ -484,6 +502,8 @@ components:
         - workspaces:manage-secrets
         - workspaces:read
         - workspaces:resource-tags:manage
+        - workspaces:resources:admin-all
+        - workspaces:resources:read-metadata
         - workspaces:retention:manage
         - workspaces:sandbox-proxy-profiles:manage
         - workspaces:security-policy:manage
@@ -504,6 +524,7 @@ components:
         - BulkExportsManage
         - BulkExportsRead
         - ChartsCreate
+        - ChartsCreatePublicLink
         - ChartsDelete
         - ChartsRead
         - ChartsUpdate
@@ -514,6 +535,7 @@ components:
         - CustomAppsUpdate
         - DatasetsClone
         - DatasetsCreate
+        - DatasetsCreatePublicLink
         - DatasetsDelete
         - DatasetsDownload
         - DatasetsRead
@@ -537,7 +559,10 @@ components:
         - FleetAgentsCreate
         - FleetAgentsDelete
         - FleetAgentsInvoke
+        - FleetAgentsManage
         - FleetAgentsRead
+        - FleetAgentsShare
+        - FleetAgentsShareWithWorkspace
         - FleetAgentsUpdate
         - FleetSkillsCreate
         - FleetSkillsDelete
@@ -557,7 +582,9 @@ components:
         - McpServersCreatePersonal
         - McpServersDelete
         - McpServersInvoke
+        - McpServersManage
         - McpServersRead
+        - McpServersShare
         - McpServersUpdate
         - ModelPriceMapCreate
         - ModelPriceMapDelete
@@ -591,6 +618,7 @@ components:
         - OrganizationPATsRead
         - OrganizationRead
         - OrganizationReadMetadata
+        - OrganizationResourcesShare
         - OrganizationRetentionManage
         - OrganizationScimTokensManage
         - OrganizationSecurityPolicyManage
@@ -607,6 +635,7 @@ components:
         - ProjectsUpdate
         - PromptsCreate
         - PromptsDelete
+        - PromptsMakePublic
         - PromptsRead
         - PromptsShare
         - PromptsTag
@@ -618,6 +647,7 @@ components:
         - RulesRead
         - RulesUpdate
         - RunsCreate
+        - RunsCreatePublicLink
         - RunsDelete
         - RunsRead
         - RunsReadInputs
@@ -630,6 +660,13 @@ components:
         - SandboxesRead
         - SandboxesTagOnCreate
         - SandboxesUpdate
+        - SkillsCreate
+        - SkillsDelete
+        - SkillsManage
+        - SkillsRead
+        - SkillsShare
+        - SkillsShareWithWorkspace
+        - SkillsUpdate
         - SnapshotsCreate
         - SnapshotsDelete
         - SnapshotsUpdate
@@ -648,6 +685,8 @@ components:
         - WorkspacesManageSecrets
         - WorkspacesRead
         - WorkspacesResourceTagsManage
+        - WorkspacesResourcesAdminAll
+        - WorkspacesResourcesReadMetadata
         - WorkspacesRetentionManage
         - WorkspacesSandboxProxyProfilesManage
         - WorkspacesSecurityPolicyManage

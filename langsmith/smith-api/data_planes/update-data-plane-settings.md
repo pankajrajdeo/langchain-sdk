@@ -164,6 +164,7 @@ tags:
     x-group: System
   - name: agents
     x-hidden: true
+  - name: custom-apps
   - name: fleet orgs
   - name: fleet secrets
   - name: fleet tenants
@@ -241,7 +242,7 @@ components:
           $ref: '#/components/schemas/data_planes.UpdateDataPlaneFleetOIDCSettings'
         ingress:
           description: |-
-            Ingress is supported only for AWS data planes.
+            Ingress is supported for AWS and GCP data planes.
             Ingress replaces the current allowed source CIDR list.
           allOf:
             - $ref: '#/components/schemas/data_planes.DataPlaneIngressSettings'
@@ -360,8 +361,9 @@ components:
         allowed_source_cidrs:
           description: >-
             IPv4 CIDR blocks allowed to reach the data plane load balancer on
-            port 443. Empty allows all sources. A private load balancer also
-            always allows the data plane VPC CIDR.
+            port 443. Empty allows all sources. On AWS, a private load balancer
+            also always allows the data plane VPC CIDR. On GCP, the load
+            balancer also always allows the cluster's node and pod CIDRs.
           type: array
           maxItems: 50
           items:
@@ -465,6 +467,12 @@ components:
         is_sandboxes_enabled:
           description: IsSandboxesEnabled is whether sandboxes are turned on.
           type: boolean
+        load_balancer_type:
+          description: >-
+            LoadBalancerType is the load balancer in front of the data plane
+            ingress.
+          allOf:
+            - $ref: '#/components/schemas/data_planes.DataPlaneLoadBalancerType'
         provisioner_service_account:
           description: |-
             ProvisionerServiceAccount is the customer service account that the
@@ -578,6 +586,14 @@ components:
         - DataPlaneCloudAWS
         - DataPlaneCloudAzure
         - DataPlaneCloudGCP
+    data_planes.DataPlaneLoadBalancerType:
+      type: string
+      enum:
+        - NLB
+        - ALB
+      x-enum-varnames:
+        - DataPlaneLoadBalancerTypeNLB
+        - DataPlaneLoadBalancerTypeALB
     data_planes.DataPlaneTraceStorage:
       type: string
       enum:

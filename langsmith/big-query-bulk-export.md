@@ -28,7 +28,7 @@ For full details on bulk export configuration options, refer to [Bulk export tra
 
 ## Prerequisites
 
-* Data in your LangSmith [Tracing project](https://smith.langchain.com/projects).
+* Traces in a LangSmith [agent environment](agent-environments.md).
 * [`gcloud` CLI installed](https://docs.cloud.google.com/sdk/docs/install-sdk). (You can also use the Google Cloud console for setup.)
 
 ## 1. Create a GCS bucket
@@ -123,9 +123,9 @@ The `tmp/` folder does not affect exports, but it will be included in broad GCS 
 
 ## 5. Create a bulk export job
 
-Create an export targeting a specific project. Use `format_version: v2_beta` for BigQuery compatibility—it produces UTC timezone-aware timestamps that BigQuery handles correctly.
+Create an export targeting a specific agent environment. Use `format_version: v2_beta` for BigQuery compatibility—it produces UTC timezone-aware timestamps that BigQuery handles correctly.
 
-You will need the project ID (`session_id`), which you can copy from the project view in the [**Tracing Projects** list](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-big-query-bulk-export).
+You need the environment's `tracer_session_id`, passed as `session_id`. To get it, [resolve the agent environment](resolve-an-agent.md#resolve-an-agent-and-query-its-runs) and use the returned `session_id`. In the UI, select your agent, go to **Tracing**, and select the environment. Click the **ID** badge next to the environment name and copy the **Tracing Project ID**.
 
 **One-time export:**
 
@@ -137,7 +137,7 @@ curl --request POST \
   --header 'X-Tenant-Id: YOUR_WORKSPACE_ID' \
   --data '{
     "bulk_export_destination_id": "YOUR_DESTINATION_ID",
-    "session_id": "YOUR_PROJECT_ID",
+    "session_id": "YOUR_SESSION_ID",
     "start_time": "2024-01-01T00:00:00Z",
     "end_time": "2024-02-01T00:00:00Z",
     "format_version": "v2_beta",
@@ -155,7 +155,7 @@ curl --request POST \
   --header 'X-Tenant-Id: YOUR_WORKSPACE_ID' \
   --data '{
     "bulk_export_destination_id": "YOUR_DESTINATION_ID",
-    "session_id": "YOUR_PROJECT_ID",
+    "session_id": "YOUR_SESSION_ID",
     "start_time": "2024-01-01T00:00:00Z",
     "interval_hours": 24,
     "format_version": "v2_beta",

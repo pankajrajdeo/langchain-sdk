@@ -164,6 +164,7 @@ tags:
     x-group: System
   - name: agents
     x-hidden: true
+  - name: custom-apps
   - name: fleet orgs
   - name: fleet secrets
   - name: fleet tenants
@@ -224,6 +225,14 @@ paths:
                 $ref: '#/components/schemas/sandboxes.ErrorResponse'
         '501':
           description: Browsers are only available on SaaS deployments
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/sandboxes.ErrorResponse'
+        '503':
+          description: >-
+            SandboxClusterUnavailable: the workspace's sandbox cluster is not
+            configured or not taking new sandboxes
           content:
             application/json:
               schema:

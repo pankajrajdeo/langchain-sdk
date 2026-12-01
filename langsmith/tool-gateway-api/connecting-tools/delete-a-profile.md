@@ -68,7 +68,8 @@ info:
 
     `X-Tenant-Id` selects a workspace; it does not authenticate you. Service
     keys are not supported, except LangSmith's internal Agent Builder service
-    key, which may list servers and make MCP calls.
+    key, which may list servers and make MCP calls, and may change servers and
+    credentials only as the user it acts for.
 
     ## When you're not connected yet
 
@@ -87,6 +88,22 @@ info:
     through an MCP form elicitation on protocol 2026-07-28 or later and runs the
     call when you accept it on retry. A client that can't show the form gets
     403.
+
+    ## When a server asks you for input
+
+    On protocol 2026-07-28 or later, a tool kit passes the `elicitation`
+    capability your `tools/call` declares to the server behind the tool when
+    that server also uses 2026-07-28, and relays that server's `input_required`
+    result. An elicitation in a mode your request didn't declare returns a
+    -32021 MissingRequiredClientCapabilities error naming the mode, and any
+    other input request fails the call. Input request keys starting with
+    `langsmith_` are reserved for Tool Gateway's own prompts, so a server that
+    uses one fails the call. Answer its `inputRequests` and retry with your
+    `inputResponses` and the exact `requestState` you received. The
+    `requestState` works only for the same caller, tool and arguments, and
+    expires after 10 minutes. A server whose request state would seal to more
+    than 512 KiB, half a request, fails the call. A call you already approved
+    isn't asked again.
 
     ## Search mode
 
@@ -204,6 +221,11 @@ components:
         instance:
           description: URI reference of the request that caused the problem.
           type: string
+        kits:
+          description: 'LangSmith extension: tool kits you can see that block the change.'
+          type: array
+          items:
+            $ref: '#/components/schemas/ToolGatewayProblemKit'
         permission:
           description: 'LangSmith extension: the permission the operation requires.'
           type: string
@@ -218,6 +240,17 @@ components:
           type: string
         type:
           description: URI reference that identifies the problem type.
+          type: string
+    ToolGatewayProblemKit:
+      description: A tool kit that blocks a change.
+      type: object
+      properties:
+        id:
+          description: Tool kit ID.
+          type: string
+          format: uuid
+        name:
+          description: Tool kit name.
           type: string
   securitySchemes:
     API Key:

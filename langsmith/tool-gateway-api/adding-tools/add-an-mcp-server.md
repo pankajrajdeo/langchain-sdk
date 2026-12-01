@@ -8,7 +8,7 @@ tags: [docs, langsmith, tool-gateway-api, adding-tools, add-an-mcp-server]
 
 # Add an MCP server
 
-> Registers an HTTPS MCP server that is public or uses OAuth or per-user header credentials. Requires mcp-servers:create for a workspace server (the default, visible to the workspace), or mcp-servers:create-personal or mcp-servers:create for a personal server (visible only to you). Call as yourself. Selecting a shared OAuth connection also requires workspaces:integrations:manage. A workspace secret server can include a workspace credential, which every caller then uses and which blocks other credentials; this requires workspaces:credentials:manage. Credential values are never returned.
+> Registers an HTTPS MCP server that is public or uses OAuth or per-user header credentials. Requires mcp-servers:create for a workspace server (the default, visible to the workspace), or mcp-servers:create-personal or mcp-servers:create for a personal server (visible only to you). Call as yourself. Selecting a shared OAuth connection also requires workspaces:integrations:manage, and a client credentials connection also requires workspaces:credentials:manage. A server on a shared OAuth connection can declare connection.scopes from its provider's allowed_scopes. A workspace secret server can include a workspace credential, which every caller then uses and which blocks other credentials; this requires workspaces:credentials:manage. Credential values are never returned. With openapi or openapi_url instead of an MCP URL, registers a server whose tools call operations of an OpenAPI 3.0 or 3.1 document; connection secret fields may then use injection type query. Requires OpenAPI servers enabled for the organization.
 
 ## OpenAPI
 
@@ -68,7 +68,8 @@ info:
 
     `X-Tenant-Id` selects a workspace; it does not authenticate you. Service
     keys are not supported, except LangSmith's internal Agent Builder service
-    key, which may list servers and make MCP calls.
+    key, which may list servers and make MCP calls, and may change servers and
+    credentials only as the user it acts for.
 
     ## When you're not connected yet
 
@@ -87,6 +88,22 @@ info:
     through an MCP form elicitation on protocol 2026-07-28 or later and runs the
     call when you accept it on retry. A client that can't show the form gets
     403.
+
+    ## When a server asks you for input
+
+    On protocol 2026-07-28 or later, a tool kit passes the `elicitation`
+    capability your `tools/call` declares to the server behind the tool when
+    that server also uses 2026-07-28, and relays that server's `input_required`
+    result. An elicitation in a mode your request didn't declare returns a
+    -32021 MissingRequiredClientCapabilities error naming the mode, and any
+    other input request fails the call. Input request keys starting with
+    `langsmith_` are reserved for Tool Gateway's own prompts, so a server that
+    uses one fails the call. Answer its `inputRequests` and retry with your
+    `inputResponses` and the exact `requestState` you received. The
+    `requestState` works only for the same caller, tool and arguments, and
+    expires after 10 minutes. A server whose request state would seal to more
+    than 512 KiB, half a request, fails the call. A call you already approved
+    isn't asked again.
 
     ## Search mode
 
@@ -135,10 +152,16 @@ paths:
         (the default, visible to the workspace), or mcp-servers:create-personal
         or mcp-servers:create for a personal server (visible only to you). Call
         as yourself. Selecting a shared OAuth connection also requires
-        workspaces:integrations:manage. A workspace secret server can include a
-        workspace credential, which every caller then uses and which blocks
-        other credentials; this requires workspaces:credentials:manage.
-        Credential values are never returned.
+        workspaces:integrations:manage, and a client credentials connection also
+        requires workspaces:credentials:manage. A server on a shared OAuth
+        connection can declare connection.scopes from its provider's
+        allowed_scopes. A workspace secret server can include a workspace
+        credential, which every caller then uses and which blocks other
+        credentials; this requires workspaces:credentials:manage. Credential
+        values are never returned. With openapi or openapi_url instead of an MCP
+        URL, registers a server whose tools call operations of an OpenAPI 3.0 or
+        3.1 document; connection secret fields may then use injection type
+        query. Requires OpenAPI servers enabled for the organization.
       operationId: createManagedToolsServer
       parameters: []
       requestBody:
@@ -165,8 +188,8 @@ paths:
         '400':
           description: >-
             Invalid request, OAuth discovery rejected the server, a public
-            server needs authentication, or the credential doesn't fit the
-            server.
+            server needs authentication, the credential doesn't fit the server,
+            or the OAuth connection doesn't allow connection.scopes.
           content:
             application/json:
               schema:
@@ -232,8 +255,19 @@ paths:
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/ToolGatewayProblem'
+        '501':
+          description: OpenAPI servers aren't available in this deployment.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ToolGatewayProblem'
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ToolGatewayProblem'
         '502':
-          description: The upstream server failed.
+          description: >-
+            The upstream server failed, or the OpenAPI document URL didn't
+            return a document.
           content:
             application/json:
               schema:
@@ -242,7 +276,18 @@ paths:
               schema:
                 $ref: '#/components/schemas/ToolGatewayProblem'
         '503':
-          description: Personal servers are temporarily unavailable.
+          description: >-
+            Personal servers are temporarily unavailable, the OpenAPI document
+            URL couldn't be reached, or too many documents are being read.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ToolGatewayProblem'
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ToolGatewayProblem'
+        '504':
+          description: Fetching the OpenAPI document timed out.
           content:
             application/json:
               schema:
@@ -281,7 +326,6 @@ components:
       type: object
       required:
         - name
-        - upstream_url
       properties:
         connection:
           description: >-
@@ -300,6 +344,23 @@ components:
           description: Name you give the MCP server in Tool Gateway.
           type: string
           example: Linear
+        openapi:
+          description: >-
+            OpenAPI 3.0 or 3.1 document to serve as tools instead of an MCP
+            server, as JSON or YAML text or a JSON object, up to 10 MB. Set this
+            or openapi_url.
+          type: string
+        openapi_url:
+          description: HTTPS URL to fetch the OpenAPI document from. Set this or openapi.
+          type: string
+          example: https://api.example.com/openapi.json
+        operations:
+          description: >-
+            operationIds to serve as tools, 1 to 100. Required with openapi or
+            openapi_url.
+          type: array
+          items:
+            type: string
         scope:
           description: |-
             Who can see the server. Defaults to workspace, which requires
@@ -311,7 +372,10 @@ components:
           allOf:
             - $ref: '#/components/schemas/ServerScope'
         upstream_url:
-          description: HTTPS Streamable HTTP endpoint of the MCP server.
+          description: >-
+            HTTPS Streamable HTTP endpoint of the MCP server. Required unless
+            openapi or openapi_url is set; for an OpenAPI server it may pick one
+            of the document's https servers as the base URL.
           type: string
           example: https://mcp.linear.app/mcp
     Server:
@@ -375,6 +439,20 @@ components:
 
             or an icon a registered server marks as designed for a dark theme.
           type: string
+        icon_source:
+          description: >-
+            Where a registered server's icon_url comes from: custom when a
+            workspace
+
+            member uploaded a logo, which wins, or server when the server
+            advertises
+
+            it. Omitted for built-ins and when there is no icon.
+          enum:
+            - custom
+            - server
+          allOf:
+            - $ref: '#/components/schemas/managedtools.IconSource'
         icon_url:
           description: >-
             HTTPS URL of the server's icon, for an image element. For a built-in
@@ -394,10 +472,25 @@ components:
         key:
           description: Stable built-in integration key. Empty for registered servers.
           type: string
+        kind:
+          description: >-
+            What a registered server calls: an MCP server, or a REST API from an
+            OpenAPI document. Empty for built-ins.
+          enum:
+            - mcp
+            - openapi
+          allOf:
+            - $ref: '#/components/schemas/ServerKind'
         name:
           description: MCP server or built-in name.
           type: string
           example: Linear
+        openapi:
+          description: >-
+            The OpenAPI document an OpenAPI server serves. Set only when kind is
+            openapi.
+          allOf:
+            - $ref: '#/components/schemas/ServerOpenAPI'
         owned_by:
           description: >-
             The member who owns a personal server. Set only when a workspace
@@ -434,6 +527,13 @@ components:
         url:
           description: Tool Gateway MCP endpoint that clients connect to.
           type: string
+        warnings:
+          description: >-
+            Notes about the server's setup, such as a large tool count. Only in
+            create and update responses.
+          type: array
+          items:
+            type: string
     ToolGatewayProblem:
       description: An RFC 7807 problem details error, with LangSmith extensions.
       type: object
@@ -453,6 +553,11 @@ components:
         instance:
           description: URI reference of the request that caused the problem.
           type: string
+        kits:
+          description: 'LangSmith extension: tool kits you can see that block the change.'
+          type: array
+          items:
+            $ref: '#/components/schemas/ToolGatewayProblemKit'
         permission:
           description: 'LangSmith extension: the permission the operation requires.'
           type: string
@@ -482,6 +587,15 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/SecretField'
+        grant_type:
+          description: |-
+            OAuth grant type of the manually configured connection. A
+            client_credentials token belongs to the app, so a workspace admin
+            connects it for the workspace or an agent instead of each user.
+          type: string
+          enum:
+            - authorization_code
+            - client_credentials
         oauth_setup:
           description: >-
             Settings you use to register your workspace's own OAuth app; set
@@ -489,7 +603,9 @@ components:
           allOf:
             - $ref: '#/components/schemas/OAuthSetup'
         scopes:
-          description: OAuth scopes requested from the upstream provider.
+          description: >-
+            OAuth scopes the server needs. A custom server can set them only
+            with agent_auth_connection_slug.
           type: array
           items:
             type: string
@@ -561,6 +677,33 @@ components:
         - needs_connect
         - needs_reconnect
         - unavailable
+    managedtools.IconSource:
+      type: string
+      enum:
+        - custom
+        - server
+    ServerKind:
+      description: >-
+        What a registered server calls. mcp: an upstream MCP server. openapi: a
+        REST API described by an OpenAPI document.
+      type: string
+      enum:
+        - mcp
+        - openapi
+    ServerOpenAPI:
+      description: The OpenAPI document an OpenAPI server serves.
+      type: object
+      properties:
+        operations:
+          description: operationIds served as tools.
+          type: array
+          items:
+            type: string
+        source_url:
+          description: >-
+            URL the document was fetched from. Omitted when the document was
+            pasted.
+          type: string
     ServerOwner:
       description: The member who owns a personal server.
       type: object
@@ -596,6 +739,17 @@ components:
           type: array
           items:
             type: string
+    ToolGatewayProblemKit:
+      description: A tool kit that blocks a change.
+      type: object
+      properties:
+        id:
+          description: Tool kit ID.
+          type: string
+          format: uuid
+        name:
+          description: Tool kit name.
+          type: string
     SecretField:
       description: One header value you supply for a secret connection.
       type: object
@@ -656,26 +810,33 @@ components:
         - oauth
         - secret
     SecretInjection:
-      description: The upstream request header that receives a secret value.
+      description: >-
+        The upstream request header, or for an OpenAPI server the query
+        parameter, that receives a secret value.
       type: object
       properties:
         name:
-          description: Upstream HTTP header name.
+          description: Upstream HTTP header name, or query parameter name.
           type: string
         prefix:
           description: Reserved; omit when registering a server.
           type: string
         type:
-          description: Injection method. Currently always header.
+          description: 'Injection method: header, or query for an OpenAPI server.'
+          enum:
+            - header
+            - query
           allOf:
             - $ref: '#/components/schemas/InjectionType'
     InjectionType:
       description: >-
         How a secret value is applied on an upstream request. header: sent as an
-        HTTP request header.
+        HTTP request header. query: sent as a query string parameter, only for
+        OpenAPI servers.
       type: string
       enum:
         - header
+        - query
   securitySchemes:
     API Key:
       description: >-

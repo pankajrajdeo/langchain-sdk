@@ -1,6 +1,6 @@
 ---
 title: "Get annotation queue item placement"
-description: "Resolve a RUN or THREAD item to its current review section and zero-based position for deep linking. The returned cursor counts RUN and THREAD items together, so it is only valid for a list request..."
+description: "Resolve a RUN or THREAD item to its current review section and zero-based position for deep linking. An active item outside the caller's needs_my_review and needs_others_review, such as one dealt..."
 source: "https://docs.langchain.com/langsmith/smith-api/annotation_queues/get-annotation-queue-item-placement"
 category: "docs"
 tags: [docs, langsmith, smith-api, annotation_queues, get-annotation-queue-item-placement]
@@ -8,7 +8,7 @@ tags: [docs, langsmith, smith-api, annotation_queues, get-annotation-queue-item-
 
 # Get annotation queue item placement
 
-> Resolve a RUN or THREAD item to its current review section and zero-based position for deep linking. The returned cursor counts RUN and THREAD items together, so it is only valid for a list request with no item_type or start-time filter.
+> Resolve a RUN or THREAD item to its current review section and zero-based position for deep linking. An active item outside the caller's needs_my_review and needs_others_review, such as one dealt only to other reviewers, resolves to waiting_on_others. The returned cursor counts RUN and THREAD items together, so it is only valid for a list request with no item_type or start-time filter.
 
 ## OpenAPI
 
@@ -164,6 +164,7 @@ tags:
     x-group: System
   - name: agents
     x-hidden: true
+  - name: custom-apps
   - name: fleet orgs
   - name: fleet secrets
   - name: fleet tenants
@@ -186,9 +187,11 @@ paths:
       summary: Get annotation queue item placement
       description: >-
         Resolve a RUN or THREAD item to its current review section and
-        zero-based position for deep linking. The returned cursor counts RUN and
-        THREAD items together, so it is only valid for a list request with no
-        item_type or start-time filter.
+        zero-based position for deep linking. An active item outside the
+        caller's needs_my_review and needs_others_review, such as one dealt only
+        to other reviewers, resolves to waiting_on_others. The returned cursor
+        counts RUN and THREAD items together, so it is only valid for a list
+        request with no item_type or start-time filter.
       parameters:
         - description: Annotation queue ID
           name: queue_id
@@ -244,7 +247,23 @@ components:
         position:
           type: integer
         section:
-          $ref: '#/components/schemas/annotationqueues.AnnotationQueueItemListStatus'
+          type: string
+          enum:
+            - needs_my_review
+            - needs_others_review
+            - waiting_on_others
+            - archived
+        waiting_on_others_cursor:
+          description: >-
+            For an item in needs_others_review, the cursor that opens it in
+
+            waiting_on_others instead, for clients that show that list in its
+            place.
+
+            Null opens the first page; null for every other section.
+          anyOf:
+            - type: string
+            - type: 'null'
     shared.ProblemDetails:
       description: RFC 7807 problem details returned on V2 API errors.
       type: object
@@ -284,16 +303,6 @@ components:
       x-enum-varnames:
         - AnnotationQueueItemTypeRun
         - AnnotationQueueItemTypeThread
-    annotationqueues.AnnotationQueueItemListStatus:
-      type: string
-      enum:
-        - needs_my_review
-        - needs_others_review
-        - archived
-      x-enum-varnames:
-        - AnnotationQueueItemStatusNeedsMyReview
-        - AnnotationQueueItemStatusNeedsOthersReview
-        - AnnotationQueueItemStatusArchived
     shared.ParseErrorDetails:
       description: Structured fields describing an adapter parse failure.
       type: object

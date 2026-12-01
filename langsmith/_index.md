@@ -1,13 +1,13 @@
 ---
 title: "langsmith"
-description: "Index of 563 pages and 6 subdirectories under langsmith."
+description: "Index of 564 pages and 6 subdirectories under langsmith."
 category: "index"
 tags: [index, langsmith]
 ---
 
 # langsmith
 
-563 pages here, 1387 pages including subdirectories.
+564 pages here, 1404 pages including subdirectories.
 
 ## Directories
 
@@ -15,8 +15,8 @@ tags: [index, langsmith]
 - [fleet/](fleet/_index.md) - 25 pages
 - [javascript/](javascript/_index.md) - 38 pages
 - [python/](python/_index.md) - 39 pages
-- [smith-api/](smith-api/_index.md) - 618 pages
-- [tool-gateway-api/](tool-gateway-api/_index.md) - 30 pages
+- [smith-api/](smith-api/_index.md) - 631 pages
+- [tool-gateway-api/](tool-gateway-api/_index.md) - 33 pages
 
 ## Files
 
@@ -222,10 +222,10 @@ tags: [index, langsmith]
 - [Query traces using the SDK](export-traces.md) - The recommended way to query runs (the span data in LangSmith traces) is to use the runs.query method in the SDK or the POST /api/v2/runs/query endpoint in the API. LangSmith stores traces in a...
 - [Frequently asked questions](faq.md) - Answers to common questions about self-hosting LangSmith, SSO, SCIM, and deploying LangGraph applications with LangSmith.
 - [Feedback data format](feedback-data-format.md) - Before diving into this content, it might be helpful to read the following:
-- [How to fetch performance metrics for an experiment](fetch-perf-metrics-experiment.md) - Tracing projects and experiments use the same underlying data structure in our backend, which is called a "session."
+- [How to fetch performance metrics for an experiment](fetch-perf-metrics-experiment.md) - Agent environments and experiments store runs in the same underlying data structure, called a session. The APIs on this page use "session" and "project" for both.
 - [How to filter experiments in the UI](filter-experiments-ui.md) - LangSmith lets you filter your previous experiments by feedback scores and metadata to make it easy to find only the experiments you care about.
-- [Filter traces (ClickHouse)](filter-traces-in-application.md) - Filter threads, traces, and runs in a LangSmith tracing project backed by ClickHouse, using the filter bar, filter shortcuts, and saved filters.
-- [Filter traces](filter-traces.md) - Find specific threads, traces, and runs in a LangSmith tracing project by writing filter queries in the search bar.
+- [Filter traces (ClickHouse)](filter-traces-in-application.md) - Filter threads, traces, and runs in a LangSmith agent environment backed by ClickHouse, using the filter bar, filter shortcuts, and saved filters.
+- [Filter traces](filter-traces.md) - Find specific threads, traces, and runs in a LangSmith agent environment by writing filter queries in the search bar.
 - [No-code agents with LangSmith Fleet](fleet.md) - Create helpful AI agents without code. Start from a template, connect your accounts, and let the agent handle routine work while you stay in control.
 - [Self-hosted LangSmith on GCP](gcp-self-hosted.md) - When running LangSmith on Google Cloud Platform (GCP), self-hosted mode deploys a complete LangSmith platform with observability functionality.
 - [How to implement generative user interfaces with LangGraph](generative-ui-react.md) - Prerequisites
@@ -245,10 +245,11 @@ tags: [index, langsmith]
 - [Discover usage patterns and failure modes with Insights](insights.md) - Use LangSmith Insights to continuously sort your agent's traces into categories, track how usage patterns and failure modes change over time, and share the results.
 - [Integrations](integrations.md) - LangSmith provides integrations for a growing set of popular LLM providers and agent frameworks as well as Deep Agents, LangChain, and LangGraph. For setup and usage, refer to the guides listed on...
 - [Interrupt concurrent](interrupt-concurrent.md) - This guide assumes knowledge of what double-texting is, which you can learn about in the double-texting conceptual guide.
+- [Restrict access with an IP allowlist](ip-allowlist.md) - Limit access to your LangSmith Cloud organization to requests from approved IP addresses and CIDR ranges.
 - [Manage user access in SSO organizations](jit-invite-sso.md) - LangSmith provides flexible controls for managing how users join your organization when using Single Sign-On (SSO) authentication. You can independently enable or disable both Just-In-Time (JIT)...
 - [Self-host LangSmith on Kubernetes](kubernetes.md) - Install self-hosted LangSmith and its dependencies in a Kubernetes cluster with Helm, including Insights and Chat.
 - [How to evaluate a runnable](langchain-runnable.md) - langchain: Python and JS/TS Runnable: Python and JS/TS
-- [LangSmith CLI](langsmith-cli.md) - Query and manage agent traces, runs, datasets, evaluators, experiments, insights, and threads from the terminal
+- [LangSmith CLI](langsmith-cli.md) - Query and manage agent traces, runs, datasets, evaluators, experiments, insights, and threads from the terminal or a coding agent
 - [Configure your collector for LangSmith telemetry](langsmith-collector.md) - The various services in a LangSmith deployment emit telemetry data in the form of logs, metrics, and traces. You may already have telemetry collectors set up in your Kubernetes cluster, or would like...
 - [LangSmith-managed ClickHouse](langsmith-managed-clickhouse.md) - Please read the LangSmith architectural overview and guide on connecting to external ClickHouse before proceeding with this guide.
 - [LangSmith MCP Server](langsmith-mcp-server.md) - Use the Model Context Protocol (MCP) server to let language models fetch conversation history, prompts, runs, datasets, experiments, and billing from LangSmith.
@@ -436,7 +437,7 @@ tags: [index, langsmith]
 - [Troubleshoot SmithDB](self-host-smithdb-troubleshooting.md) - Diagnose SmithDB failures, gather troubleshooting context, or disable and reset a SmithDB deployment on self-hosted LangSmith.
 - [Enable SmithDB on self-hosted LangSmith](self-host-smithdb.md) - Run SmithDB alongside ClickHouse on a self-hosted LangSmith Kubernetes installation.
 - [Recovery admin login for self-hosted SSO](self-host-sso-recovery.md) - Configure a local password login that lets an organization admin sign in to self-hosted LangSmith when the SSO identity provider is unavailable or misconfigured.
-- [Set up SSO with OAuth2.0 and OIDC](self-host-sso.md) - LangSmith Self-Hosted provides SSO via OAuth2.0 and OIDC, which delegates authentication to your Identity Provider (IdP) to manage access to LangSmith.
+- [Set up SSO with OAuth2.0 and OIDC](self-host-sso.md) - Configure SSO for self-hosted LangSmith with an OAuth2.0 or OIDC identity provider such as Microsoft Entra ID, Google Workspace, or Okta.
 - [Operational telemetry metrics reference](self-host-telemetry-metrics.md) - Every operational metric that self-hosted LangSmith sends to LangChain, the attributes kept with each one, and how to turn metrics off.
 - [AWS Terraform architecture](self-host-terraform-aws-architecture.md) - Platform layers, services, IRSA roles, networking, and module dependencies for LangSmith self-hosted on AWS EKS.
 - [Deploy LangSmith on AWS with Terraform](self-host-terraform-aws-deploy.md) - End-to-end walkthrough for provisioning LangSmith self-hosted on AWS EKS using the LangChain Terraform modules.

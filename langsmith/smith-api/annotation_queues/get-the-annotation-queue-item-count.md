@@ -164,6 +164,7 @@ tags:
     x-group: System
   - name: agents
     x-hidden: true
+  - name: custom-apps
   - name: fleet orgs
   - name: fleet secrets
   - name: fleet tenants
@@ -198,8 +199,9 @@ paths:
           schema:
             type: string
         - description: >-
-            Count bucket: all, needs_my_review, needs_others_review, or
-            archived.
+            Count bucket: open, all (the same open items, kept for existing
+            callers), waiting_on_others, needs_my_review, needs_others_review,
+            or archived.
           name: status
           in: query
           required: true

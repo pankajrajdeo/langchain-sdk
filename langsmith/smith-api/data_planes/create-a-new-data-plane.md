@@ -165,6 +165,7 @@ tags:
     x-group: System
   - name: agents
     x-hidden: true
+  - name: custom-apps
   - name: fleet orgs
   - name: fleet secrets
   - name: fleet tenants
@@ -363,6 +364,13 @@ components:
             SandboxesEnabled turns on sandboxes when the data plane is created.
             Defaults to false.
           type: boolean
+        load_balancer_type:
+          description: >-
+            LoadBalancerType selects the load balancer in front of the data
+            plane ingress. Choose ALB to attach your own AWS WAF web ACL.
+            Defaults to NLB.
+          allOf:
+            - $ref: '#/components/schemas/data_planes.DataPlaneLoadBalancerType'
         name:
           type: string
         public_load_balancer:
@@ -371,6 +379,14 @@ components:
           type: string
         role_arn:
           type: string
+        tier:
+          description: >-
+            Tier selects the initial size and availability of the data plane.
+            DEV is smaller and not highly available. Defaults to PROD. The tier
+            applies only at creation and is not returned when the data plane is
+            read.
+          allOf:
+            - $ref: '#/components/schemas/data_planes.DataPlaneTier'
         trace_storage:
           description: TraceStorage selects the run and trace store. Defaults to SMITHDB.
           allOf:
@@ -416,6 +432,14 @@ components:
             - $ref: '#/components/schemas/data_planes.DataPlaneBYOIAMSettings'
         name:
           type: string
+        private_link:
+          description: >-
+            PrivateLink puts a Private Link Service on the internal load
+            balancer, so
+
+            private endpoints in other VNets reach the data plane without
+            peering.
+          type: boolean
         public_load_balancer:
           type: boolean
         region:
@@ -542,8 +566,9 @@ components:
         allowed_source_cidrs:
           description: >-
             IPv4 CIDR blocks allowed to reach the data plane load balancer on
-            port 443. Empty allows all sources. A private load balancer also
-            always allows the data plane VPC CIDR.
+            port 443. Empty allows all sources. On AWS, a private load balancer
+            also always allows the data plane VPC CIDR. On GCP, the load
+            balancer also always allows the cluster's node and pod CIDRs.
           type: array
           maxItems: 50
           items:
@@ -586,6 +611,12 @@ components:
         is_sandboxes_enabled:
           description: IsSandboxesEnabled is whether sandboxes are turned on.
           type: boolean
+        load_balancer_type:
+          description: >-
+            LoadBalancerType is the load balancer in front of the data plane
+            ingress.
+          allOf:
+            - $ref: '#/components/schemas/data_planes.DataPlaneLoadBalancerType'
         provisioner_service_account:
           description: |-
             ProvisionerServiceAccount is the customer service account that the
@@ -732,6 +763,22 @@ components:
           properties:
             service_key_arns:
               minProperties: 1
+    data_planes.DataPlaneLoadBalancerType:
+      type: string
+      enum:
+        - NLB
+        - ALB
+      x-enum-varnames:
+        - DataPlaneLoadBalancerTypeNLB
+        - DataPlaneLoadBalancerTypeALB
+    data_planes.DataPlaneTier:
+      type: string
+      enum:
+        - PROD
+        - DEV
+      x-enum-varnames:
+        - DataPlaneTierProd
+        - DataPlaneTierDev
     data_planes.DataPlaneTraceStorage:
       type: string
       enum:

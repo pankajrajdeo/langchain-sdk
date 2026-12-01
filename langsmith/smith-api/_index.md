@@ -1,13 +1,13 @@
 ---
 title: "langsmith/smith-api"
-description: "Index of 0 pages and 65 subdirectories under langsmith/smith-api."
+description: "Index of 0 pages and 66 subdirectories under langsmith/smith-api."
 category: "index"
 tags: [index, langsmith, smith-api]
 ---
 
 # langsmith/smith-api
 
-0 pages here, 618 pages including subdirectories.
+0 pages here, 631 pages including subdirectories.
 
 ## Directories
 
@@ -15,7 +15,7 @@ tags: [index, langsmith, smith-api]
 - [ace/](ace/_index.md) - 1 page
 - [alert_rules/](alert_rules/_index.md) - 5 pages
 - [annotation-queues/](annotation-queues/_index.md) - 21 pages
-- [annotation_queues/](annotation_queues/_index.md) - 9 pages
+- [annotation_queues/](annotation_queues/_index.md) - 14 pages
 - [api-key/](api-key/_index.md) - 6 pages
 - [audit-logs/](audit-logs/_index.md) - 2 pages
 - [auth/](auth/_index.md) - 7 pages
@@ -25,9 +25,10 @@ tags: [index, langsmith, smith-api]
 - [charts/](charts/_index.md) - 23 pages
 - [comments/](comments/_index.md) - 6 pages
 - [commits/](commits/_index.md) - 3 pages
+- [custom-apps/](custom-apps/_index.md) - 5 pages
 - [data_planes/](data_planes/_index.md) - 5 pages
 - [datasets/](datasets/_index.md) - 31 pages
-- [directories/](directories/_index.md) - 3 pages
+- [directories/](directories/_index.md) - 5 pages
 - [evaluators/](evaluators/_index.md) - 7 pages
 - [examples/](examples/_index.md) - 17 pages
 - [experiment-view-overrides/](experiment-view-overrides/_index.md) - 5 pages
@@ -75,4 +76,4 @@ tags: [index, langsmith, smith-api]
 - [usage-limits/](usage-limits/_index.md) - 7 pages
 - [user-groups/](user-groups/_index.md) - 17 pages
 - [users/](users/_index.md) - 4 pages
-- [workspaces/](workspaces/_index.md) - 42 pages
+- [workspaces/](workspaces/_index.md) - 43 pages

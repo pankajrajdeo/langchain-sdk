@@ -22,7 +22,7 @@ Decision models answer structured questions about text and return typed answers,
 
 ### Supported models
 
-LangSmith supports OpenAI and TypeSafe decision models for evaluators, on both tracing projects and datasets. To call a decision model through another provider or on your own server, use an OpenAI-Decisions-compatible or TypeSafe-compatible endpoint. See [Connect to a compatible decision model provider](compatible-decision-model-provider.md).
+LangSmith supports OpenAI and TypeSafe decision models for evaluators, on both agent environments and datasets. To call a decision model through another provider or on your own server, use an OpenAI-Decisions-compatible or TypeSafe-compatible endpoint. See [Connect to a compatible decision model provider](compatible-decision-model-provider.md).
 
 | Model | Provider | Setup |
 | - | - | - |
@@ -76,6 +76,8 @@ To add a decision model online evaluator:
 4. Under **Create from scratch**, select **Decision Model Evaluator**, then name your evaluator.
 5. Select a decision model, map run or thread variables into the **State**, and add questions. For each setting, see [How to define a decision model evaluator](decision-model-evaluator.md).
 6. (Optional) Apply a [filter](online-evaluations-llm-as-judge.md#apply-a-filter-to-runs-that-trigger-the-evaluator), set a [sampling rate](online-evaluations-llm-as-judge.md#configure-a-sampling-rate), or [apply the rule to past runs or threads](online-evaluations-llm-as-judge.md#apply-a-rule-to-past-runs-or-threads). These settings work the same way as for LLM-as-a-judge online evaluators.
+
+   If **Trigger On** is set to **Threads**, do not add a [search bar](online-evaluations-llm-as-judge.md#filter-with-the-search-bar) filter. A decision model evaluator that runs on threads cannot be saved with a search bar filter.
 7. To save the evaluator, click **Create** or **Save**.
 
 The evaluator checks each new run or thread that matches its filter. Each question's answer appears under its own feedback key.

@@ -164,6 +164,7 @@ tags:
     x-group: System
   - name: agents
     x-hidden: true
+  - name: custom-apps
   - name: fleet orgs
   - name: fleet secrets
   - name: fleet tenants
@@ -231,13 +232,13 @@ paths:
           style: form
           explode: false
           schema:
-            type: array
             items:
               type: string
+            type: array
             title: Resource Id
         - description: >-
-            Filter grouped results by evaluator type: 'llm', 'code' or
-            'decision_model'. Only valid with group_by.
+            Filter grouped results by evaluator type: 'llm', 'code',
+            'decision_model' or 'trajectory'. Only valid with group_by.
           name: type
           in: query
           schema:
@@ -259,9 +260,9 @@ paths:
           style: form
           explode: false
           schema:
-            type: array
             items:
               type: string
+            type: array
             title: Tag Value Id
         - description: >-
             Filter grouped results to spend from evaluator attachments on the

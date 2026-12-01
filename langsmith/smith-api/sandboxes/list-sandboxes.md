@@ -166,6 +166,7 @@ tags:
     x-group: System
   - name: agents
     x-hidden: true
+  - name: custom-apps
   - name: fleet orgs
   - name: fleet secrets
   - name: fleet tenants
@@ -241,9 +242,9 @@ paths:
           style: form
           explode: true
           schema:
-            type: array
             items:
               type: string
+            type: array
             title: Tag Value Id
         - description: Filter by creator identity. Only 'me' is supported.
           name: created_by
@@ -259,9 +260,9 @@ paths:
           style: form
           explode: true
           schema:
-            type: array
             items:
               type: string
+            type: array
             title: Label
         - description: >-
             Sort column (name, status, created_at, stopped_at, idle_ttl_seconds,

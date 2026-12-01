@@ -10,7 +10,7 @@ tags: [docs, langsmith, evaluator-spend]
 
 > Cap weekly LLM spend on evaluators with an organization-wide default or per-evaluator overrides to keep evaluator costs predictable.
 
-Cap weekly LLM spend per evaluator to prevent a single evaluator from exceeding your budget. LangSmith tracks week-to-date evaluator spend, resetting at Monday 12AM UTC. It lets [organization admins](rbac.md#organization-admin) set a weekly cap on each evaluator's [attached agent environments and datasets](evaluation-concepts.md#attaching-an-evaluator-to-a-tracing-project-or-dataset). The cap can be a single organization-wide default or a custom override on a specific attached agent environment or dataset.
+Cap weekly LLM spend per evaluator to prevent a single evaluator from exceeding your budget. LangSmith tracks week-to-date evaluator spend, resetting at Monday 12AM UTC. It lets [organization admins](rbac.md#organization-admin) set a weekly cap on each evaluator's [attached agent environments and datasets](evaluation-concepts.md#attach-an-evaluator-to-an-agent-environment-or-dataset). The cap can be a single organization-wide default or a custom override on a specific attached agent environment or dataset.
 
 This guide shows you how to view and configure weekly evaluator spend caps.
 

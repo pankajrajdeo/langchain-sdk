@@ -148,7 +148,7 @@ const result = await agent.invoke(
 );
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/057f496a-0790-427f-9c0c-90b5419beb28/r)
+> [card] [View example trace](https://smith.langchain.com/public/2144b534-cb85-4109-aa1e-52358bdfb095/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -483,7 +483,7 @@ const result = await agent.invoke(
 );
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/8dbc8e55-5f6f-4247-a25e-ca7ff7c323d6/r)
+> [card] [View example trace](https://smith.langchain.com/public/3e72a7c9-d3be-4537-a210-3b4d5ec80ffb/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -584,7 +584,7 @@ Deep Agents supports different backends depending on how you want to store and m
 > );
 ```
 >
-> > [card] [View example trace](https://smith.langchain.com/public/2e17f007-e8df-42ea-802e-b4a4be318faf/r)
+> > [card] [View example trace](https://smith.langchain.com/public/aa8d270b-82e6-4da6-8823-d963015b2ddd/r)
 > >
 > > Open a public LangSmith run for this example.
 
@@ -630,7 +630,7 @@ Deep Agents supports different backends depending on how you want to store and m
 > );
 ```
 >
-> > [card] [View example trace](https://smith.langchain.com/public/55d61dd5-7a4e-4d39-9e26-0f9f0e247ea1/r)
+> > [card] [View example trace](https://smith.langchain.com/public/37e1c3ec-4fb6-481d-a758-253b6d44fc8f/r)
 > >
 > > Open a public LangSmith run for this example.
 
@@ -675,7 +675,7 @@ Deep Agents supports different backends depending on how you want to store and m
 > );
 ```
 >
-> > [card] [View example trace](https://smith.langchain.com/public/76616a5c-05a5-455f-9721-c9085cf7831a/r)
+> > [card] [View example trace](https://smith.langchain.com/public/3d6cdf6b-cbce-4862-84f9-6c89a8b18960/r)
 > >
 > > Open a public LangSmith run for this example.
 
@@ -1396,15 +1396,12 @@ async function main() {
   const lsSandbox = await client.createSandbox();
 
   const sandboxBackend = new LangSmithSandbox({ sandbox: lsSandbox });
-  const backend = new CompositeBackend(
-    sandboxBackend,
-    {
-      "/skills/": new StoreBackend({
-        store,
-        namespace: () => [...SKILLS_SHARED_NAMESPACE],
-      } as any),
-    },
-  );
+  const backend = new CompositeBackend(sandboxBackend, {
+    "/skills/": new StoreBackend({
+      store,
+      namespace: () => [...SKILLS_SHARED_NAMESPACE],
+    } as any),
+  });
 
   try {
     const agent = await createDeepAgent({
@@ -1539,15 +1536,12 @@ async function main() {
   const lsSandbox = await client.createSandbox();
 
   const sandboxBackend = new LangSmithSandbox({ sandbox: lsSandbox });
-  const backend = new CompositeBackend(
-    sandboxBackend,
-    {
-      "/skills/": new StoreBackend({
-        store,
-        namespace: () => [...SKILLS_SHARED_NAMESPACE],
-      } as any),
-    },
-  );
+  const backend = new CompositeBackend(sandboxBackend, {
+    "/skills/": new StoreBackend({
+      store,
+      namespace: () => [...SKILLS_SHARED_NAMESPACE],
+    } as any),
+  });
 
   try {
     const agent = await createDeepAgent({
@@ -1682,15 +1676,12 @@ async function main() {
   const lsSandbox = await client.createSandbox();
 
   const sandboxBackend = new LangSmithSandbox({ sandbox: lsSandbox });
-  const backend = new CompositeBackend(
-    sandboxBackend,
-    {
-      "/skills/": new StoreBackend({
-        store,
-        namespace: () => [...SKILLS_SHARED_NAMESPACE],
-      } as any),
-    },
-  );
+  const backend = new CompositeBackend(sandboxBackend, {
+    "/skills/": new StoreBackend({
+      store,
+      namespace: () => [...SKILLS_SHARED_NAMESPACE],
+    } as any),
+  });
 
   try {
     const agent = await createDeepAgent({
@@ -1825,15 +1816,12 @@ async function main() {
   const lsSandbox = await client.createSandbox();
 
   const sandboxBackend = new LangSmithSandbox({ sandbox: lsSandbox });
-  const backend = new CompositeBackend(
-    sandboxBackend,
-    {
-      "/skills/": new StoreBackend({
-        store,
-        namespace: () => [...SKILLS_SHARED_NAMESPACE],
-      } as any),
-    },
-  );
+  const backend = new CompositeBackend(sandboxBackend, {
+    "/skills/": new StoreBackend({
+      store,
+      namespace: () => [...SKILLS_SHARED_NAMESPACE],
+    } as any),
+  });
 
   try {
     const agent = await createDeepAgent({
@@ -1968,15 +1956,12 @@ async function main() {
   const lsSandbox = await client.createSandbox();
 
   const sandboxBackend = new LangSmithSandbox({ sandbox: lsSandbox });
-  const backend = new CompositeBackend(
-    sandboxBackend,
-    {
-      "/skills/": new StoreBackend({
-        store,
-        namespace: () => [...SKILLS_SHARED_NAMESPACE],
-      } as any),
-    },
-  );
+  const backend = new CompositeBackend(sandboxBackend, {
+    "/skills/": new StoreBackend({
+      store,
+      namespace: () => [...SKILLS_SHARED_NAMESPACE],
+    } as any),
+  });
 
   try {
     const agent = await createDeepAgent({
@@ -2111,15 +2096,12 @@ async function main() {
   const lsSandbox = await client.createSandbox();
 
   const sandboxBackend = new LangSmithSandbox({ sandbox: lsSandbox });
-  const backend = new CompositeBackend(
-    sandboxBackend,
-    {
-      "/skills/": new StoreBackend({
-        store,
-        namespace: () => [...SKILLS_SHARED_NAMESPACE],
-      } as any),
-    },
-  );
+  const backend = new CompositeBackend(sandboxBackend, {
+    "/skills/": new StoreBackend({
+      store,
+      namespace: () => [...SKILLS_SHARED_NAMESPACE],
+    } as any),
+  });
 
   try {
     const agent = await createDeepAgent({
@@ -2254,15 +2236,12 @@ async function main() {
   const lsSandbox = await client.createSandbox();
 
   const sandboxBackend = new LangSmithSandbox({ sandbox: lsSandbox });
-  const backend = new CompositeBackend(
-    sandboxBackend,
-    {
-      "/skills/": new StoreBackend({
-        store,
-        namespace: () => [...SKILLS_SHARED_NAMESPACE],
-      } as any),
-    },
-  );
+  const backend = new CompositeBackend(sandboxBackend, {
+    "/skills/": new StoreBackend({
+      store,
+      namespace: () => [...SKILLS_SHARED_NAMESPACE],
+    } as any),
+  });
 
   try {
     const agent = await createDeepAgent({
@@ -2284,7 +2263,7 @@ main().catch((err) => {
 });
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/8647c762-dc6d-44ac-9a8f-2df769536439/r)
+> [card] [View example trace](https://smith.langchain.com/public/64017c55-a795-4794-967f-81f121028962/r)
 >
 > Open a public LangSmith run for this example.
 

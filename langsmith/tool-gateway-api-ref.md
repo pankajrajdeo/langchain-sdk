@@ -27,7 +27,7 @@ Send requests to the API host for your region. Choose the same region in the ser
 <table>
   <thead>
     <tr>
-      <th>Region</th>
+      <th>LangSmith region</th>
 
       <th>
         URL

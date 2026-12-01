@@ -165,6 +165,7 @@ tags:
     x-group: System
   - name: agents
     x-hidden: true
+  - name: custom-apps
   - name: fleet orgs
   - name: fleet secrets
   - name: fleet tenants
@@ -200,10 +201,10 @@ paths:
           style: form
           explode: true
           schema:
-            type: array
             items:
               type: string
               format: uuid
+            type: array
             title: Id
         - description: >-
             Return only datasets of these data types. Repeat the parameter for
@@ -213,9 +214,9 @@ paths:
           style: form
           explode: true
           schema:
-            type: array
             items:
               $ref: '#/components/schemas/DataType'
+            type: array
             title: Data Type
         - description: Return only the dataset with exactly this name.
           name: name
@@ -243,10 +244,10 @@ paths:
           style: form
           explode: true
           schema:
-            type: array
             items:
               type: string
               format: uuid
+            type: array
             title: Tag Value Id
         - description: Leave out datasets that store corrections for an evaluator.
           name: exclude_corrections_datasets
@@ -263,9 +264,9 @@ paths:
           style: form
           explode: true
           schema:
-            type: array
             items:
               $ref: '#/components/schemas/GetDatasetsSelect'
+            type: array
             title: Exclude
         - description: >-
             Field to sort by. last_session_start_time is the start time of the
@@ -283,10 +284,10 @@ paths:
           in: query
           schema:
             type: string
-            default: desc
             enum:
               - asc
               - desc
+            default: desc
             title: Sort Order
         - description: Maximum number of datasets to return.
           name: page_size

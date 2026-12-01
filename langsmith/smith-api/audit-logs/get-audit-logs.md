@@ -171,6 +171,7 @@ tags:
     x-group: System
   - name: agents
     x-hidden: true
+  - name: custom-apps
   - name: fleet orgs
   - name: fleet secrets
   - name: fleet tenants
@@ -387,6 +388,7 @@ components:
         - delete_workspace_pending_member
         - update_workspace_pending_member
         - read_workspace_encrypted_secrets
+        - read_workspace_secrets
         - update_workspace_secrets
         - delete_workspace_secret
         - upsert_workspace_secret
@@ -545,12 +547,17 @@ components:
         - trigger_forge_configuration
         - add_annotation_queue_reviewer
         - remove_annotation_queue_reviewer
+        - get_annotation_queue_reviewers
         - create_custom_view
         - update_custom_view
         - delete_custom_view
         - add_items_to_annotation_queue
         - delete_annotation_queue_item
         - update_annotation_queue_item
+        - set_annotation_queue_item_final
+        - clear_annotation_queue_item_final
+        - update_annotation_queue_item_review
+        - get_annotation_queue_item_reviews
         - get_annotation_queue_items
         - submit_nps_response
         - submit_product_feedback
@@ -587,12 +594,16 @@ components:
         - delete_agent_auth_connection
         - update_agent_auth_app
         - delete_agent_auth_app
+        - create_agent_auth_app_installation
+        - delete_agent_auth_app_installation
         - create_agent_auth_oidc_integration
         - update_agent_auth_oidc_integration
         - delete_agent_auth_oidc_integration
         - resolve_agent_auth_agent
         - create_agent_auth_app
         - mint_agent_access_token
+        - create_channel_subscription
+        - delete_channel_subscription
         - create_tool
         - update_tool
         - delete_tool
@@ -680,6 +691,18 @@ components:
         - delete_sandbox_function
         - generate_sandbox_function_token
         - get_sandbox_function_logs
+        - activate_sandbox_cluster
+        - cordon_sandbox_cluster
+        - retire_sandbox_cluster
+        - update_sandbox_cluster_volume_uuid
+        - update_sandbox_recreate_refusal
+        - map_sandbox_workspace_cluster
+        - unmap_sandbox_workspace_cluster
+        - register_sandbox_cluster
+        - rotate_sandbox_cluster_secret
+        - finish_sandbox_cluster_rotation
+        - set_sandbox_cluster_default
+        - forget_sandbox_cluster
         - create_data_plane
         - delete_data_plane
         - update_data_plane
@@ -713,6 +736,7 @@ components:
         - create_onboarding_state
         - update_onboarding_state
         - create_organization
+        - delete_organization
         - delete_pending_organization_invite
         - claim_pending_organization_invite
         - create_playground_settings
@@ -901,6 +925,8 @@ components:
         - get_taskset_world_file_content
         - create_taskset_run
         - cancel_taskset_run
+        - upload_taskset_run_artifacts
+        - download_taskset_run_artifacts
         - test_op_generic
       title: AuditLogOperation
       description: Operations that are logged in audit_logs database table.
@@ -1377,6 +1403,19 @@ components:
           description: >-
             True when the invoked tool reported a failure inside a successful
             response.
+        simulation:
+          anyOf:
+            - type: string
+              enum:
+                - run
+                - check
+            - type: 'null'
+          title: Simulation
+          description: >-
+            Set when the call came from the Tool Gateway simulator. `run` called
+            the tool as usual. `check` ran the gateway's checks and stopped
+            before calling the server, so no tool ran even when the operation
+            succeeded.
         gateway:
           anyOf:
             - $ref: '#/components/schemas/AuditLogGateway'
@@ -1399,6 +1438,20 @@ components:
           description: >-
             Agent access token the request minted. The entry is written to the
             org of the agent the token names.
+        sandbox_cluster:
+          anyOf:
+            - $ref: '#/components/schemas/AuditLogSandboxCluster'
+            - type: 'null'
+          description: >-
+            Sandbox cluster an instance-admin registration, rotation or rotation
+            finish call wrote. Never the cluster's secret.
+        agent_check:
+          anyOf:
+            - $ref: '#/components/schemas/AuditLogAgentCheck'
+            - type: 'null'
+          description: >-
+            Agent the request was refused for because it is disabled, or whose
+            access token named another agent than the API key.
       type: object
       title: AuditLogEnrichments
       description: Non-indexed request metadata stored in the enrichments JSONB column.
@@ -1500,6 +1553,67 @@ components:
         - exp
       title: AuditLogAgentAccessToken
       description: Claims of a minted agent access token. Never the token itself.
+    AuditLogSandboxCluster:
+      properties:
+        name:
+          type: string
+          title: Name
+        ingress_url:
+          type: string
+          title: Ingress Url
+        volume_uuid:
+          type: string
+          title: Volume Uuid
+        is_quiet_window_skip_requested:
+          type: boolean
+          title: Is Quiet Window Skip Requested
+          description: >-
+            Set on a rotation finish sent with skip_quiet_window: true, which
+            drops the previous secret even while hosts still sign with it. Also
+            set when the call was refused.
+      type: object
+      required:
+        - name
+        - ingress_url
+      title: AuditLogSandboxCluster
+      description: >-
+        Sandbox cluster an instance-admin registration, rotation or rotation
+        finish wrote.
+    AuditLogAgentCheck:
+      properties:
+        outcome:
+          type: string
+          title: Outcome
+          description: >-
+            agent_disabled: a workspace admin disabled the agent.
+            agent_mismatch: the request's agent access token names another agent
+            than its API key.
+        found_by:
+          type: string
+          title: Found By
+          description: >-
+            How the request named the agent: key (an API key bound to the
+            agent), access_token, or fleet_agent. For a refused token request,
+            how the agent proved itself, as in ls_proof.
+        ls_agent_id:
+          type: string
+          title: Ls Agent Id
+        ls_agent_uuid:
+          type: string
+          title: Ls Agent Uuid
+        ls_environment_id:
+          type: string
+          title: Ls Environment Id
+        ls_env:
+          type: string
+          title: Ls Env
+      type: object
+      required:
+        - outcome
+      title: AuditLogAgentCheck
+      description: >-
+        Agent a request was refused or flagged for, and how the request named
+        it.
     AuditLogAgentAccessTokenTrigger:
       properties:
         kind:

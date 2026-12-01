@@ -8,7 +8,7 @@ tags: [docs, langsmith, tool-gateway-api, connecting-tools, start-entering-the-c
 
 # Start entering the caller's credential for a secret MCP server
 
-> Returns a link where you enter the values a workspace or built-in secret MCP server needs, to connect without calling the server first. Requires mcp-servers:invoke for the server. Choose who you call as the same way as for MCP calls. The link is single-use, expires in 10 minutes, and its token is returned only once; stored values stay in use until you submit. Other servers return 409. With credential_owner_type, you as an admin get a link to connect that agent; this requires workspaces:credentials:manage and projects:update on the agent's tracing project.
+> Returns a link where you enter the values a workspace or built-in secret MCP server needs, to connect without calling the server first. Requires mcp-servers:invoke for the server. Choose who you call as the same way as for MCP calls. The link is single-use, expires in 10 minutes, and its token is returned only once; stored values stay in use until you submit. Other servers return 409. With credential_owner_type, you as an admin get a link to connect that agent; this requires workspaces:credentials:manage and projects:update on the agent's tracing project. For a workspace server on a client_credentials OAuth connection, credential_owner_type=workspace connects the app's token for every caller in the workspace and returns a completed session; this requires workspaces:credentials:manage.
 
 ## OpenAPI
 
@@ -68,7 +68,8 @@ info:
 
     `X-Tenant-Id` selects a workspace; it does not authenticate you. Service
     keys are not supported, except LangSmith's internal Agent Builder service
-    key, which may list servers and make MCP calls.
+    key, which may list servers and make MCP calls, and may change servers and
+    credentials only as the user it acts for.
 
     ## When you're not connected yet
 
@@ -87,6 +88,22 @@ info:
     through an MCP form elicitation on protocol 2026-07-28 or later and runs the
     call when you accept it on retry. A client that can't show the form gets
     403.
+
+    ## When a server asks you for input
+
+    On protocol 2026-07-28 or later, a tool kit passes the `elicitation`
+    capability your `tools/call` declares to the server behind the tool when
+    that server also uses 2026-07-28, and relays that server's `input_required`
+    result. An elicitation in a mode your request didn't declare returns a
+    -32021 MissingRequiredClientCapabilities error naming the mode, and any
+    other input request fails the call. Input request keys starting with
+    `langsmith_` are reserved for Tool Gateway's own prompts, so a server that
+    uses one fails the call. Answer its `inputRequests` and retry with your
+    `inputResponses` and the exact `requestState` you received. The
+    `requestState` works only for the same caller, tool and arguments, and
+    expires after 10 minutes. A server whose request state would seal to more
+    than 512 KiB, half a request, fails the call. A call you already approved
+    isn't asked again.
 
     ## Search mode
 
@@ -138,7 +155,10 @@ paths:
         Other servers return 409. With credential_owner_type, you as an admin
         get a link to connect that agent; this requires
         workspaces:credentials:manage and projects:update on the agent's tracing
-        project.
+        project. For a workspace server on a client_credentials OAuth
+        connection, credential_owner_type=workspace connects the app's token for
+        every caller in the workspace and returns a completed session; this
+        requires workspaces:credentials:manage.
       operationId: createManagedToolsCredentialSession
       parameters:
         - description: Workspace server ID or built-in catalog key
@@ -158,17 +178,19 @@ paths:
             type: string
         - description: >-
             Owner whose credential to connect instead of the caller's. Requires
-            a user credential; tool calls cannot name an owner.
+            a user credential; tool calls cannot name an owner. workspace
+            applies only to servers on a client_credentials OAuth connection.
           name: credential_owner_type
           in: query
           schema:
             type: string
             enum:
               - agent_identity
+              - workspace
             title: Credential Owner Type
         - description: >-
-            Agent environment ID, from GET /api/v1/agents/{agent_id}. Sent with
-            credential_owner_type.
+            Agent environment ID, from GET /api/v1/agents/{agent_id}, or the
+            workspace ID for workspace. Sent with credential_owner_type.
           name: credential_owner_id
           in: query
           schema:
@@ -329,6 +351,11 @@ components:
         instance:
           description: URI reference of the request that caused the problem.
           type: string
+        kits:
+          description: 'LangSmith extension: tool kits you can see that block the change.'
+          type: array
+          items:
+            $ref: '#/components/schemas/ToolGatewayProblemKit'
         permission:
           description: 'LangSmith extension: the permission the operation requires.'
           type: string
@@ -354,6 +381,17 @@ components:
         - none
         - oauth
         - secret
+    ToolGatewayProblemKit:
+      description: A tool kit that blocks a change.
+      type: object
+      properties:
+        id:
+          description: Tool kit ID.
+          type: string
+          format: uuid
+        name:
+          description: Tool kit name.
+          type: string
   securitySchemes:
     API Key:
       description: >-

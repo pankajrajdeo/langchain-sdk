@@ -76,9 +76,9 @@ These metrics are displayed as charts in the Control Plane UI.
 
 ### LangSmith integration
 
-A [LangSmith](observability.md) tracing project is automatically created for each deployment. The tracing project has the same name as the deployment. When creating a deployment, the `LANGCHAIN_TRACING` and `LANGSMITH_API_KEY`/`LANGCHAIN_API_KEY` environment variables do not need to be specified; they are set automatically by the control plane.
+Each deployment sends its traces to an [agent environment](agent-environments.md). If you do not [deploy to an agent environment](deploy-to-agent-environment.md), LangSmith creates an agent for the deployment, with an ID derived from the deployment name. When creating a deployment, the `LANGCHAIN_TRACING` and `LANGSMITH_API_KEY`/`LANGCHAIN_API_KEY` environment variables do not need to be specified; they are set automatically by the control plane.
 
-When a deployment is deleted, the traces and the tracing project are not deleted.
+When a deployment is deleted, its agent environment and traces are not deleted.
 
 ***
 

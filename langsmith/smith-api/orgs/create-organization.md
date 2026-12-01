@@ -162,6 +162,7 @@ tags:
     x-group: System
   - name: agents
     x-hidden: true
+  - name: custom-apps
   - name: fleet orgs
   - name: fleet secrets
   - name: fleet tenants
@@ -387,6 +388,10 @@ components:
             - type: boolean
             - type: 'null'
           title: Restrict Browser Secrets
+        gateway_auto_mode_approval_enabled:
+          type: boolean
+          title: Gateway Auto Mode Approval Enabled
+          default: false
         llm_auth_proxy_allowed_urls:
           anyOf:
             - items:

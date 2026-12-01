@@ -57,7 +57,7 @@ Run the connector inside your network. If your organization is not in the GCP US
 <table>
   <thead>
     <tr>
-      <th>Region</th>
+      <th>LangSmith region</th>
 
       <th>
         URL

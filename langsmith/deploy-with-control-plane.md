@@ -104,7 +104,7 @@ From the control plane UI, you can view build logs, server logs, and Agent Serve
 
 > [!NOTE]
 >
-> A [LangSmith Observability tracing project](observability.md) is automatically created for each Agent Server with the same name as the Agent Server. Tracing environment variables are set automatically by the control plane.
+> Each Agent Server sends its traces to an [agent environment](agent-environments.md). If you do not [deploy to an agent environment](deploy-to-agent-environment.md), LangSmith creates an agent for the Agent Server, with an ID derived from its name. Tracing environment variables are set automatically by the control plane.
 
 ## Update an Agent Server
 

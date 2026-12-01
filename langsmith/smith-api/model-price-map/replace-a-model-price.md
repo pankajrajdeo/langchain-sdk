@@ -173,6 +173,7 @@ tags:
     x-group: System
   - name: agents
     x-hidden: true
+  - name: custom-apps
   - name: fleet orgs
   - name: fleet secrets
   - name: fleet tenants
@@ -226,6 +227,14 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ModelPriceMapSchema'
+        '400':
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+          description: >-
+            A value in the entry can't be stored, for example text containing
+            NUL characters or a match pattern that is too long.
         '404':
           content:
             application/problem+json:
@@ -290,6 +299,8 @@ components:
         prompt_cost:
           anyOf:
             - type: number
+              exclusiveMaximum: 1000000
+              exclusiveMinimum: -1000000
             - type: string
               pattern: ^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$
           title: Prompt Cost
@@ -297,6 +308,8 @@ components:
         completion_cost:
           anyOf:
             - type: number
+              exclusiveMaximum: 1000000
+              exclusiveMinimum: -1000000
             - type: string
               pattern: ^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$
           title: Completion Cost

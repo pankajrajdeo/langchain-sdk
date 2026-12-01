@@ -164,6 +164,7 @@ tags:
     x-group: System
   - name: agents
     x-hidden: true
+  - name: custom-apps
   - name: fleet orgs
   - name: fleet secrets
   - name: fleet tenants
@@ -221,7 +222,11 @@ paths:
               schema:
                 $ref: '#/components/schemas/sandboxes.ErrorResponse'
         '409':
-          description: Name already exists
+          description: >-
+            Name already exists, SandboxClusterConflict (the snapshot and
+            volumes are not all in the workspace's cluster, or not all in one
+            cluster), or SnapshotNotInCluster (the snapshot is not in this
+            sandbox cluster)
           content:
             application/json:
               schema:
@@ -233,13 +238,31 @@ paths:
               schema:
                 $ref: '#/components/schemas/sandboxes.ErrorResponse'
         '429':
-          description: Quota exceeded
+          description: >-
+            Quota exceeded (`QuotaExceeded`), or the workspace is creating
+            sandboxes faster than its organization allows (`RateLimited`)
+          headers:
+            Retry-After:
+              description: >-
+                Seconds to wait before retrying; sent only with `RateLimited`. A
+                `QuotaExceeded` 429 has no Retry-After and does not clear by
+                waiting.
+              schema:
+                type: integer
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/sandboxes.ErrorResponse'
         '500':
           description: Sandbox creation failed or internal error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/sandboxes.ErrorResponse'
+        '503':
+          description: >-
+            SandboxClusterUnavailable: the workspace's sandbox cluster is not
+            configured or not taking new sandboxes
           content:
             application/json:
               schema:

@@ -197,7 +197,7 @@ while (true) {
 }
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/2818dd63-f00f-459c-89de-f0a12e750ed1/r)
+> [card] [View example trace](https://smith.langchain.com/public/bf8692b2-5bcf-4e0f-adf6-6676095347b0/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -627,7 +627,7 @@ const getAgeNode: typeof State.Node = (state) => {
 // );
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/d4bdea8c-04d3-499b-af7c-14d35c5e9ee3/r)
+> [card] [View example trace](https://smith.langchain.com/public/8ad4ca81-0b27-4418-bd87-9a7806093f52/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -995,7 +995,8 @@ Some workflows use an external system for approval and job execution. In that ca
 
 * Submit the governed job in one node and checkpoint its identifier before a separate interrupt.
 * On resume, observe that job's status in the external system. If approval is still pending, call [`interrupt`](https://reference.langchain.com/javascript/langchain-langgraph/index/interrupt) again instead of submitting a new job.
-* Keep authorization and request edits at their own boundaries. A changed request needs a new governed job, not a resume payload that rewrites the original.
+* If permission can change during the pause, confirm it is still granted before performing the approved action. If revocation must take effect immediately, enforce that check where the effect is committed.
+* If the request changes, submit a new governed job instead of rewriting the original through the resume payload.
 
 ## Using with subgraphs called as functions
 

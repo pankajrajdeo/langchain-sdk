@@ -164,6 +164,7 @@ tags:
     x-group: System
   - name: agents
     x-hidden: true
+  - name: custom-apps
   - name: fleet orgs
   - name: fleet secrets
   - name: fleet tenants
@@ -226,7 +227,9 @@ components:
           maximum: 9007199254740991
           minimum: 1
           title: Value
-          description: 1-100 for `PERCENT`; a positive number for `COUNT`.
+          description: >-
+            1-100 for `PERCENT`; for `COUNT`, a positive number no greater than
+            the limit's `limit_value` when it has one.
       type: object
       required:
         - kind

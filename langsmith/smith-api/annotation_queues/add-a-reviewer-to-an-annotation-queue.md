@@ -164,6 +164,7 @@ tags:
     x-group: System
   - name: agents
     x-hidden: true
+  - name: custom-apps
   - name: fleet orgs
   - name: fleet secrets
   - name: fleet tenants
@@ -242,6 +243,11 @@ components:
       properties:
         identity_id:
           type: string
+        should_redistribute:
+          description: >-
+            Give the new reviewer pending reviews nobody has opened. Defaults to
+            true. Only applies when the queue's reviews per item is a number.
+          type: boolean
     annotationqueues.AddReviewerResponse:
       type: object
       properties:

@@ -166,6 +166,7 @@ tags:
     x-group: System
   - name: agents
     x-hidden: true
+  - name: custom-apps
   - name: fleet orgs
   - name: fleet secrets
   - name: fleet tenants
@@ -218,9 +219,9 @@ paths:
           style: form
           explode: true
           schema:
-            type: array
             items:
               type: string
+            type: array
             title: Selects
       responses:
         '200':
@@ -389,6 +390,13 @@ components:
         inputs_preview:
           description: '`inputs_preview` is a truncated plain-text preview of inputs.'
           type: string
+        inserted_at:
+          description: >-
+            `inserted_at` is the server processing time of the run's stored
+            data, when available.
+          type: string
+          format: date-time
+          example: '2024-01-15T10:30:01.500Z'
         is_in_dataset:
           description: >-
             `is_in_dataset` is true when this run is linked to a dataset
@@ -684,10 +692,14 @@ components:
         - SUCCESS
         - ERROR
         - PENDING
+        - INTERRUPTED
+        - CANCELLED
       x-enum-varnames:
         - RunStatusSuccess
         - RunStatusError
         - RunStatusPending
+        - RunStatusInterrupted
+        - RunStatusCancelled
     query.RunFeedbackStat:
       type: object
       properties:

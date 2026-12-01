@@ -1,6 +1,6 @@
 ---
 title: "Get a user"
-description: "Returns one user of your application and its traits in a tracing project. URL-encode user_id in the path, so that a / in it is sent as %2F."
+description: "Returns one user of your application and its traits in a tracing project. URL-encode user_id in the path, but send a / in it as is, not as %2F. A user ID with a . or .. part, //, or a leading /..."
 source: "https://docs.langchain.com/langsmith/smith-api/users/get-a-user"
 category: "docs"
 tags: [docs, langsmith, smith-api, users, get-a-user]
@@ -8,7 +8,7 @@ tags: [docs, langsmith, smith-api, users, get-a-user]
 
 # Get a user
 
-> Returns one user of your application and its traits in a tracing project. URL-encode `user_id` in the path, so that a `/` in it is sent as `%2F`.
+> Returns one user of your application and its traits in a tracing project. URL-encode `user_id` in the path, but send a `/` in it as is, not as `%2F`. A user ID with a `.` or `..` part, `//`, or a leading `/` cannot be used in the path: proxies rewrite it to a different path.
 
 ## OpenAPI
 
@@ -164,6 +164,7 @@ tags:
     x-group: System
   - name: agents
     x-hidden: true
+  - name: custom-apps
   - name: fleet orgs
   - name: fleet secrets
   - name: fleet tenants
@@ -186,8 +187,9 @@ paths:
       summary: Get a user
       description: >-
         Returns one user of your application and its traits in a tracing
-        project. URL-encode `user_id` in the path, so that a `/` in it is sent
-        as `%2F`.
+        project. URL-encode `user_id` in the path, but send a `/` in it as is,
+        not as `%2F`. A user ID with a `.` or `..` part, `//`, or a leading `/`
+        cannot be used in the path: proxies rewrite it to a different path.
       parameters:
         - description: Tracing project ID
           name: session_id
@@ -196,7 +198,7 @@ paths:
           schema:
             type: string
             format: uuid
-        - description: User ID, URL-encoded
+        - description: User ID, URL-encoded except for /
           name: user_id
           in: path
           required: true

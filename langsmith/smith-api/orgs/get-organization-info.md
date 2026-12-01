@@ -162,6 +162,7 @@ tags:
     x-group: System
   - name: agents
     x-hidden: true
+  - name: custom-apps
   - name: fleet orgs
   - name: fleet secrets
   - name: fleet tenants
@@ -346,6 +347,10 @@ components:
         can_use_teams:
           type: boolean
           title: Can Use Teams
+        can_use_per_resource_grants:
+          type: boolean
+          title: Can Use Per Resource Grants
+          default: false
         can_add_seats:
           type: boolean
           title: Can Add Seats
@@ -386,6 +391,10 @@ components:
             - type: integer
             - type: 'null'
           title: Free Deployment Ttl Days
+        private_network_connections_enabled:
+          type: boolean
+          title: Private Network Connections Enabled
+          default: false
         sandbox_enabled:
           type: boolean
           title: Sandbox Enabled
@@ -406,6 +415,19 @@ components:
           type: string
           title: Max Sandbox Memory
           default: 400Gi
+        max_sandbox_creates_per_second:
+          type: integer
+          title: Max Sandbox Creates Per Second
+          default: 0
+        max_sandbox_create_burst:
+          type: integer
+          title: Max Sandbox Create Burst
+          default: 0
+        sandbox_create_rate_limits:
+          additionalProperties:
+            $ref: '#/components/schemas/SandboxCreateRateLimit'
+          type: object
+          title: Sandbox Create Rate Limits
         can_use_saml_sso:
           type: boolean
           title: Can Use Saml Sso
@@ -572,6 +594,10 @@ components:
         fleet_builtin_models_enabled:
           type: boolean
           title: Fleet Builtin Models Enabled
+          default: false
+        fleet_user_model_keys_required:
+          type: boolean
+          title: Fleet User Model Keys Required
           default: false
         models_connect_via_langsmith_enabled:
           type: boolean
@@ -748,6 +774,20 @@ components:
         - started_on
       title: CustomerVisiblePlanInfo
       description: Customer visible plan information.
+    SandboxCreateRateLimit:
+      properties:
+        per_second:
+          type: integer
+          title: Per Second
+          default: 0
+        burst:
+          type: integer
+          title: Burst
+          default: 0
+      additionalProperties: false
+      type: object
+      title: SandboxCreateRateLimit
+      description: A sandbox create rate.
   securitySchemes:
     API Key:
       type: apiKey

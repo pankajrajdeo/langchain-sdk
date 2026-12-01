@@ -711,6 +711,10 @@ Merge new facts, remove outdated information, and keep it concise.`,
 export { agent };
 ```
 
+> [card] [View example trace](https://smith.langchain.com/public/db22d957-78af-4309-a298-8b658f8f18a6/r)
+>
+> Open a public LangSmith run for this example.
+
 **langgraph.json**
 
 ```json

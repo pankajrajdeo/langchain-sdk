@@ -14,10 +14,6 @@ Dynamic subagents let an agent dispatch [subagents](subagents.md) from interpret
 
 Use this pattern when work spans many independent units, needs multiple perspectives, or benefits from recursive analysis. For general interpreter setup, see [Interpreters](interpreters.md).
 
-> [!WARNING]
->
-> Dynamic subagents use the interpreter runtime, which is in [**beta**](../versioning.md). APIs and lifecycle behavior may change between releases.
-
 > [!NOTE]
 >
 > Interpreters require `langchain-quickjs>=0.2.0` and Python 3.11 or later.

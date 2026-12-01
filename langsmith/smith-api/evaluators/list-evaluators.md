@@ -164,6 +164,7 @@ tags:
     x-group: System
   - name: agents
     x-hidden: true
+  - name: custom-apps
   - name: fleet orgs
   - name: fleet secrets
   - name: fleet tenants
@@ -206,9 +207,9 @@ paths:
           style: form
           explode: false
           schema:
-            type: array
             items:
               type: string
+            type: array
             title: Tag Value Id
         - description: Filter by feedback key
           name: feedback_key
@@ -222,9 +223,9 @@ paths:
           style: form
           explode: false
           schema:
-            type: array
             items:
               type: string
+            type: array
             title: Resource Id
         - description: >-
             Filter to evaluators attached to the agent's environments or tagged
@@ -505,10 +506,12 @@ components:
         - llm
         - code
         - decision_model
+        - trajectory
       x-enum-varnames:
         - EvaluatorTypeLLM
         - EvaluatorTypeCode
         - EvaluatorTypeDecisionModel
+        - EvaluatorTypeTrajectory
     evaluators.CodeEvaluatorInput:
       type: string
       enum:

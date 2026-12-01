@@ -164,6 +164,7 @@ tags:
     x-group: System
   - name: agents
     x-hidden: true
+  - name: custom-apps
   - name: fleet orgs
   - name: fleet secrets
   - name: fleet tenants
@@ -197,9 +198,9 @@ paths:
           style: form
           explode: true
           schema:
-            type: array
             items:
               type: string
+            type: array
             title: Id
         - description: Only return the project with this exact name
           name: name
@@ -219,9 +220,9 @@ paths:
           style: form
           explode: true
           schema:
-            type: array
             items:
               type: string
+            type: array
             title: Reference Dataset Id
         - description: Only return projects of these types
           name: type
@@ -229,13 +230,13 @@ paths:
           style: form
           explode: true
           schema:
-            type: array
             items:
               enum:
                 - PROJECT
                 - AGENT
                 - EXPERIMENT
               type: string
+            type: array
             title: Type
         - description: Only return projects tagged with all of these tag value IDs
           name: tag_value_id
@@ -243,9 +244,9 @@ paths:
           style: form
           explode: true
           schema:
-            type: array
             items:
               type: string
+            type: array
             title: Tag Value Id
         - description: JSON object the project metadata must contain
           name: metadata
@@ -264,7 +265,6 @@ paths:
           in: query
           schema:
             type: string
-            default: START_TIME
             enum:
               - NAME
               - START_TIME
@@ -273,16 +273,17 @@ paths:
               - LATENCY_P50
               - LATENCY_P99
               - FEEDBACK
+            default: START_TIME
             title: Sort By
         - description: Sort direction
           name: sort_order
           in: query
           schema:
             type: string
-            default: desc
             enum:
               - asc
               - desc
+            default: desc
             title: Sort Order
         - description: Feedback key to sort by; required when sort_by is FEEDBACK
           name: sort_by_feedback_key
@@ -348,9 +349,9 @@ paths:
           style: form
           explode: true
           schema:
-            type: array
             items:
               type: string
+            type: array
             title: Stats Select
         - description: Run filter expression that scopes the statistics
           name: stats_filter

@@ -67,7 +67,7 @@ Catch exceptions raised during tool execution and convert them into error `ToolM
 
 ```python
 from langchain.agents import create_agent
-from langchain.agents.middleware import ToolErrorMiddleware
+from langchain.agents.middleware import ToolErrorMiddleware, ToolCallRequest
 
 def on_error(exc: Exception, request: ToolCallRequest) -> str | None:
     if isinstance(exc, ValueError):
@@ -101,7 +101,7 @@ agent = create_agent(
 >
 ```python
 > from langchain.agents import create_agent
-> from langchain.agents.middleware import ToolErrorMiddleware, ToolRetryMiddleware
+> from langchain.agents.middleware import ToolErrorMiddleware, ToolRetryMiddleware, ToolCallRequest
 >
 >
 > def on_error(exc: Exception, request: ToolCallRequest) -> str | None:

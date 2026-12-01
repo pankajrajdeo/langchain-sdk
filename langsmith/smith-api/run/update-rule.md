@@ -164,6 +164,7 @@ tags:
     x-group: System
   - name: agents
     x-hidden: true
+  - name: custom-apps
   - name: fleet orgs
   - name: fleet secrets
   - name: fleet tenants
@@ -810,6 +811,10 @@ components:
               type: object
             - type: 'null'
           title: Schema
+          description: >-
+            Output schema for the evaluator's feedback. Not accepted for
+            decision-model (TypeSafe or OpenAI Decisions) evaluators, whose
+            schema comes from their questions.
         variable_mapping:
           anyOf:
             - type: object

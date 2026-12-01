@@ -164,6 +164,7 @@ tags:
     x-group: System
   - name: agents
     x-hidden: true
+  - name: custom-apps
   - name: fleet orgs
   - name: fleet secrets
   - name: fleet tenants
@@ -346,10 +347,12 @@ components:
         - llm
         - code
         - decision_model
+        - trajectory
       x-enum-varnames:
         - EvaluatorTypeLLM
         - EvaluatorTypeCode
         - EvaluatorTypeDecisionModel
+        - EvaluatorTypeTrajectory
     evaluators.Evaluator:
       type: object
       properties:

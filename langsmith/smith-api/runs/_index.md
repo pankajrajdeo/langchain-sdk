@@ -19,7 +19,7 @@ tags: [index, langsmith, smith-api, runs]
 - [Ingest runs (multipart)](ingest-runs-multipart.md) - Ingests multiple runs, feedback objects, and binary attachments in a single multipart/form-data request. Part‑name pattern: .[.] where event ∈ {post, patch, feedback, attachment}. post|patch. – JSON...
 - [List runs in a trace](list-runs-in-a-trace.md) - Returns runs for a trace ID within min/max start time. Optional filter; repeatable selects to select fields to return.
 - [Query public shared trace runs](query-public-shared-trace-runs.md) - GET with body payload — no resources created. Returns all runs within the trace identified by the share token. The share token supplies the tenant, project, and trace scope.
-- [Query runs](query-runs.md) - Returns a paginated list of runs for the given projects within min/max start_time. Supports filters, cursor pagination, and selects to select fields to return.
+- [Query runs](query-runs.md) - GET with body payload — no resources created. Returns the runs matching the query passed as the request payload.
 - [Query traces](query-traces.md) - GET with body payload — no resources created. Returns the traces matching the query passed as the request payload.
 - [Share a run](share-a-run.md) - Creates or returns a share token for a run. Child runs share their trace root.
 - [Translate an ai search into query filters](translate-an-ai-search-into-query-filters.md) - Translates a natural-language search into the scope, filters, semantic criterion and time bounds for the runs, traces or threads query API, without running the search. No resources are created. Send...

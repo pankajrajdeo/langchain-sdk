@@ -164,6 +164,7 @@ tags:
     x-group: System
   - name: agents
     x-hidden: true
+  - name: custom-apps
   - name: fleet orgs
   - name: fleet secrets
   - name: fleet tenants
@@ -232,6 +233,14 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/sandboxes.ErrorResponse'
+        '503':
+          description: >-
+            SandboxClusterUnavailable: the workspace's sandbox cluster is not
+            configured or not taking new sandboxes
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/sandboxes.ErrorResponse'
       security:
         - API Key: []
         - Tenant ID: []
@@ -245,16 +254,22 @@ components:
         - size_bytes
       properties:
         description:
+          description: Free-text description, at most 1024 characters.
           type: string
           maxLength: 1024
         labels:
-          $ref: '#/components/schemas/sandboxes.Labels'
+          description: >-
+            Labels to filter and identify the volume by. Keys are lowercase
+            letters, digits, dots and hyphens.
+          type: object
+          additionalProperties:
+            type: string
         name:
-          description: Name is unique within the workspace.
+          description: Name of the volume, unique within the workspace.
           type: string
           maxLength: 255
         size_bytes:
-          description: SizeBytes is the volume's capacity, rounded up to a whole GiB.
+          description: Capacity in bytes, rounded up to a whole GiB.
           type: integer
     sandboxes.VolumeResponse:
       type: object
@@ -301,10 +316,6 @@ components:
               type: string
             message:
               type: string
-    sandboxes.Labels:
-      type: object
-      additionalProperties:
-        type: string
     sandboxes.VolumeAttachmentResponse:
       type: object
       properties:
@@ -316,6 +327,10 @@ components:
           type: string
         sandbox_name:
           type: string
+    sandboxes.Labels:
+      type: object
+      additionalProperties:
+        type: string
   securitySchemes:
     API Key:
       type: apiKey

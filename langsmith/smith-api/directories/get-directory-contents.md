@@ -164,6 +164,7 @@ tags:
     x-group: System
   - name: agents
     x-hidden: true
+  - name: custom-apps
   - name: fleet orgs
   - name: fleet secrets
   - name: fleet tenants
@@ -308,6 +309,14 @@ components:
             - file
           type: string
         content:
+          type: string
+        encoding:
+          description: >-
+            base64 when content is base64-encoded bytes that are not UTF-8 text;
+            omitted or utf-8 for text.
+          enum:
+            - utf-8
+            - base64
           type: string
       required:
         - type

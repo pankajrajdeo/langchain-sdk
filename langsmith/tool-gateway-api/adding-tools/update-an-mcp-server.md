@@ -1,14 +1,14 @@
 ---
-title: "Turn an MCP server on or off"
-description: "Turns a personal MCP server or built-in on or off for the whole workspace. Requires workspaces:integrations:manage or workspaces:manage. Calls to a server that is off are rejected. A built-in's..."
-source: "https://docs.langchain.com/langsmith/tool-gateway-api/adding-tools/turn-an-mcp-server-on-or-off"
+title: "Update an MCP server"
+description: "Turns a personal MCP server or built-in on or off for the whole workspace, replaces an OpenAPI server's document and operations, or replaces the OAuth scopes of a server on a shared OAuth connection..."
+source: "https://docs.langchain.com/langsmith/tool-gateway-api/adding-tools/update-an-mcp-server"
 category: "docs"
-tags: [docs, langsmith, tool-gateway-api, adding-tools, turn-an-mcp-server-on-or-off]
+tags: [docs, langsmith, tool-gateway-api, adding-tools, update-an-mcp-server]
 ---
 
-# Turn an MCP server on or off
+# Update an MCP server
 
-> Turns a personal MCP server or built-in on or off for the whole workspace. Requires workspaces:integrations:manage or workspaces:manage. Calls to a server that is off are rejected. A built-in's switch is the same one Fleet uses. Workspace servers can't be turned off yet.
+> Turns a personal MCP server or built-in on or off for the whole workspace, replaces an OpenAPI server's document and operations, or replaces the OAuth scopes of a server on a shared OAuth connection. Turning a server on or off requires workspaces:integrations:manage or workspaces:manage. An OpenAPI update requires mcp-servers:update on a workspace server, plus workspaces:credentials:manage when it moves the base URL of a server with a stored credential, or mcp-servers:create-personal or mcp-servers:create on your own personal server. Send enabled alone, or the OpenAPI fields alone. Changing OAuth scopes requires the same permissions as turning a server on or off, and only a personal server's owner can change its scopes. Calls to a server that is off are rejected. A built-in's switch is the same one Fleet uses. Workspace MCP servers can't be turned off yet. An OpenAPI update keeps each tool's name for the same operationId. It is refused with 409 openapi_operation_changed when an operation moves to a new method, path, or base URL, unless confirm_changes is true, and with 409 openapi_tool_in_use when it removes a tool a tool kit uses; the kits field names the kits you can see. Without openapi or openapi_url, the document is fetched again from its stored URL.
 
 ## OpenAPI
 
@@ -68,7 +68,8 @@ info:
 
     `X-Tenant-Id` selects a workspace; it does not authenticate you. Service
     keys are not supported, except LangSmith's internal Agent Builder service
-    key, which may list servers and make MCP calls.
+    key, which may list servers and make MCP calls, and may change servers and
+    credentials only as the user it acts for.
 
     ## When you're not connected yet
 
@@ -87,6 +88,22 @@ info:
     through an MCP form elicitation on protocol 2026-07-28 or later and runs the
     call when you accept it on retry. A client that can't show the form gets
     403.
+
+    ## When a server asks you for input
+
+    On protocol 2026-07-28 or later, a tool kit passes the `elicitation`
+    capability your `tools/call` declares to the server behind the tool when
+    that server also uses 2026-07-28, and relays that server's `input_required`
+    result. An elicitation in a mode your request didn't declare returns a
+    -32021 MissingRequiredClientCapabilities error naming the mode, and any
+    other input request fails the call. Input request keys starting with
+    `langsmith_` are reserved for Tool Gateway's own prompts, so a server that
+    uses one fails the call. Answer its `inputRequests` and retry with your
+    `inputResponses` and the exact `requestState` you received. The
+    `requestState` works only for the same caller, tool and arguments, and
+    expires after 10 minutes. A server whose request state would seal to more
+    than 512 KiB, half a request, fails the call. A call you already approved
+    isn't asked again.
 
     ## Search mode
 
@@ -128,12 +145,27 @@ paths:
     patch:
       tags:
         - Adding tools
-      summary: Turn an MCP server on or off
+      summary: Update an MCP server
       description: >-
         Turns a personal MCP server or built-in on or off for the whole
-        workspace. Requires workspaces:integrations:manage or workspaces:manage.
-        Calls to a server that is off are rejected. A built-in's switch is the
-        same one Fleet uses. Workspace servers can't be turned off yet.
+        workspace, replaces an OpenAPI server's document and operations, or
+        replaces the OAuth scopes of a server on a shared OAuth connection.
+        Turning a server on or off requires workspaces:integrations:manage or
+        workspaces:manage. An OpenAPI update requires mcp-servers:update on a
+        workspace server, plus workspaces:credentials:manage when it moves the
+        base URL of a server with a stored credential, or
+        mcp-servers:create-personal or mcp-servers:create on your own personal
+        server. Send enabled alone, or the OpenAPI fields alone. Changing OAuth
+        scopes requires the same permissions as turning a server on or off, and
+        only a personal server's owner can change its scopes. Calls to a server
+        that is off are rejected. A built-in's switch is the same one Fleet
+        uses. Workspace MCP servers can't be turned off yet. An OpenAPI update
+        keeps each tool's name for the same operationId. It is refused with 409
+        openapi_operation_changed when an operation moves to a new method, path,
+        or base URL, unless confirm_changes is true, and with 409
+        openapi_tool_in_use when it removes a tool a tool kit uses; the kits
+        field names the kits you can see. Without openapi or openapi_url, the
+        document is fetched again from its stored URL.
       operationId: updateManagedToolsServer
       parameters:
         - description: Server ID, or a built-in server's key
@@ -160,8 +192,9 @@ paths:
                 $ref: '#/components/schemas/Server'
         '400':
           description: >-
-            Invalid request, or a workspace server, which can't be turned off
-            yet.
+            Invalid request, a workspace MCP server, which can't be turned off
+            yet, an invalid OpenAPI document or operation, or scopes the
+            server's OAuth connection doesn't allow.
           content:
             application/json:
               schema:
@@ -198,6 +231,15 @@ paths:
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/ToolGatewayProblem'
+        '409':
+          description: The OpenAPI update moves or removes tools that tool kits rely on.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ToolGatewayProblem'
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ToolGatewayProblem'
         '413':
           description: Request body is too large.
           content:
@@ -216,6 +258,44 @@ paths:
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/ToolGatewayProblem'
+        '501':
+          description: OpenAPI servers aren't available in this deployment.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ToolGatewayProblem'
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ToolGatewayProblem'
+        '502':
+          description: The OpenAPI document URL didn't return a document.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ToolGatewayProblem'
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ToolGatewayProblem'
+        '503':
+          description: >-
+            The OpenAPI document URL couldn't be reached, or too many documents
+            are being read.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ToolGatewayProblem'
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ToolGatewayProblem'
+        '504':
+          description: Fetching the OpenAPI document timed out.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ToolGatewayProblem'
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ToolGatewayProblem'
       security:
         - API Key: []
           Tenant ID: []
@@ -226,12 +306,41 @@ components:
     UpdateServerRequest:
       description: Changes to a registered MCP server.
       type: object
-      required:
-        - enabled
       properties:
-        enabled:
-          description: Whether workspace members can use the server.
+        confirm_changes:
+          description: >-
+            Allows an operation to keep its operationId but move to a new method
+            or path. The change is audited.
           type: boolean
+        connection:
+          description: >-
+            New OAuth scopes for a server on a shared OAuth connection. Send it
+            without the OpenAPI fields.
+          allOf:
+            - $ref: '#/components/schemas/UpdateServerConnection'
+        enabled:
+          description: >-
+            Whether workspace members can use the server. Send it alone, without
+            the OpenAPI fields.
+          type: boolean
+        openapi:
+          description: >-
+            New OpenAPI 3.0 or 3.1 document of an OpenAPI server, as JSON or
+            YAML text or a JSON object, up to 10 MB. Set this or openapi_url.
+          type: string
+        openapi_url:
+          description: >-
+            HTTPS URL to fetch the new OpenAPI document from. Set this or
+            openapi.
+          type: string
+          example: https://api.example.com/openapi.json
+        operations:
+          description: >-
+            operationIds to serve as tools, up to 100. Omit to keep the current
+            selection.
+          type: array
+          items:
+            type: string
     Server:
       description: An MCP server or built-in integration available to the workspace.
       type: object
@@ -293,6 +402,20 @@ components:
 
             or an icon a registered server marks as designed for a dark theme.
           type: string
+        icon_source:
+          description: >-
+            Where a registered server's icon_url comes from: custom when a
+            workspace
+
+            member uploaded a logo, which wins, or server when the server
+            advertises
+
+            it. Omitted for built-ins and when there is no icon.
+          enum:
+            - custom
+            - server
+          allOf:
+            - $ref: '#/components/schemas/managedtools.IconSource'
         icon_url:
           description: >-
             HTTPS URL of the server's icon, for an image element. For a built-in
@@ -312,10 +435,25 @@ components:
         key:
           description: Stable built-in integration key. Empty for registered servers.
           type: string
+        kind:
+          description: >-
+            What a registered server calls: an MCP server, or a REST API from an
+            OpenAPI document. Empty for built-ins.
+          enum:
+            - mcp
+            - openapi
+          allOf:
+            - $ref: '#/components/schemas/ServerKind'
         name:
           description: MCP server or built-in name.
           type: string
           example: Linear
+        openapi:
+          description: >-
+            The OpenAPI document an OpenAPI server serves. Set only when kind is
+            openapi.
+          allOf:
+            - $ref: '#/components/schemas/ServerOpenAPI'
         owned_by:
           description: >-
             The member who owns a personal server. Set only when a workspace
@@ -352,6 +490,13 @@ components:
         url:
           description: Tool Gateway MCP endpoint that clients connect to.
           type: string
+        warnings:
+          description: >-
+            Notes about the server's setup, such as a large tool count. Only in
+            create and update responses.
+          type: array
+          items:
+            type: string
     ToolGatewayProblem:
       description: An RFC 7807 problem details error, with LangSmith extensions.
       type: object
@@ -371,6 +516,11 @@ components:
         instance:
           description: URI reference of the request that caused the problem.
           type: string
+        kits:
+          description: 'LangSmith extension: tool kits you can see that block the change.'
+          type: array
+          items:
+            $ref: '#/components/schemas/ToolGatewayProblemKit'
         permission:
           description: 'LangSmith extension: the permission the operation requires.'
           type: string
@@ -386,6 +536,19 @@ components:
         type:
           description: URI reference that identifies the problem type.
           type: string
+    UpdateServerConnection:
+      description: New OAuth scopes for a server on a shared OAuth connection.
+      type: object
+      required:
+        - scopes
+      properties:
+        scopes:
+          description: >-
+            OAuth scopes replacing the current ones, from the connection's
+            allowed_scopes. An empty list removes them.
+          type: array
+          items:
+            type: string
     ServerConnection:
       description: >-
         How the upstream MCP server authenticates you. Credential values are
@@ -400,6 +563,15 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/SecretField'
+        grant_type:
+          description: |-
+            OAuth grant type of the manually configured connection. A
+            client_credentials token belongs to the app, so a workspace admin
+            connects it for the workspace or an agent instead of each user.
+          type: string
+          enum:
+            - authorization_code
+            - client_credentials
         oauth_setup:
           description: >-
             Settings you use to register your workspace's own OAuth app; set
@@ -407,7 +579,9 @@ components:
           allOf:
             - $ref: '#/components/schemas/OAuthSetup'
         scopes:
-          description: OAuth scopes requested from the upstream provider.
+          description: >-
+            OAuth scopes the server needs. A custom server can set them only
+            with agent_auth_connection_slug.
           type: array
           items:
             type: string
@@ -440,6 +614,33 @@ components:
         - needs_connect
         - needs_reconnect
         - unavailable
+    managedtools.IconSource:
+      type: string
+      enum:
+        - custom
+        - server
+    ServerKind:
+      description: >-
+        What a registered server calls. mcp: an upstream MCP server. openapi: a
+        REST API described by an OpenAPI document.
+      type: string
+      enum:
+        - mcp
+        - openapi
+    ServerOpenAPI:
+      description: The OpenAPI document an OpenAPI server serves.
+      type: object
+      properties:
+        operations:
+          description: operationIds served as tools.
+          type: array
+          items:
+            type: string
+        source_url:
+          description: >-
+            URL the document was fetched from. Omitted when the document was
+            pasted.
+          type: string
     ServerOwner:
       description: The member who owns a personal server.
       type: object
@@ -483,6 +684,17 @@ components:
           type: array
           items:
             type: string
+    ToolGatewayProblemKit:
+      description: A tool kit that blocks a change.
+      type: object
+      properties:
+        id:
+          description: Tool kit ID.
+          type: string
+          format: uuid
+        name:
+          description: Tool kit name.
+          type: string
     SecretField:
       description: One header value you supply for a secret connection.
       type: object
@@ -543,26 +755,33 @@ components:
         - oauth
         - secret
     SecretInjection:
-      description: The upstream request header that receives a secret value.
+      description: >-
+        The upstream request header, or for an OpenAPI server the query
+        parameter, that receives a secret value.
       type: object
       properties:
         name:
-          description: Upstream HTTP header name.
+          description: Upstream HTTP header name, or query parameter name.
           type: string
         prefix:
           description: Reserved; omit when registering a server.
           type: string
         type:
-          description: Injection method. Currently always header.
+          description: 'Injection method: header, or query for an OpenAPI server.'
+          enum:
+            - header
+            - query
           allOf:
             - $ref: '#/components/schemas/InjectionType'
     InjectionType:
       description: >-
         How a secret value is applied on an upstream request. header: sent as an
-        HTTP request header.
+        HTTP request header. query: sent as a query string parameter, only for
+        OpenAPI servers.
       type: string
       enum:
         - header
+        - query
   securitySchemes:
     API Key:
       description: >-

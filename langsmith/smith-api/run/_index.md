@@ -27,7 +27,7 @@ tags: [index, langsmith, smith-api, run]
 - [Read run](read-run.md) - Get a specific run.
 - [Share run](share-run.md) - Share a run.
 - [Stats group runs](stats-group-runs.md) - Get stats for the grouped runs.
-- [Stats runs](stats-runs.md) - Get all runs by query in body payload.
+- [Stats runs](stats-runs.md) - GET with body payload — no resources created. Returns the run statistics matching the query passed as the request payload.
 - [Thread preview](thread-preview.md) - Get preview of a thread.
 - [Trigger rule](trigger-rule.md) - Trigger a run rule manually.
 - [Trigger rules](trigger-rules.md) - Trigger an array of run rules manually.

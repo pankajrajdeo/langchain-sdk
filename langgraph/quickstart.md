@@ -498,6 +498,10 @@ To check your file, compare it with the full example:
 > for m in messages["messages"]:
 >     m.pretty_print()
 ```
+>
+> > [card] [View example trace](https://smith.langchain.com/public/0f048c8c-51b8-4ba2-8587-3d3fea131ca8/r)
+> >
+> > Open a public LangSmith run for this example.
 
 ## Next steps
 

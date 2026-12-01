@@ -10,7 +10,7 @@ tags: [docs, langsmith, evaluators]
 
 > View and manage evaluators at the workspace level in LangSmith.
 
-[Evaluators](evaluation-concepts.md#evaluators) in LangSmith are [workspace-level](administration-overview.md#workspaces) resources. You can attach a single evaluator to multiple [trace containers](observability-concepts.md#trace-containers) and [datasets](evaluation-concepts.md#datasets), so you can apply consistent evaluation logic across your work without recreating it each time.
+[Evaluators](evaluation-concepts.md#evaluators) in LangSmith are [workspace-level](administration-overview.md#workspaces) resources. You can attach a single evaluator to multiple [agent environments](agent-environments.md) and [datasets](evaluation-concepts.md#datasets), so you can apply consistent evaluation logic across your work without recreating it each time.
 
 An evaluator attaches to an [environment](agent-environments.md#environment-names) of an [agent](agent-registry.md#agent). Attach it to **Production** alone to score production traffic without also scoring local runs.
 
@@ -27,7 +27,7 @@ The evaluators table shows the following columns:
 | Column | Description |
 | - | - |
 | Name | The evaluator name |
-| Type | **LLM as a judge** or **Code**. Composite score evaluators are scoped to individual tracing projects and datasets and do not appear here. |
+| Type | **LLM as a judge** or **Code**. Composite score evaluators are scoped to individual agent environments and datasets and do not appear here. |
 | Feedback Key | The feedback key the evaluator produces |
 | Environments & Datasets | Agent environments and datasets this evaluator is attached to. |
 | Evaluator Trace Count (this week) | Number of traces this evaluator ran on in the past week. Only shown when spend tracking is enabled; **–** for Code evaluators or evaluators with no attached rules. |
@@ -47,7 +47,7 @@ You can create an evaluator in the [LangSmith UI](https://smith.langchain.com?ut
 2. Click **+ Evaluator** to open the new evaluator panel.
 3. The panel lets you:
    * **Create from scratch**: Build a new [LLM-as-a-Judge](llm-as-judge.md), [Decision Model](decision-model-evaluator.md), or [Code](online-evaluations-code.md) evaluator.
-   * **Add a LangChain Tuned Evaluator**: Attach a [specialized judge managed by LangChain](tuned-evaluators.md) to a compatible tracing project without configuring a prompt, model, or API key.
+   * **Add a LangChain Tuned Evaluator**: Attach a [specialized judge managed by LangChain](tuned-evaluators.md) to a compatible agent environment without configuring a prompt, model, or API key.
    * **Create from a template**: Start from a ready-made evaluator (also known as a prebuilt evaluator) for common evaluation patterns. A **Recommended** section lists popular templates first. The rest are grouped by category: Security, Safety, Quality, Conversation, Trajectory, Image Evaluations, and Voice Evaluation. For what each template scores, see [Prebuilt evaluator templates](#prebuilt-evaluator-templates).
 
 You can also add an evaluator directly from an agent environment or a [dataset](evaluation-concepts.md#datasets). In that flow, you can additionally **attach an existing evaluator** from your workspace, or create a [Composite](composite-evaluators-ui.md) evaluator. Refer to [Set up LLM-as-a-judge online evaluators](online-evaluations-llm-as-judge.md) and [Automatically run evaluators on experiments](bind-evaluator-to-dataset.md).
@@ -117,7 +117,7 @@ A `true` score does not always mean a pass. Templates that detect a problem retu
 
 Templates differ in the data they read:
 
-* **Whole threads**: Conversation and Trajectory templates read every message in a thread. When you add one to a tracing project, LangSmith configures it as a thread-level evaluator. For more information, see [Set up multi-turn online evaluators](online-evaluations-multi-turn.md).
+* **Whole threads**: Conversation and Trajectory templates read every message in a thread. When you add one to an agent environment, LangSmith configures it as a thread-level evaluator. For more information, see [Set up multi-turn online evaluators](online-evaluations-multi-turn.md).
 * **Reference outputs**: Correctness, Assertions, and Exact Match compare the output against a reference output, which comes from a [dataset](evaluation-concepts.md#datasets) example.
 * **Plan**: Plan Adherence reads a `plan` variable in addition to the thread messages.
 * **Attachments**: Image and Voice templates read the run's attachments. For more information, see [Evaluate with attachments](evaluate-with-attachments.md).
@@ -211,7 +211,7 @@ Click any evaluator in the table to open its detail view. The detail view has th
 
 Open an evaluator. In the **Overview** tab, click the **Edit evaluator**  icon to open the **Configure Evaluator** panel. Update the evaluator's configuration. Click **Save**.
 
-Because the evaluator is shared, changes apply across every trace container and dataset it is attached to.
+Because the evaluator is shared, changes apply across every agent environment and dataset it is attached to.
 
 ## Trace evaluator runs
 
@@ -274,16 +274,28 @@ The second evaluator must be a run-level evaluator because [multi-turn (thread-l
 
 To chain a second evaluator onto a first:
 
-1. Create or open the second evaluator and expand its filter. For more information, see [Apply a filter to runs that trigger the evaluator](online-evaluations-llm-as-judge.md#apply-a-filter-to-runs-that-trigger-the-evaluator) for LLM-as-a-judge evaluators or [Create a filter](online-evaluations-code.md#3-create-a-filter) for code evaluators.
+1. Create or open the second evaluator. Under **Trigger On**, select **Traces** or **Runs**, then click **+ Filter** to open the search bar. If the panel shows the filter builder instead, use **Filters**. For more information, see [Apply a filter to runs that trigger the evaluator](online-evaluations-llm-as-judge.md#apply-a-filter-to-runs-that-trigger-the-evaluator) for LLM-as-a-judge evaluators or [Create a filter](online-evaluations-code.md#3-create-a-filter) for code evaluators.
 
 2. Filter on the first evaluator's feedback key. The filter matches on the key rather than the evaluator that produced it, so feedback from any source with that key triggers the second evaluator, including [user feedback](attach-user-feedback.md). Use a key that only the first evaluator produces.
-   * To trigger on every run the first evaluator scored, filter on the key alone:
+   * To trigger on every run the first evaluator scored, filter on the key alone. In the search bar, use:
+
+```text
+     feedback.correctness:*
+```
+
+     In the filter builder, use:
 
 ```text
      eq(feedback_key, "correctness")
 ```
 
-   * To trigger only when the score meets a condition, combine the key with a `feedback_score` comparison. For example, to trigger only when `correctness` is below `0.5`:
+   * To trigger only when the score meets a condition, compare the key's score. For example, to trigger only when `correctness` is below `0.5`, use the following in the search bar:
+
+```text
+     feedback.correctness.score:<0.5
+```
+
+     In the filter builder, combine the key with a `feedback_score` comparison:
 
 ```text
      and(eq(feedback_key, "correctness"), lt(feedback_score, 0.5))
@@ -293,7 +305,7 @@ To chain a second evaluator onto a first:
 
 4. Save the evaluator.
 
-The second evaluator picks up a run only after the first evaluator's score is attached to it, so the order in which the evaluators run does not matter. For the full filter syntax, see [Trace query syntax](trace-query-syntax.md).
+The second evaluator picks up a run only after the first evaluator's score is attached to it, so the order in which the evaluators run does not matter. For the full filter syntax, see [Filter on feedback](filter-traces.md#filter-on-feedback) for the search bar or [Trace query syntax](trace-query-syntax.md) for the filter builder.
 
 ### Read the first score
 
@@ -306,7 +318,7 @@ The `avg` field averages every feedback record with that key on the run, so it e
 
 ## Delete an evaluator
 
-You cannot delete an evaluator while it is attached to a trace container or dataset. To delete an evaluator:
+You cannot delete an evaluator while it is attached to an agent environment or dataset. To delete an evaluator:
 
 1. In the [LangSmith UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-evaluators), select **Evaluators** in the left sidebar.
 2. Select the evaluator you want to delete.

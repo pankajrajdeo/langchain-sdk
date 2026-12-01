@@ -164,6 +164,7 @@ tags:
     x-group: System
   - name: agents
     x-hidden: true
+  - name: custom-apps
   - name: fleet orgs
   - name: fleet secrets
   - name: fleet tenants
@@ -258,10 +259,16 @@ components:
         - name
       properties:
         description:
+          description: Free-text description of the new volume, at most 1024 characters.
           type: string
           maxLength: 1024
         labels:
-          $ref: '#/components/schemas/sandboxes.Labels'
+          description: >-
+            Labels for the new volume. Keys are lowercase letters, digits, dots
+            and hyphens.
+          type: object
+          additionalProperties:
+            type: string
         name:
           description: Name of the new volume, unique within the workspace.
           type: string
@@ -311,10 +318,6 @@ components:
               type: string
             message:
               type: string
-    sandboxes.Labels:
-      type: object
-      additionalProperties:
-        type: string
     sandboxes.VolumeAttachmentResponse:
       type: object
       properties:
@@ -326,6 +329,10 @@ components:
           type: string
         sandbox_name:
           type: string
+    sandboxes.Labels:
+      type: object
+      additionalProperties:
+        type: string
   securitySchemes:
     API Key:
       type: apiKey

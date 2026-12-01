@@ -10,6 +10,10 @@ tags: [docs, langsmith, smith-api, workspaces, list-current-workspace-secrets]
 
 > List the current workspace's secret keys. Values are never returned.
 
+Deprecated: use GET /api/v2/workspaces/current/secrets, which returns an
+object with items and next_cursor. Pass next_cursor as cursor until it is
+null. The include_configs option is supported on both versions.
+
 ## OpenAPI
 
 **/langsmith/langsmith-platform-openapi.json get /api/v1/workspaces/current/secrets**
@@ -164,6 +168,7 @@ tags:
     x-group: System
   - name: agents
     x-hidden: true
+  - name: custom-apps
   - name: fleet orgs
   - name: fleet secrets
   - name: fleet tenants
@@ -184,7 +189,15 @@ paths:
       tags:
         - workspaces
       summary: List current workspace secrets
-      description: List the current workspace's secret keys. Values are never returned.
+      description: >-
+        List the current workspace's secret keys. Values are never returned.
+
+        Deprecated: use GET /api/v2/workspaces/current/secrets, which returns an
+
+        object with items and next_cursor. Pass next_cursor as cursor until it
+        is
+
+        null. The include_configs option is supported on both versions.
       operationId: list_current_workspace_secrets_api_v1_workspaces_current_secrets_get
       parameters:
         - name: include_configs
@@ -226,6 +239,7 @@ paths:
                         description: >-
                           One message per invalid parameter, prefixed with its
                           location.
+      deprecated: true
       security:
         - API Key: []
         - Tenant ID: []

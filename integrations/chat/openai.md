@@ -302,6 +302,10 @@ When you do not pass `strict`, `ChatOpenAI` leaves it out of the request and the
 
 `ChatOpenAI` uses the [Responses API](#responses-api) automatically in some cases, for example when a `gpt-6` model is called with tools (`langchain-openai>=1.6.3`).
 
+> [!WARNING]
+>
+> When OpenAI normalizes a tool schema under the Responses API default, the model fills in every optional tool parameter, even when the request gives no reason to set it. When a parameter declares a `default`, the model usually passes that default. When it does not, the model invents a value, such as an empty string or a filter that the user did not ask for. For tools without defaults, such as some MCP tools and hand-written JSON schemas, turn strict mode off as shown in **Turn off strict mode** below.
+
 To enforce strict mode on either API, pass `strict=True`:
 
 > [!NOTE]
@@ -2047,7 +2051,7 @@ To mark a content block as a cache breakpoint, add `"prompt_cache_breakpoint": {
 > response = llm.invoke(messages, prompt_cache_key="docs-breakpoint-v1")
 ```
 >
-> > [card] [View example trace](https://smith.langchain.com/public/88f69470-7508-462a-b6ea-8c615f85825e/r)
+> > [card] [View example trace](https://smith.langchain.com/public/0084dc0f-d743-42b8-ae86-c43b03c20aab/r)
 > >
 > > Open a public LangSmith run for this example.
 
@@ -2081,7 +2085,7 @@ To mark a content block as a cache breakpoint, add `"prompt_cache_breakpoint": {
 > response = llm.invoke(messages, prompt_cache_key="docs-breakpoint-v1")
 ```
 >
-> > [card] [View example trace](https://smith.langchain.com/public/9d34cb00-8b64-483f-9df3-05d825919779/r)
+> > [card] [View example trace](https://smith.langchain.com/public/bf176fb3-31f9-4f4c-a890-82a2b3518540/r)
 > >
 > > Open a public LangSmith run for this example.
 
@@ -2095,7 +2099,7 @@ content_block = {
 }
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/c11d0016-51a7-4f34-85bc-56ad0580134e/r)
+> [card] [View example trace](https://smith.langchain.com/public/bb668e09-e7ce-4837-9a00-00e16642b4f4/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -2127,7 +2131,7 @@ response = llm.invoke(
 )
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/a473bd99-7ae7-4133-88e4-5c6e1562c128/r)
+> [card] [View example trace](https://smith.langchain.com/public/56ad2ac6-4bde-4bf0-a06b-197d4266b9f5/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -2146,7 +2150,7 @@ print(f"Cache read tokens:     {cache_read}")
 print(f"Cache creation tokens: {cache_creation}")
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/39027941-37f9-47bb-ad72-bb4980db6bf6/r)
+> [card] [View example trace](https://smith.langchain.com/public/b350b3b1-32d1-4d48-9a8b-f83e0a2f9817/r)
 >
 > Open a public LangSmith run for this example.
 

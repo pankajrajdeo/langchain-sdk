@@ -89,6 +89,8 @@ LangChain.js categorizes document loaders in two different ways:
 | Integration | Downloads |
 | :- | :- |
 | [`Google cloud SQL for postgresql`](web_loaders/google_cloudsql_pg.md) | [  ![Downloads per month](https://img.shields.io/npm/dm/@langchain/google-cloud-sql-pg?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@langchain/google-cloud-sql-pg) |
+| [`DiffbotCrawlLoader`](https://github.com/diffbot/langchain-diffbot-typescript) | [  ![Downloads per month](https://img.shields.io/npm/dm/@diffbot/langchain?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@diffbot/langchain) |
+| [`DiffbotExtractLoader`](https://github.com/diffbot/langchain-diffbot-typescript) | [  ![Downloads per month](https://img.shields.io/npm/dm/@diffbot/langchain?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@diffbot/langchain) |
 | [`Soniox`](web_loaders/soniox.md) | [  ![Downloads per month](https://img.shields.io/npm/dm/@soniox/langchain?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@soniox/langchain) |
 | [`DirectoryLoader`](file_loaders/directory.md) | N/A |
 | [`JSON files`](file_loaders/json.md) | N/A |

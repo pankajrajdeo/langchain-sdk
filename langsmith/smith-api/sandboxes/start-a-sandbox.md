@@ -164,6 +164,7 @@ tags:
     x-group: System
   - name: agents
     x-hidden: true
+  - name: custom-apps
   - name: fleet orgs
   - name: fleet secrets
   - name: fleet tenants
@@ -238,13 +239,26 @@ paths:
               schema:
                 $ref: '#/components/schemas/sandboxes.ErrorResponse'
         '409':
-          description: volumes cannot change now, or would discard saved memory
+          description: >-
+            volumes cannot change now, would discard saved memory, the sandbox
+            has booted before but its saved disk is missing on the host (it is
+            marked failed instead of re-created), or SandboxClusterConflict: a
+            volume is in another cluster than the sandbox, or
+            SnapshotNotInCluster (the snapshot is not in this sandbox cluster)
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/sandboxes.ErrorResponse'
         '500':
           description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/sandboxes.ErrorResponse'
+        '503':
+          description: >-
+            SandboxClusterUnavailable: the sandbox or a volume is in a cluster
+            that is not in this control plane's registry
           content:
             application/json:
               schema:

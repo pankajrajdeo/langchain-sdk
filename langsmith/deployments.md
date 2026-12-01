@@ -14,10 +14,6 @@ tags: [docs, langsmith, deployments]
 
 Deploy your agents to production on [LangSmith Agent Server](agent-server.md), the runtime for agent workloads, with durable execution, real-time streaming, and horizontal scaling. Agent Server hosting provides the infrastructure and deployment management around it. Deploy to Cloud, BYOC, or your own infrastructure, or run a standalone Agent Server without a control plane.
 
-> [!NOTE]
->
-> LangSmith Deployment is now **LangSmith Agent Server**.
-
 > [!TIP]
 >
 > This page covers where your agents run. Where you run LangSmith itself (for observability, evaluation, and prompt engineering) is a separate choice. For more information, see [Platform setup](platform-setup.md).

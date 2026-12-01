@@ -50,7 +50,7 @@ See a [usage example](../chat/perplexity.md).
 import { ChatPerplexity } from "@langchain/perplexity";
 ```
 
-`ChatPerplexity` can also target the [Perplexity Agent API](https://docs.perplexity.ai/api-reference/agent-api) by passing `useResponsesApi: true` (or by passing `tools: [{ type: "web_search" }]`, which auto-enables it). See [Agent API support](../chat/perplexity.md#agent-api-support-useresponsesapi) on the chat page for details and examples.
+`ChatPerplexity` can also target the [Perplexity Agent API](https://docs.perplexity.ai/docs/agent-api/quickstart) by passing `useResponsesApi: true` (or by passing `tools: [{ type: "web_search" }]`, which auto-enables it). See [Agent API support](../chat/perplexity.md#agent-api-support-useresponsesapi) on the chat page for details and examples.
 
 ## Retriever
 

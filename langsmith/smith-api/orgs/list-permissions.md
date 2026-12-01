@@ -162,6 +162,7 @@ tags:
     x-group: System
   - name: agents
     x-hidden: true
+  - name: custom-apps
   - name: fleet orgs
   - name: fleet secrets
   - name: fleet tenants
@@ -194,6 +195,8 @@ paths:
                 type: array
                 title: Response List Permissions Api V1 Orgs Permissions Get
       security:
+        - API Key: []
+        - Organization ID: []
         - Bearer Auth: []
 components:
   schemas:
@@ -220,6 +223,14 @@ components:
         - workspace
       title: AccessScope
   securitySchemes:
+    API Key:
+      type: apiKey
+      in: header
+      name: X-API-Key
+    Organization ID:
+      type: apiKey
+      in: header
+      name: X-Organization-Id
     Bearer Auth:
       type: http
       description: >-

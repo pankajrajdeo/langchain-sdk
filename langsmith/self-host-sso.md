@@ -1,12 +1,14 @@
 ---
 title: "Set up SSO with OAuth2.0 and OIDC"
-description: "LangSmith Self-Hosted provides SSO via OAuth2.0 and OIDC, which delegates authentication to your Identity Provider (IdP) to manage access to LangSmith."
+description: "Configure SSO for self-hosted LangSmith with an OAuth2.0 or OIDC identity provider such as Microsoft Entra ID, Google Workspace, or Okta."
 source: "https://docs.langchain.com/langsmith/self-host-sso"
 category: "docs"
 tags: [docs, langsmith, self-host-sso]
 ---
 
 # Set up SSO with OAuth2.0 and OIDC
+
+> Configure SSO for self-hosted LangSmith with an OAuth2.0 or OIDC identity provider such as Microsoft Entra ID, Google Workspace, or Okta.
 
 LangSmith [Self-Hosted](self-hosted.md) provides SSO via OAuth2.0 and OIDC, which delegates authentication to your Identity Provider (IdP) to manage access to LangSmith.
 
@@ -57,6 +59,41 @@ config:
     oauthClientSecret: <YOUR CLIENT SECRET>
     oauthIssuerUrl: <YOUR DISCOVERY URL>
     oauthScopes: "email,profile,openid"
+```
+
+## Change the identity provider in LangSmith
+
+Instance admins can replace the identity provider from the LangSmith UI instead of editing `values.yaml` and redeploying. The change applies to every sign-in as soon as it is saved, without restarting any pods. Until an identity provider is saved in the UI, LangSmith uses the values in `values.yaml`.
+
+> [!NOTE]
+>
+> Changing the identity provider in LangSmith requires LangSmith chart version 0.19.0-rc.7 (application version 0.19.3rc1) or later on the v19 line. It is not available on the v18 stable line.
+
+Changing the identity provider requires an Organization Admin or Organization Operator whose email is listed in `config.superAdmins` in Helm. Before you start, register the redirect URI `https://<host>/api/v1/oauth/custom-oidc/callback` in the new identity provider. For instructions for your identity provider, see [Provider setup](#provider-setup).
+
+To replace the identity provider:
+
+1. Go to **Settings** > **Login & Provisioning** > **SSO**.
+2. In the **Identity Provider** section, select **Replace**, or **Edit** if a provider is already saved.
+3. Enter the **Issuer URL**, **Client ID**, and **Client secret** for the new identity provider.
+4. Select **Save**.
+
+> [!WARNING]
+>
+> LangSmith matches each member to their account by the subject (`sub`) claim from the identity provider. Members keep their accounts only if the new identity provider sends them the same `sub` as the previous one. Otherwise, they cannot sign in until their login is reset.
+
+### Recover from a broken identity provider
+
+If nobody can sign in after a change, set `OAUTH_IGNORE_STORED_IDP_CONFIG` on the `platform-backend` service and redeploy, adding the entry to any existing `extraEnv` list. LangSmith then uses the values in `values.yaml` and ignores the saved identity provider. Sign in, fix the identity provider in **Settings** > **Login & Provisioning** > **SSO**, then remove the variable and redeploy. If the identity provider in `values.yaml` is also unavailable, sign in with the [recovery admin login](self-host-sso-recovery.md).
+
+**Helm**
+
+```yaml
+platformBackend:
+  deployment:
+    extraEnv:
+      - name: OAUTH_IGNORE_STORED_IDP_CONFIG
+        value: "true"
 ```
 
 ## Provider setup

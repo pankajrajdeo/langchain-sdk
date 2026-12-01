@@ -164,6 +164,7 @@ tags:
     x-group: System
   - name: agents
     x-hidden: true
+  - name: custom-apps
   - name: fleet orgs
   - name: fleet secrets
   - name: fleet tenants
@@ -225,9 +226,9 @@ paths:
           style: form
           explode: true
           schema:
-            type: array
             items:
               type: string
+            type: array
             title: Resource Ids
         - description: Maximum rows to return
           name: page_size
@@ -245,10 +246,10 @@ paths:
           in: query
           schema:
             type: string
-            default: HOUR
             enum:
               - HOUR
               - RESOURCE
+            default: HOUR
             title: Granularity
         - description: Opaque pagination cursor
           name: cursor

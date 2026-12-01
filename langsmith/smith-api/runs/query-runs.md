@@ -1,6 +1,6 @@
 ---
 title: "Query runs"
-description: "Returns a paginated list of runs for the given projects within min/max start_time. Supports filters, cursor pagination, and selects to select fields to return."
+description: "GET with body payload — no resources created. Returns the runs matching the query passed as the request payload."
 source: "https://docs.langchain.com/langsmith/smith-api/runs/query-runs"
 category: "docs"
 tags: [docs, langsmith, smith-api, runs, query-runs]
@@ -8,7 +8,9 @@ tags: [docs, langsmith, smith-api, runs, query-runs]
 
 # Query runs
 
-> Returns a paginated list of runs for the given projects within min/max start_time. Supports filters, cursor pagination, and `selects` to select fields to return.
+> GET with body payload — no resources created. Returns the runs matching the query passed as the request payload.
+
+Returns a paginated list of runs for the given projects within min/max start_time. Supports filters, cursor pagination, and `selects` to select fields to return.
 
 `ai_search` cannot be combined with `sem_filter`. With full AI search enabled, `ai_search` translates natural language into query filters and time bounds and cannot be combined with explicit filter expressions. Otherwise, `ai_search` retains legacy semantic-only behavior. Use `sem_filter` for semantic-only matching combined with structured filters. AI search requires organization consent.
 When semantic matching is needed, `Accept: text/event-stream` is required; requests without it return 406. AI search is unavailable on deployments that route queries to the v1 backend and returns 501 there.
@@ -169,6 +171,7 @@ tags:
     x-group: System
   - name: agents
     x-hidden: true
+  - name: custom-apps
   - name: fleet orgs
   - name: fleet secrets
   - name: fleet tenants
@@ -190,6 +193,9 @@ paths:
         - runs
       summary: Query runs
       description: >-
+        GET with body payload — no resources created. Returns the runs matching
+        the query passed as the request payload.
+
         Returns a paginated list of runs for the given projects within min/max
         start_time. Supports filters, cursor pagination, and `selects` to select
         fields to return.
@@ -659,6 +665,7 @@ components:
         - SHARE_URL
         - FEEDBACK_STATS
         - LS_USER_ID
+        - INSERTED_AT
       x-enum-varnames:
         - RunSelectID
         - RunSelectName
@@ -706,6 +713,7 @@ components:
         - RunSelectShareURL
         - RunSelectFeedbackStats
         - RunSelectLsUserID
+        - RunSelectInsertedAt
     query.RunResponse:
       type: object
       properties:
@@ -796,6 +804,13 @@ components:
         inputs_preview:
           description: '`inputs_preview` is a truncated plain-text preview of inputs.'
           type: string
+        inserted_at:
+          description: >-
+            `inserted_at` is the server processing time of the run's stored
+            data, when available.
+          type: string
+          format: date-time
+          example: '2024-01-15T10:30:01.500Z'
         is_in_dataset:
           description: >-
             `is_in_dataset` is true when this run is linked to a dataset
@@ -1073,10 +1088,14 @@ components:
         - SUCCESS
         - ERROR
         - PENDING
+        - INTERRUPTED
+        - CANCELLED
       x-enum-varnames:
         - RunStatusSuccess
         - RunStatusError
         - RunStatusPending
+        - RunStatusInterrupted
+        - RunStatusCancelled
     query.RunFeedbackStat:
       type: object
       properties:

@@ -41,7 +41,7 @@ API keys for:
 
 ## Choose your path
 
-This guide shows how to build this agenet with [Managed Deep Agents](../../langsmith/javascript/managed-deep-agents-overview.md) and the Deep Agnets SDK. Managed Deep Agents laets you deploy agents without having to manage infrastructure. The Deep Agents SDK, lets you have maximum flexibility while using the same Deep Agents harness and you can host agents yourself, or run a custom [Agent Server](../../langsmith/agent-server.md).
+This guide shows how to build this agent with [Managed Deep Agents](../../langsmith/javascript/managed-deep-agents-overview.md) and the Deep Agents SDK. Managed Deep Agents lets you deploy agents without having to manage infrastructure. The Deep Agents SDK, lets you have maximum flexibility while using the same Deep Agents harness and you can host agents yourself, or run a custom [Agent Server](../../langsmith/agent-server.md).
 
 > [tab] Managed Deep Agents
 >
@@ -375,7 +375,7 @@ This guide shows how to build this agenet with [Managed Deep Agents](../../langs
 > >
 > > export const agent = defineDeepAgent({
 > >   name: "deep-research",
-> >   model: "anthropic:claude-sonnet-4-5-20250929",
+> >   model: "anthropic:claude-sonnet-5-5",
 > >   tools: [tavilySearch],
 > >   subagents: [researchSubAgent],
 > >   middleware: [todoListMiddleware()],
@@ -830,8 +830,7 @@ This guide shows how to build this agenet with [Managed Deep Agents](../../langs
 > > };
 > >
 > > const model = new ChatAnthropic({
-> >   model: "claude-sonnet-4-5-20250929",
-> >   temperature: 0,
+> >   model: "claude-sonnet-5-5",
 > > });
 > >
 > > const agent = await createDeepAgent({

@@ -1064,6 +1064,10 @@ llm = ChatGoogleGenerativeAI(
 )
 ```
 
+> [!NOTE]
+>
+> From December 1, 2026, the Gemini Developer API serves `gemini-2.5-flash` with `gemini-3.5-flash-lite`, which does not accept `thinking_budget=0`. With `langchain-google-genai>=4.5.4`, `thinking_budget=0` is dropped for `gemini-2.5-flash`, so thinking stays on at the model's default minimal level and may still use reasoning tokens. See [Google's deprecation notice](https://aistudio.google.com/docs/deprecations#gemini-2.5-flash-models).
+
 > [!WARNING]
 >
 > Not all models allow disabling thinking. See the [Gemini models documentation](https://ai.google.dev/gemini-api/docs/models) for details.
@@ -1100,7 +1104,7 @@ See the [Gemini API docs](https://ai.google.dev/gemini-api/docs/thinking) for mo
 
 > [!NOTE]
 >
-> Gemini 3 may raise 4xx errors if thought signatures are not passed back with tool call responses. Upgrade to `langchain-google-genai >= 3.1.0` to ensure this is handled correctly.
+> Gemini 3 may raise 4xx errors if thought signatures are not passed back with tool call responses. Upgrade to `langchain-google-genai >= 3.1.0` to ensure this is handled correctly. On the Gemini Developer API, `gemini-2.5-flash` and `gemini-2.5-pro` have the same requirement from December 1, 2026, and need `langchain-google-genai >= 4.5.4`.
 
 Signatures appear in `AIMessage` responses:
 

@@ -1,13 +1,13 @@
 ---
 title: "langsmith/smith-api/workspaces"
-description: "Index of 42 pages and 0 subdirectories under langsmith/smith-api/workspaces."
+description: "Index of 43 pages and 0 subdirectories under langsmith/smith-api/workspaces."
 category: "index"
 tags: [index, langsmith, smith-api, workspaces]
 ---
 
 # langsmith/smith-api/workspaces
 
-42 pages here.
+43 pages here.
 
 ## Files
 
@@ -44,7 +44,8 @@ tags: [index, langsmith, smith-api, workspaces]
 - [List taggings](list-taggings.md) - /langsmith/langsmith-platform-openapi.json get /api/v1/workspaces/current/taggings
 - [List tags for resource](list-tags-for-resource.md) - /langsmith/langsmith-platform-openapi.json get /api/v1/workspaces/current/tags/resource
 - [List tags for resources](list-tags-for-resources.md) - /langsmith/langsmith-platform-openapi.json post /api/v1/workspaces/current/tags/resources
-- [List tags](list-tags.md) - /langsmith/langsmith-platform-openapi.json get /api/v1/workspaces/current/tags
+- [List tags](list-tags.md) - List the workspace's tag keys, each with its values.
+- [List workspace secrets](list-workspace-secrets.md) - List the current workspace's secret keys in ascending key order. Secret values are never returned. Set include_configs to include allowed hosts and header configuration. Pass next_cursor as cursor to...
 - [List workspaces](list-workspaces.md) - Get all workspaces visible to this auth in the current org. Does not create a new workspace/org.
 - [Patch current workspace member](patch-current-workspace-member.md) - /langsmith/langsmith-platform-openapi.json patch /api/v1/workspaces/current/members/{identity_id}
 - [Patch current workspace pending member](patch-current-workspace-pending-member.md) - Update the role on a pending workspace member invite.

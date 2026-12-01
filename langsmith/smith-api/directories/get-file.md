@@ -1,18 +1,18 @@
 ---
-title: "Create a user"
-description: "Stores a user of your application and its traits, such as name and email, for one tracing project. user_id is the ID your runs send in metadata.user_id: 1 to 512 characters. traits is an optional..."
-source: "https://docs.langchain.com/langsmith/smith-api/users/create-a-user"
+title: "Get file"
+description: "Returns one file of an agent or skill repository as its bytes, at a commit, a tag, or \"latest\". Files in linked directories are read at the version that commit links to. Text is returned as..."
+source: "https://docs.langchain.com/langsmith/smith-api/directories/get-file"
 category: "docs"
-tags: [docs, langsmith, smith-api, users, create-a-user]
+tags: [docs, langsmith, smith-api, directories, get-file]
 ---
 
-# Create a user
+# Get file
 
-> Stores a user of your application and its traits, such as `name` and `email`, for one tracing project. `user_id` is the ID your runs send in `metadata.user_id`: 1 to 512 characters. `traits` is an optional JSON object of at most 50 keys per request and 16384 bytes as stored, with no null values; `name` and `email` must be strings. Creating a user that already exists returns 409 and never changes the stored traits.
+> Returns one file of an agent or skill repository as its bytes, at a commit, a tag, or "latest". Files in linked directories are read at the version that commit links to. Text is returned as text/plain; anything else as application/octet-stream. The ETag is the SHA-256 of the bytes.
 
 ## OpenAPI
 
-**/langsmith/langsmith-platform-openapi.json post /api/v1/platform/sessions/{session_id}/users**
+**/langsmith/langsmith-platform-openapi.json get /api/v1/platform/hub/repos/{owner}/{repo}/files/{commit}/{file_path}**
 
 ````yaml
 openapi: 3.1.0
@@ -164,6 +164,7 @@ tags:
     x-group: System
   - name: agents
     x-hidden: true
+  - name: custom-apps
   - name: fleet orgs
   - name: fleet secrets
   - name: fleet tenants
@@ -179,162 +180,105 @@ tags:
   - name: user-groups
   - name: users
 paths:
-  /api/v1/platform/sessions/{session_id}/users:
-    post:
+  /api/v1/platform/hub/repos/{owner}/{repo}/files/{commit}/{file_path}:
+    get:
       tags:
-        - users
-      summary: Create a user
+        - directories
+      summary: Get file
       description: >-
-        Stores a user of your application and its traits, such as `name` and
-        `email`, for one tracing project. `user_id` is the ID your runs send in
-        `metadata.user_id`: 1 to 512 characters. `traits` is an optional JSON
-        object of at most 50 keys per request and 16384 bytes as stored, with no
-        null values; `name` and `email` must be strings. Creating a user that
-        already exists returns 409 and never changes the stored traits.
+        Returns one file of an agent or skill repository as its bytes, at a
+        commit, a tag, or "latest". Files in linked directories are read at the
+        version that commit links to. Text is returned as text/plain; anything
+        else as application/octet-stream. The ETag is the SHA-256 of the bytes.
       parameters:
-        - description: Tracing project ID
-          name: session_id
+        - description: Repository owner handle or '-' for current tenant
+          name: owner
           in: path
           required: true
           schema:
             type: string
-            format: uuid
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/endusers.CreateRequest'
+        - description: Repository handle
+          name: repo
+          in: path
+          required: true
+          schema:
+            type: string
+        - description: Commit hash, tag, or 'latest'
+          name: commit
+          in: path
+          required: true
+          schema:
+            type: string
+        - description: File path within the repository
+          name: file_path
+          in: path
+          required: true
+          schema:
+            type: string
       responses:
-        '201':
-          description: Created
+        '200':
+          description: OK
           headers:
-            Location:
-              description: The user's URL
+            ETag:
+              description: Quoted hex SHA-256 of the file's bytes
               schema:
                 type: string
           content:
-            application/json:
+            application/octet-stream:
               schema:
-                $ref: '#/components/schemas/endusers.User'
+                type: string
+                format: binary
+            text/plain:
+              schema:
+                type: string
+                format: binary
         '400':
-          description: >-
-            Invalid JSON, unknown field, body over 65536 bytes, or invalid
-            tracing project ID
+          description: Bad Request
           content:
-            application/json:
+            application/problem+json:
               schema:
-                $ref: '#/components/schemas/shared.ProblemDetails'
+                $ref: '#/components/schemas/directory.errorResponse'
         '403':
           description: Forbidden
           content:
-            application/json:
+            application/problem+json:
               schema:
-                $ref: '#/components/schemas/shared.ProblemDetails'
+                $ref: '#/components/schemas/directory.errorResponse'
         '404':
-          description: Tracing project not found
+          description: the repository, commit, or file does not exist
           content:
-            application/json:
+            application/problem+json:
               schema:
-                $ref: '#/components/schemas/shared.ProblemDetails'
-        '409':
-          description: The user already exists
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/shared.ProblemDetails'
-        '422':
-          description: user_id or traits break a rule; the detail names the field
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/shared.ProblemDetails'
-        '501':
-          description: Users are not enabled for this workspace
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/shared.ProblemDetails'
+                $ref: '#/components/schemas/directory.errorResponse'
       security:
         - API Key: []
         - Tenant ID: []
         - Bearer Auth: []
 components:
   schemas:
-    endusers.CreateRequest:
+    directory.errorResponse:
       type: object
       required:
-        - user_id
+        - detail
+        - status
+        - title
+        - type
       properties:
-        traits:
-          description: >-
-            Traits to store, such as name and email. Defaults to an empty
-            object.
-          type: object
-        user_id:
-          description: The user's ID, as sent in metadata.user_id on runs.
+        code:
           type: string
-    endusers.User:
-      type: object
-      required:
-        - created_at
-        - traits
-        - updated_at
-        - user_id
-      properties:
-        created_at:
+        conflicting_path:
           type: string
-          format: date-time
-        traits:
-          type: object
-        updated_at:
-          type: string
-          format: date-time
-        user_id:
-          type: string
-    shared.ProblemDetails:
-      description: RFC 7807 problem details returned on V2 API errors.
-      type: object
-      properties:
         detail:
           type: string
-        details:
-          description: >-
-            Details is a LangSmith extension carrying structured fields for
-            ErrorClass.
-          allOf:
-            - $ref: '#/components/schemas/shared.ParseErrorDetails'
-        error_class:
-          description: |-
-            ErrorClass is a LangSmith extension sub-categorizing a status code.
-            Additional values require expanding this enum and adding a oneOf
-            discriminator on Details to keep the class↔details contract typed.
+        path:
           type: string
-          enum:
-            - PARSE_FAILURE
-        instance:
-          type: string
-        remedy:
-          description: Remedy is a LangSmith extension for user-recoverable errors.
+        rule:
           type: string
         status:
           type: integer
         title:
           type: string
         type:
-          type: string
-    shared.ParseErrorDetails:
-      description: Structured fields describing an adapter parse failure.
-      type: object
-      required:
-        - adapter
-        - item_type
-      properties:
-        adapter:
-          type: string
-        item_type:
-          type: string
-        run_id:
           type: string
   securitySchemes:
     API Key:
