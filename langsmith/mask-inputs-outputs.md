@@ -23,6 +23,10 @@ When working with LangSmith traces, you may need to prevent sensitive informatio
 >
 > If your compliance or privacy requirements mandate that certain operations should never be traced at all (for example, clients with zero-retention policies), consider using [conditional tracing](conditional-tracing.md) to disable tracing selectively for specific requests instead of masking data.
 
+> [!TIP]
+>
+> The [`langchain-agent-tracing`](https://github.com/langchain-ai/langchain-skills/tree/main/skills/langchain-agent-tracing) skill helps your coding agent keep sensitive data out of traces. To install it, see [LangSmith skills](skills.md).
+
 ## Hide inputs and outputs
 
 If you want to completely hide the inputs and outputs of your traces, you can set the following environment variables when running your application:

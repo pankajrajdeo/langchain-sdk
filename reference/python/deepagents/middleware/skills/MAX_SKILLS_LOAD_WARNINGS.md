@@ -20,4 +20,4 @@ MAX_SKILLS_LOAD_WARNINGS = 20
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/f64ab00614b641e5d939222103456c29b16f6215/libs/deepagents/deepagents/middleware/skills.py#L161)
+[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/f1137c03442eee73c72fe66687eabc786e880653/libs/deepagents/deepagents/middleware/skills.py#L161)

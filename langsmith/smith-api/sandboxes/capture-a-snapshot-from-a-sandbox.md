@@ -420,6 +420,14 @@ components:
             - $ref: '#/components/schemas/sandboxes.SandboxMountConfig'
         name:
           type: string
+        nested_virtualization:
+          description: >-
+            NestedVirtualization reports whether sandboxes created from this
+            snapshot ask to run virtual machines of their
+
+            own when their create request leaves it unset. A snapshot captured
+            from a sandbox takes that sandbox's setting.
+          type: boolean
         proxy_config:
           description: >-
             The proxy_config sandboxes created from this snapshot start with

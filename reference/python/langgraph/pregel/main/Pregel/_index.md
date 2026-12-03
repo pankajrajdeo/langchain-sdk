@@ -59,7 +59,7 @@ tags: [index, reference, python, langgraph, pregel, main, pregel]
 - [stream_channels](stream_channels.md) - Channels to stream, defaults to all channels not in reserved channels
 - [stream_channels_asis](stream_channels_asis.md) - View source on GitHub
 - [stream_channels_list](stream_channels_list.md) - View source on GitHub
-- [stream_eager](stream_eager.md) - Whether to force emitting stream events eagerly, automatically turned on for stream_mode "messages" and "custom".
+- [stream_eager](stream_eager.md) - Whether to force emitting stream events eagerly, automatically turned on for stream_mode "messages", "custom" and "tools".
 - [stream_events](stream_events.md) - Stream events from this graph.
 - [stream_mode](stream_mode.md) - Mode to stream output, defaults to 'values'.
 - [stream_transformers](stream_transformers.md) - View source on GitHub

@@ -24,6 +24,10 @@ tags: [docs, langchain]
 >
 > Use [LangSmith](../langsmith/observability.md) to trace, debug, and evaluate agents built with any of these frameworks. Follow the [tracing quickstart](../langsmith/trace-with-langchain.md) to get set up. We recommend you also set up [LangSmith Engine](../langsmith/engine.md) which monitors your traces, detects issues, and proposes fixes.
 
+> [!TIP]
+>
+> The [`langchain-build-agent`](https://github.com/langchain-ai/langchain-skills/tree/main/skills/langchain-build-agent) skill helps your coding agent choose between Deep Agents, LangGraph, and LangChain and use their current APIs. To install it, see [LangSmith skills](../langsmith/skills.md).
+
 ## &#x20;Create an agent
 
 This example demonstrates how to create a simple LangChain agent with a custom tool:

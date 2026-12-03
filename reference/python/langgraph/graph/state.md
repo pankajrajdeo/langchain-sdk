@@ -1,6 +1,6 @@
 ---
 title: "state"
-description: "- INTERRUPT - NS_END - NS_SEP - TASKS - EMPTY_SEQ - MISSING - END - START - TAG_HIDDEN - ManagedValueSpec - All - ContextT - InputT - NodeInputT - OutputT - StateT - logger"
+description: "- INTERRUPT - NS_END - NS_SEP - ROOT - TASKS - EMPTY_SEQ - MISSING - END - START - TAG_HIDDEN - ManagedValueSpec - All - ContextT - InputT - NodeInputT - OutputT - StateT - logger"
 source: "https://reference.langchain.com/python/langgraph/graph/state"
 category: "reference"
 tags: [reference, langgraph, graph, state]
@@ -17,6 +17,7 @@ tags: [reference, langgraph, graph, state]
 - `INTERRUPT`
 - `NS_END`
 - `NS_SEP`
+- `ROOT`
 - `TASKS`
 - `EMPTY_SEQ`
 - `MISSING`
@@ -46,4 +47,4 @@ tags: [reference, langgraph, graph, state]
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langgraph/blob/58a6e1cc5b7dfc3619fc6e7e7573b040d554649b/libs/langgraph/langgraph/graph/state.py)
+[View source on GitHub](https://github.com/langchain-ai/langgraph/blob/c8a9bdda08070810f3f138f7d8f86236adc9a3bd/libs/langgraph/langgraph/graph/state.py)

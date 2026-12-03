@@ -56,8 +56,9 @@ git clone https://github.com/parrot123/langchain.git
 > The LangChain Python repo is a **monorepo** — there is no `pyproject.toml` at the repo root. Each package has its own under `libs/` (e.g. `libs/core/`, `libs/langchain/`, `libs/partners/openai/`). You must `cd` into the relevant package directory before running `uv` commands.
 
 ```bash
-# Navigate into the package you want to work on, then install dependencies
-cd libs/core          # or libs/langchain, libs/partners/openai, etc.
+# From the directory where you ran git clone, enter the package you want to work on.
+cd name-of-forked-repo   # e.g. langchain, langgraph, deepagents
+cd libs/core             # or libs/langchain, libs/partners/openai, etc.
 uv sync --all-groups
 
 # or, to install a specific group only:
@@ -251,21 +252,25 @@ Security checklist:
 >
 >   Install LangChain Skills
 >
->   Install LangChain Skills for my coding agent so it can perform better on LangChain, LangGraph, and Deep Agents tasks.
+>   Install LangChain Skills for my coding agent so it can perform better on LangChain, LangGraph, Deep Agents, and LangSmith tracing and evaluation tasks.
 >
->   Use the Agent Skills installer from [https://github.com/langchain-ai/langchain-skills](https://github.com/langchain-ai/langchain-skills):
+>   Detect which coding agent I am using, then install from [https://github.com/langchain-ai/langchain-skills](https://github.com/langchain-ai/langchain-skills).
+>
+>   Prefer the plugin. It bundles the skills with the LangChain documentation and API reference MCP servers:
+>
+>   * Claude Code: run `claude plugin install langchain-skills --marketplace langchain-ai/langchain-skills`. On Claude Code versions earlier than v2.1.292, run `/plugin marketplace add langchain-ai/langchain-skills` and then `/plugin install langchain-skills@langchain-skills` inside a session.
+>   * Codex: run `codex plugin marketplace add langchain-ai/langchain-skills`, then `codex plugin add langchain-skills@langchain-skills`.
+>   * Deep Agents Code: run `dcode plugin marketplace add langchain-ai/langchain-skills`, then `dcode plugin install langchain-skills@langchain-skills`.
+>
+>   For any other agent that supports Agent Skills, install the skills only:
 >
 >   ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 >   npx skills add langchain-ai/langchain-skills --skill '*' --yes
 >   ```
 >
->   If I ask for a global install instead, use:
+>   Add `--global` if I ask for a global install. If I already have skills from the deprecated `langsmith-skills` repository, remove them first by following the migration steps in the repository README.
 >
->   ```bash theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
->   npx skills add langchain-ai/langchain-skills --skill '*' --yes --global
->   ```
->
->   Detect which agent or editor I am using. If I use Claude Code and prefer the plugin path, follow the marketplace install from that repository README (`/plugin marketplace add` then `/plugin install`). Do not invent alternate skill package names or install URLs. After installing, confirm the skills are available to the agent.
+>   Do not invent alternate skill package names or install URLs. After installing, tell me to start a new agent session, then confirm the skills are available.
 
 Our Python projects use [`uv`](https://docs.astral.sh/uv/getting-started/installation/) for dependency management. Make sure you have the latest version installed.
 

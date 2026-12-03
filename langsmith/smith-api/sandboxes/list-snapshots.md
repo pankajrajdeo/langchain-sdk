@@ -201,8 +201,8 @@ paths:
           name: page_size
           in: query
           schema:
-            type: integer
             default: 20
+            type: integer
             title: Page Size
         - description: Opaque pagination cursor from a prior response's next_cursor
           name: cursor
@@ -214,8 +214,8 @@ paths:
           name: limit
           in: query
           schema:
-            type: integer
             default: 50
+            type: integer
             title: Limit
         - description: 'Deprecated: use cursor. Pagination offset'
           name: offset
@@ -250,30 +250,30 @@ paths:
           style: form
           explode: true
           schema:
+            type: array
             items:
               type: string
-            type: array
             title: Label
         - description: Sort column (name, status, created_at)
           name: sort_by
           in: query
           schema:
-            type: string
             default: created_at
+            type: string
             title: Sort By
         - description: Sort direction (asc, desc)
           name: sort_order
           in: query
           schema:
-            type: string
             default: desc
+            type: string
             title: Sort Order
         - description: 'Deprecated: use sort_order. Sort direction (asc, desc)'
           name: sort_direction
           in: query
           schema:
-            type: string
             default: desc
+            type: string
             title: Sort Direction
       responses:
         '200':
@@ -411,6 +411,14 @@ components:
             - $ref: '#/components/schemas/sandboxes.SandboxMountConfig'
         name:
           type: string
+        nested_virtualization:
+          description: >-
+            NestedVirtualization reports whether sandboxes created from this
+            snapshot ask to run virtual machines of their
+
+            own when their create request leaves it unset. A snapshot captured
+            from a sandbox takes that sandbox's setting.
+          type: boolean
         proxy_config:
           description: >-
             The proxy_config sandboxes created from this snapshot start with

@@ -15,9 +15,9 @@ tags: [reference, deepagents, middleware, filesystem, read_file_tool_description
 ## Signature
 
 ```python
-READ_FILE_TOOL_DESCRIPTION = _READ_FILE_TOOL_DESCRIPTION_TEMPLATE.format(first_line='By default, it reads up to 100 lines starting from the beginning of the file', multimodal_bullets=_IMAGE_PDF_PAGINATION_BULLET)
+READ_FILE_TOOL_DESCRIPTION = _READ_FILE_TOOL_DESCRIPTION_TEMPLATE.format(first_line=f'By default, it reads up to {DEFAULT_READ_LIMIT} lines starting from the beginning of the file', multimodal_bullets=_IMAGE_PDF_PAGINATION_BULLET)
 ```
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/f64ab00614b641e5d939222103456c29b16f6215/libs/deepagents/deepagents/middleware/filesystem.py#L1602)
+[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/f1137c03442eee73c72fe66687eabc786e880653/libs/deepagents/deepagents/middleware/filesystem.py#L1615)

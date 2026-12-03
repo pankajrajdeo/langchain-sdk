@@ -14,6 +14,10 @@ LangSmith smoothly integrates with LangGraph (Python and JS) to help you trace a
 >
 > [Create an agent](create-an-agent.md) once before sending traces. Use [agent addressing](log-traces-to-agent.md) to select its identifier and environment. If an integration requires `project_name`, use the selected environment's [`tracer_session_name`](create-an-agent.md#use-an-environment-project).
 
+> [!TIP]
+>
+> The [`langchain-agent-tracing`](https://github.com/langchain-ai/langchain-skills/tree/main/skills/langchain-agent-tracing) skill helps your coding agent add LangSmith tracing to LangGraph applications. To install it, see [LangSmith skills](skills.md).
+
 ## With LangChain
 
 If you are using LangChain modules within LangGraph, you only need to set a few environment variables to enable tracing.

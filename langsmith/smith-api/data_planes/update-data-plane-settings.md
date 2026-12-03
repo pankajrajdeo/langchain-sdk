@@ -237,9 +237,18 @@ components:
       type: object
       properties:
         firewall:
-          $ref: '#/components/schemas/data_planes.UpdateDataPlaneFirewallSettings'
+          description: >-
+            Firewall changes the outbound firewall. AWS only; fails when the
+            firewall is disabled. Omitted fields keep their value.
+          allOf:
+            - $ref: '#/components/schemas/data_planes.UpdateDataPlaneFirewallSettings'
         fleet_oidc:
-          $ref: '#/components/schemas/data_planes.UpdateDataPlaneFleetOIDCSettings'
+          description: >-
+            FleetOIDC changes the Fleet OIDC authentication settings. Not
+            supported for GCP data planes. Omitted fields keep their value.
+          allOf:
+            - $ref: >-
+                #/components/schemas/data_planes.UpdateDataPlaneFleetOIDCSettings
         ingress:
           description: |-
             Ingress is supported for AWS and GCP data planes.
@@ -248,11 +257,16 @@ components:
             - $ref: '#/components/schemas/data_planes.DataPlaneIngressSettings'
         maintenance_window:
           description: >-
-            MaintenanceWindow is a weekly UTC window: two hours on AWS and GCP,
-            or four hours on Azure.
+            MaintenanceWindow is a weekly UTC window such as
+            sun:02:00-sun:04:00, starting on the hour. It lasts 2 hours on AWS
+            and GCP, or 4 hours on Azure.
           type: string
         ttl:
-          $ref: '#/components/schemas/data_planes.UpdateDataPlaneTTLSettings'
+          description: >-
+            TTL changes blob retention. Not supported for GCP data planes.
+            Omitted fields keep their value.
+          allOf:
+            - $ref: '#/components/schemas/data_planes.UpdateDataPlaneTTLSettings'
     data_planes.PublicDataPlane:
       type: object
       properties:
@@ -321,37 +335,77 @@ components:
       type: object
       properties:
         allow_http:
+          description: >-
+            AllowHTTP allows outbound plain HTTP in addition to HTTPS. Keeps its
+            value when omitted.
           type: boolean
         allowed_cidrs:
+          description: >-
+            AllowedCidrs replaces the map of IPv4 CIDRs that workloads may reach
+            to their allowed TCP ports: up to 500 CIDRs, each with 1 to 20
+            unique ports. Keeps its value when omitted.
           type: object
           additionalProperties:
             items:
               type: integer
             type: array
         allowed_domains:
+          description: >-
+            AllowedDomains replaces the domains that workloads may reach: up to
+            500 unique lowercase domains, including .aws.langchain-byoc.com. A
+            leading dot also matches subdomains. Keeps its value when omitted.
+          type: array
           items:
             type: string
-          type: array
     data_planes.UpdateDataPlaneFleetOIDCSettings:
       type: object
       properties:
         audience:
+          description: >-
+            Audience is the audience that tokens must carry. Keeps its value
+            when omitted.
           type: string
         email_claim:
+          description: >-
+            EmailClaim is the token claim that holds the user email. Keeps its
+            value when omitted.
           type: string
         groups_claim:
+          description: >-
+            GroupsClaim is the token claim that holds the user groups. Keeps its
+            value when omitted.
           type: string
         is_enabled:
+          description: >-
+            Enabled turns Fleet OIDC on or off. Enabling requires issuer_url and
+            audience, already set or sent here. Keeps its value when omitted.
           type: boolean
         issuer_url:
+          description: >-
+            IssuerURL is the provider's HTTPS issuer URL, without credentials,
+            query or fragment. Keeps its value when omitted.
           type: string
         provider:
+          description: >-
+            Provider is a label for the identity provider. Keeps its value when
+            omitted.
           type: string
         subject_claim:
+          description: >-
+            SubjectClaim is the token claim that identifies the user. Keeps its
+            value when omitted.
           type: string
         tenant_claim:
+          description: >-
+            TenantClaim is the claim that selects a workspace through
+            tenant_mappings. Required when enabled with mappings. Keeps its
+            value when omitted.
           type: string
         tenant_mappings:
+          description: >-
+            TenantMappings maps tenant claim values to workspace UUIDs, at most
+            500. Replaces the whole map; an empty object clears it. Keeps its
+            value when omitted.
           type: object
           additionalProperties:
             type: string
@@ -372,10 +426,20 @@ components:
       type: object
       properties:
         enabled:
+          description: >-
+            Enabled turns blob retention on or off. Keeps its value when
+            omitted.
           type: boolean
         long_days:
+          description: >-
+            LongDays is the long blob retention period in days. Must be greater
+            than zero. Keeps its value when omitted.
           type: integer
         short_days:
+          description: >-
+            ShortDays is the short retention in days, greater than zero and at
+            most long_days (the stored value when long_days is omitted). Keeps
+            its value when omitted.
           type: integer
     data_planes.DataPlaneFirewallSettings:
       type: object
@@ -385,17 +449,24 @@ components:
         - allowed_domains
       properties:
         allow_http:
+          description: >-
+            AllowHTTP is whether outbound plain HTTP is allowed in addition to
+            HTTPS.
           type: boolean
         allowed_cidrs:
+          description: >-
+            AllowedCidrs maps each IPv4 CIDR that workloads may reach to the TCP
+            ports allowed on it.
           type: object
           additionalProperties:
             items:
               type: integer
             type: array
         allowed_domains:
+          description: AllowedDomains are the domains that workloads may reach.
+          type: array
           items:
             type: string
-          type: array
     data_planes.DataPlaneFleetOIDCSettings:
       type: object
       required:
@@ -410,22 +481,47 @@ components:
         - tenant_mappings
       properties:
         audience:
+          description: >-
+            Audience is the audience that tokens must carry. Required when
+            enabled.
           type: string
         email_claim:
+          description: >-
+            EmailClaim is the token claim that holds the user email. Defaults to
+            email.
           type: string
         groups_claim:
+          description: >-
+            GroupsClaim is the token claim that holds the user groups. Defaults
+            to groups.
           type: string
         is_enabled:
+          description: Enabled is whether Fleet accepts tokens from the OIDC provider.
           type: boolean
         issuer_url:
+          description: >-
+            IssuerURL is the provider's HTTPS issuer URL, without credentials,
+            query or fragment. Required when enabled.
           type: string
         provider:
+          description: >-
+            Provider is a label for the identity provider. Defaults to
+            custom-oidc.
           type: string
         subject_claim:
+          description: >-
+            SubjectClaim is the token claim that identifies the user. Defaults
+            to sub.
           type: string
         tenant_claim:
+          description: >-
+            TenantClaim is the claim that selects a workspace through
+            tenant_mappings. Required when enabled with mappings.
           type: string
         tenant_mappings:
+          description: >-
+            TenantMappings maps tenant claim values to workspace UUIDs. At most
+            500 mappings.
           type: object
           additionalProperties:
             type: string
@@ -445,15 +541,25 @@ components:
           description: EntraTenantID is the Microsoft Entra tenant of the resource group.
           type: string
         byoiam:
-          $ref: '#/components/schemas/data_planes.DataPlaneBYOIAMSettings'
+          description: BYOIAM reports customer-managed IAM on AWS and Azure data planes.
+          allOf:
+            - $ref: '#/components/schemas/data_planes.DataPlaneBYOIAMSettings'
         byovpc:
-          $ref: '#/components/schemas/data_planes.DataPlaneBYOVPCSettings'
+          description: BYOVPC is the existing customer VPC that the data plane uses.
+          allOf:
+            - $ref: '#/components/schemas/data_planes.DataPlaneBYOVPCSettings'
         cloud:
-          $ref: '#/components/schemas/data_planes.DataPlaneCloud'
+          description: 'Cloud is the cloud provider of the data plane: AWS, AZURE or GCP.'
+          allOf:
+            - $ref: '#/components/schemas/data_planes.DataPlaneCloud'
         gcp_project_id:
           description: ProjectID is the customer project that hosts the data plane.
           type: string
         is_eks_api_privatelink_disabled:
+          description: >-
+            IsEKSAPIPrivateLinkDisabled is true when the EKS API is public,
+            limited to LangSmith control-plane egress IPs, instead of
+            PrivateLink.
           type: boolean
         is_gcp_byoiam_enabled:
           description: >-
@@ -463,6 +569,9 @@ components:
             object.
           type: boolean
         is_public_load_balancer:
+          description: >-
+            IsPublicLoadBalancer is true when the data plane load balancer is
+            internet-facing.
           type: boolean
         is_sandboxes_enabled:
           description: IsSandboxesEnabled is whether sandboxes are turned on.
@@ -479,8 +588,14 @@ components:
             control plane impersonates.
           type: string
         resource_group_id:
+          description: >-
+            ResourceGroupID is /subscriptions/<subscription
+            ID>/resourceGroups/<name>, the group of the data plane.
           type: string
         role_arn:
+          description: >-
+            RoleARN is the customer IAM role that LangSmith assumes to manage
+            the data plane.
           type: string
         trace_storage:
           description: >-
@@ -528,10 +643,13 @@ components:
         - short_days
       properties:
         enabled:
+          description: Enabled is whether blob retention applies.
           type: boolean
         long_days:
+          description: LongDays is the long blob retention period in days.
           type: integer
         short_days:
+          description: ShortDays is the short blob retention period in days.
           type: integer
     data_planes.PublicDataPlaneWorkspace:
       type: object
@@ -563,18 +681,31 @@ components:
       type: object
       properties:
         private_app_subnet_ids:
+          description: >-
+            PrivateAppSubnetIDs are 2 or 3 unique private subnets for
+            application workloads.
+          type: array
           items:
             type: string
-          type: array
         private_db_subnet_ids:
+          description: >-
+            PrivateDBSubnetIDs are 2 or 3 unique private subnets for databases.
+            They may repeat private_app_subnet_ids.
+          type: array
           items:
             type: string
-          type: array
         public_subnet_ids:
+          description: >-
+            PublicSubnetIDs are up to 3 public subnets for an internet-facing
+            load balancer, required when public_load_balancer is true. They
+            cannot also be private subnets.
+          type: array
           items:
             type: string
-          type: array
         vpc_id:
+          description: >-
+            VPCID is the ID of the existing VPC, for example
+            vpc-0123456789abcdef0.
           type: string
     data_planes.DataPlaneCloud:
       type: string

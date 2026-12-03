@@ -14,6 +14,10 @@ LangSmith integrates seamlessly with LangChain (Python and JavaScript), the popu
 >
 > [Create an agent](create-an-agent.md) once before sending traces. Use [agent addressing](log-traces-to-agent.md) to select its identifier and environment. If an integration requires `project_name`, use the selected environment's [`tracer_session_name`](create-an-agent.md#use-an-environment-project).
 
+> [!TIP]
+>
+> The [`langchain-agent-tracing`](https://github.com/langchain-ai/langchain-skills/tree/main/skills/langchain-agent-tracing) skill helps your coding agent add LangSmith tracing to LangChain applications. To install it, see [LangSmith skills](skills.md).
+
 ## Installation
 
 Install the following for Python or JS (the code snippets use the OpenAI integration).

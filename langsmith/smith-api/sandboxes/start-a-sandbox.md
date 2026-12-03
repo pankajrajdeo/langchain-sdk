@@ -320,6 +320,14 @@ components:
           $ref: '#/components/schemas/sandboxes.SandboxMountConfig'
         name:
           type: string
+        nested_virtualization:
+          description: >-
+            NestedVirtualization reports whether the sandbox asked to run
+            virtual machines of its own. It takes effect only
+
+            while its organization has nested virtualization enabled, from the
+            sandbox's next start.
+          type: boolean
         persistent:
           description: >-
             Persistent reports whether the sandbox keeps its filesystem across

@@ -25,6 +25,10 @@ An alert is scoped to one [environment](agent-environments.md#select-an-environm
 >
 > Alerts can [route](#step-4-configure-notification-channel) to Slack, PagerDuty, Dynatrace, or any HTTP endpoint via webhook. The **Webhook** tab includes [example recipes](#example-recipes) for Microsoft Teams, email, Slack on self-hosted deployments, and Google Chat (which requires middleware).
 
+> [!TIP]
+>
+> The [`langchain-agent-monitoring`](https://github.com/langchain-ai/langchain-skills/tree/main/skills/langchain-agent-monitoring) skill helps your coding agent turn online evaluator feedback into alerts. To install it, see [LangSmith skills](skills.md).
+
 Follow these steps to configure an alert.
 
 ## Step 1: Navigate to create alert

@@ -299,17 +299,24 @@ components:
         - allowed_domains
       properties:
         allow_http:
+          description: >-
+            AllowHTTP is whether outbound plain HTTP is allowed in addition to
+            HTTPS.
           type: boolean
         allowed_cidrs:
+          description: >-
+            AllowedCidrs maps each IPv4 CIDR that workloads may reach to the TCP
+            ports allowed on it.
           type: object
           additionalProperties:
             items:
               type: integer
             type: array
         allowed_domains:
+          description: AllowedDomains are the domains that workloads may reach.
+          type: array
           items:
             type: string
-          type: array
     data_planes.DataPlaneFleetOIDCSettings:
       type: object
       required:
@@ -324,22 +331,47 @@ components:
         - tenant_mappings
       properties:
         audience:
+          description: >-
+            Audience is the audience that tokens must carry. Required when
+            enabled.
           type: string
         email_claim:
+          description: >-
+            EmailClaim is the token claim that holds the user email. Defaults to
+            email.
           type: string
         groups_claim:
+          description: >-
+            GroupsClaim is the token claim that holds the user groups. Defaults
+            to groups.
           type: string
         is_enabled:
+          description: Enabled is whether Fleet accepts tokens from the OIDC provider.
           type: boolean
         issuer_url:
+          description: >-
+            IssuerURL is the provider's HTTPS issuer URL, without credentials,
+            query or fragment. Required when enabled.
           type: string
         provider:
+          description: >-
+            Provider is a label for the identity provider. Defaults to
+            custom-oidc.
           type: string
         subject_claim:
+          description: >-
+            SubjectClaim is the token claim that identifies the user. Defaults
+            to sub.
           type: string
         tenant_claim:
+          description: >-
+            TenantClaim is the claim that selects a workspace through
+            tenant_mappings. Required when enabled with mappings.
           type: string
         tenant_mappings:
+          description: >-
+            TenantMappings maps tenant claim values to workspace UUIDs. At most
+            500 mappings.
           type: object
           additionalProperties:
             type: string
@@ -372,15 +404,25 @@ components:
           description: EntraTenantID is the Microsoft Entra tenant of the resource group.
           type: string
         byoiam:
-          $ref: '#/components/schemas/data_planes.DataPlaneBYOIAMSettings'
+          description: BYOIAM reports customer-managed IAM on AWS and Azure data planes.
+          allOf:
+            - $ref: '#/components/schemas/data_planes.DataPlaneBYOIAMSettings'
         byovpc:
-          $ref: '#/components/schemas/data_planes.DataPlaneBYOVPCSettings'
+          description: BYOVPC is the existing customer VPC that the data plane uses.
+          allOf:
+            - $ref: '#/components/schemas/data_planes.DataPlaneBYOVPCSettings'
         cloud:
-          $ref: '#/components/schemas/data_planes.DataPlaneCloud'
+          description: 'Cloud is the cloud provider of the data plane: AWS, AZURE or GCP.'
+          allOf:
+            - $ref: '#/components/schemas/data_planes.DataPlaneCloud'
         gcp_project_id:
           description: ProjectID is the customer project that hosts the data plane.
           type: string
         is_eks_api_privatelink_disabled:
+          description: >-
+            IsEKSAPIPrivateLinkDisabled is true when the EKS API is public,
+            limited to LangSmith control-plane egress IPs, instead of
+            PrivateLink.
           type: boolean
         is_gcp_byoiam_enabled:
           description: >-
@@ -390,6 +432,9 @@ components:
             object.
           type: boolean
         is_public_load_balancer:
+          description: >-
+            IsPublicLoadBalancer is true when the data plane load balancer is
+            internet-facing.
           type: boolean
         is_sandboxes_enabled:
           description: IsSandboxesEnabled is whether sandboxes are turned on.
@@ -406,8 +451,14 @@ components:
             control plane impersonates.
           type: string
         resource_group_id:
+          description: >-
+            ResourceGroupID is /subscriptions/<subscription
+            ID>/resourceGroups/<name>, the group of the data plane.
           type: string
         role_arn:
+          description: >-
+            RoleARN is the customer IAM role that LangSmith assumes to manage
+            the data plane.
           type: string
         trace_storage:
           description: >-
@@ -455,10 +506,13 @@ components:
         - short_days
       properties:
         enabled:
+          description: Enabled is whether blob retention applies.
           type: boolean
         long_days:
+          description: LongDays is the long blob retention period in days.
           type: integer
         short_days:
+          description: ShortDays is the short blob retention period in days.
           type: integer
     data_planes.PublicDataPlaneWorkspace:
       type: object
@@ -490,18 +544,31 @@ components:
       type: object
       properties:
         private_app_subnet_ids:
+          description: >-
+            PrivateAppSubnetIDs are 2 or 3 unique private subnets for
+            application workloads.
+          type: array
           items:
             type: string
-          type: array
         private_db_subnet_ids:
+          description: >-
+            PrivateDBSubnetIDs are 2 or 3 unique private subnets for databases.
+            They may repeat private_app_subnet_ids.
+          type: array
           items:
             type: string
-          type: array
         public_subnet_ids:
+          description: >-
+            PublicSubnetIDs are up to 3 public subnets for an internet-facing
+            load balancer, required when public_load_balancer is true. They
+            cannot also be private subnets.
+          type: array
           items:
             type: string
-          type: array
         vpc_id:
+          description: >-
+            VPCID is the ID of the existing VPC, for example
+            vpc-0123456789abcdef0.
           type: string
     data_planes.DataPlaneCloud:
       type: string

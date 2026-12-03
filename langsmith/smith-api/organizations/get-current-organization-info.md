@@ -861,6 +861,11 @@ components:
         sandbox_enabled:
           description: SandboxEnabled indicates whether this org can use sandboxes.
           type: boolean
+        sandbox_nested_virtualization:
+          description: >-
+            SandboxNestedVirtualization lets this org's sandboxes use nested
+            virtualization when the deployment mode is conditional.
+          type: boolean
         sandbox_restricted_egress:
           description: >-
             SandboxRestrictedEgress forces sandboxes onto the curated

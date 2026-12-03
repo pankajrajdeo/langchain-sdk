@@ -316,16 +316,24 @@ components:
         - type
       properties:
         code:
+          description: Code is a stable machine-readable identifier of the failure.
           type: string
         detail:
+          description: Detail explains what failed and how to fix it.
           type: string
         instance:
+          description: Instance is the request URI that failed.
           type: string
         status:
+          description: Status is the HTTP status code.
           type: integer
         title:
+          description: Title is the short HTTP status text of the response.
           type: string
         type:
+          description: >-
+            Type is a URI reference for the problem type. Use code to identify
+            the failure.
           type: string
     data_planes.CreateDataPlaneRequestAws:
       type: object
@@ -335,14 +343,26 @@ components:
         - role_arn
       properties:
         additional_tags:
+          description: >-
+            AdditionalTags go on every AWS resource that LangSmith creates. At
+            most 40, with unique case-insensitive keys. Reserved keys such as
+            Name, managed_by and aws:* are refused.
           type: array
           maxItems: 40
           items:
             $ref: '#/components/schemas/aws.ResourceTag'
         byoiam:
-          $ref: '#/components/schemas/data_planes.CreateDataPlaneBYOIAMSettings'
+          description: >-
+            BYOIAM uses IAM roles from the LangSmith BYOIAM Terraform module
+            instead of roles that LangSmith creates. Off by default.
+          allOf:
+            - $ref: '#/components/schemas/data_planes.CreateDataPlaneBYOIAMSettings'
         byovpc:
-          $ref: '#/components/schemas/data_planes.DataPlaneBYOVPCSettings'
+          description: >-
+            BYOVPC deploys into an existing customer VPC instead of creating
+            one. vpc_cidr must then be omitted.
+          allOf:
+            - $ref: '#/components/schemas/data_planes.DataPlaneBYOVPCSettings'
         customer_managed_keys:
           description: >-
             CustomerManagedKeys encrypts data plane storage with
@@ -366,18 +386,32 @@ components:
           type: boolean
         load_balancer_type:
           description: >-
-            LoadBalancerType selects the load balancer in front of the data
-            plane ingress. Choose ALB to attach your own AWS WAF web ACL.
-            Defaults to NLB.
+            LoadBalancerType is NLB (default) or ALB. Choose ALB to attach your
+            own AWS WAF web ACL.
           allOf:
             - $ref: '#/components/schemas/data_planes.DataPlaneLoadBalancerType'
         name:
+          description: >-
+            Name is 1 to 24 lowercase letters, digits or hyphens, starting and
+            ending with a letter or digit, not starting with internal, and
+            unique in the organization. On GCP: at most 21 characters, starting
+            with a letter.
           type: string
         public_load_balancer:
+          description: >-
+            PublicLoadBalancer makes the load balancer internet-facing. Defaults
+            to false. When true on AWS with byovpc, public_subnet_ids is
+            required.
           type: boolean
         region:
+          description: >-
+            Region must be a region that this control plane allows. On AWS it
+            needs at least 2 availability zones.
           type: string
         role_arn:
+          description: >-
+            RoleARN is the customer IAM role that LangSmith assumes to create
+            the data plane: arn:aws:iam::<account ID>:role/<name>.
           type: string
         tier:
           description: >-
@@ -392,7 +426,11 @@ components:
           allOf:
             - $ref: '#/components/schemas/data_planes.DataPlaneTraceStorage'
         vpc_cidr:
-          description: VPCCIDR is used only when LangSmith creates the VPC.
+          description: >-
+            VPCCIDR is the IPv4 range of the network that LangSmith creates: a
+            /16 to /18 inside 10.0.0.0/8, 172.16.0.0/12 or 192.168.0.0/16.
+            Required, except on AWS with byovpc, where it must be omitted. On
+            GCP a /18 must not overlap 192.168.0.0/18.
           type: string
       additionalProperties: false
     data_planes.CreateDataPlaneRequestAzure:
@@ -431,18 +469,28 @@ components:
           allOf:
             - $ref: '#/components/schemas/data_planes.DataPlaneBYOIAMSettings'
         name:
+          description: >-
+            Name is 1 to 24 lowercase letters, digits or hyphens, starting and
+            ending with a letter or digit, not starting with internal, and
+            unique in the organization. On GCP: at most 21 characters, starting
+            with a letter.
           type: string
         private_link:
           description: >-
-            PrivateLink puts a Private Link Service on the internal load
-            balancer, so
-
-            private endpoints in other VNets reach the data plane without
-            peering.
+            PrivateLink adds an Azure Private Link Service, so private endpoints
+            in other VNets reach the data plane without peering. Requires a
+            private load balancer. Defaults to false.
           type: boolean
         public_load_balancer:
+          description: >-
+            PublicLoadBalancer makes the load balancer internet-facing. Defaults
+            to false. When true on AWS with byovpc, public_subnet_ids is
+            required.
           type: boolean
         region:
+          description: >-
+            Region must be a region that this control plane allows. On AWS it
+            needs at least 2 availability zones.
           type: string
         resource_group_id:
           description: >-
@@ -458,7 +506,11 @@ components:
             group when the data plane is deleted.
           type: string
         vpc_cidr:
-          description: VPCCIDR is the VNet that LangSmith creates.
+          description: >-
+            VPCCIDR is the IPv4 range of the network that LangSmith creates: a
+            /16 to /18 inside 10.0.0.0/8, 172.16.0.0/12 or 192.168.0.0/16.
+            Required, except on AWS with byovpc, where it must be omitted. On
+            GCP a /18 must not overlap 192.168.0.0/18.
           type: string
       additionalProperties: false
     data_planes.CreateDataPlaneRequestGCP:
@@ -486,6 +538,11 @@ components:
             a peered network or interconnect. Defaults to GCP's 1460.
           type: integer
         name:
+          description: >-
+            Name is 1 to 24 lowercase letters, digits or hyphens, starting and
+            ending with a letter or digit, not starting with internal, and
+            unique in the organization. On GCP: at most 21 characters, starting
+            with a letter.
           type: string
         provisioner_service_account:
           description: >-
@@ -498,14 +555,25 @@ components:
             external ID.
           type: string
         public_load_balancer:
+          description: >-
+            PublicLoadBalancer makes the load balancer internet-facing. Defaults
+            to false. When true on AWS with byovpc, public_subnet_ids is
+            required.
           type: boolean
         region:
+          description: >-
+            Region must be a region that this control plane allows. On AWS it
+            needs at least 2 availability zones.
           type: string
         sandboxes_enabled:
           description: Deploy LangSmith sandboxes in the data plane. Defaults to false.
           type: boolean
         vpc_cidr:
-          description: VPCCIDR is the VPC network that LangSmith creates.
+          description: >-
+            VPCCIDR is the IPv4 range of the network that LangSmith creates: a
+            /16 to /18 inside 10.0.0.0/8, 172.16.0.0/12 or 192.168.0.0/16.
+            Required, except on AWS with byovpc, where it must be omitted. On
+            GCP a /18 must not overlap 192.168.0.0/18.
           type: string
       additionalProperties: false
     data_planes.DataPlaneFirewallSettings:
@@ -516,17 +584,24 @@ components:
         - allowed_domains
       properties:
         allow_http:
+          description: >-
+            AllowHTTP is whether outbound plain HTTP is allowed in addition to
+            HTTPS.
           type: boolean
         allowed_cidrs:
+          description: >-
+            AllowedCidrs maps each IPv4 CIDR that workloads may reach to the TCP
+            ports allowed on it.
           type: object
           additionalProperties:
             items:
               type: integer
             type: array
         allowed_domains:
+          description: AllowedDomains are the domains that workloads may reach.
+          type: array
           items:
             type: string
-          type: array
     data_planes.DataPlaneFleetOIDCSettings:
       type: object
       required:
@@ -541,22 +616,47 @@ components:
         - tenant_mappings
       properties:
         audience:
+          description: >-
+            Audience is the audience that tokens must carry. Required when
+            enabled.
           type: string
         email_claim:
+          description: >-
+            EmailClaim is the token claim that holds the user email. Defaults to
+            email.
           type: string
         groups_claim:
+          description: >-
+            GroupsClaim is the token claim that holds the user groups. Defaults
+            to groups.
           type: string
         is_enabled:
+          description: Enabled is whether Fleet accepts tokens from the OIDC provider.
           type: boolean
         issuer_url:
+          description: >-
+            IssuerURL is the provider's HTTPS issuer URL, without credentials,
+            query or fragment. Required when enabled.
           type: string
         provider:
+          description: >-
+            Provider is a label for the identity provider. Defaults to
+            custom-oidc.
           type: string
         subject_claim:
+          description: >-
+            SubjectClaim is the token claim that identifies the user. Defaults
+            to sub.
           type: string
         tenant_claim:
+          description: >-
+            TenantClaim is the claim that selects a workspace through
+            tenant_mappings. Required when enabled with mappings.
           type: string
         tenant_mappings:
+          description: >-
+            TenantMappings maps tenant claim values to workspace UUIDs. At most
+            500 mappings.
           type: object
           additionalProperties:
             type: string
@@ -589,15 +689,25 @@ components:
           description: EntraTenantID is the Microsoft Entra tenant of the resource group.
           type: string
         byoiam:
-          $ref: '#/components/schemas/data_planes.DataPlaneBYOIAMSettings'
+          description: BYOIAM reports customer-managed IAM on AWS and Azure data planes.
+          allOf:
+            - $ref: '#/components/schemas/data_planes.DataPlaneBYOIAMSettings'
         byovpc:
-          $ref: '#/components/schemas/data_planes.DataPlaneBYOVPCSettings'
+          description: BYOVPC is the existing customer VPC that the data plane uses.
+          allOf:
+            - $ref: '#/components/schemas/data_planes.DataPlaneBYOVPCSettings'
         cloud:
-          $ref: '#/components/schemas/data_planes.DataPlaneCloud'
+          description: 'Cloud is the cloud provider of the data plane: AWS, AZURE or GCP.'
+          allOf:
+            - $ref: '#/components/schemas/data_planes.DataPlaneCloud'
         gcp_project_id:
           description: ProjectID is the customer project that hosts the data plane.
           type: string
         is_eks_api_privatelink_disabled:
+          description: >-
+            IsEKSAPIPrivateLinkDisabled is true when the EKS API is public,
+            limited to LangSmith control-plane egress IPs, instead of
+            PrivateLink.
           type: boolean
         is_gcp_byoiam_enabled:
           description: >-
@@ -607,6 +717,9 @@ components:
             object.
           type: boolean
         is_public_load_balancer:
+          description: >-
+            IsPublicLoadBalancer is true when the data plane load balancer is
+            internet-facing.
           type: boolean
         is_sandboxes_enabled:
           description: IsSandboxesEnabled is whether sandboxes are turned on.
@@ -623,8 +736,14 @@ components:
             control plane impersonates.
           type: string
         resource_group_id:
+          description: >-
+            ResourceGroupID is /subscriptions/<subscription
+            ID>/resourceGroups/<name>, the group of the data plane.
           type: string
         role_arn:
+          description: >-
+            RoleARN is the customer IAM role that LangSmith assumes to manage
+            the data plane.
           type: string
         trace_storage:
           description: >-
@@ -672,10 +791,13 @@ components:
         - short_days
       properties:
         enabled:
+          description: Enabled is whether blob retention applies.
           type: boolean
         long_days:
+          description: LongDays is the long blob retention period in days.
           type: integer
         short_days:
+          description: ShortDays is the short blob retention period in days.
           type: integer
     data_planes.PublicDataPlaneWorkspace:
       type: object
@@ -723,32 +845,45 @@ components:
       type: object
       properties:
         private_app_subnet_ids:
+          description: >-
+            PrivateAppSubnetIDs are 2 or 3 unique private subnets for
+            application workloads.
+          type: array
           items:
             type: string
-          type: array
         private_db_subnet_ids:
+          description: >-
+            PrivateDBSubnetIDs are 2 or 3 unique private subnets for databases.
+            They may repeat private_app_subnet_ids.
+          type: array
           items:
             type: string
-          type: array
         public_subnet_ids:
+          description: >-
+            PublicSubnetIDs are up to 3 public subnets for an internet-facing
+            load balancer, required when public_load_balancer is true. They
+            cannot also be private subnets.
+          type: array
           items:
             type: string
-          type: array
         vpc_id:
+          description: >-
+            VPCID is the ID of the existing VPC, for example
+            vpc-0123456789abcdef0.
           type: string
     data_planes.CreateDataPlaneCMKSettings:
       type: object
       properties:
         key_arn:
           description: >-
-            KMS key ARN that encrypts S3, EBS, EKS secrets, RDS, and
-            ElastiCache. Must be in the data plane region.
+            KMS key ARN that encrypts S3, EBS, EKS secrets, RDS, ElastiCache,
+            and Secrets Manager secrets. Must be in the data plane region.
           type: string
         service_key_arns:
           description: >-
-            KMS key ARNs keyed by service: s3, ebs, eks, rds, or elasticache.
-            Each overrides key_arn for its service. Without key_arn, services
-            not listed keep AWS-managed encryption.
+            KMS key ARNs keyed by service: s3, ebs, eks, rds, elasticache, or
+            secretsmanager. Each overrides key_arn for its service. Without
+            key_arn, services not listed keep AWS-managed encryption.
           type: object
           additionalProperties:
             type: string

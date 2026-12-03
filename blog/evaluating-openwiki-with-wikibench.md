@@ -3,6 +3,7 @@ title: "Evaluating OpenWiki with WikiBench"
 description: "We built WikiBench to test whether generated wikis help coding agents. Pairing a wiki with source code scored higher than source alone, at lower cost."
 source: "https://www.langchain.com/blog/evaluating-openwiki-with-wikibench"
 category: "blog"
+published: "2026-08-26T16:15:01.000Z"
 author: "LangChain Accounts"
 tags: [blog, evaluating-openwiki-with-wikibench]
 ---

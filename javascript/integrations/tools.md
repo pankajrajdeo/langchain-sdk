@@ -133,8 +133,11 @@ The following table shows tools that generate video, image, or audio assets:
 | [`Mercedes-Benz Service Reminder (SilberArrows)`](https://github.com/gentlegiant96202/mercedes-benz-service-reminder-mcp#readme) | [  ![Downloads per month](https://img.shields.io/npm/dm/mercedes-benz-service-reminder-mcp?style=flat-square\&label=%20&)](https://www.npmjs.com/package/mercedes-benz-service-reminder-mcp) |
 | [`NiaToolkit`](tools/nia.md) | [  ![Downloads per month](https://img.shields.io/npm/dm/@nozomioai/langchain-nia?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@nozomioai/langchain-nia) |
 | [`Agent with AWS lambda`](tools/lambda_agent.md) | N/A |
+| [`AllSwap`](https://allswap.io/docs) | N/A |
 | [`Browserless`](https://browserless.io) | N/A |
 | [`Crossly`](https://github.com/crossly-dev/langchain-crossly-js) | N/A |
+| [`GloryCloud`](https://github.com/GoProxyTeam/langchain-glorycloud#readme) | N/A |
+| [`Gnani Speech`](https://github.com/ANAMASGARD/gnani-langchain#readme) | N/A |
 | [`JSON agent toolkit`](tools/json.md) | N/A |
 | [`NotteBrowserToolkit`](https://docs.notte.cc/integrations/langchain) | N/A |
 | [`SQLToolkit`](tools/sql.md) | N/A |

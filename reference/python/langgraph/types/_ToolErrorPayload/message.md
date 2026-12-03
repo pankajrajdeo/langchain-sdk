@@ -1,0 +1,25 @@
+---
+title: "message"
+description: "Error message."
+source: "https://reference.langchain.com/python/langgraph/types/_ToolErrorPayload/message"
+category: "reference"
+tags: [reference, langgraph, types, toolerrorpayload, message]
+---
+
+# message
+
+> **Attribute** in `langgraph`
+
+📖 [View in docs](https://reference.langchain.com/python/langgraph/types/_ToolErrorPayload/message)
+
+Error message.
+
+## Signature
+
+```python
+message: str
+```
+
+---
+
+[View source on GitHub](https://github.com/langchain-ai/langgraph/blob/c8a9bdda08070810f3f138f7d8f86236adc9a3bd/libs/langgraph/langgraph/types.py#L317)

@@ -109,10 +109,6 @@ const agent2 = createDeepAgent({
 * Stores files in LangGraph agent state for the current thread via [`StateBackend`](https://reference.langchain.com/javascript/deepagents/backends/StateBackend).
 * Persists across multiple agent turns on the same thread via checkpoints. Files are not shared across threads.
 
-> [!WARNING]
->
-> Designed to be used from within a graph. Calling backend methods (e.g., `state_backend.upload_files(...)`) outside of a graph run won't take effect until the graph executes.
-
 **Best for:**
 
 * A scratch pad for the agent to write intermediate results.

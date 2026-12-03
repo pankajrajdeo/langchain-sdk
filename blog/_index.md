@@ -1,13 +1,13 @@
 ---
 title: "blog"
-description: "Index of 569 pages and 0 subdirectories under blog."
+description: "Index of 570 pages and 0 subdirectories under blog."
 category: "index"
 tags: [index, blog]
 ---
 
 # blog
 
-569 pages here.
+570 pages here.
 
 ## Files
 
@@ -200,6 +200,7 @@ tags: [index, blog]
 - [Few-shot prompting to improve tool-calling performance](few-shot-prompting-to-improve-tool-calling-performance.md) - We ran a few experiments, which show how few-shot prompting can significantly enhance model accuracy - especially for complex tasks. Read on for how we did it (and the results).
 - [EU macroeconomic analysis with Deep Agents, LangSmith, and the You.com Finance Research API](financial-ai-that-investigates-macro-trends-eu-economic-analysis-with-you-com-and-langchain.md) - A Deep Agents research agent analyzes GDP across all 27 EU states, flags outliers like Ireland and Germany, and writes a cited briefing in about 45 minutes.
 - [Fine-tune your LLMs with LangSmith and Lilac](fine-tune-your-llms-with-langsmith-and-lilac.md) - Learn how to fine-tune LLMs using LangSmith and Lilac. Capture quality training data, filter and enrich datasets, and deploy better-performing models faster.
+- [Fine-tuning an open model on our docs agent&#39;s traces](fine-tuning-an-open-model-on-our-docs-agents-traces.md) - We fine-tuned GLM 5.3 Flash on Chat LangChain&#39;s production traces. It nearly matches GPT-6.1 Sol on our benchmark at 83% lower cost, and now runs in production.
 - [Fine-tuning ChatGPT: Surpassing GPT-4 Summarization Performance–A 63% Cost Reduction and 11x Speed Enhancement using Synthetic Data and LangSmith](fine-tuning-chatgpt-surpassing-gpt-4-summarization.md) - Learn how fine-tuning ChatGPT with synthetic data surpasses GPT-4 summarization while cutting costs by 63% and boosting speed 11x using LangSmith.
 - [Your coding agent bill doubled. Here’s how to fix it.](fix-your-coding-agent-bill.md) - Learn why coding agent bills spiral out of control — and how to trace, compare, and govern spend across Claude Code, Cursor, Copilot, and more in one place.
 - [Label Studio x LangChain: From Foundation Models to Fine-Tuned Applications Using Label Studio](from-foundation-models-to-fine-tuned-applications-using-label-studio.md) - Build and improve LLM QA systems with Label Studio and LangChain. Capture user interactions, annotate responses, and fine-tune with human feedback.

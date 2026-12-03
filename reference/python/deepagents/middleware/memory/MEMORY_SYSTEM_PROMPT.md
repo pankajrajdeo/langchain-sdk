@@ -20,4 +20,4 @@ MEMORY_SYSTEM_PROMPT = '<agent_memory>\n{agent_memory}\n\n</agent_memory>\n\n<me
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/f64ab00614b641e5d939222103456c29b16f6215/libs/deepagents/deepagents/middleware/memory.py#L105)
+[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/f1137c03442eee73c72fe66687eabc786e880653/libs/deepagents/deepagents/middleware/memory.py#L105)

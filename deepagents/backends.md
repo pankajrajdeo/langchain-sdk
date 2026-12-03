@@ -207,7 +207,7 @@ agent2 = create_deep_agent(
 
 > [!WARNING]
 >
-> Designed to be used from within a graph. Calling backend methods (e.g., `state_backend.upload_files(...)`) outside of a graph run won't take effect until the graph executes.
+> Call `StateBackend.upload_files()` from a LangGraph node or tool. If you call it outside a graph run, it raises `RuntimeError` immediately.
 
 **Best for:**
 

@@ -26,6 +26,7 @@ tags: [reference, langgraph]
 - [`CheckpointStreamPart`](https://reference.langchain.com/python/langgraph/types/CheckpointStreamPart)
 - [`TasksStreamPart`](https://reference.langchain.com/python/langgraph/types/TasksStreamPart)
 - [`DebugStreamPart`](https://reference.langchain.com/python/langgraph/types/DebugStreamPart)
+- [`ToolsStreamPart`](https://reference.langchain.com/python/langgraph/types/ToolsStreamPart)
 - [`GraphOutput`](https://reference.langchain.com/python/langgraph/types/GraphOutput)
 - [`RetryPolicy`](https://reference.langchain.com/python/langgraph/types/RetryPolicy)
 - [`TimeoutPolicy`](https://reference.langchain.com/python/langgraph/types/TimeoutPolicy)
@@ -273,6 +274,7 @@ tags: [reference, langgraph]
 ## Types
 
 - [`Checkpointer`](https://reference.langchain.com/python/langgraph/types/Checkpointer)
+- [`ToolsPayload`](https://reference.langchain.com/python/langgraph/types/ToolsPayload)
 - [`GraphLifecycleStatus`](https://reference.langchain.com/python/langgraph/callbacks/GraphLifecycleStatus)
 - [`GraphLifecycleEvent`](https://reference.langchain.com/python/langgraph/callbacks/GraphLifecycleEvent)
 - [`GraphCallbacks`](https://reference.langchain.com/python/langgraph/callbacks/GraphCallbacks)

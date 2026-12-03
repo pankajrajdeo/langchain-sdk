@@ -1,6 +1,6 @@
 ---
 title: "stream_eager"
-description: "Whether to force emitting stream events eagerly, automatically turned on for stream_mode \"messages\" and \"custom\"."
+description: "Whether to force emitting stream events eagerly, automatically turned on for stream_mode \"messages\", \"custom\" and \"tools\"."
 source: "https://reference.langchain.com/python/langgraph/pregel/main/Pregel/stream_eager"
 category: "reference"
 tags: [reference, langgraph, pregel, main, stream_eager]
@@ -13,7 +13,7 @@ tags: [reference, langgraph, pregel, main, stream_eager]
 📖 [View in docs](https://reference.langchain.com/python/langgraph/pregel/main/Pregel/stream_eager)
 
 Whether to force emitting stream events eagerly, automatically turned on
-for stream_mode "messages" and "custom".
+for stream_mode "messages", "custom" and "tools".
 
 ## Signature
 
@@ -23,4 +23,4 @@ stream_eager: bool = stream_eager
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langgraph/blob/58a6e1cc5b7dfc3619fc6e7e7573b040d554649b/libs/langgraph/langgraph/pregel/main.py#L817)
+[View source on GitHub](https://github.com/langchain-ai/langgraph/blob/c8a9bdda08070810f3f138f7d8f86236adc9a3bd/libs/langgraph/langgraph/pregel/main.py#L817)

@@ -14,6 +14,10 @@ Deep Agents is the [agent harness](concepts/products.md#agent-harnesses-like-the
 
 Start with [Managed Deep Agents](langsmith/python/managed-deep-agents-overview.md) to run production agents without having to manage infrastructure. Alternatively, for maximum flexibility while using the same Deep Agents harness, use the [Deep Agents SDK](#self-host-with-the-sdk) and host agents yourself, or run a custom [Agent Server](langsmith/agent-server.md).
 
+> [!TIP]
+>
+> The [`langchain-build-agent`](https://github.com/langchain-ai/langchain-skills/tree/main/skills/langchain-build-agent) skill helps your coding agent choose between Deep Agents, LangGraph, and LangChain and use their current APIs. To install it, see [LangSmith skills](langsmith/skills.md).
+
 ## Choose how to run Deep Agents
 
 > [card] [Managed Deep Agents](langsmith/python/managed-deep-agents-overview.md)

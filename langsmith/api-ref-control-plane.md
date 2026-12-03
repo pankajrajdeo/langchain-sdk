@@ -111,6 +111,8 @@ For self-hosted deployments, the listener in the data plane validates the `resou
 
 To mount persistent storage, such as Amazon EFS, into a self-hosted deployment's pods, set `volumes` and `volume_mounts` in `resource_spec`. For more information, see [Volumes](self-hosted-platform-features.md#volumes).
 
+On self-hosted installations and BYOC data planes with allowed namespaces configured, call `GET /v2/deployments/namespaces` to list them. Set `source_config.k8s_namespace` when creating a deployment. Remote listeners and scale-to-zero deployments do not support this setting. For version requirements and setup, see [Deployment namespaces](self-hosted-deployment-namespaces.md).
+
 ## Example Code
 
 Below is example Python code that demonstrates how to orchestrate the control plane APIs to create a deployment, update the deployment, and delete the deployment.

@@ -10,6 +10,10 @@ tags: [docs, langsmith, threads]
 
 Many LLM applications have a chatbot-like interface in which the user and the LLM application engage in a multi-turn conversation. In order to track these conversations, you can use [*threads*](observability-concepts.md#threads) in LangSmith.
 
+> [!TIP]
+>
+> The [`langchain-agent-tracing`](https://github.com/langchain-ai/langchain-skills/tree/main/skills/langchain-agent-tracing) skill helps your coding agent group conversation turns into threads. To install it, see [LangSmith skills](skills.md).
+
 ## Group traces into threads
 
 To associate traces together into a thread, you need to pass in a special `metadata` key where the value is the unique identifier for that thread. The key name should be one of:

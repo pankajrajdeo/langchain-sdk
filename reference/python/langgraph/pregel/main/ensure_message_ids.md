@@ -1,6 +1,6 @@
 ---
 title: "ensure_message_ids"
-description: "Give the messages written to DeltaChannels stable ids."
+description: "Give the messages written to messages channels stable ids."
 source: "https://reference.langchain.com/python/langgraph/pregel/main/ensure_message_ids"
 category: "reference"
 tags: [reference, langgraph, pregel, main, ensure_message_ids]
@@ -12,21 +12,17 @@ tags: [reference, langgraph, pregel, main, ensure_message_ids]
 
 📖 [View in docs](https://reference.langchain.com/python/langgraph/pregel/_messages/ensure_message_ids)
 
-Give the messages written to DeltaChannels stable ids.
+Give the messages written to messages channels stable ids.
 
-A `DeltaChannel` replays its saved writes on every read, and its reducer
-may not assign missing ids (`_messages_delta_reducer` doesn't), so a
-message saved without an id comes back without one, or with a new one on
-every read, and nothing can target it by id, for example `RemoveMessage`.
+A message saved without an id gets one later, when a reducer reads it, so
+the `updates` stream, the saved write and the state can each show a
+different id, and a replay or fork from that checkpoint mints a new one.
+A `DeltaChannel` replays its saved writes on every read, so there the id
+can change on every read.
 
-In a channel whose reducer is `_messages_delta_reducer`, every message-like
-it accepts (a message, a dict, a string, a `(role, content)` tuple; alone,
-in a list or in an `Overwrite`) becomes a message with an id. Other
-DeltaChannels may hold other data, so there only message objects get ids,
-plus message dicts outside an `Overwrite`: one in a list becomes a message.
-Anything that can't become a message is left as it is, so it fails where
-it always has: a message dict in a list raises here, anything else when
-the reducer reads it. An empty id counts as missing.
+A `StateGraph` input is one write to `START`; the values in it get ids by
+the channel they go to, so the input checkpoint saves them. In a graph
+with one root channel, the whole input goes to that channel.
 
 A write that changes is replaced in `writes`: lists and dicts the caller
 passed in are never changed, only the ids of message objects.
@@ -35,11 +31,11 @@ passed in are never changed, only the ids of message objects.
 
 ```python
 ensure_message_ids(
-    channels: Mapping[str, Any],
-    writes: Sequence[tuple[str, Any]],
+    channels: Mapping[str, object],
+    writes: Sequence[tuple[str, object]],
 ) -> None
 ```
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langgraph/blob/58a6e1cc5b7dfc3619fc6e7e7573b040d554649b/libs/langgraph/langgraph/pregel/_messages.py#L526)
+[View source on GitHub](https://github.com/langchain-ai/langgraph/blob/c8a9bdda08070810f3f138f7d8f86236adc9a3bd/libs/langgraph/langgraph/pregel/_messages.py#L534)

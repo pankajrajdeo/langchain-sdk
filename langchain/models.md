@@ -1106,7 +1106,7 @@ Model profile data allow applications to work around model capabilities dynamica
 1. [Summarization middleware](middleware/built-in.md#summarization) can trigger summarization based on a model's context window size.
 2. [Structured output](structured-output.md) strategies in `create_agent` can be inferred automatically (e.g., by checking support for native structured output features).
 3. Model inputs can be gated based on supported [modalities](#multimodal) and maximum input tokens.
-4. [Deep Agents Code](https://docs.langchain.com/oss/deepagents/code) filters the [interactive model switcher](../deepagents/code/providers.md#which-models-appear-in-the-switcher) to models whose profiles report `tool_calling` support and text I/O, and displays context window sizes and capability flags in the selector detail view.
+4. [Deep Agents Code](../deepagents/code.md) filters the [interactive model switcher](../deepagents/code/providers.md#which-models-appear-in-the-switcher) to models whose profiles report `tool_calling` support and text I/O, and displays context window sizes and capability flags in the selector detail view.
 
 > [accordion] Updating or overwriting profile data
 >

@@ -332,6 +332,17 @@ components:
           $ref: '#/components/schemas/sandboxes.SandboxMountConfig'
         name:
           type: string
+        nested_virtualization:
+          description: >-
+            NestedVirtualization, when true, lets the sandbox run virtual
+            machines of its own, for example with KVM.
+
+            It requires an organization with nested virtualization enabled; a
+            create that asks for it without that is
+
+            rejected. When omitted, the sandbox takes its snapshot's setting,
+            which defaults to false.
+          type: boolean
         persistent:
           description: >-
             Persistent keeps the sandbox's filesystem across stops (the default,
@@ -445,6 +456,14 @@ components:
           $ref: '#/components/schemas/sandboxes.SandboxMountConfig'
         name:
           type: string
+        nested_virtualization:
+          description: >-
+            NestedVirtualization reports whether the sandbox asked to run
+            virtual machines of its own. It takes effect only
+
+            while its organization has nested virtualization enabled, from the
+            sandbox's next start.
+          type: boolean
         persistent:
           description: >-
             Persistent reports whether the sandbox keeps its filesystem across

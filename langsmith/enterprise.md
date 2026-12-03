@@ -88,7 +88,7 @@ Configure how long data is retained and how to delete it.
 
 > [card] [Data purging for compliance](data-purging-compliance.md)
 >
-> Set custom retention periods, delete traces by metadata, and meet deletion requirements.
+> Set custom retention periods, delete specific traces, and meet deletion requirements.
 
 > [card] [Data retention settings](usage-and-billing.md#data-retention)
 >

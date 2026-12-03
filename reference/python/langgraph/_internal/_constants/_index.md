@@ -1,13 +1,13 @@
 ---
 title: "reference/python/langgraph/_internal/_constants"
-description: "Index of 43 pages and 0 subdirectories under reference/python/langgraph/_internal/_constants."
+description: "Index of 44 pages and 0 subdirectories under reference/python/langgraph/_internal/_constants."
 category: "index"
 tags: [index, reference, python, langgraph, internal, constants]
 ---
 
 # reference/python/langgraph/_internal/_constants
 
-43 pages here.
+44 pages here.
 
 ## Files
 
@@ -52,5 +52,6 @@ tags: [index, reference, python, langgraph, internal, constants]
 - [RESERVED](RESERVED.md) - View source on GitHub
 - [RESUME](RESUME.md) - View source on GitHub
 - [RETURN](RETURN.md) - View source on GitHub
+- [ROOT](ROOT.md) - View source on GitHub
 - [SNAPSHOT_BUMPS](SNAPSHOT_BUMPS.md) - View source on GitHub
 - [TASKS](TASKS.md) - View source on GitHub

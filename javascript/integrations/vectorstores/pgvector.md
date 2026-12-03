@@ -16,38 +16,15 @@ tags: [docs, javascript, integrations, vectorstores, pgvector]
 
 To enable vector search in generic PostgreSQL databases, LangChain.js supports using the [`pgvector`](https://github.com/pgvector/pgvector) Postgres extension.
 
-This guide provides a quick overview for getting started with PGVector [vector stores](../vectorstores.md). For detailed documentation of all `PGVectorStore` features and configurations head to the [API reference](https://reference.langchain.com/javascript/langchain-pgvector/PGVectorStore).
-
-## PGVectorStore vs PGVector: Which one to use?
-
-LangChain has two Postgres vector store integrations. Here's how to choose the right one:
-
-| Feature | PGVector (Legacy) | PGVectorStore (Modern) |
-| - | - | - |
-| Package | `langchain-community` | `langchain-postgres` (Python) / `@langchain/pgvector` (JS) |
-| Maintenance | Community-maintained | Official Partner Package |
-| Connection | Simple connection string | `PGEngine` (better connection pooling) |
-| Search Types | Standard Vector Search | Hybrid Search (Vector + BM25) |
-| Async Support | Limited | Full Native Async |
-| Schema | Fixed table structure | Customizable columns and schemas |
-
-**Use `PGVectorStore` (Modern—recommended) when:**
-
-* Starting any new project
-* You need Hybrid Search (vector + keyword combined)
-* You want better performance via connection pooling
-* You are building async applications (e.g., FastAPI, async Node.js)
-
-**Use `PGVector` (Legacy) only when:**
-
-* Maintaining an existing codebase that already uses it
-* Following an older tutorial that has not been updated yet
+This guide covers PGVector [vector stores](../vectorstores.md) using the standalone `@langchain/pgvector` package. For usage and configuration examples, see the [package README](https://github.com/langchain-ai/langchainjs/blob/main/libs/providers/langchain-pgvector/README.md).
 
 > [!NOTE]
 >
-> For all new projects, we recommend using `PGVectorStore` from `langchain-postgres` (Python) or `@langchain/community` (JavaScript).
+> The examples on this page import `PGVectorStore` from `@langchain/pgvector`. If your project still uses `@langchain/community`, import it from `@langchain/community/vectorstores/pgvector` instead and use the [community package API reference](https://reference.langchain.com/javascript/langchain-community/vectorstores/pgvector/PGVectorStore).
 
-***
+> [!WARNING]
+>
+> The `@langchain/community` package is no longer maintained. Examples that import from `@langchain/community` may be outdated or broken. Use with caution.
 
 ## Overview
 
@@ -55,7 +32,7 @@ LangChain has two Postgres vector store integrations. Here's how to choose the r
 
 | Class | Package | [PY support](../../../integrations/vectorstores/pgvector.md) | Downloads | Version |
 | :- | :- | :-: | :-: | :-: |
-| [`PGVectorStore`](https://reference.langchain.com/javascript/langchain-pgvector/PGVectorStore) | [`@langchain/pgvector`](https://www.npmjs.com/package/@langchain/pgvector) | ✅ | ![NPM - Downloads](https://img.shields.io/npm/dm/@langchain/pgvector?style=flat-square\&label=%20&) | ![NPM - Version](https://img.shields.io/npm/v/@langchain/pgvector?style=flat-square\&label=%20&) |
+| [`PGVectorStore`](https://github.com/langchain-ai/langchainjs/blob/main/libs/providers/langchain-pgvector/README.md) | [`@langchain/pgvector`](https://www.npmjs.com/package/@langchain/pgvector) | ✅ | ![NPM - Downloads](https://img.shields.io/npm/dm/@langchain/pgvector?style=flat-square\&label=%20&) | ![NPM - Version](https://img.shields.io/npm/v/@langchain/pgvector?style=flat-square\&label=%20&) |
 
 ## Setup
 
@@ -472,9 +449,9 @@ await vectorStore.end();
 
 ***
 
-## API reference
+## Further reading
 
-For detailed documentation of all `PGVectorStore` features and configurations head to the [API reference](https://reference.langchain.com/javascript/langchain-pgvector/PGVectorStore).
+For `PGVectorStore` usage and configuration examples, see the [package README](https://github.com/langchain-ai/langchainjs/blob/main/libs/providers/langchain-pgvector/README.md).
 
 ***
 

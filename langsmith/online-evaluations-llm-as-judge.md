@@ -16,6 +16,10 @@ tags: [docs, langsmith, online-evaluations-llm-as-judge]
 >
 > Online evaluators extend trace retention by default. You can [opt out for an individual evaluator](evaluators.md#manage-evaluator-trace-retention) when the agent environment uses base retention. Other actions can still extend those traces. If [extended retention is disabled for the workspace](data-purging-compliance.md#disable-extended-trace-retention), evaluations continue without new retention upgrades, regardless of saved environment defaults.
 
+> [!TIP]
+>
+> The [`langchain-agent-monitoring`](https://github.com/langchain-ai/langchain-skills/tree/main/skills/langchain-agent-monitoring) skill helps your coding agent choose quality signals and score production traffic with online evaluators. To install it, see [LangSmith skills](skills.md).
+
 ## View online evaluators
 
 In the [LangSmith UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-online-evaluations-llm-as-judge), select your agent, go to **Tracing**, and select the environment. To view existing online evaluators for that environment, click the **Online Evaluators** tab.

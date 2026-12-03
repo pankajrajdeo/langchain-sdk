@@ -35,7 +35,7 @@ tags: [index, reference, python, langgraph, pregel, main]
 - [draw_graph](draw_graph.md) - Get the graph for this Pregel instance.
 - [empty_checkpoint](empty_checkpoint.md) - View source on GitHub
 - [ensure_config](ensure_config.md) - Return a config with all keys, merging any provided configs.
-- [ensure_message_ids](ensure_message_ids.md) - Give the messages written to DeltaChannels stable ids.
+- [ensure_message_ids](ensure_message_ids.md) - Give the messages written to messages channels stable ids.
 - [ensure_valid_checkpointer](ensure_valid_checkpointer.md) - View source on GitHub
 - [get_async_graph_callback_manager_for_config](get_async_graph_callback_manager_for_config.md) - Build an async graph lifecycle callback manager from a runnable config.
 - [get_bolded_text](get_bolded_text.md) - Get bolded text.

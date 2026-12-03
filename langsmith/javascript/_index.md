@@ -24,7 +24,7 @@ tags: [index, langsmith, javascript]
 - [Deploy a Managed Deep Agent](managed-deep-agents-deploy.md) - Test and deploy a Managed Deep Agent with the mda CLI.
 - [Deploy the open-source design agent](managed-deep-agents-design-agent.md) - Deploy Content Studio, an open-source design agent, to Slack as a Managed Deep Agents project.
 - [Dream over traces](managed-deep-agents-dreaming.md) - Schedule an agent to review a person's traces each night and update their memory.
-- [Evaluate Managed Deep Agents](managed-deep-agents-evals.md) - Develop Harbor evals for Managed Deep Agents with a coding agent and the eval-engineering skill.
+- [Evaluate Managed Deep Agents](managed-deep-agents-evals.md) - Develop Harbor evals for Managed Deep Agents with a coding agent and the langchain-eval-engineering skill.
 - [Work toward a goal over time](managed-deep-agents-goal-oriented.md) - Let an agent decide when work needs follow-up and schedule its own progress checks until the work is done.
 - [Add identity to Managed Deep Agents](managed-deep-agents-identity.md) - Authenticate callers to a Managed Deep Agents deployment with a LangSmith API key, Supabase, another JWT provider, or your own backend.
 - [Add instructions to Managed Deep Agents](managed-deep-agents-instructions.md) - Define the system prompt for a managed deep agent in instructions.md.

@@ -518,7 +518,7 @@ Browse the complete collection of integrations available for Python. LangChain P
 
 > [card] [Call402](https://github.com/steadyscrape/call402-wrappers)
 >
-> Call402 is a pay-per-call API gateway for AI agents (x402, USDC on Base and Solana) exposing 22 data tools as LangChain tools.
+> Call402 is a pay-per-call API gateway for AI agents (x402, USDC on Base and Solana) exposing 32 data tools as LangChain tools.
 
 > [card] [CallinToolkit](https://github.com/Callin-io/callin-agents/blob/main/python-langchain/README.md)
 >
@@ -1115,6 +1115,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [GetYouTubeTranscript](https://github.com/tubeagentkit/langchain-getyoutubetranscript#readme)
 >
 > GetYouTubeTranscript is an API for YouTube video transcripts (optionally with per-line timestamps) and YouTube search
+
+> [card] [Gnani Speech](https://github.com/ANAMASGARD/langchain-gnani#readme)
+>
+> Gnani provides Prisma speech recognition and Timbre speech synthesis for Indian languages and English with LangChain tools and Runnables.
 
 > [card] [GNewsTopHeadlines](https://docs.gnews.io/langchain)
 >
@@ -1744,6 +1748,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Native graph database and analytics platform.
 
+> [card] [NeoMundiCallbackHandler](https://github.com/neomundi-io/neomundi-integrations/tree/main/integrations/langchain)
+>
+> Behavioural measurement for LangChain callbacks: five signals with explicit provenance, and a named refusal when a token count cannot be traced to a provider.
+
 > [card] [NestDaddySearch](https://nestdaddy.com/blog/langchain-live-web-search-news)
 >
 > Web search, real-time news search and page text extraction from NestDaddy's own search index, as LangChain tools and a news retriever.
@@ -2012,6 +2020,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Reversible PII anonymization middleware for LangChain agents.
 
+> [card] [PillDropsSandbox](https://github.com/pilldrops-oss/pilldrops-integrations/tree/main/langchain-pilldrops)
+>
+> Deep Agents sandbox backend that runs the agent's shell commands and file operations in a PillDrops cloud sandbox.
+
 > [card] [PQS](https://pqs.onchainintel.net)
 >
 > Pre-inference prompt quality scoring via a LangChain callback handler.
@@ -2035,6 +2047,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [Pipeshift](pipeshift.md)
 >
 > AI-powered content moderation platform.
+
+> [card] [PiyAPIVectorStore](https://docs.negentro.tech/integrations/langchain)
+>
+> Vector store and retriever backed by PiyAPI, a long-term memory API for AI agents with hybrid vector and keyword search.
 
 > [card] [Plasmate](https://docs.plasmate.app/integration-langchain)
 >
@@ -2083,6 +2099,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [POP](https://github.com/joy7758/persona-object-protocol/tree/main/integrations/langchain-pop)
 >
 > Portable persona loading, legacy migration, and boundary-aware tool filtering for LangChain agents.
+
+> [card] [POPCORN](https://github.com/violetclaire/popcorn-temporal-anchor/tree/main/langchain-popcorn)
+>
+> POPCORN is a witness service for agents at 767-2676.com that signs what it sees and when it sees it.
 
 > [card] [PopNow](https://popnow.ai/docs/langchain)
 >
@@ -2211,6 +2231,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [RecallChatMessageHistory](https://recallmem.dev/guides/langchain)
 >
 > Chat message history stored in a Recall session, so Recall also learns about the user from it.
+
+> [card] [RecallicMiddleware](https://github.com/Recallic/Recallic/tree/main/integrations/langchain)
+>
+> Long-term memory for create\_agent agents from a self-hosted Recallic server: recalls before each model call and stores user messages. No LLM calls.
 
 > [card] [RecallMiddleware](https://recallmem.dev/guides/langchain)
 >

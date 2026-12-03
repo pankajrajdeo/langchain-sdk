@@ -7,11 +7,11 @@ tags: [index, reference, python, langgraph]
 
 # reference/python/langgraph
 
-23 pages here, 1411 pages including subdirectories.
+23 pages here, 1430 pages including subdirectories.
 
 ## Directories
 
-- [_internal/](_internal/_index.md) - 140 pages
+- [_internal/](_internal/_index.md) - 141 pages
 - [callbacks/](callbacks/_index.md) - 22 pages
 - [channels/](channels/_index.md) - 144 pages
 - [config/](config/_index.md) - 3 pages
@@ -23,7 +23,7 @@ tags: [index, reference, python, langgraph]
 - [pregel/](pregel/_index.md) - 541 pages
 - [runtime/](runtime/_index.md) - 41 pages
 - [stream/](stream/_index.md) - 152 pages
-- [types/](types/_index.md) - 162 pages
+- [types/](types/_index.md) - 180 pages
 - [typing/](typing/_index.md) - 9 pages
 - [utils/](utils/_index.md) - 6 pages
 - [warnings/](warnings/_index.md) - 7 pages

@@ -205,6 +205,16 @@ components:
     authn.PublicAuthInfo:
       type: object
       properties:
+        langsmith_chat_byok_allowed:
+          description: >-
+            LangSmithChatBYOKAllowed is omitted outside monthly SaaS Chat
+            billing.
+          type: boolean
+        langsmith_chat_hosted_allowed:
+          description: >-
+            LangSmithChatHostedAllowed is omitted outside monthly SaaS Chat
+            billing.
+          type: boolean
         ls_user_id:
           type: string
         organization_id:

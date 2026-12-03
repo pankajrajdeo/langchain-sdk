@@ -562,6 +562,9 @@ components:
         - submit_nps_response
         - submit_product_feedback
         - update_trace_flight_score
+        - create_resource_grant
+        - update_resource_grant
+        - delete_resource_grant
         - create_mcp_server
         - update_mcp_server
         - delete_mcp_server

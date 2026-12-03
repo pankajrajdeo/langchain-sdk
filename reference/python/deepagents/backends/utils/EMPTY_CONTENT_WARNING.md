@@ -20,4 +20,4 @@ EMPTY_CONTENT_WARNING = 'System reminder: File exists but has empty contents'
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/f64ab00614b641e5d939222103456c29b16f6215/libs/deepagents/deepagents/backends/utils.py#L24)
+[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/f1137c03442eee73c72fe66687eabc786e880653/libs/deepagents/deepagents/backends/utils.py#L24)

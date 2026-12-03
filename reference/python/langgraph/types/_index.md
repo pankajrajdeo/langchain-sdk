@@ -1,13 +1,13 @@
 ---
 title: "reference/python/langgraph/types"
-description: "Index of 41 pages and 28 subdirectories under reference/python/langgraph/types."
+description: "Index of 43 pages and 33 subdirectories under reference/python/langgraph/types."
 category: "index"
 tags: [index, reference, python, langgraph, types]
 ---
 
 # reference/python/langgraph/types
 
-41 pages here, 162 pages including subdirectories.
+43 pages here, 180 pages including subdirectories.
 
 ## Directories
 
@@ -33,12 +33,17 @@ tags: [index, reference, python, langgraph, types]
 - [TaskResultPayload/](TaskResultPayload/_index.md) - 5 pages
 - [TasksStreamPart/](TasksStreamPart/_index.md) - 3 pages
 - [TimeoutPolicy/](TimeoutPolicy/_index.md) - 4 pages
+- [ToolsStreamPart/](ToolsStreamPart/_index.md) - 3 pages
 - [TracePolicy/](TracePolicy/_index.md) - 2 pages
 - [UpdatesStreamPart/](UpdatesStreamPart/_index.md) - 3 pages
 - [ValuesStreamPart/](ValuesStreamPart/_index.md) - 4 pages
 - [_DebugCheckpointPayload/](_DebugCheckpointPayload/_index.md) - 4 pages
 - [_DebugTaskPayload/](_DebugTaskPayload/_index.md) - 4 pages
 - [_DebugTaskResultPayload/](_DebugTaskResultPayload/_index.md) - 4 pages
+- [_ToolErrorPayload/](_ToolErrorPayload/_index.md) - 3 pages
+- [_ToolFinishedPayload/](_ToolFinishedPayload/_index.md) - 3 pages
+- [_ToolOutputDeltaPayload/](_ToolOutputDeltaPayload/_index.md) - 3 pages
+- [_ToolStartedPayload/](_ToolStartedPayload/_index.md) - 4 pages
 
 ## Files
 
@@ -77,6 +82,8 @@ tags: [index, reference, python, langgraph, types]
 - [TasksStreamPart](TasksStreamPart.md) - Stream part emitted for stream_mode="tasks".
 - [TimeoutPolicy](TimeoutPolicy.md) - Configuration for timing out node attempts.
 - [ToolOutputMixin](ToolOutputMixin.md) - View source on GitHub
+- [ToolsPayload](ToolsPayload.md) - Type Alias in langgraph
+- [ToolsStreamPart](ToolsStreamPart.md) - Stream part emitted for stream_mode="tools".
 - [TracePolicy](TracePolicy.md) - Configuration for how a node's run is traced.
 - [UpdatesStreamPart](UpdatesStreamPart.md) - Stream part emitted for stream_mode="updates".
 - [ValuesStreamPart](ValuesStreamPart.md) - Stream part emitted for stream_mode="values".

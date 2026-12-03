@@ -377,6 +377,10 @@ components:
           type: boolean
           title: Sandbox Restricted Egress
           default: false
+        sandbox_nested_virtualization:
+          type: boolean
+          title: Sandbox Nested Virtualization
+          default: false
         max_sandboxes:
           type: integer
           title: Max Sandboxes

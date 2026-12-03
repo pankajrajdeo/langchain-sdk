@@ -16,14 +16,14 @@ To install the LangChain package:
 
 ```bash
 pip install -U langchain
-# Requires Python 3.10+
+# Requires Python 3.11+
 ```
 
 **uv**
 
 ```bash
 uv add langchain
-# Requires Python 3.10+
+# Requires Python 3.11+
 ```
 
 LangChain provides integrations to hundreds of LLMs and thousands of other integrations. These live in independent provider packages.

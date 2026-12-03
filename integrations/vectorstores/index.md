@@ -1100,6 +1100,7 @@ vector_store.similarity_search(
 | [`DXMTVectorDB`](https://github.com/dxmt/dxmt/tree/main/vectordb/clients/langchain-dxmt) | ✅ | ✅ | ✅ | ✅ | ✅ | | | ✅ | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-dxmt/month)](https://pypi.org/project/langchain-dxmt/) |
 | [`FAISS`](https://github.com/facebookresearch/faiss) | | | | | | | | | N/A |
 | [`InMemoryVectorStore`](in_memory.md) | ✅ | ✅ | ❌ | ✅ | ✅ | ❌ | ❌ | ✅ | N/A |
+| [`PiyAPIVectorStore`](https://docs.negentro.tech/integrations/langchain) | ✅ | | ❌ | ✅ | | | | | N/A |
 
 ***
 

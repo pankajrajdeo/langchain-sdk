@@ -212,8 +212,8 @@ paths:
           name: include_configs
           in: query
           schema:
-            type: boolean
             default: false
+            type: boolean
             title: Include Configs
       responses:
         '200':

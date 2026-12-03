@@ -18,6 +18,10 @@ Learn how to trace your agents using OpenTelemetry with LangSmith.
 >
 > [Create an agent](create-an-agent.md) once before sending traces. Use [agent addressing](log-traces-to-agent.md) to select its identifier and environment. If an integration requires `project_name`, use the selected environment's [`tracer_session_name`](create-an-agent.md#use-an-environment-project).
 
+> [!TIP]
+>
+> The [`langchain-agent-tracing`](https://github.com/langchain-ai/langchain-skills/tree/main/skills/langchain-agent-tracing) skill helps your coding agent choose and configure OpenTelemetry instrumentation for LangSmith. To install it, see [LangSmith skills](skills.md).
+
 ## How OTel tracing works
 
 The following diagram shows the basic flow for OpenTelemetry tracing with LangSmith, including the fanout pattern where a single stream of spans is routed to multiple observability backends.
