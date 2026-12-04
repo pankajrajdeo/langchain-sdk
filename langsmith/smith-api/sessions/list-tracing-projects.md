@@ -198,9 +198,9 @@ paths:
           style: form
           explode: true
           schema:
-            type: array
             items:
               type: string
+            type: array
             title: Id
         - description: Only return the project with this exact name
           name: name
@@ -220,9 +220,9 @@ paths:
           style: form
           explode: true
           schema:
-            type: array
             items:
               type: string
+            type: array
             title: Reference Dataset Id
         - description: Only return projects of these types
           name: type
@@ -230,13 +230,13 @@ paths:
           style: form
           explode: true
           schema:
-            type: array
             items:
               enum:
                 - PROJECT
                 - AGENT
                 - EXPERIMENT
               type: string
+            type: array
             title: Type
         - description: Only return projects tagged with all of these tag value IDs
           name: tag_value_id
@@ -244,9 +244,9 @@ paths:
           style: form
           explode: true
           schema:
-            type: array
             items:
               type: string
+            type: array
             title: Tag Value Id
         - description: JSON object the project metadata must contain
           name: metadata
@@ -308,8 +308,8 @@ paths:
           name: dataset_version
           in: query
           schema:
-            format: date-time
             type: string
+            format: date-time
             title: Dataset Version
         - description: Include run statistics
           name: include_stats
@@ -340,8 +340,8 @@ paths:
           name: stats_start_time
           in: query
           schema:
-            format: date-time
             type: string
+            format: date-time
             title: Stats Start Time
         - description: Statistics to include when include_stats is true; defaults to all
           name: stats_select
@@ -349,9 +349,9 @@ paths:
           style: form
           explode: true
           schema:
-            type: array
             items:
               type: string
+            type: array
             title: Stats Select
         - description: Run filter expression that scopes the statistics
           name: stats_filter

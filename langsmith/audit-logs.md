@@ -26,7 +26,7 @@ Audit logs are useful for security reviews, compliance requirements, and general
 ## Prerequisites
 
 * Your organization must be on an [**Enterprise** plan](https://docs.langchain.com/langsmith/pricing-plans.md).
-* You must have the **Organization Admin** or **Organization Operator** role ([`organization:manage` permission](rbac.md#organization-admin)) to view audit logs.
+* You must have the `organization:audit-logs:read` permission to view audit logs. The [Organization Admin](rbac.md#organization-admin) and Organization Operator roles include it.
 
 ## What gets logged
 
@@ -34,7 +34,7 @@ Audit logs record changes to organization settings, membership, credentials, wor
 
 ## View audit logs in the UI
 
-Organization Admins and Organization Operators can browse audit logs from **Organization Settings > Audit logs**.
+Users with `organization:audit-logs:read` can browse audit logs from **Organization Settings > Audit logs**.
 
 The table shows the time, actor, workspace, operation, status, and affected resources for each event. Click a row to view the full raw event as JSON. Use the filters above the table to narrow the results.
 
@@ -164,7 +164,7 @@ In 0.16.0, the traces and deployments operations replace `get_granular_usage` an
 
 > [accordion] Who can view audit logs?
 >
-> Users with the [**Organization Admin**](rbac.md#organization-admin) or [**Organization Operator**](rbac.md#organization-operator) role (which grant the `organization:manage` permission) can access audit logs. Workspace-level roles do not provide audit log access.
+> Users with `organization:audit-logs:read` can access audit logs. The [**Organization Admin**](rbac.md#organization-admin) and [**Organization Operator**](rbac.md#organization-operator) roles include this permission. Workspace-level roles do not provide audit log access.
 
 > [accordion] Are audit logs available on the Plus or Developer plan?
 >

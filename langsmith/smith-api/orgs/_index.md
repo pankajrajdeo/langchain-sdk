@@ -1,13 +1,13 @@
 ---
 title: "langsmith/smith-api/orgs"
-description: "Index of 60 pages and 0 subdirectories under langsmith/smith-api/orgs."
+description: "Index of 62 pages and 0 subdirectories under langsmith/smith-api/orgs."
 category: "index"
 tags: [index, langsmith, smith-api, orgs]
 ---
 
 # langsmith/smith-api/orgs
 
-60 pages here.
+62 pages here.
 
 ## Files
 
@@ -24,6 +24,7 @@ tags: [index, langsmith, smith-api, orgs]
 - [Create organization](create-organization.md) - /langsmith/langsmith-platform-openapi.json post /api/v1/orgs
 - [Create SSO settings](create-sso-settings.md) - Create SSO provider settings for the current organization.
 - [Create stripe checkout sessions endpoint](create-stripe-checkout-sessions-endpoint.md) - Kick off a Stripe checkout session flow.
+- [Delete an organization](delete-an-organization.md) - Starts a background deletion of the organization and everything it owns.
 - [Delete current org pending member](delete-current-org-pending-member.md) - When an admin deletes a pending member invite.
 - [Delete org personal access token](delete-org-personal-access-token.md) - Delete a personal access token, removing the record entirely.
 - [Delete org service key](delete-org-service-key.md) - /langsmith/langsmith-platform-openapi.json delete /api/v1/orgs/current/service-keys/{api_key_id}
@@ -32,6 +33,7 @@ tags: [index, langsmith, smith-api, orgs]
 - [Delete pending organization invite](delete-pending-organization-invite.md) - /langsmith/langsmith-platform-openapi.json delete /api/v1/orgs/pending/{organization_id}
 - [Delete SSO settings](delete-sso-settings.md) - Delete SSO provider settings for the current organization.
 - [Export granular usage csv](export-granular-usage-csv.md) - Export granular usage data as CSV.
+- [Get an organization's deletion status](get-an-organizations-deletion-status.md) - Requires an instance administrator's personal access token on a self-hosted installation.
 - [Get company info](get-company-info.md) - /langsmith/langsmith-platform-openapi.json get /api/v1/orgs/current/business-info
 - [Get current active org members](get-current-active-org-members.md) - /langsmith/langsmith-platform-openapi.json get /api/v1/orgs/current/members/active
 - [Get current org members](get-current-org-members.md) - /langsmith/langsmith-platform-openapi.json get /api/v1/orgs/current/members

@@ -1,6 +1,6 @@
 ---
 title: "Clear a final answer on a completed annotation queue item"
-description: "Remove the final for one rubric key. The key's answer goes back to the reviewers' majority, or null when they disagreed. Clearing a key that has no final succeeds."
+description: "Remove the final for one rubric key. The key's answer goes back to the reviewers' majority, or null when they disagreed. Clearing a key that has no final succeeds. Also deletes the item's {key}.final..."
 source: "https://docs.langchain.com/langsmith/smith-api/annotation_queues/clear-a-final-answer-on-a-completed-annotation-queue-item"
 category: "docs"
 tags: [docs, langsmith, smith-api, annotation_queues, clear-a-final-answer-on-a-completed-annotation-queue-item]
@@ -8,7 +8,7 @@ tags: [docs, langsmith, smith-api, annotation_queues, clear-a-final-answer-on-a-
 
 # Clear a final answer on a completed annotation queue item
 
-> Remove the final for one rubric key. The key's answer goes back to the reviewers' majority, or null when they disagreed. Clearing a key that has no final succeeds.
+> Remove the final for one rubric key. The key's answer goes back to the reviewers' majority, or null when they disagreed. Clearing a key that has no final succeeds. Also deletes the item's {key}.final feedback.
 
 ## OpenAPI
 
@@ -188,7 +188,7 @@ paths:
       description: >-
         Remove the final for one rubric key. The key's answer goes back to the
         reviewers' majority, or null when they disagreed. Clearing a key that
-        has no final succeeds.
+        has no final succeeds. Also deletes the item's {key}.final feedback.
       parameters:
         - description: Annotation queue ID
           name: queue_id

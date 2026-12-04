@@ -31,7 +31,7 @@ tags: [index, langsmith, python]
 - [Develop locally with LangSmith Studio](managed-deep-agents-local-development.md) - Run and test a Managed Deep Agent locally with mda dev and LangSmith Studio.
 - [Connect to MCP servers](managed-deep-agents-mcp-connectors.md) - Add tools from remote MCP servers to a managed deep agent.
 - [Connect MCP clients to a Managed Deep Agent](managed-deep-agents-mcp-endpoint.md) - Expose a deployed Managed Deep Agent as a tool to MCP clients such as Claude Code.
-- [Add memory to Managed Deep Agents](managed-deep-agents-memory.md) - Opt in to durable agent and user memory layers for a managed deep agent.
+- [Add memory to Managed Deep Agents](managed-deep-agents-memory.md) - Opt in to durable agent, assistant, and user memory layers for a managed deep agent.
 - [Add custom middleware to Managed Deep Agents](managed-deep-agents-middleware.md) - Add built-in or custom middleware to a managed deep agent.
 - [Move from Deep Agents to Managed Deep Agents](managed-deep-agents-migrate.md) - Convert an agent built with create_deep_agent into a Managed Deep Agents project.
 - [Managed Deep Agents](managed-deep-agents-overview.md) - Build your agent as a directory of files while LangSmith runs the harness and runtime.

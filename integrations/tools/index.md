@@ -55,6 +55,7 @@ The following table shows tools that execute online searches in some shape or fo
 | [Perplexity Search](perplexity_search.md) | Paid (with monthly free tier) | URL, Title, Snippet, Date, Last Updated |
 | [Search1API Search](https://www.search1api.com/docs/integrations/langchain#search) | 100 free credits on sign up, no credit card | URL, Title, Snippet, Content, Images |
 | [SearchApi](https://www.searchapi.io/docs/google) | 100 free searches/month | URL, Snippet, Title, Answer Box, Knowledge Graph |
+| [Serpbit Search](https://serpbit.com/custom-search-api-alternative/#frameworks) | 1,000 free searches/month, no card | URL, Snippet, Title |
 | [Scavio](https://scavio.dev/docs/langchain) | 50 free credits to start | URL, Title, Snippet, Knowledge Graph, Products, Videos, Transcripts, Social posts and profiles, Job postings and salaries, Real-estate listings, Travel and hotel inventory, App-store listings, Ad-library creatives, Software reviews, Local business data, Regulatory filings, Extracted page content |
 | [TalorData SERP](https://docs.talordata.com/serp-api/integration/sdk-integration/how-to-set-up-talordata-with-langchain) | Paid | Title, URL, snippet, position, knowledge graph, answer box, AI overview |
 | [Tavily Search](tavily_search.md) | 1000 free searches/month | URL, Content, Title, Images, Answer |
@@ -131,6 +132,7 @@ The following table shows tools that can be used to automate tasks in web browse
 | [ProxyHat](https://docs.proxyhat.com) | Paid | ❌ |
 | [Skim](https://skim402.com/docs) | Pay-per-use (\$0.002/read in USDC on Base) | ❌ |
 | [Search1API Crawl](https://www.search1api.com/docs/integrations/langchain#crawl) | 100 free credits on sign up, no credit card | ❌ |
+| [Serpbit Browser Toolkit](https://pypi.org/project/langchain-serpbit/) | 1 GB free to try, then pay per GB of traffic | ✅ |
 | [Spidra](https://docs.spidra.io) | Free trial available | ❌ |
 
 ## Database
@@ -650,6 +652,7 @@ The following table shows tools that generate video, image, or audio assets:
 | [`FrameScanTool`](https://github.com/Sandeep85Das/langchain-frame) | N/A |
 | [`HuangtingFlux`](https://huangtingflux.com/integrations/langchain) | N/A |
 | [`KaerSearch`](https://api.kaer.ai/docs/langchain) | N/A |
+| [`KnowAPIToolkit`](https://pypi.org/project/knowapi-langchain/?utm_source=chatgpt.com) | N/A |
 | [`KtemiaToolkit`](https://www.ktemia.com/docs/langchain/) | N/A |
 | [`MovoaVideoGenerator`](https://movoa.readthedocs.io/en/latest/integrations/langchain/) | N/A |
 | [`PiloterrGoogleSearch`](https://github.com/piloterr/langchain-piloterr#readme) | N/A |

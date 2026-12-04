@@ -14,16 +14,14 @@ tags: [docs, langsmith, polly]
 
 Chat helps you gain insight from your traces, conversation threads, and prompts without having to dig through data manually. By asking natural language questions, you can quickly understand agent performance, debug issues, and analyze user sentiment.
 
-![LangSmith Chat icon](https://mintcdn.com/langchain-5e9cc07a/NVEcSyCXgAhfub1c/images/brand/polly-icon.png?fit=max\&auto=format\&n=NVEcSyCXgAhfub1c\&q=85\&s=d58c4caab502fcaa02864b5a8f833604) Chat appears in the right-hand bottom corner of the following locations within [LangSmith UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-chat):
+To open Chat, click the **Chat** button in the top-right corner of the page. Chat is available in the following locations in the [LangSmith UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-chat):
 
-\
-\
 **Observability & Debugging:**
 
 * [Projects](#projects): Browse and filter runs across a project.
 * [Trace pages](#trace-pages): Analyze individual runs and execution traces.
 * [Thread views](#thread-views): Understand conversation threads and user interactions.
-* [Engine](#engine): Investigate detected issues and their linked traces.
+* [Engine](#engine): Investigate Engine's recommendations and the traces behind them.
 
 **Prompt Engineering:**
 
@@ -114,15 +112,15 @@ Under the **Threads** tab, Chat analyzes conversation [threads](observability-co
 
 ### Engine
 
-On the [Engine](engine-issues.md) page, open Chat to investigate detected issues and their linked traces. Chat can help you understand the selected issue, or answer questions across multiple Engine issues. For example:
+On the [Engine](engine-recommendations.md) page, open Chat to investigate Engine's recommendations and the traces behind them. Chat can explain the selected recommendation or answer questions across your recommendations.
 
 **Example questions:**
 
-* "What went wrong?"
+* "What did Engine find?"
 * "Why was this flagged?"
-* "Explain the proposed fix"
-* "What are my most pressing issues?"
-* "How many new issues do I have?"
+* "Explain the proposed fix."
+* "Which recommendations need the most attention?"
+* "How many new recommendations are open?"
 
 ## Prompt engineering
 

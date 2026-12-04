@@ -7,7 +7,7 @@ tags: [index, langsmith, smith-api]
 
 # langsmith/smith-api
 
-0 pages here, 631 pages including subdirectories.
+0 pages here, 638 pages including subdirectories.
 
 ## Directories
 
@@ -50,7 +50,7 @@ tags: [index, langsmith, smith-api]
 - [oauth/](oauth/_index.md) - 19 pages
 - [optimization-jobs/](optimization-jobs/_index.md) - 9 pages
 - [organizations/](organizations/_index.md) - 1 page
-- [orgs/](orgs/_index.md) - 60 pages
+- [orgs/](orgs/_index.md) - 62 pages
 - [ownerships/](ownerships/_index.md) - 3 pages
 - [playground-settings/](playground-settings/_index.md) - 5 pages
 - [prompt-webhooks/](prompt-webhooks/_index.md) - 6 pages
@@ -61,7 +61,7 @@ tags: [index, langsmith, smith-api]
 - [run/](run/_index.md) - 24 pages
 - [runs/](runs/_index.md) - 14 pages
 - [runsanalytics/](runsanalytics/_index.md) - 1 page
-- [sandboxes/](sandboxes/_index.md) - 52 pages
+- [sandboxes/](sandboxes/_index.md) - 57 pages
 - [scim-tokens/](scim-tokens/_index.md) - 5 pages
 - [service-accounts/](service-accounts/_index.md) - 3 pages
 - [sessions/](sessions/_index.md) - 6 pages

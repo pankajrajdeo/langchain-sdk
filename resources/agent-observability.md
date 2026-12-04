@@ -3,7 +3,7 @@ title: "AI Agent Observability: Tracing, Testing, and Improving Agents"
 description: "Key Takeaways"
 source: "https://www.langchain.com/resources/agent-observability"
 category: "resources"
-published: "2026-04-07"
+published: "2026-12-03"
 author: "LangChain"
 tags: [resources, agent-observability]
 ---
@@ -12,184 +12,115 @@ tags: [resources, agent-observability]
 
 **Key Takeaways**
 
-- Most agent debugging workflows still assume engineers will sift through logs to find root causes, but production trace volume makes this approach unsustainable.
-- The fastest teams turn observations into action: they capture production traces, analyze them to find patterns, build test datasets from real usage, run evaluations to measure quality, and use those results to drive improvements.
-- AI-assisted debugging lets you ask "why did the agent do this?" in natural language and get answers in seconds, streamlining troubleshooting.
+- AI agent observability records every model and tool call your agent makes, along with the context it saw, so a wrong answer or a costly run traces back to the call that caused it.
+- A trace links each response to the model calls and tool results behind it, so you can pinpoint where the agent went wrong and which steps add latency and cost.
+- Add production failures to a dataset to catch regressions before your users do. Evaluate a single step when that's where the problem is, and the full thread when the right answer depends on earlier turns.
 
-Managing trace volume is a growing workflow challenge. The most successful teams solve for this by connecting observation to action: capturing production traces, building test datasets from real usage, and running evaluations that drive targeted improvements. This article walks through what to instrument, how to evaluate agent quality, and how AI-assisted debugging accelerates root cause analysis.
+An AI agent can give a convincing answer while relying on the wrong context or skipping an important step. To discover and identify this mistake, you need to see what context the agent received and which steps it took. [AI agent observability](https://www.langchain.com/langsmith/observability) lets teams inspect the context the agent received and the steps it took, helping them investigate failures that the final answer alone may not reveal.
 
-## What is agent observability?
+## What is AI agent observability?
 
-Agent observability provides step-by-step visibility into execution. It shows which tools were called, what data was retrieved, where reasoning stayed on track, and where it diverged from the intended path. This visibility matters because AI agents are non-deterministic. Unlike traditional software, where you trace inputs through predictable logic to find a bug, the same agent input can trigger different tool sequences, retrieve different documents, and generate different responses each time. Without observability, you're left guessing why an agent failed based on its final output alone.
+AI agent observability is the practice of recording and analyzing an agent’s execution, including the context it receives and the operations it performs. It helps teams debug incorrect answers, investigate latency and cost, and when paired with evals, test whether changes improve the agent.
 
-### Where observability delivers value
+To put observability into practice, it’s helpful to understand some foundational terms and how they work in [LangSmith](https://www.langchain.com/langsmith-platform), our framework-agnostic agent engineering platform.
 
-- **Localize failures: **See exactly which step in a multi-step workflow caused a failure, whether the retrieval returned irrelevant documents, the model hallucinated a tool parameter, or the reasoning loop failed to converge.
-- **Systematic improvement:** Capture traces that represent real production behavior and convert them into regression tests.**‍**
-- **Cost and latency attribution: **Identify that a specific sub-task is consuming 80% of your input and output tokens per trace or adding 3 seconds of tool call latency.
+- A **run** records one operation, such as a model call, tool call, or document lookup.
+- A **trace** connects the runs within an execution, such as everything the agent does in response to a user request.
+- A **thread** groups traces from a multi-turn conversation so you can inspect behavior across a conversation.
 
-Traditional observability tools capture request-response cycles but fall short for AI agents. When your agent invokes three tools, loops twice, and hallucinates a billing policy, standard APM traces show what happened but not why. Agent observability closes this gap by instrumenting the decision-making layer itself, tracking tool calls, prompt versions, context retrieval, and model outputs as structured traces.
+[This structure](../langsmith/observability-concepts.md) connects an answer and the steps that produced it, helping teams investigate failures and save representative examples for future testing.
 
-## When you need agent observability: from prototyping to production scale
+## **How AI agent observability helps teams debug and improve agents**
 
-During prototyping, print statements are sufficient. You're testing locally, watching executions as they happen, and debugging one run at a time. When something breaks, you can add additional logging and rerun immediately. This approach works because you're handling a manageable volume of traces.
+Agents can choose different tools or retrieve different documents each time they attempt a task, and final answers rarely provide enough context to explain those choices, or why a run succeeded or failed.
 
-Pre-production shifts your requirements. Your agent starts encountering edge cases you didn't anticipate, like ambiguous queries, retrieval failures, and tool timeouts. Print statements can't keep up when you're running regression tests after every prompt change. At this stage, you need structured traces that capture tool calls, prompt versions, and model outputs. These traces let you compare how your agent behaves across different test runs without having to manually rerun everything.
+For example, suppose a support agent tells a customer they have seven days to return an item when the current policy allows 30. Application monitoring might show that the request completed successfully, but a trace can show that the agent retrieved a retired version of the policy.
 
-Production makes observability non-negotiable. When a user reports 'the agent gave me the wrong answer,' you cannot reproduce the issue locally without access to the full execution context: conversation history, retrieval results, and model reasoning. Traces eliminate the guesswork. Observability also serves as your cost control mechanism. It tracks per-step token usage and latency, allowing you to identify expensive patterns before they drain your budget. For teams that have committed to SLAs, [traces](https://www.langchain.com/blog/traces-start-agent-improvement-loop) provide the only reliable way to prove compliance or diagnose violations when they occur.
+Traces support several aspects of agent development:
 
-As your production scale increases beyond 1,000 daily runs, you face a different challenge: volume overwhelms human capacity. You can no longer manually review every trace to spot problems. Automated pattern detection becomes essential to identify systemic issues, such as which retrieval queries consistently return low-quality results or which tool call sequences correlate with failures. Sampling strategies determine which traces to retain for deep analysis, while retention policies manage storage costs without losing critical debugging data. At this scale, observability infrastructure shifts from operational nice-to-have to a critical feature, enabling you to detect degradation before users report it.
+- **Failure diagnosis:** A trace can show whether retrieval returned irrelevant context, a model supplied an invalid tool argument, or an agent repeated an action in a loop.
+- **Cost and latency:** Token counts for model calls and the duration of model and tool calls help teams identify potentially expensive or slow steps.
+- **Testing improvements:** Representative failures and successful runs can become test examples for comparing proposed changes against production behavior.
 
-## When you don't need full observability
+AI agent tracing complements application logs and infrastructure monitoring by recording the inputs, outputs, and state transitions your application exposes.
 
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69d65b77176e0383eebdb7f2_69cb92adf48cfd92b76f3ee7_From-Debugging-Code-to-Debugging-Reasoning-03-1.svg)Single-step vs. full-turn vs. multi-turn evals
+## When to use AI observability
 
-Not every agent application warrants a full tracing setup. If you're running a single-turn chain with one LLM call and no tool use, print statements and basic logging give you everything you need. The input-output relationship is direct enough that there's no hidden reasoning to trace.
+Basic logs and print statements typically are enough for isolated prompt experiments with synthetic data. Structured tracing becomes more useful once agents start using tools, retrieving documents, handling multi-turn conversations, or affecting user-facing decisions.
 
-Similarly, if you're still iterating on a prompt in a notebook and testing against a handful of examples, adding instrumentation creates overhead without much payoff. You can see the outputs right in front of you. Observability earns its keep when you can no longer hold the full execution in your head: multiple steps, multiple tools, or enough volume that you can't manually review every run.
+You should also consider the risk of a mistake. Even a support agent handling a small number of refund questions may still need tracing if its answers determine whether customers receive money back.
 
-The tipping point tends to be when at least one of these is true: your agent uses two or more tools in sequence, you're running more than a few dozen requests per day, or someone other than the original developer needs to debug failures. Before that threshold, keep it simple.
+Many organizations are already using observability to improve their agents. In our [State of Agent Engineering](https://www.langchain.com/state-of-agent-engineering), based on a survey of 1,340 technical professionals, 89% of respondents said their organizations had implemented some form of agent observability.
 
-## What to instrument in multi-step agents
+## **What AI agent traces capture**
 
-According to our[State of Agent Engineering report](https://www.langchain.com/state-of-agent-engineering), 89% of organizations said they've implemented some form of agent observability, and 62% have detailed step-level tracing. That's table stakes now. These findings show that observability has become a standard practice across the industry, with most organizations moving beyond basic logging to implement granular tracing that captures the internal workings of their agents. This widespread adoption reflects a shared recognition that complex agent systems cannot be effectively debugged, optimized, or trusted without deep visibility into their execution.
+AI agent traces can capture model calls, tool calls, retrieval, control flow, and application state. The available detail depends on how the application is instrumented and which data it is permitted to export.
 
-### Instrumentation categories
-
-Effective instrumentation captures:
-
-- **LLM calls**: Models and inputs, output completions, input and output tokens per trace, and tool call latency for every model invocation.
-- **Tool calls**: Which tools were selected, what arguments were passed, what results were returned, and how long each call took. Tracking tool usage patterns over time reveals which capabilities AI agents rely on most.
-- **Retrieval steps**: What queries were sent to vector stores or knowledge bases, what documents came back, and relevance signals if available. For RAG pipelines, this includes the full retrieval context that informed the agent's response.
-- **Reasoning transitions**: How the agent decided to move from one step to another, with any intermediate chain-of-thought outputs captured.
-- **State changes**: For stateful agents, what memory was read, what memory was written, and how state influenced subsequent decisions.
-
-Capturing rich metadata alongside each step enables filtering and analysis. Tags for user segments, prompt versions, or deployment environments let you slice traces by the dimensions that matter for your use case.
-
-### Observability for Deep Agents and multi-agent systems
-
-Observability makes agent execution fully inspectable. [Deep Agents](../deepagents/overview.md) may execute hundreds of intermediate steps before producing a final answer. Without visibility into each step, you cannot determine where failures occur. Whether a customer support agent enters an infinite loop or a research agent confidently returns incorrect information, tracing tells you the exact sequence of decisions that led to the problem.
-
-[Multi-agent applications](https://www.langchain.com/blog/building-multi-agent-applications-with-deep-agents) introduce additional complexity because failures can cascade across agent boundaries. Tracing needs to capture handoffs between agents and the full graph of execution across the system.
-
-[LangSmith](https://www.langchain.com/langsmith-platform), our framework agnostic observability platform traces show the full execution tree: every LLM call, tool invocation, retrieval step, and the reasoning that connected them. It goes beyond simple inputs and outputs to reveal the internal monologue of the agent and the exact parameters passed to the model at every step.
-
-## Baked-in tracing vs OpenTelemetry
-
-OpenTelemetry (aka OTel) is becoming the default foundation for [AI observability](https://www.langchain.com/resources/ai-observability), driven by standardization and portability. [Semantic conventions for generative AI systems](https://opentelemetry.io/docs/specs/semconv/gen-ai/) provide a common vocabulary for describing LLM operations. Major vendors are converging on OTel-compatible instrumentation for your systems.
-
-### Tradeoffs between approaches
-
-| Instrumentation approach | Framework-native SDK benefits | OpenTelemetry benefits |
+| Execution layer | What to capture | What it helps you investigate |
 | --- | --- | --- |
-| Setup speed | Faster, often one environment variable | Requires collector configuration |
-| Trace depth | Deeper integration with agent frameworks | Depends on instrumentation library maturity |
-| Portability | Tied to specific platform | Vendor-neutral, route to multiple backends |
-| Existing infrastructure | Separate from current observability | Unifies with APM and distributed tracing |
+| Model calls | Model identifier, permitted inputs and outputs, prompt version, token counts, duration, and errors | How the model, prompt, or supplied context affected the response, and what it cost |
+| Tool calls | Tool name, permitted arguments and results, duration, errors, and retries | Invalid arguments, repeated actions, timeouts, and tool failures |
+| Retrieval | Query, document identifiers and versions, permitted context, and available relevance signals | Missing, irrelevant, or outdated supporting material |
+| Control flow | Routing decisions, stop conditions, and handoffs | Loops, unexpected branches, and failures between agents |
+| State | Relevant reads, writes, and checkpoints | Lost context or incorrect state updates |
 
-### Choosing your tracing approach
+A trace connects related runs through parent-child relationships, showing how a user request led to individual tool or model calls. These relationships can extend across agent handoffs. For example, if a supervisor delegates a task to a subagent, the trace can show how the subagent’s steps relate to the original request.
 
-LangSmith supports OTel to unify your observability stack across services. If you're already running a collector and want agent traces flowing through the same pipeline as your other backend services, OTel integration works.
+Metadata adds useful context, such as the environment, prompt version, or a non-sensitive account identifier. This information can help teams identify whether failures are associated with a particular deployment or configuration.
 
-For most teams starting fresh, the native SDK approach gets you running faster. Setting `LANGSMITH_TRACING=true` provides deeper trace integration with less configuration overhead. However, LangSmith supports both approaches because it's framework agnostic. You don’t have to use our open source frameworks like LangChain or [LangGraph](https://www.langchain.com/langgraph). Use your favorite framework and you’ll always get full trace visibility.
+Teams commonly capture traces through an SDK or [OpenTelemetry](https://opentelemetry.io/). [LangSmith](https://www.langchain.com/langsmith-platform) supports both approaches. Its SDKs capture traces from supported integrations and [custom-instrumented functions](../langsmith/annotate-code.md). Use [OTel tracing](../langsmith/trace-with-opentelemetry.md) through direct ingestion, an OTel collector, or OTel-based tracing with the LangSmith Python SDK.
 
-One caveat: while the core OpenTelemetry JavaScript API and SDK are stable, parts of the JavaScript instrumentation ecosystem are still evolving. Some auto-instrumentation libraries and framework integrations remain experimental and may change or behave inconsistently when combined with other tracing providers.
+## Considering sensitive data with AI agent tracing
 
-## Why threads matter more than single traces
+Agent traces often include the same sensitive information the agent uses to complete a task; teams need to decide what should be captured or redacted, and how long trace data should remain available.
 
-Threads connect related traces across conversations and sessions. By analyzing multi-turn interactions, you can see whether agents achieve user goals, retain context correctly, and progress toward successful outcomes. Single-trace analysis cannot capture these conversation-level patterns.
+LangSmith’s [input and output masking](../langsmith/mask-inputs-outputs.md) can remove or redact sensitive data before trace payloads are sent to LangSmith. For requests routed through LangSmith LLM Gateway, [data policies](../langsmith/llm-gateway-data-policy.md) can redact supported sensitive data from outbound requests before they reach the model provider and control whether request and response bodies are stored in gateway traces.
 
-### Multi-turn failure modes
+Tracing also affects performance and cost. Collecting traces uses compute and network resources, storing them takes up storage capacity, and running evals uses compute and LLM tokens. Teams usually manage this by deciding which traces to sample and how long to retain them. In LangSmith, [retention settings](../langsmith/usage-and-billing.md) control how long traces remain available and how much they cost to store, while sampling can reduce volume at the risk of missing rare failures.
 
-Teams building customer success agents often find that failures span multiple turns. The first turn correctly identifies an issue. The second turn retrieves the right policy document. The third turn fails to apply that policy correctly to the specific customer's situation. Analyzing any individual trace in isolation gives an incomplete picture. The failure mode only becomes visible when you see the full conversation trajectory.
+## How traces capture multi-turn conversations
 
-This shift changes what you measure. Instead of asking "did this request succeed?" you're asking "did this conversation achieve the user's goal?" The metrics change from tool call latency and error rates to session-level outcomes like resolution rate, escalation frequency, and goal completion.
+An agent’s response can depend on information exchanged earlier in a conversation. For example, a support agent might retrieve the correct return policy in the first turn, then overlook it when the customer later provides a purchase date. The final response alone wouldn’t show whether the agent had the right policy earlier in the interaction.
 
-LangSmith captures complete conversations with threads, grouping related traces by session ID so you can evaluate multi-turn behavior as a coherent unit. When you run automated scoring, you're assessing the entire conversation rather than isolated turns.
+That’s why multi-turn conversations need to be reviewed as a sequence, not just as separate requests. Grouping related traces gives reviewers the conversation-level view they need to evaluate the full interaction. In LangSmith, [a thread](../langsmith/threads.md) groups traces from the same conversation so teams can review behavior across multiple messages. This helps reviewers see whether an agent used earlier context, handled follow-up questions correctly, and resolved the user’s request.
 
-## Evaluating agent performance
+[LangSmith Trajectories](https://www.langchain.com/blog/langsmith-trajectories-tracing) provide a flat, ordered view of the messages in a thread, including human, AI, and tool messages, making it easier to scan the path the agent took across turns, while the underlying traces remain available for step-level debugging.
 
-At production scale, evaluating your AI agents requires both [LLM-as-a-judge](https://www.langchain.com/resources/llm-as-a-judge) approaches and code-based evaluations. LLM judges handle nuanced quality assessment like tone, accuracy, goal completion, and whether the response actually helped the user, while code-based evaluations handle objective, programmatically verifiable criteria.
+[Multi-turn online evaluators](../langsmith/online-evaluations-multi-turn.md) assess the conversation after a configured idle period. They can evaluate an outcome that spans several messages. For agents that delegate work, the trajectory can also help reviewers follow subagent activity alongside the main conversation.
 
-### Evaluation approaches
+## How evals measure AI agent performance
 
-- **LLM-as-a-judge**: Define criteria like "Is the response concise?" or "Does it contain PII?" and have an LLM automatically grade thousands of historical runs. This scales quality assurance beyond human limitations while capturing subjective dimensions that code can't measure.
-- **Code evaluations**: For objective criteria, write programmatic checks. Path convergence measurement provides a quantitative way to ensure AI agents follow efficient pathways.
-- **Multi-turn evaluations**: Evaluate whether your agent achieved the user's goal across an entire conversation. These automatically score semantic intent, outcomes, and agent trajectory including tool calls. They run once a thread completes using your LLM-as-a-judge prompt.
-- [**Online evaluations**](../langsmith/online-evaluations-llm-as-judge.md): Run evaluators on a sampled subset of live production traffic. This enables real-time detection of drift or quality degradation, acting as an early warning system for agent performance.
+Seeing what an agent did is only the first step. To improve an agent, teams also need a way to decide whether that behavior was good, where it failed, and whether a proposed change makes the system better.
 
-### Building robust evaluation datasets
+This is where evals come in. Traces show what an AI agent did during a task, and evals assess how well it performed by comparing its behavior or output against defined criteria. An eval can focus on an individual step, a complete trace, or a multi-turn conversation.
 
-Evaluation datasets should include edge cases that stress-test agent behavior in real-world scenarios. Rare inputs and adversarial prompts often reveal failure modes that typical traffic never triggers.
+A correct answer does not establish that retrieval worked as intended, so the retrieved document and the final response can be evaluated separately. Common evaluator types include:
 
-Production evaluations also serve as guardrails. They catch model responses that violate safety policies or business rules before they reach users.
+- **Code evaluators** for deterministic checks, such as whether retrieval returned the expected document version or a tool call included a required field.
+- [**LLM-as-a-judge](https://www.langchain.com/resources/llm-as-a-judge) evaluators** for criteria that require interpretation, such as whether an answer is supported by the supplied policy.
+- **Human reviewers** for ambiguous, high-stakes or nuanced cases where expert judgment is needed.
 
-[LangSmith Evaluation](https://www.langchain.com/langsmith/evaluation) provides the infrastructure for all of these approaches. You can define custom evaluators, run them against datasets built from production traces, and track quality metrics over time. Metric-driven engineering means you can continuously optimize agent quality and answer questions like "did our latest models and inputs change increase hallucinations?"
+Evals also differ in the data they assess.
 
-## From traces to improvements: The agent improvement loop
+- **Offline evaluations** test an agent against saved examples before release.
+- **Online evaluations** assess selected production interactions.
 
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69e9d1b28fecafa9a3d8d9bf_69cbaf9b36fa879bcd7ab227_agent-improvement-loop.svg)
+[LangSmith Evaluation](../langsmith/evaluation.md) supports both offline and online evaluation. Teams can review individual runs, send examples to annotation queues, and save representative failures to datasets for future testing. In LangSmith, [automation rules](../langsmith/rules.md) can send runs with negative feedback to [annotation queues](../langsmith/annotation-queues.md) for review, and reviewers can then save representative failures to datasets for future testing.
 
-The most effective teams build a [continuous improvement cycle](https://www.langchain.com/blog/traces-start-agent-improvement-loop) that connects observability to action. Production traces flow into [Insights](../langsmith/insights.md), which sorts traces into categories so teams can see usage patterns and failure modes over time. These insights guide the creation of evaluation datasets that test real-world scenarios. Evaluations then drive targeted improvements to prompts, tools, and reasoning strategies. Each improvement generates new production traces, completing the cycle. Regression testing locks in these gains by ensuring that once you fix a bug, it stays fixed.
+## How production traces inform AI agent improvements
 
-You can configure rules that automatically add traces matching specific criteria to datasets, route problematic cases to [Annotation Queues](../langsmith/annotation-queues.md) for review by domain experts, or trigger online evaluations when quality thresholds are breached
+Observability is most useful when it leads to a concrete change in the agent. A trace can explain why something went wrong, but the next step is turning that failure into a test case and checking whether a fix holds up after deployment.
 
-### Real-world application
+For example, our support agent might approve a return for a used item even though the store’s policy only accepts unused items. A trace could show that the agent received the item’s condition and the relevant policy, but failed to apply the policy in its response.
 
-[Harmonic](https://www.langchain.com/blog/customers-harmonic) demonstrates this flywheel in practice. They track every model invocation with direct integration into a playground environment, linking execution traces to specific models and inputs. This visibility allows their team to analyze performance patterns and make data-driven adjustments. When they identify a problematic trace, they can add it to their evaluation dataset with a single click, immediately converting production failures into permanent regression tests that prevent the same issue from recurring.
+The team can use that production example as a test case. The same example can become part of an offline evaluation dataset, along with similar cases that cover other item conditions. After the fix is shipped, online evaluations and user feedback can show whether the issue still appears in production.
 
-This approach transforms debugging from reactive firefighting into systematic quality improvement. Teams capture failures automatically, understand root causes through trace analysis, and ensure each issue becomes part of their ongoing quality assurance process.
+Over time, production failures become a dataset of real scenarios to test future agent versions against. Running those cases before release helps teams catch regressions they have already seen.
 
-## AI-assisted debugging with natural language queries
+[LangSmith Engine](https://www.langchain.com/langsmith/engine) helps automate parts of this cycle by surfacing recurring issues in production traces, diagnosing likely root causes, and generating dataset examples from those traces. With a connected GitHub repository or GitLab project, Engine can ground its diagnosis in source code and open pull requests or merge requests for review. The team still reviews and merges any proposed changes.
 
-As trace volume grows, the bottleneck shifts from generating data to extracting insights fast enough to act on them. [LangSmith Chat](../langsmith/chat.md), the assistant built into LangSmith, lets you ask "Why did the agent enter this loop?" or "Did the model hallucinate in step 3?" and get answers in seconds by analyzing traces on your behalf.
+## **Tracing and evals work together**
 
-For example, when a customer support agent starts giving incorrect policy information, you ask Chat "What caused the policy citation to be incorrect?" Chat traces through the execution tree, identifies that the retrieval step returned an outdated document version, and surfaces the specific step where the failure originated.
+Agent observability gives teams the context to understand failures, while evaluations provide a way to test whether changes address them. Together, they turn individual production experiences into evidence for improving an agent over time.
 
-Traditional observability tools are often too reactive, requiring too much manual log inspection. [LangSmith Engine](https://www.langchain.com/langsmith/engine) covers the proactive side. It turns production traces into tracked issues and drafts code and prompt fixes for the team to review.
-
-## Getting started with LangSmith tracing
-
-LangSmith works with any orchestration stack. Whether you're using LangChain, LangGraph, Deep Agents, another framework, or custom code–setup is simple. For applications built with LangChain or LangGraph, enable tracing by setting just a few environment variables:
-
-```
-export LANGSMITH_TRACING=true
-export LANGSMITH_API_KEY="<your-langsmith-api-key>"
-export ANTHROPIC_API_KEY="<your-anthropic-api-key>"
-export LANGSMITH_WORKSPACE_ID="<your-workspace-id>"
-```
-
-This configuration change starts sending traces to LangSmith without any code modifications. The SDK automatically instruments LLM calls, tool invocations, and chain executions at runtime, creating the hierarchical trace structure that enables deep debugging.
-
-### Adding tracing to any application
-
-For applications, the traceable decorator instruments your functions automatically:
-
-```
-from langsmith import traceable
-
-@traceable
-def run_agent(user_input: str) -> str:
-    # Your agent logic here — LangSmith traces this function
-    # and every nested call automatically
-    response = call_llm(user_input)
-    return response
-```
-
-Add `@traceable` to any function you want to instrument. LangSmith logs inputs, outputs, and latency for that function and its children without requiring changes to your underlying logic. Traces flow asynchronously to LangSmith and don't add latency to your application.
-
-### Operational considerations
-
-Tracing happens asynchronously, so it won't slow down your agent's responses. You can safely enable it in production without worrying about performance impact, even at high-volume workloads.
-
-If you want to consolidate your observability tools, LangSmith integrates with OpenTelemetry. This lets you send agent traces to your existing OTel collector along with traces from your other backend services.
-
-We recommend starting small: enable tracing on a subset of production traffic or in staging first. The `traceable` decorator doesn't require any architecture changes, so you can turn tracing on and off without needing to redeploy your application.
-
-## Turn traces into fixes faster with LangSmith
-
-Three principles separate teams that ship reliable AI agents at scale from those that struggle. First, instrument everything before you optimize anything. Second, close the loop from production trace to regression dataset. Third, let automated evaluations replace instinct-based release decisions.
-
-Start simple. Configure LangSmith tracing and run a few production requests. Once you can see step-by-step execution, identify one recurring failure pattern and add it to a dataset. That single action starts the flywheel turning.
-
-The gap between prototype and production-ready AI agents is measured in observability. Teams that close this gap fastest treat every production trace as an opportunity to improve. [Get started with LangSmith](https://www.langchain.com/langsmith/observability).
+[LangSmith](https://www.langchain.com/langsmith-platform) brings tracing and evaluation together across frameworks and custom code. Explore the [tracing quickstart](../langsmith/observability-quickstart.md) to see how to capture an agent’s activity and use it as a starting point for improvement.

@@ -223,9 +223,9 @@ paths:
           style: form
           explode: true
           schema:
-            type: array
             items:
               type: string
+            type: array
             title: Tag Value Id
         - description: Include apps that have never been deployed
           name: include_undeployed

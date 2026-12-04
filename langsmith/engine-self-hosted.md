@@ -24,7 +24,7 @@ Engine also runs on [BYOC](byoc.md) data planes, where LangChain installs and op
 
 > [!NOTE]
 >
-> Red teaming and automatic issue validation are unavailable on self-hosted LangSmith and BYOC. You can investigate issues, generate fixes, and open PRs without those features.
+> Red teaming, automatic issue validation, and [goals](engine-goals.md) are unavailable on self-hosted LangSmith and BYOC. You can investigate issues, generate fixes, and open PRs without those features.
 
 ## Engine on BYOC
 
@@ -41,7 +41,7 @@ To set up Engine after LangChain enables it on your data plane:
 
 1. An Organization Admin goes to **Settings** > **Engine**, selects the data plane, and turns on Engine. This setting applies to all workspaces on the data plane. Other data planes and LangSmith Cloud are unaffected.
 2. An Organization Admin [chooses model providers](engine-self-hosted-model-providers.md#choose-model-providers) under **Settings** > **Engine** > **Model providers**. Saving credentials requires the `organization:manage-model-secrets` permission.
-3. A Workspace Admin or Workspace Editor, or a user with a custom [role](rbac.md) that includes `issues:create`, turns on Engine for an agent environment. See [Set up Engine](engine-setup.md#turn-on-engine-for-an-agent-environment).
+3. A Workspace Admin or Workspace Editor, or a user with a custom [role](rbac.md) that includes `issues:create`, turns on Engine for an agent environment. See [Set up Engine](engine-setup.md#turn-on-engine-on-self-hosted-langsmith).
 4. (Optional) Connect source code. For GitHub, an Organization Admin [configures the GitHub App](engine-self-hosted-github.md#configure-the-app-on-byoc), and workspace users connect repositories. For GitLab, a workspace admin [connects GitLab](engine-repositories.md#connect-gitlab), and workspace users add projects.
 5. (Optional) An Organization Admin [configures the Slack app](self-host-slack.md#create-your-slack-app-on-byoc) and adds [notification destinations](engine-notifications.md).
 
@@ -312,7 +312,7 @@ Enabling Engine in Helm makes the feature available, but it does not start any s
 
 1. An [Organization Admin](rbac.md#organization-admin) turns Engine on for the organization under **Settings > Engine**. For more information, see [Enable Engine for your organization](engine-setup.md#enable-engine-for-your-organization).
 2. An Organization Admin [chooses how Engine runs its models](engine-self-hosted-model-providers.md#choose-model-providers) under **Settings > Engine > Model providers**. Engine does not start any runs until this is saved.
-3. A Workspace Admin or Workspace Editor, or a user with a custom [role](rbac.md) that includes `issues:create`, turns on Engine for an agent environment. For more information, see [Set up Engine](engine-setup.md#turn-on-engine-for-an-agent-environment).
+3. A Workspace Admin or Workspace Editor, or a user with a custom [role](rbac.md) that includes `issues:create`, turns on Engine for an agent environment. For more information, see [Set up Engine](engine-setup.md#turn-on-engine-on-self-hosted-langsmith).
 
 To read source code and open pull requests, Engine also needs a GitHub or GitLab connection. For GitHub, an operator [configures the GitHub App](engine-self-hosted-github.md), then workspace users [connect repositories](engine-repositories.md#connect-repositories). For GitLab, a workspace admin [connects GitLab](engine-repositories.md#connect-gitlab).
 

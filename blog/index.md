@@ -30,7 +30,11 @@ Thank you! Your submission has been received!Oops! Something went wrong while su
 
 ### Recent stories
 
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b10600e2635698dee776b0d_cover-blog-16x9%20(1).png)LangChain Labs
+![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b11b1ca4f54eadd8556aacb_cover-engine-goals.png)LangSmithCompany Announcements
+
+## Toward goal-oriented agent improvement with LangSmith Engine
+
+![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a048d6ca69a48036bbf20b5_BenTannyhill.jpeg)Ben TannyhillDecember 3, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)10min![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b10600e2635698dee776b0d_cover-blog-16x9%20(1).png)LangChain Labs
 
 ## Fine-tuning an open model on our docs agent's traces
 
@@ -90,11 +94,7 @@ Thank you! Your submission has been received!Oops! Something went wrong while su
 
 ## How Workday Built an Enterprise-Scale AI Agent Platform with LangGraph and LangSmith
 
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a10d5ed01e84b2e809523b1_sofia-sulikowski.jpeg)Sofia SulikowskiNovember 10, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)4min![What is eval-driven development? How to improve AI agents](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6af1631684e7ff9e17bf30f3_6af16300f11e821788cff9c5_what-is-eval-driven-development-cover.png)Observability & EvalsLangSmith
-
-## What Is Eval-Driven Development? How to Improve AI Agents
-
-![Divya Santhanam](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6ac97dfca101bc80e9f2d64d_divya-santhanam.png)Divya SanthanamNovember 9, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)12min1...1 / 36
+![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a10d5ed01e84b2e809523b1_sofia-sulikowski.jpeg)Sofia SulikowskiNovember 10, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)4min1...1 / 36
 
 #### We couldn't find anything matching that.
 

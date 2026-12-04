@@ -677,6 +677,16 @@ components:
             LangsmithAlertsPocEnabled indicates whether to enable the legacy
             alerts POC for this org.
           type: boolean
+        langsmith_chat_customer_monthly_lsu_max:
+          description: >-
+            LangSmithChatCustomerMonthlyLSUMax is the customer-managed Chat
+            limit beyond the
+
+            included allowance, in whole LSUs. Zero permits included usage only;
+            nil
+
+            leaves the customer limit unset.
+          type: integer
         langsmith_deployment_distributed_runtime_enabled:
           description: >-
             LangSmithDeploymentDistributedRuntimeEnabled indicates whether

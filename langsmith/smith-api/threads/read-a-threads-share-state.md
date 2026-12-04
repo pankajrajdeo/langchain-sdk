@@ -1,6 +1,6 @@
 ---
 title: "Read a thread's share state"
-description: "Returns the share token for a thread. The token is omitted when the thread is not shared. Gated on runs:share so the control's state matches the control's permission."
+description: "Returns the share token for a thread. The token is omitted when the thread is not shared. Gated on runs:create-public-link so the control's state matches the control's permission."
 source: "https://docs.langchain.com/langsmith/smith-api/threads/read-a-threads-share-state"
 category: "docs"
 tags: [docs, langsmith, smith-api, threads, read-a-threads-share-state]
@@ -9,7 +9,7 @@ tags: [docs, langsmith, smith-api, threads, read-a-threads-share-state]
 # Read a thread's share state
 
 > Returns the share token for a thread. The token is omitted when
-the thread is not shared. Gated on runs:share so the control's
+the thread is not shared. Gated on runs:create-public-link so the control's
 state matches the control's permission.
 
 ## OpenAPI
@@ -187,9 +187,12 @@ paths:
       tags:
         - threads
       summary: Read a thread's share state
-      description: |-
+      description: >-
         Returns the share token for a thread. The token is omitted when
-        the thread is not shared. Gated on runs:share so the control's
+
+        the thread is not shared. Gated on runs:create-public-link so the
+        control's
+
         state matches the control's permission.
       parameters:
         - description: Thread ID

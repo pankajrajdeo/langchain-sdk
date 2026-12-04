@@ -33,7 +33,7 @@ For the retention period of each tier on Cloud, BYOC, and self-hosted, see [Rete
 
 ### Configure extended retention
 
-Organization Admins and Operators (`organization:manage`) can configure retention for any workspace. Workspace Admins can configure their own workspace (`workspaces:manage`). For a full permissions reference, see [Organization and workspace operations](organization-workspace-operations.md).
+Organization retention changes require `organization:retention:manage`, included in Organization Admin and Operator roles. Workspace retention changes require `workspaces:retention:manage` or `workspaces:manage`, plus `organization:retention:manage`. For a full permissions reference, see [Organization and workspace operations](organization-workspace-operations.md).
 
 > [tab] UI
 >
@@ -50,14 +50,14 @@ Organization Admins and Operators (`organization:manage`) can configure retentio
 >
 > To read current settings:
 >
-> **Organization level** (`organization:manage`)
+> **Organization level** (`organization:read`)
 >
 ```bash
 > curl -X GET "https://api.smith.langchain.com/api/v1/orgs/ttl-settings" \
 >   -H "x-api-key: YOUR_API_KEY"
 ```
 >
-> **Workspace level** (`workspaces:manage`)
+> **Workspace level** (`workspaces:read`)
 >
 ```bash
 > curl -X GET "https://api.smith.langchain.com/api/v1/ttl-settings" \
@@ -66,7 +66,7 @@ Organization Admins and Operators (`organization:manage`) can configure retentio
 >
 > To update the retention period, set `resource_type` to `"run"` for traces and `ttl_days` to one of the [durations available for your hosting option](usage-and-billing.md#retention-periods).
 >
-> **Organization level** (`organization:manage`)
+> **Organization level** (`organization:retention:manage`)
 >
 ```bash
 > curl -X PUT "https://api.smith.langchain.com/api/v1/orgs/ttl-settings" \
@@ -75,7 +75,7 @@ Organization Admins and Operators (`organization:manage`) can configure retentio
 >   -d '{"resource_type": "run", "ttl_days": 90}'
 ```
 >
-> **Workspace level** (`workspaces:manage`)
+> **Workspace level** (`workspaces:retention:manage` or `workspaces:manage`, plus `organization:retention:manage`)
 >
 ```bash
 > curl -X PUT "https://api.smith.langchain.com/api/v1/ttl-settings" \

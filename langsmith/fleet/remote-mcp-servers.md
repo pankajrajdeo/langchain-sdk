@@ -129,7 +129,7 @@ An OAuth provider stores your OAuth application's client ID, secret, and endpoin
 
 > [!NOTE]
 >
-> Managing OAuth providers requires the `workspaces:manage` permission, included in the [Workspace Admin](../rbac.md#workspace-admin) role.
+> Registering an OAuth provider requires `deployments:create`, editing requires `deployments:update`, and deleting requires `deployments:delete`. In the UI, deleting also requires `organization:integrations:manage`. The [Workspace Admin](../rbac.md#workspace-admin) and [Workspace Editor](../rbac.md#workspace-editor) roles include the `deployments:*` permissions.
 
 > [!NOTE]
 >

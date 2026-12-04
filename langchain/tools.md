@@ -1072,11 +1072,18 @@ There are two approaches depending on whether tools are known ahead of time:
 > >
 > > Filter tools based on user permissions from Runtime Context:
 > >
+> > `user_role` is a field on your `Context` dataclass, not a built-in LangChain field.
+> >
+> > > [!NOTE]
+> > >
+> > > `ModelRequest[Context]` requires `langchain>=1.2.9`.
+> >
 > > ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> > from collections.abc import Callable
 > > from dataclasses import dataclass
+> >
 > > from langchain.agents import create_agent
-> > from langchain.agents.middleware import wrap_model_call, ModelRequest, ModelResponse
-> > from typing import Callable
+> > from langchain.agents.middleware import ModelRequest, ModelResponse, wrap_model_call
 > >
 > > @dataclass
 > > class Context:
@@ -1084,8 +1091,8 @@ There are two approaches depending on whether tools are known ahead of time:
 > >
 > > @wrap_model_call
 > > def context_based_tools(
-> >     request: ModelRequest,
-> >     handler: Callable[[ModelRequest], ModelResponse]
+> >     request: ModelRequest[Context],
+> >     handler: Callable[[ModelRequest[Context]], ModelResponse]
 > > ) -> ModelResponse:
 > >     """Filter tools based on Runtime Context permissions."""
 > >     # Read from Runtime Context: get user role
@@ -1114,6 +1121,12 @@ There are two approaches depending on whether tools are known ahead of time:
 > >     tools=[read_data, write_data, delete_data],
 > >     middleware=[context_based_tools],
 > >     context_schema=Context
+> > )
+> >
+> > # Invoke with runtime context
+> > result = agent.invoke(
+> >     {"messages": [{"role": "user", "content": "Delete the records"}]},
+> >     context=Context(user_role="viewer")
 > > )
 > > ```
 >

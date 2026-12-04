@@ -204,13 +204,15 @@ Tracing keys use the `lsv2_tr_` prefix. Their scope is fixed at creation, and th
 
 ### Roles
 
-Each user has one organization role, which applies across the organization. On Enterprise plans, each user also has one workspace role in every workspace they belong to. Manage both in **Settings** > **Roles**. For more information, see [Role-based access control](rbac.md).
+Each user has one organization role, which applies across the organization. On Enterprise plans, each user also has one workspace role in every workspace they belong to. Manage both in **Settings** > **Organization** > **Roles (RBAC)**. For more information, see [Role-based access control](rbac.md).
 
 #### Organization roles
 
 Your organization role determines your [organization-level permissions](organization-workspace-operations.md) and your workspace membership. Organization roles are distinct from [workspace roles](#workspace-roles) (an Enterprise feature), and apply across all workspaces in the organization.
 
-Each organization role affects workspace membership as follows:
+On Enterprise plans, [custom organization roles](rbac.md#custom-roles) grant selected organization permissions without granting workspace membership or resource access. Assign workspace roles separately.
+
+Built-in organization roles affect workspace membership as follows:
 
 * The role of [Organization Admin](rbac.md#organization-admin) grants a user full access to manage all organization configuration, users, billing, and workspaces.
   * An Organization Admin has `Admin` access to all workspaces in an organization.
@@ -266,7 +268,7 @@ On Enterprise plans, workspace roles define the permissions a user has within a 
 * [Workspace Editor](rbac.md#workspace-editor) can create, edit, and delete most resources, but cannot delete runs, change workspace settings, or manage workspace members.
 * [Workspace Viewer](rbac.md#workspace-viewer) has read-only access to all resources within the workspace.
 
-[Organization Admins](rbac.md#organization-admin) can also create and edit custom roles with specific permissions for different resources.
+[Organization Admins](rbac.md#organization-admin) and [Organization Operators](rbac.md#organization-operator) can create custom workspace roles. They can also create custom organization roles for organization-level operations. See [Custom roles](rbac.md#custom-roles).
 
 > [!TIP]
 >

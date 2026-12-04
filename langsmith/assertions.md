@@ -1,6 +1,6 @@
 ---
 title: "Use assertions"
-description: "Review and edit the assertions LangSmith Engine proposes for a recurring issue, then save them as dataset examples for offline evaluation."
+description: "Review and edit the assertions LangSmith Engine proposes from a recommendation's traces, then save them as dataset examples for offline evaluation."
 source: "https://docs.langchain.com/langsmith/assertions"
 category: "docs"
 tags: [docs, langsmith, assertions]
@@ -8,9 +8,9 @@ tags: [docs, langsmith, assertions]
 
 # Use assertions
 
-> Review and edit the assertions LangSmith Engine proposes for a recurring issue, then save them as dataset examples for offline evaluation.
+> Review and edit the assertions LangSmith Engine proposes from a recommendation's traces, then save them as dataset examples for offline evaluation.
 
-Assertions turn English-language standards into an automated check. They are short, free-form claims about what a correct answer should or should not include. [LangSmith Engine](engine-issues.md) proposes assertions for the traces behind a recurring production issue. You review and edit them in a [single-run annotation queue](annotation-queues.md#single-run-annotation-queues), and LangSmith saves them on a [dataset example](example-data-format.md). Any [offline evaluator](evaluation-concepts.md#offline-evaluations) can then check whether new outputs from your application satisfy each claim.
+Assertions turn English-language standards into an automated check. They are short, free-form claims about what a correct answer should or should not include. [LangSmith Engine](engine.md) proposes assertions for the traces behind a [recommendation](engine-recommendations.md). You review and edit them in a [single-run annotation queue](annotation-queues.md#single-run-annotation-queues), and LangSmith saves them on a [dataset example](example-data-format.md). Any [offline evaluator](evaluation-concepts.md#offline-evaluations) can then check whether new outputs from your application satisfy each claim.
 
 When a run's output is wrong, assertions let you describe a correct answer instead of writing one by hand.
 
@@ -22,7 +22,7 @@ When a run's output is wrong, assertions let you describe a correct answer inste
 
 To review and save the assertions Engine proposes:
 
-1. On an Engine issue, click **Engine proposed N examples**, then click **Edit in annotation queue**. For details, see [Add offline examples](engine-issues.md#add-offline-examples).
+1. On an Engine recommendation, click **Engine proposed N examples**, then click **Edit in annotation queue**. For details, see [Add offline examples](engine-recommendations.md#add-offline-examples).
 
 2. In the annotation queue, find the **Assertions** section in the side panel. Engine fills it with its proposed assertions, and the run shows a **Proposed by Engine** banner.
 

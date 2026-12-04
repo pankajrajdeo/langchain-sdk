@@ -62,7 +62,7 @@ Manage membership in your shared organization on the **Members** page of the [or
 * Edit a user's organization role.
 * Remove users from your organization.
 
-Organizations on the [Enterprise plan](https://docs.langchain.com/langsmith/pricing-plans.md) may set up custom workspace roles in the **Roles** tab. For more details, refer to the [access control setup guide](user-management.md).
+Organizations on the [Enterprise plan](https://docs.langchain.com/langsmith/pricing-plans.md) can create custom workspace roles in **Settings** > **Organization** > **Roles (RBAC)**. For more details, refer to the [access control setup guide](user-management.md).
 
 #### Organization roles
 

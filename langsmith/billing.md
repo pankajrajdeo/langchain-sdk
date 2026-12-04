@@ -55,7 +55,7 @@ Team organizations are given an initial 10,000 free traces per month. Any excess
 
 ## Track contract usage (Enterprise)
 
-Contract usage tracking is available for [**Enterprise plan**](https://docs.langchain.com/langsmith/pricing-plans.md) customers with prepaid commitments. You must have the [`organization:manage` permission](organization-workspace-operations.md) to access this feature.
+Contract usage tracking is available for [**Enterprise plan**](https://docs.langchain.com/langsmith/pricing-plans.md) customers with prepaid commitments. You must have the [`organization:billing:read` permission](organization-workspace-operations.md) to access this feature.
 
 For details on viewing your prepaid contract consumption, refer to [Contract usage](view-usage.md#contract-usage).
 

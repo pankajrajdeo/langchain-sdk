@@ -1359,6 +1359,14 @@ components:
               type: array
             - type: 'null'
           title: Resource Ids
+        workspace_ids:
+          anyOf:
+            - items:
+                type: string
+              type: array
+            - type: 'null'
+          title: Workspace Ids
+          description: Workspaces the organization had when its deletion was requested.
         resource_owner_ls_user_id:
           anyOf:
             - type: string
@@ -1376,6 +1384,14 @@ components:
             Sandbox that made the call under an access-delegation grant, set
             when the actor fields name its delegator rather than a user acting
             directly.
+        delegated_from_function_id:
+          anyOf:
+            - type: string
+            - type: 'null'
+          title: Delegated From Function Id
+          description: >-
+            Function whose access-delegation grant the call was made under, set
+            when the delegating sandbox was one of its instances.
         duration_milliseconds:
           anyOf:
             - type: integer

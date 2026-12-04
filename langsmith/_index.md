@@ -1,13 +1,13 @@
 ---
 title: "langsmith"
-description: "Index of 566 pages and 6 subdirectories under langsmith."
+description: "Index of 569 pages and 6 subdirectories under langsmith."
 category: "index"
 tags: [index, langsmith]
 ---
 
 # langsmith
 
-566 pages here, 1406 pages including subdirectories.
+569 pages here, 1416 pages including subdirectories.
 
 ## Directories
 
@@ -15,7 +15,7 @@ tags: [index, langsmith]
 - [fleet/](fleet/_index.md) - 25 pages
 - [javascript/](javascript/_index.md) - 38 pages
 - [python/](python/_index.md) - 39 pages
-- [smith-api/](smith-api/_index.md) - 631 pages
+- [smith-api/](smith-api/_index.md) - 638 pages
 - [tool-gateway-api/](tool-gateway-api/_index.md) - 33 pages
 
 ## Files
@@ -29,6 +29,7 @@ tags: [index, langsmith]
 - [Overview](administration-overview.md) - Learn how LangSmith organizes organizations, workspaces, and resources, and how users, API keys, and roles work.
 - [Use advanced code evaluators](advanced-code-evaluators.md) - Install packages, make network requests, and authenticate with workspace secrets from an advanced code evaluator that runs in a LangSmith sandbox.
 - [Configure AES encryption at rest](aes-encryption.md) - Configure built-in AES encryption and lazy key rotation for Agent Server data.
+- [Build a verify page for connect links](agent-auth-verify-page.md) - Verify that the intended user is signed in to your app before they connect an OAuth account through Tool Gateway.
 - [Set up Agent Auth](agent-auth.md) - Enable secure access from agents to any system using OAuth 2.0 credentials with Agent Auth.
 - [Quickstart](agent-builder-quickstart.md) - Build an agent from a template
 - [Remote MCP servers](agent-builder-remote-mcp-servers.md) - Connect Fleet to popular remote MCP servers
@@ -50,7 +51,7 @@ tags: [index, langsmith]
 - [Use annotation queues](annotation-queues.md) - Annotation queues give human reviewers a focused workflow for attaching feedback to specific runs or threads. While you can always annotate traces inline, annotation queues let you group runs and...
 - [Control plane API reference for Agent Server hosting](api-ref-control-plane.md) - Use the LangSmith control plane API to programmatically create, manage, and automate Agent Server deployments.
 - [Application structure](application-structure.md) - To deploy on LangSmith, an application must consist of one or more graphs, a configuration file (langgraph.json), a file that specifies dependencies, and an optional .env file that specifies...
-- [Use assertions](assertions.md) - Review and edit the assertions LangSmith Engine proposes for a recurring issue, then save them as dataset examples for offline evaluation.
+- [Use assertions](assertions.md) - Review and edit the assertions LangSmith Engine proposes from a recommendation's traces, then save them as dataset examples for offline evaluation.
 - [Assistants](assistants.md) - Assistants are an Agent Server concept that allow you to manage configurations (e.g., prompts, LLM selection, tools) separately from your graph's core logic. This enables you to create multiple...
 - [Log user feedback using the SDK](attach-user-feedback.md) - LangSmith makes it easy to attach feedback to traces. This feedback can come from users, annotators, automated evaluators, and so on, which is crucial for monitoring and evaluating agents.
 - [How to audit evaluator scores](audit-evaluator-scores.md) - LLM-as-a-judge evaluators don't always get it right. Because of this, it is often useful for a human to manually audit the scores left by an evaluator and correct them where necessary. LangSmith...
@@ -178,11 +179,12 @@ tags: [index, langsmith]
 - [Enable Sandboxes on self-hosted LangSmith](enable-self-hosted-sandboxes.md) - Configure Kubernetes nodes, storage, and Helm values for self-hosted LangSmith Sandboxes.
 - [Encryption at rest](encryption.md) - Choose between built-in AES encryption and custom encryption handlers for Agent Server data.
 - [API and SDK deprecation policy](endpoint-deprecation.md) - How LangSmith deprecates and removes API endpoints and SDK methods in cloud and self-hosted deployments.
-- [Validate fixes automatically](engine-fix-validation.md) - Confirm that a LangSmith Engine issue reproduces on your deployment, and that Engine's fix resolves it, by replaying the issue's traces.
-- [Find and fix your agent's issues with LangSmith Engine](engine-issues.md) - Review the issues LangSmith Engine detects, open pull requests with its proposed fixes, and turn failing traces into dataset examples.
+- [Validate fixes automatically](engine-fix-validation.md) - Confirm that the behavior behind a LangSmith Engine recommendation reproduces on your deployment, and that Engine's fix resolves it, by replaying the recommendation's traces.
+- [Set goals for LangSmith Engine](engine-goals.md) - Tell LangSmith Engine what your agent should improve, measure progress with a metric from your traces, and get recommendations filed under each goal.
 - [LangSmith Engine notifications](engine-notifications.md) - Send LangSmith Engine notifications to Slack, Jira Automation, and webhook endpoints.
-- [LangSmith Engine](engine-overview.md) - LangSmith Engine is the agent for agent engineering, turning production traces into tracked issues, fixes, and datasets across the development lifecycle.
-- [Proactively identify issues with Red Teaming](engine-red-teaming.md) - Test a deployed agent with synthetic LangSmith Engine probes to find prompt injection, data exposure, and unsafe tool use before they reach production.
+- [LangSmith Engine](engine-overview.md) - LangSmith Engine is the agent for agent engineering, turning production traces into recommendations, fixes, and datasets across the development lifecycle.
+- [Review and act on LangSmith Engine recommendations](engine-recommendations.md) - Review the recommendations LangSmith Engine makes, open pull requests with its proposed fixes, and turn their traces into dataset examples.
+- [Probe your agent with Red Teaming](engine-red-teaming.md) - Test a deployed agent with synthetic LangSmith Engine probes to find prompt injection, data exposure, and unsafe tool use before they reach production.
 - [Connect Engine to your repository](engine-repositories.md) - Connect your agent's GitHub repositories or GitLab projects to LangSmith Engine so it can read your source code when investigating issues and propose fixes as pull or merge requests.
 - [LangSmith Engine security](engine-security.md) - How LangSmith Engine handles your data, the GitHub, GitLab, and model subprocessor controls that govern its access, and its compliance posture.
 - [Configure GitHub for Engine on self-hosted and BYOC](engine-self-hosted-github.md) - Register a GitHub App and configure self-hosted LangSmith or a BYOC data plane so LangSmith Engine can read repositories and open pull requests, on GitHub.com, Enterprise Cloud with data residency...
@@ -190,7 +192,7 @@ tags: [index, langsmith]
 - [LangSmith Engine on Self-hosted and BYOC](engine-self-hosted.md) - Set up LangSmith Engine on a self-hosted LangSmith instance or a BYOC data plane, including model provider options and external network requirements.
 - [Set up LangSmith Engine](engine-setup.md) - Enable LangSmith Engine for your organization, turn it on for an agent environment, and configure what it analyzes.
 - [LangSmith Engine notifications](engine-webhooks.md) - Send LangSmith Engine notifications to Slack, Jira Automation, and webhook endpoints.
-- [LangSmith Engine](engine.md) - LangSmith Engine is the agent for agent engineering, turning production traces into tracked issues, fixes, and datasets across the development lifecycle.
+- [LangSmith Engine](engine.md) - LangSmith Engine is the agent for agent engineering, turning production traces into recommendations, fixes, and datasets across the development lifecycle.
 - [Enqueue concurrent](enqueue-concurrent.md) - This guide assumes knowledge of what double-texting is, which you can learn about in the double-texting conceptual guide.
 - [LangSmith for Enterprise](enterprise.md) - Hosting options, access control, data privacy, cost controls, and security compliance for Enterprise users.
 - [Cloud Agent Server environment variables](env-var-cloud.md) - Environment variables supported by the LangSmith Agent Server when deployed on Cloud.
@@ -304,7 +306,7 @@ tags: [index, langsmith]
 - [Manage LangSmith with Terraform](manage-with-terraform.md) - Use the official LangSmith Terraform provider to manage workspaces, access controls, resource tags, evaluators, run rules, and alert rules as code.
 - [Connect a Managed Deep Agent to Slack](managed-deep-agents-channels-slack.md) - Start Managed Deep Agents runs from Slack messages and send responses to Slack conversations.
 - [Connect Managed Deep Agents to channels](managed-deep-agents-channels.md) - Connect Managed Deep Agents to external messaging services that can start runs and receive responses.
-- [Add memory to Managed Deep Agents](managed-deep-agents-memory.md) - Opt in to durable agent and user memory layers for a managed deep agent.
+- [Add memory to Managed Deep Agents](managed-deep-agents-memory.md) - Opt in to durable agent, assistant, and user memory layers for a managed deep agent.
 - [Add custom middleware to Managed Deep Agents](managed-deep-agents-middleware.md) - Add built-in or custom middleware to a managed deep agent.
 - [Managed Deep Agents](managed-deep-agents-overview.md) - Build your agent as a directory of files while LangSmith runs the harness and runtime.
 - [Managed Deep Agents quickstart](managed-deep-agents-quickstart.md) - Create and deploy your first Managed Deep Agent with the mda CLI.
@@ -416,6 +418,7 @@ tags: [index, langsmith]
 - [View trace counts across your organization](self-host-organization-charts.md) - This feature is available on Helm chart versions 0.9.5 and later.
 - [Use environment variables for model providers](self-host-playground-environment-settings.md) - Set model provider credentials and options as environment variables on the Playground service in self-hosted LangSmith, including Gemini Enterprise Agent Platform and AWS IRSA.
 - [Set up a build machine on a restricted network](self-host-restricted-network-build.md) - Configure pip, uv, Python, and the LangGraph CLI to pull every package, interpreter, and image from an internal registry, then build a Python or JavaScript Agent Server image with no public internet...
+- [Essential automation rules metrics](self-host-run-rules-metrics.md) - The automation rules metrics to monitor on self-hosted LangSmith, what they measure, and how to use them.
 - [Self-hosted Sandbox architecture](self-host-sandbox-architecture.md) - Understand how self-hosted LangSmith Sandboxes use microVMs, Kubernetes hosts, and shared storage to run and resume workloads.
 - [Route self-hosted Sandbox egress through a forward proxy](self-host-sandbox-egress-proxy.md) - Send outbound connections from self-hosted LangSmith Sandboxes through a corporate HTTP or HTTPS forward proxy, with a bypass list, Basic proxy authentication, and custom CA trust.
 - [Operate self-hosted Sandboxes](self-host-sandbox-operations.md) - Plan self-hosted Sandbox upgrades, understand host drains and failure recovery, protect shared storage, and monitor production capacity.

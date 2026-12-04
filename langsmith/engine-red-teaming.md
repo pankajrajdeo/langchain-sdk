@@ -1,12 +1,12 @@
 ---
-title: "Proactively identify issues with Red Teaming"
+title: "Probe your agent with Red Teaming"
 description: "Test a deployed agent with synthetic LangSmith Engine probes to find prompt injection, data exposure, and unsafe tool use before they reach production."
 source: "https://docs.langchain.com/langsmith/engine-red-teaming"
 category: "docs"
 tags: [docs, langsmith, engine-red-teaming]
 ---
 
-# Proactively identify issues with Red Teaming
+# Probe your agent with Red Teaming
 
 > Test a deployed agent with synthetic LangSmith Engine probes to find prompt injection, data exposure, and unsafe tool use before they reach production.
 
@@ -14,7 +14,7 @@ tags: [docs, langsmith, engine-red-teaming]
 >
 > Red Teaming is in private [beta](release-stages.md#beta). It is available only on LangSmith Cloud, for organizations where it has been enabled. It supports agents running on [LangSmith Cloud deployments](deploy-to-cloud.md) and [external deployments](#set-up-an-external-deployment). To request access, [join the waitlist](https://www.langchain.com/langsmith-engine-v2-new-feature-access).
 
-Red Teaming tests a deployed agent by sending it new, synthetic requests and judging how it responds. The [issues Engine detects](engine-issues.md) from your traces come from failures that already happened in production. Red Teaming looks for failures that have not happened yet, such as a prompt injection that succeeds, a consequential tool call made without the confirmation your agent requires, or hidden context that leaks into an answer.
+Red Teaming tests a deployed agent by sending it new, synthetic requests and judging how it responds. The [recommendations Engine makes](engine-recommendations.md) from your traces come from behavior that already happened in production. Red Teaming looks for failures that have not happened yet, such as a prompt injection that succeeds, a consequential tool call made without the confirmation your agent requires, or hidden context that leaks into an answer.
 
 Each run produces a report of hypotheses, the probes that tested each one, and a verdict for each hypothesis.
 
@@ -29,7 +29,7 @@ By default, Red Teaming probes the agent environment's [baseline deployment](eng
 
 Past traces only help Engine understand the application. Every confirmed finding comes from a probe sent during the run, not from an error in an earlier trace.
 
-Red-team findings stay in the red-team report. A run does not create Engine issues, and it does not write datasets, evaluators, or feedback to your workspace.
+Red-team findings stay in the red-team report. A run does not create Engine recommendations, and it does not write datasets, evaluators, or feedback to your workspace.
 
 ## Red Teaming prerequisites
 
@@ -196,7 +196,7 @@ For how Engine handles your data more broadly, see [Engine security](engine-secu
 
 ## See also
 
-* [Validate fixes automatically](engine-fix-validation.md): Set the baseline deployment and replay issue traces against it.
+* [Validate fixes automatically](engine-fix-validation.md): Set the baseline deployment and replay a recommendation's traces against it.
 * [Connect Engine to your repository](engine-repositories.md): Give Red Teaming your agent's prompts, tools, and guardrails from source.
 * [Engine security](engine-security.md): Review how Engine accesses your traces, deployments, and repositories.
 

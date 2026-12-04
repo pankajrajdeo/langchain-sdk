@@ -235,8 +235,8 @@ paths:
           name: parent_user_group_id
           in: query
           schema:
-            format: uuid
             type: string
+            format: uuid
             title: Parent User Group Id
         - description: >-
             Only return user groups this organization identity is a direct

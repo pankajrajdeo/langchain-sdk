@@ -482,6 +482,9 @@ components:
           type: string
         num_few_shot_examples:
           type: integer
+        playground_settings_id:
+          description: Model Configuration ID
+          type: string
         prompt_id:
           type: string
         prompt_repo_handle:

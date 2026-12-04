@@ -36,7 +36,7 @@ LangChain provides open source, model-agnostic harnesses for building agents. La
 
 > [card] [Engine](langsmith/engine.md)
 >
-> Find and fix recurring agent issues automatically with LangSmith Engine.
+> Get recommendations and fixes for your agent from production traces.
 
 ## Agent Governance
 

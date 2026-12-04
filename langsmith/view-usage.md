@@ -18,7 +18,7 @@ LangSmith provides several views into your [organization's](administration-overv
 | - | - | - | - |
 | [Usage graph](#usage-graph) | **Enterprise**: Settings > Usage > Usage graph **Self-serve**: Settings > Billing > Usage graph | All org members | All plans |
 | [Granular usage](#granular-usage) | **Enterprise**: Settings > Usage > Granular usage **Self-serve**: Settings > Billing > Granular usage | All org members | All plans |
-| [Contract usage](#contract-usage) | **Enterprise**: Settings > Usage > Contract usage **Self-serve**: Settings > Billing > Contract usage | Org admins only (`organization:manage`) | Enterprise only |
+| [Contract usage](#contract-usage) | **Enterprise**: Settings > Usage > Contract usage **Self-serve**: Settings > Billing > Contract usage | Members with `organization:billing:read` (Organization Admin and Operator by default) | Enterprise only |
 | [Invoices](#invoices) | Settings > Billing > Invoices | All org members | Self-serve Cloud only |
 | [Evaluator spend](evaluator-spend.md) | Evaluators page, evaluator detail | All workspace members | Tracked weekly, resetting at Monday 12AM UTC, separate from the monthly billing period below |
 | [LLM Gateway spend](llm-gateway-monitoring.md) | LLM Gateway > Usage | Workspace members with `runs:read-stats` and `projects:read` | Plus and Enterprise |
@@ -60,7 +60,7 @@ This view shows:
 
 > [!NOTE]
 >
-> Contract usage requires the [`organization:manage` permission](organization-workspace-operations.md) and is only available to Enterprise customers with prepaid commitments.
+> Contract usage requires the [`organization:billing:read` permission](organization-workspace-operations.md) and is only available to Enterprise customers with prepaid commitments.
 
 > [!NOTE]
 >

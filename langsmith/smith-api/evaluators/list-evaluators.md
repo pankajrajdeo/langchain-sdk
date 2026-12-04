@@ -207,9 +207,9 @@ paths:
           style: form
           explode: false
           schema:
-            type: array
             items:
               type: string
+            type: array
             title: Tag Value Id
         - description: Filter by feedback key
           name: feedback_key
@@ -223,9 +223,9 @@ paths:
           style: form
           explode: false
           schema:
-            type: array
             items:
               type: string
+            type: array
             title: Resource Id
         - description: >-
             Filter to evaluators attached to the agent's environments or tagged
@@ -449,6 +449,9 @@ components:
           type: string
         num_few_shot_examples:
           type: integer
+        playground_settings_id:
+          description: Model Configuration ID
+          type: string
         prompt_id:
           type: string
         prompt_repo_handle:

@@ -596,6 +596,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Outrun is a prepaid, OpenAI-compatible API that serves GPT, Claude, Gemini, Grok, DeepSeek, Qwen and other models with one key.
 
+> [card] [ChatQuickRouter](https://github.com/YunSongMax/langchain-quickrouter#readme)
+>
+> Use QuickRouter chat models through an OpenAI-compatible API in LangChain Python.
+
 > [card] [ChatRouter](https://github.com/danielpolok/langchain-model-router)
 >
 > A chat model that sends each request to one of several LangChain chat models, chosen by a routing strategy defined in application code.
@@ -687,6 +691,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [comply54](https://comply54.io/langchain)
 >
 > Runtime compliance enforcement for AI agents under African data protection and financial-sector regulations.
+
+> [card] [ComputeSDKSandbox](https://docs.computesdk.com/agent-frameworks/deep-agents)
+>
+> ComputeSDK provides a Deep Agents sandbox backend for multiple sandbox providers through one API key.
 
 > [card] [Cohere](cohere.md)
 >
@@ -1048,6 +1056,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > FlexAI serves open-weight models behind an OpenAI-compatible API.
 
+> [card] [FlooSandbox](https://github.com/getfloo/floo-cli/tree/main/python/langchain-floo-sandbox#readme)
+>
+> With floo, Deep Agents can read and edit files without starting a VM, then run shell commands in a micro-VM attached to the same workspace.
+
 > [card] [FMP Data](https://github.com/MehdiZare/langchain-fmp-data)
 >
 > Financial market data and analytics API.
@@ -1112,9 +1124,9 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Web search with Google SERP results, page scraping, screenshots, URL-to-PDF, brand data, and website diagnostics via the Geekflare API.
 
-> [card] [GetYouTubeTranscript](https://github.com/tubeagentkit/langchain-getyoutubetranscript#readme)
+> [card] [GetYouTubeTranscript](https://github.com/tubeagentkit/langchain-getyoutubetranscript#document-loader)
 >
-> GetYouTubeTranscript is an API for YouTube video transcripts (optionally with per-line timestamps) and YouTube search
+> GetYouTubeTranscriptLoader loads YouTube video transcripts as LangChain documents with metadata using the GetYouTubeTranscript API.
 
 > [card] [Gnani Speech](https://github.com/ANAMASGARD/langchain-gnani#readme)
 >
@@ -1415,6 +1427,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [Kinetica](https://github.com/kineticadb/langchain-kinetica)
 >
 > Real-time analytics and database platform.
+
+> [card] [KnowAPIToolkit](https://pypi.org/project/knowapi-langchain/?utm_source=chatgpt.com)
+>
+> Source-backed data APIs, dataset discovery and automated API creation for AI agents.
 
 > [card] [KoNLPy](konlpy.md)
 >

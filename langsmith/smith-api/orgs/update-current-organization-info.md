@@ -611,6 +611,13 @@ components:
             - type: number
             - type: 'null'
           title: Engine Lcu Spend Limit Monthly
+        langsmith_chat_customer_monthly_lsu_max:
+          anyOf:
+            - type: integer
+              maximum: 4611686018427
+              minimum: 0
+            - type: 'null'
+          title: Langsmith Chat Customer Monthly Lsu Max
         max_identities:
           type: integer
           title: Max Identities

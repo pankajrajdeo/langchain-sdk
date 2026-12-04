@@ -16,17 +16,17 @@ tags: [docs, langsmith, agent-server-changelog]
 
 `langgraph-api` maintains three release streams:
 
-* `latest`: Published every morning with the latest bug fixes and test features. Semantic versioning uses a dev tag off the minor version, for example `0.9.0.dev1`.
-* `rc` (release candidate): Published every three weeks and patched as needed during the bake window for critical bug backfills. Recommended for users who want to test a feature in the next stable release. Semantic versioning uses an rc tag off the minor version, for example `0.9.0rc1`.
-* `stable`: Published every three weeks from rc. Patched for security-related dependency bumps or critical bug fixes. This is the default version used by new deployments and is recommended for production use. Semantic versioning uses minor bumps for regular promotions (for example `0.9.0`) and patch bumps for backfills (for example `0.9.1`).
+* `latest`: Published every weekday morning from the main development line when there are new changes, with the latest bug fixes and test features. Semantic versioning uses a dev tag off the minor version, for example `0.9.0.dev1`.
+* `rc` (release candidate): A new minor release train starts every two weeks. While the train bakes, release candidate builds are published on weekdays when there are qualifying changes. Recommended for users who want to test a feature in the next stable release. Semantic versioning uses an rc tag off the minor version, for example `0.9.0rc1`.
+* `stable`: A new minor version is promoted from rc every two weeks, for example `0.9.0`. By default, the two newest stable minor lines are supported with patch releases, for example `0.9.1`. Patch releases carry security fixes, such as dependency updates for CVEs, and critical bug fixes, and can ship as often as daily when there are qualifying fixes. This is the default version used by new deployments and is recommended for production use.
 
 Deployments use the newest `stable` version by default and are automatically updated to the newest `stable` version on each new revision. To pin to a specific version, set [`api_version`](cli.md#pinning-api-version) to the desired version in langgraph.json.
 
 ## v0.20
 
-Latest version: `0.20.0rc2`
+Latest version: `0.20.0rc3`
 
-This minor line is still a release candidate. The last stable release is `0.19.2`.
+This minor line is still a release candidate. The last stable release is `0.19.3`.
 
 ### Changes
 
@@ -45,6 +45,7 @@ This minor line is still a release candidate. The last stable release is `0.19.2
 * Adds `refused_resume` to runs, set when strict resume refuses a run's answer.
 * Crons accept the `tools` and `lifecycle` stream modes, and `GET /info` reports `flags.cron_stream_lifecycle`.
 * Adds `LS_APM_DATADOG_USE_EXTERNAL_AGENT` to send Datadog traces to an existing Datadog Agent (sidecar or host) instead of the embedded agent
+* Adds `CORE_LOG_FILE` to mirror core gRPC application logs to a file and support rename-based rotation.
 
 #### Fixes
 
@@ -63,6 +64,9 @@ This minor line is still a release candidate. The last stable release is `0.19.2
 * Fixes a delayed run starting up to a minute late when an earlier delayed run on its thread was cancelled.
 * Fixes deleting a run leaving its checkpoints in custom checkpointers.
 * Fixes cancelled runs finishing their running step and saving its output when the graph streams faster than the server publishes its events, such as a model streaming tokens.
+* Mitigates run-creation lock timeouts caused by large thread GIN pending lists with opt-in background cleanup (`LS_GIN_CLEANUP_ENABLED`).
+* Keeps a long thread history read from holding up other requests and running streams on the same server.
+* Initialize run and sweep failure metrics at zero so Prometheus counts the first event after it has scraped the baseline.
 
 #### Security
 
@@ -83,6 +87,20 @@ This minor line is still a release candidate. The last stable release is `0.19.2
 * Drops support for langgraph versions older than 1.2.6, which fixes nested subgraph checkpoints being saved under the parent's namespace.
 
 > [accordion] v0.20 releases
+>
+> **2026-12-02**
+>
+> ## v0.20.0rc3
+>
+> ### New Features
+>
+> * Adds `CORE_LOG_FILE` to mirror core gRPC application logs to a file and support rename-based rotation.
+>
+> ### Fixes
+>
+> * Mitigates run-creation lock timeouts caused by large thread GIN pending lists with opt-in background cleanup (`LS_GIN_CLEANUP_ENABLED`).
+> * Keeps a long thread history read from holding up other requests and running streams on the same server.
+> * Initialize run and sweep failure metrics at zero so Prometheus counts the first event after it has scraped the baseline.
 >
 > **2026-11-30**
 >
@@ -150,7 +168,7 @@ This minor line is still a release candidate. The last stable release is `0.19.2
 
 ## v0.19
 
-Latest version: `0.19.2`
+Latest version: `0.19.3`
 
 ### Changes
 
@@ -164,6 +182,7 @@ Latest version: `0.19.2`
 * Crons accept the `tools` and `lifecycle` stream modes, and `GET /info` reports `flags.cron_stream_lifecycle`.
 * Adds the `A2A_ALLOWED_DATA_MIME_TYPES` setting, which lets agent data content blocks with the listed MIME types pass through A2A responses as DataParts with their metadata kept.
 * Adds `LS_APM_DATADOG_USE_EXTERNAL_AGENT` to send Datadog traces to an existing Datadog Agent (sidecar or host) instead of the embedded agent
+* Adds `CORE_LOG_FILE` to mirror core gRPC application logs to a file and support rename-based rotation.
 
 #### Fixes
 
@@ -176,6 +195,8 @@ Latest version: `0.19.2`
 * Speeds up thread state reads when only a short section of checkpoint history needs replaying.
 * Fixes Agent Server failing to start when a deployment's requirements replace a package bundled in the base image (for example `mcp`), because stale compiled files from the image's version were still imported. Also fixes `/info` reporting `strict_resume` on langgraph versions without it.
 * Fixes cancelled runs finishing their running step and saving its output when the graph streams faster than the server publishes its events, such as a model streaming tokens.
+* Initialize run and sweep failure metrics at zero so Prometheus counts the first event after it has scraped the baseline.
+* Keeps streaming events to live subscribers when Redis reaches its memory limit, frees expired stream entries so Redis recovers on its own, and tells resuming clients about events that could not be stored.
 
 #### Security
 
@@ -186,6 +207,19 @@ Latest version: `0.19.2`
 * The Agent Server OpenAPI spec is now titled "LangSmith Agent Server".
 
 > [accordion] v0.19 releases
+>
+> **2026-12-03**
+>
+> ## v0.19.3
+>
+> ### New Features
+>
+> * Adds `CORE_LOG_FILE` to mirror core gRPC application logs to a file and support rename-based rotation.
+>
+> ### Fixes
+>
+> * Initialize run and sweep failure metrics at zero so Prometheus counts the first event after it has scraped the baseline.
+> * Keeps streaming events to live subscribers when Redis reaches its memory limit, frees expired stream entries so Redis recovers on its own, and tells resuming clients about events that could not be stored.
 >
 > **2026-12-01**
 >
@@ -325,7 +359,7 @@ Latest version: `0.19.2`
 
 ## v0.18
 
-Latest version: `0.18.6`
+Latest version: `0.18.7`
 
 ### Changes
 
@@ -347,6 +381,7 @@ Latest version: `0.18.6`
 * Run attempts are now stored in postgres. Note that during rollout of this change active runs might run for more than the allocated number of retries on failure.
 * Adds a feature flag to opt into multi-process execution mode, which spins up separate python processes to execute runs. Set `DISPATCH_MODE=multi-process` so the Go queue worker claims background runs and executes them. This is a beta feature in active development. It is only available for python at the moment.
 * Emits terminal run failure metrics (`lg_api_run_failed_terminal_counter`, labeled by `error_category`) and sweeper failure metrics (`lg_api_sweep_failed_counter`) in multi-process mode.
+* Adds `CORE_LOG_FILE` to mirror core gRPC application logs to a file and support rename-based rotation.
 
 #### Fixes
 
@@ -406,6 +441,7 @@ Latest version: `0.18.6`
 * Fixes store reads over 4 MiB failing with `RESOURCE_EXHAUSTED`.
 * Fixes usage reporting from self-hosted agent servers behind an egress proxy. The usage reporting client now honours `HTTP_PROXY`, `HTTPS_PROXY` and `NO_PROXY`.
 * Fixes Agent Server failing to start when a deployment's requirements replace a package bundled in the base image (for example `mcp`), because stale compiled files from the image's version were still imported.
+* Initialize run and sweep failure metrics at zero so Prometheus counts the first event after it has scraped the baseline.
 
 #### Security
 
@@ -423,6 +459,18 @@ Latest version: `0.18.6`
 * Updates locked Vite versions in the JavaScript runtime to patched releases to address a published security advisory.
 
 > [accordion] v0.18 releases
+>
+> **2026-12-03**
+>
+> ## v0.18.7
+>
+> ### New Features
+>
+> * Adds `CORE_LOG_FILE` to mirror core gRPC application logs to a file and support rename-based rotation.
+>
+> ### Fixes
+>
+> * Initialize run and sweep failure metrics at zero so Prometheus counts the first event after it has scraped the baseline.
 >
 > **2026-11-25**
 >
@@ -632,7 +680,7 @@ Latest version: `0.18.6`
 
 ## v0.17
 
-Latest version: `0.17.9`
+Latest version: `0.17.10`
 
 ### Changes
 
@@ -647,6 +695,7 @@ Latest version: `0.17.9`
 * Defaults to the Go checkpointer on langgraph >= 0.5; set `PREFER_GRPC_CHECKPOINTER=false` to temporarily restore the Python checkpointer.
 * Add lazy AES key rotation with versioned ciphertext envelopes and legacy-key migration.
 * Adds `LS_APM_DATADOG_USE_EXTERNAL_AGENT` to send Datadog traces to an existing Datadog Agent (sidecar or host) instead of the embedded agent
+* Adds `CORE_LOG_FILE` to mirror core gRPC application logs to a file and support rename-based rotation.
 
 #### Fixes
 
@@ -679,6 +728,7 @@ Latest version: `0.17.9`
 * Allows redis-py 8.x in Agent Server images and user graph dependencies.
 * Replays a run's stored events in pages instead of inside Redis, so rejoining a long run no longer stalls Redis for other clients
 * Fixes Agent Server failing to start when a deployment's requirements replace a package bundled in the base image (for example `mcp`), because stale compiled files from the image's version were still imported.
+* Initialize queue worker run metrics at zero so Prometheus counts the first run outcome after it has scraped the baseline.
 
 #### Security
 
@@ -697,6 +747,18 @@ Latest version: `0.17.9`
 * Removes the built-in Python Postgres store; the Go store is now always used and `LANGGRAPH_STORE_BACKEND` is ignored. Custom stores and the in-memory runtime are unaffected.
 
 > [accordion] v0.17 releases
+>
+> **2026-12-03**
+>
+> ## v0.17.10
+>
+> ### New Features
+>
+> * Adds `CORE_LOG_FILE` to mirror core gRPC application logs to a file and support rename-based rotation.
+>
+> ### Fixes
+>
+> * Initialize queue worker run metrics at zero so Prometheus counts the first run outcome after it has scraped the baseline.
 >
 > **2026-11-30**
 >

@@ -1,13 +1,13 @@
 ---
 title: "langsmith/smith-api/sandboxes"
-description: "Index of 52 pages and 0 subdirectories under langsmith/smith-api/sandboxes."
+description: "Index of 57 pages and 0 subdirectories under langsmith/smith-api/sandboxes."
 category: "index"
 tags: [index, langsmith, smith-api, sandboxes]
 ---
 
 # langsmith/smith-api/sandboxes
 
-52 pages here.
+57 pages here.
 
 ## Files
 
@@ -39,6 +39,9 @@ tags: [index, langsmith, smith-api, sandboxes]
 - [Get a snapshot name](get-a-snapshot-name.md) - Get a snapshot name and every tag under it, with the snapshot each tag resolves to. To fetch one snapshot, use /api/v2/sandboxes/snapshots/{snapshot_id}.
 - [Get a snapshot](get-a-snapshot.md) - Get a sandbox snapshot by ID or a registry-style reference, including system/default:latest. URL-encode references containing slashes. A bare name means name:latest, falling back to the newest ready...
 - [Get a volume (Beta)](get-a-volume-beta.md) - Beta: This API is in active development and may change without notice. Requires sandbox volumes to be enabled for your workspace. Get a sandbox volume by ID or name, with its current attachments.
+- [Get sandbox command history (Beta)](get-sandbox-command-history-beta.md) - Beta: these log reads may change in incompatible ways before general availability. Return metadata for one retained Execute API command. History remains readable while the sandbox is stopped. Access...
+- [Get sandbox command output (Beta)](get-sandbox-command-output-beta.md) - Beta: these log reads may change in incompatible ways before general availability. Return retained stdout and stderr with timing spans, continuing from an opaque byte-position cursor. Each stream's...
+- [Get sandbox network activity (Beta)](get-sandbox-network-activity-beta.md) - Beta: these log reads may change in incompatible ways before general availability. Return retained metadata for one network activity. Readable while the sandbox is stopped. Only retained traffic...
 - [Get sandbox resource usage](get-sandbox-resource-usage.md) - Get current sandbox resource usage and quota limits for the workspace
 - [Get sandbox status](get-sandbox-status.md) - Retrieve the lightweight status of a sandbox for polling.
 - [Glob a sandbox filesystem](glob-a-sandbox-filesystem.md) - Find files under a root path matching a glob pattern (supports ). Entries are returned in lexical order by path.
@@ -52,6 +55,8 @@ tags: [index, langsmith, smith-api, sandboxes]
 - [Load a browser's extensions (Beta)](load-a-browsers-extensions-beta.md) - Beta: bring the browser's Chrome in line with the unpacked extensions in its /var/lib/browserd/extensions (one per directory). Of several with the same manifest name, only the highest manifest...
 - [Open a sandbox TCP tunnel](open-a-sandbox-tcp-tunnel.md) - Open a WebSocket tunnel to a specific port inside a sandbox.
 - [Open a tab in a browser window (Beta)](open-a-tab-in-a-browser-window-beta.md) - Beta: open a tab in the window, at about:blank when no URL is given.
+- [Query sandbox command history (Beta)](query-sandbox-command-history-beta.md) - GET with body payload — no resources created. Returns the commands matching the query passed as the request payload: retained Execute API commands, newest first. Beta: these log reads may change in...
+- [Query sandbox network logs (Beta)](query-sandbox-network-logs-beta.md) - GET with body payload — no resources created. Returns the network activities matching the query passed as the request payload. Beta: these log reads may change in incompatible ways before general...
 - [Resize a browser window (Beta)](resize-a-browser-window-beta.md) - Beta: size a window so its page is width by height CSS pixels. The window keeps that size until resized again, through this call or over CDP with Browser.setWindowBounds; the live view scales to fit...
 - [Resume a streamed sandbox command](resume-a-streamed-sandbox-command.md) - Continue streaming a command started by the stream start endpoint. The offsets are also the ack for everything below them, which frees the sandbox's output buffer and unpauses a command waiting for...
 - [Set who controls a browser window (Beta)](set-who-controls-a-browser-window-beta.md) - Beta: give the window to a person ("user") or back to the attached sandbox ("agent"). It takes effect at once and does not wait for anyone. While a person has control, the attached sandbox's commands...

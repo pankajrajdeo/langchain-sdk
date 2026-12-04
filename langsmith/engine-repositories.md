@@ -245,7 +245,7 @@ These Engine features are not available for GitLab projects:
 * **Fix validation**: [Validating fixes with preview deployments](engine-fix-validation.md) requires a GitHub repository.
 * **Red Teaming**: [Red Teaming](engine-red-teaming.md) runs use only GitHub repositories, with read-only credentials. A GitLab access token cannot be limited to read access, so Red Teaming never receives one.
 * **Merge requests opened by other tools**: Engine does not link merge requests opened outside Engine, including by a [coding agent mentioned in Slack](engine-notifications.md#mention-a-coding-agent).
-* **Linear**: Engine does not track merge requests linked to a [Linear issue](engine-issues.md#create-a-linear-issue).
+* **Linear**: Engine does not track merge requests linked to a [Linear issue](engine-recommendations.md#create-a-linear-issue).
 
 #### Troubleshoot GitLab
 
