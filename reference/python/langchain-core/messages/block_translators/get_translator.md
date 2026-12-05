@@ -14,6 +14,10 @@ tags: [reference, langchain-core, messages, block_translators, get_translator]
 
 Get the translator functions for a provider.
 
+Hyphens in `provider` also match underscores, so messages labeled with the
+hyphenated provider names LangChain.js uses (e.g. `'google-genai'`) resolve to the
+same translator as `'google_genai'`.
+
 ## Signature
 
 ```python
@@ -36,4 +40,4 @@ Dictionary with `'translate_content'` and `'translate_content_chunk'`
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langchain/blob/a2d98c255a705e577019bd7b747c5073747e25b5/libs/core/langchain_core/messages/block_translators/__init__.py#L57)
+[View source on GitHub](https://github.com/langchain-ai/langchain/blob/5069bb328ccc4fbb853ebd8c53556301f1274cf0/libs/core/langchain_core/messages/block_translators/__init__.py#L57)

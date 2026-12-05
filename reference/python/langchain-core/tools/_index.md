@@ -7,11 +7,11 @@ tags: [index, reference, python, langchain-core, tools]
 
 # reference/python/langchain-core/tools
 
-13 pages here, 90 pages including subdirectories.
+13 pages here, 89 pages including subdirectories.
 
 ## Directories
 
-- [base/](base/_index.md) - 48 pages
+- [base/](base/_index.md) - 47 pages
 - [convert/](convert/_index.md) - 2 pages
 - [render/](render/_index.md) - 3 pages
 - [retriever/](retriever/_index.md) - 5 pages

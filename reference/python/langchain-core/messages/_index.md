@@ -1,18 +1,18 @@
 ---
 title: "reference/python/langchain-core/messages"
-description: "Index of 30 pages and 12 subdirectories under reference/python/langchain-core/messages."
+description: "Index of 31 pages and 12 subdirectories under reference/python/langchain-core/messages."
 category: "index"
 tags: [index, reference, python, langchain-core, messages]
 ---
 
 # reference/python/langchain-core/messages
 
-30 pages here, 345 pages including subdirectories.
+31 pages here, 348 pages including subdirectories.
 
 ## Directories
 
 - [ai/](ai/_index.md) - 40 pages
-- [base/](base/_index.md) - 25 pages
+- [base/](base/_index.md) - 26 pages
 - [block_translators/](block_translators/_index.md) - 30 pages
 - [chat/](chat/_index.md) - 7 pages
 - [content/](content/_index.md) - 146 pages
@@ -22,7 +22,7 @@ tags: [index, reference, python, langchain-core, messages]
 - [notification/](notification/_index.md) - 5 pages
 - [system/](system/_index.md) - 4 pages
 - [tool/](tool/_index.md) - 30 pages
-- [utils/](utils/_index.md) - 15 pages
+- [utils/](utils/_index.md) - 16 pages
 
 ## Files
 
@@ -48,6 +48,7 @@ tags: [index, reference, python, langchain-core, messages]
 - [merge_message_runs](merge_message_runs.md) - Merge consecutive Messages of the same type.
 - [message_chunk_to_message](message_chunk_to_message.md) - Convert a message chunk to a Message.
 - [message_to_dict](message_to_dict.md) - Convert a Message to a dictionary.
+- [messages_equal_ignoring_ids](messages_equal_ignoring_ids.md) - Compare two messages, or two sequences of messages, ignoring id.
 - [messages_from_dict](messages_from_dict.md) - Convert a sequence of messages from dicts to Message objects.
 - [messages_to_dict](messages_to_dict.md) - Convert a sequence of Messages to a list of dictionaries.
 - [modifier](modifier.md) - Message responsible for deleting other messages.

@@ -225,8 +225,8 @@ paths:
           name: page_size
           in: query
           schema:
-            default: 20
             type: integer
+            default: 20
             title: Page Size
         - description: Opaque pagination cursor
           name: cursor
@@ -249,8 +249,8 @@ paths:
           name: min_start_time
           in: query
           schema:
-            type: string
             format: date-time
+            type: string
             title: Min Start Time
         - description: >-
             Only items whose trace start time is at or before this timestamp.
@@ -258,18 +258,18 @@ paths:
           name: max_start_time
           in: query
           schema:
-            type: string
             format: date-time
+            type: string
             title: Max Start Time
         - description: Pagination direction. backward requires cursor
           name: direction
           in: query
           schema:
-            default: forward
             type: string
             enum:
               - forward
               - backward
+            default: forward
             title: Direction
         - description: >-
             Only completed items whose reviewers disagreed on at least one
@@ -283,10 +283,10 @@ paths:
               - disagreed
             title: Agreement
         - description: >-
-            Only completed items that do (true) or do not (false) still have a
-            disagreed rubric key with no final answer. Items with no agreement
-            result match neither value. Returns 501 unless multi-reviewer queues
-            are on for the workspace. Requires status=archived
+            true: only completed items with a disagreed rubric key that has no
+            final answer. false: every other completed item. Returns 501 unless
+            multi-reviewer queues are on for the workspace. Requires
+            status=archived
           name: has_unresolved_keys
           in: query
           schema:

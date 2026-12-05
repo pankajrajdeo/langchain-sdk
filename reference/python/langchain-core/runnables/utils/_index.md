@@ -1,13 +1,13 @@
 ---
 title: "reference/python/langchain-core/runnables/utils"
-description: "Index of 32 pages and 10 subdirectories under reference/python/langchain-core/runnables/utils."
+description: "Index of 33 pages and 10 subdirectories under reference/python/langchain-core/runnables/utils."
 category: "index"
 tags: [index, reference, python, langchain-core, runnables, utils]
 ---
 
 # reference/python/langchain-core/runnables/utils
 
-32 pages here, 81 pages including subdirectories.
+33 pages here, 82 pages including subdirectories.
 
 ## Directories
 
@@ -44,9 +44,10 @@ tags: [index, reference, python, langchain-core, runnables, utils]
 - [accepts_context](accepts_context.md) - Check if a callable accepts a context argument.
 - [accepts_run_manager](accepts_run_manager.md) - Check if a callable accepts a run_manager argument.
 - [add](add.md) - Add a sequence of addable objects together.
-- [asyncio_accepts_context](asyncio_accepts_context.md) - Check if asyncio.create_task accepts a context arg.
-- [coro_with_context](coro_with_context.md) - Await a coroutine with a context.
+- [asyncio_accepts_context](asyncio_accepts_context.md) - Return whether asyncio.create_task accepts a context argument.
+- [coro_with_context](coro_with_context.md) - Schedule a coroutine in a context; create_task has no effect.
 - [create_model](create_model.md) - Create a Pydantic model with the given field definitions.
+- [deprecated](deprecated.md) - Decorator to mark a function, a class, or a property as deprecated.
 - [gated_coro](gated_coro.md) - Run a coroutine with a semaphore.
 - [gather_with_concurrency](gather_with_concurrency.md) - Gather coroutines with a limit on the number of concurrent coroutines.
 - [get_function_first_arg_dict_keys](get_function_first_arg_dict_keys.md) - Get the keys of the first argument of a function if it is a dict.

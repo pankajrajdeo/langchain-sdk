@@ -1,6 +1,6 @@
 ---
 title: "id"
-description: "An optional unique identifier for the message."
+description: "A unique identifier for the message."
 source: "https://reference.langchain.com/python/langchain-core/messages/base/BaseMessage/id"
 category: "reference"
 tags: [reference, langchain-core, messages, base, basemessage, id]
@@ -12,16 +12,18 @@ tags: [reference, langchain-core, messages, base, basemessage, id]
 
 📖 [View in docs](https://reference.langchain.com/python/langchain-core/messages/base/BaseMessage/id)
 
-An optional unique identifier for the message.
+A unique identifier for the message.
 
-This should ideally be provided by the provider/model which created the message.
+Defaults to an auto-generated `lc_<uuid4>` id. Chat models replace it with the
+provider's id or `lc_run--<run id>`. Messages loaded or converted from data
+without an id keep `id=None`.
 
 ## Signature
 
 ```python
-id: str | None = Field(default=None, coerce_numbers_to_str=True)
+id: str | None = Field(default_factory=lambda: ensure_id(None), coerce_numbers_to_str=True)
 ```
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langchain/blob/a2d98c255a705e577019bd7b747c5073747e25b5/libs/core/langchain_core/messages/base.py#L134)
+[View source on GitHub](https://github.com/langchain-ai/langchain/blob/5069bb328ccc4fbb853ebd8c53556301f1274cf0/libs/core/langchain_core/messages/base.py#L135)

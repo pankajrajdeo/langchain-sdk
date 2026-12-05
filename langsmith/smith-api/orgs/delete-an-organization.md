@@ -232,7 +232,7 @@ paths:
                 $ref: '#/components/schemas/ProblemDetails'
           description: >-
             The organization holds the Agent Builder OAuth providers shared by
-            this installation.
+            this installation, or is its default SSO provisioning organization.
         '422':
           description: Validation Error
           content:

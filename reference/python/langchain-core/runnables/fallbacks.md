@@ -27,9 +27,8 @@ tags: [reference, langchain-core, runnables, fallbacks]
 - [`get_config_list()`](https://reference.langchain.com/python/langchain-core/runnables/fallbacks/get_config_list)
 - [`patch_config()`](https://reference.langchain.com/python/langchain-core/runnables/fallbacks/patch_config)
 - [`set_config_context()`](https://reference.langchain.com/python/langchain-core/runnables/fallbacks/set_config_context)
-- [`coro_with_context()`](https://reference.langchain.com/python/langchain-core/runnables/fallbacks/coro_with_context)
 - [`get_unique_config_specs()`](https://reference.langchain.com/python/langchain-core/runnables/fallbacks/get_unique_config_specs)
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langchain/blob/a2d98c255a705e577019bd7b747c5073747e25b5/libs/core/langchain_core/runnables/fallbacks.py)
+[View source on GitHub](https://github.com/langchain-ai/langchain/blob/5069bb328ccc4fbb853ebd8c53556301f1274cf0/libs/core/langchain_core/runnables/fallbacks.py)

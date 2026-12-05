@@ -1,13 +1,13 @@
 ---
 title: "reference/python/langchain-core/tools/base"
-description: "Index of 23 pages and 3 subdirectories under reference/python/langchain-core/tools/base."
+description: "Index of 22 pages and 3 subdirectories under reference/python/langchain-core/tools/base."
 category: "index"
 tags: [index, reference, python, langchain-core, tools, base]
 ---
 
 # reference/python/langchain-core/tools/base
 
-23 pages here, 48 pages including subdirectories.
+22 pages here, 47 pages including subdirectories.
 
 ## Directories
 
@@ -28,7 +28,6 @@ tags: [index, reference, python, langchain-core, tools, base]
 - [TOOL_MESSAGE_BLOCK_TYPES](TOOL_MESSAGE_BLOCK_TYPES.md) - View source on GitHub
 - [ToolException](ToolException.md) - Exception thrown when a tool execution error occurs.
 - [ToolExceptionHandlerOutput](ToolExceptionHandlerOutput.md) - Type Alias in langchain_core
-- [coro_with_context](coro_with_context.md) - Await a coroutine with a context.
 - [create_schema_from_function](create_schema_from_function.md) - Create a Pydantic schema from a function's signature.
 - [ensure_config](ensure_config.md) - Ensure that a config is a dict with all keys present.
 - [get_all_basemodel_annotations](get_all_basemodel_annotations.md) - Get all annotations from a Pydantic BaseModel and its parents.

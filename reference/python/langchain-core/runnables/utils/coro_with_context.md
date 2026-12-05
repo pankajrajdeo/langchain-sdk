@@ -1,6 +1,6 @@
 ---
 title: "coro_with_context"
-description: "Await a coroutine with a context."
+description: "Schedule a coroutine in a context; create_task has no effect."
 source: "https://reference.langchain.com/python/langchain-core/runnables/utils/coro_with_context"
 category: "reference"
 tags: [reference, langchain-core, runnables, utils, coro_with_context]
@@ -12,7 +12,7 @@ tags: [reference, langchain-core, runnables, utils, coro_with_context]
 
 📖 [View in docs](https://reference.langchain.com/python/langchain-core/runnables/utils/coro_with_context)
 
-Await a coroutine with a context.
+Schedule a coroutine in a context; `create_task` has no effect.
 
 ## Signature
 
@@ -25,20 +25,10 @@ coro_with_context(
 ) -> Awaitable[_T]
 ```
 
-## Parameters
+## ⚠️ Deprecated
 
-| Name | Type | Required | Description |
-|------|------|----------|-------------|
-| `coro` | `Awaitable[_T]` | Yes | The coroutine to await. |
-| `context` | `Context` | Yes | The context to use. |
-| `create_task` | `bool` | No | Kept for compatibility; this helper always creates a task. (default: `False`) |
-
-## Returns
-
-`Awaitable[_T]`
-
-The coroutine with the context.
+Deprecated since version 1.9.0. Use asyncio.create_task instead. Will be removed in version 2.0.0.
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langchain/blob/a2d98c255a705e577019bd7b747c5073747e25b5/libs/core/langchain_core/runnables/utils.py#L143)
+[View source on GitHub](https://github.com/langchain-ai/langchain/blob/5069bb328ccc4fbb853ebd8c53556301f1274cf0/libs/core/langchain_core/runnables/utils.py#L144)

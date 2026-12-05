@@ -34,6 +34,7 @@ Some examples of what you can do with these functions include:
 - [`get_buffer_string()`](https://reference.langchain.com/python/langchain-core/messages/utils/get_buffer_string)
 - [`messages_from_dict()`](https://reference.langchain.com/python/langchain-core/messages/utils/messages_from_dict)
 - [`message_chunk_to_message()`](https://reference.langchain.com/python/langchain-core/messages/utils/message_chunk_to_message)
+- [`messages_equal_ignoring_ids()`](https://reference.langchain.com/python/langchain-core/messages/utils/messages_equal_ignoring_ids)
 - [`convert_to_messages()`](https://reference.langchain.com/python/langchain-core/messages/utils/convert_to_messages)
 - [`filter_messages()`](https://reference.langchain.com/python/langchain-core/messages/utils/filter_messages)
 - [`merge_message_runs()`](https://reference.langchain.com/python/langchain-core/messages/utils/merge_message_runs)
@@ -43,4 +44,4 @@ Some examples of what you can do with these functions include:
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langchain/blob/a2d98c255a705e577019bd7b747c5073747e25b5/libs/core/langchain_core/messages/utils.py)
+[View source on GitHub](https://github.com/langchain-ai/langchain/blob/5069bb328ccc4fbb853ebd8c53556301f1274cf0/libs/core/langchain_core/messages/utils.py)

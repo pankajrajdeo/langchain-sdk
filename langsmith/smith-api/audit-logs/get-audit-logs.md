@@ -591,6 +591,8 @@ components:
         - update_oauth_provider
         - delete_oauth_provider
         - start_oauth_connection
+        - confirm_oauth_connection
+        - complete_oauth_connection
         - start_agent_auth_secret_input
         - create_agent_auth_connection
         - update_agent_auth_connection
@@ -602,6 +604,7 @@ components:
         - create_agent_auth_oidc_integration
         - update_agent_auth_oidc_integration
         - delete_agent_auth_oidc_integration
+        - update_agent_auth_settings
         - resolve_agent_auth_agent
         - create_agent_auth_app
         - mint_agent_access_token

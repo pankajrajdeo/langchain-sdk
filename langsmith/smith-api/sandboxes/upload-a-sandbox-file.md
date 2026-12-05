@@ -244,6 +244,12 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/sandboxes.ErrorResponse'
+        '507':
+          description: Sandbox filesystem is full
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/sandboxes.ErrorResponse'
       security:
         - API Key: []
         - Tenant ID: []

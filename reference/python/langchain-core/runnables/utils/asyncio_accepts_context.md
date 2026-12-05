@@ -1,6 +1,6 @@
 ---
 title: "asyncio_accepts_context"
-description: "Check if asyncio.create_task accepts a context arg."
+description: "Return whether asyncio.create_task accepts a context argument."
 source: "https://reference.langchain.com/python/langchain-core/runnables/utils/asyncio_accepts_context"
 category: "reference"
 tags: [reference, langchain-core, runnables, utils, asyncio_accepts_context]
@@ -12,7 +12,7 @@ tags: [reference, langchain-core, runnables, utils, asyncio_accepts_context]
 
 📖 [View in docs](https://reference.langchain.com/python/langchain-core/runnables/utils/asyncio_accepts_context)
 
-Check if asyncio.create_task accepts a `context` arg.
+Return whether `asyncio.create_task` accepts a `context` argument.
 
 ## Signature
 
@@ -20,12 +20,10 @@ Check if asyncio.create_task accepts a `context` arg.
 asyncio_accepts_context() -> bool
 ```
 
-## Returns
+## ⚠️ Deprecated
 
-`bool`
-
-True if `asyncio.create_task` accepts a context argument, `False` otherwise.
+Deprecated since version 1.9.0. Will be removed in version 2.0.0. All supported Python versions accept the `context` argument.
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langchain/blob/a2d98c255a705e577019bd7b747c5073747e25b5/libs/core/langchain_core/runnables/utils.py#L131)
+[View source on GitHub](https://github.com/langchain-ai/langchain/blob/5069bb328ccc4fbb853ebd8c53556301f1274cf0/libs/core/langchain_core/runnables/utils.py#L131)

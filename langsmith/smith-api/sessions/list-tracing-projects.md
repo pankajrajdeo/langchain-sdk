@@ -264,7 +264,6 @@ paths:
           name: sort_by
           in: query
           schema:
-            default: START_TIME
             type: string
             enum:
               - NAME
@@ -274,16 +273,17 @@ paths:
               - LATENCY_P50
               - LATENCY_P99
               - FEEDBACK
+            default: START_TIME
             title: Sort By
         - description: Sort direction
           name: sort_order
           in: query
           schema:
-            default: desc
             type: string
             enum:
               - asc
               - desc
+            default: desc
             title: Sort Order
         - description: Feedback key to sort by; required when sort_by is FEEDBACK
           name: sort_by_feedback_key
@@ -308,8 +308,8 @@ paths:
           name: dataset_version
           in: query
           schema:
-            type: string
             format: date-time
+            type: string
             title: Dataset Version
         - description: Include run statistics
           name: include_stats
@@ -322,8 +322,8 @@ paths:
           name: include_facets
           in: query
           schema:
-            default: false
             type: boolean
+            default: false
             title: Include Facets
         - description: >-
             Compute statistics from pre-aggregated data, which is faster but up
@@ -340,8 +340,8 @@ paths:
           name: stats_start_time
           in: query
           schema:
-            type: string
             format: date-time
+            type: string
             title: Stats Start Time
         - description: Statistics to include when include_stats is true; defaults to all
           name: stats_select

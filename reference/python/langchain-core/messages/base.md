@@ -21,6 +21,7 @@ Base message.
 - [`merge_dicts()`](https://reference.langchain.com/python/langchain-core/messages/base/merge_dicts)
 - [`merge_lists()`](https://reference.langchain.com/python/langchain-core/messages/base/merge_lists)
 - [`is_interactive_env()`](https://reference.langchain.com/python/langchain-core/messages/base/is_interactive_env)
+- [`ensure_id()`](https://reference.langchain.com/python/langchain-core/messages/base/ensure_id)
 - [`merge_content()`](https://reference.langchain.com/python/langchain-core/messages/base/merge_content)
 - [`message_to_dict()`](https://reference.langchain.com/python/langchain-core/messages/base/message_to_dict)
 - [`messages_to_dict()`](https://reference.langchain.com/python/langchain-core/messages/base/messages_to_dict)
@@ -28,4 +29,4 @@ Base message.
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langchain/blob/a2d98c255a705e577019bd7b747c5073747e25b5/libs/core/langchain_core/messages/base.py)
+[View source on GitHub](https://github.com/langchain-ai/langchain/blob/5069bb328ccc4fbb853ebd8c53556301f1274cf0/libs/core/langchain_core/messages/base.py)

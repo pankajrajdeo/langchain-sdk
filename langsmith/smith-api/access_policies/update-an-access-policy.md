@@ -261,6 +261,16 @@ components:
             - type: 'null'
         effect:
           type: string
+        expires_at:
+          description: >-
+            When the policy stops applying. Must be in the future. Null removes
+            the
+
+            end time, so the policy never expires.
+          anyOf:
+            - type: string
+              format: date-time
+            - type: 'null'
         name:
           type: string
     authz_internal.AccessPolicy:
@@ -276,6 +286,12 @@ components:
           type: string
         effect:
           type: string
+        expires_at:
+          description: When the policy stops applying. Null means the policy never expires.
+          anyOf:
+            - type: string
+              format: date-time
+            - type: 'null'
         id:
           type: string
         name:

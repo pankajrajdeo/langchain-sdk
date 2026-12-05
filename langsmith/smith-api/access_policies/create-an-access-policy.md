@@ -253,6 +253,16 @@ components:
           type: string
         effect:
           type: string
+        expires_at:
+          description: >-
+            When the policy stops applying. Must be in the future. Omit or send
+            null
+
+            for a policy that never expires.
+          anyOf:
+            - type: string
+              format: date-time
+            - type: 'null'
         name:
           type: string
         role_ids:

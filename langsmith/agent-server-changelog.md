@@ -24,7 +24,7 @@ Deployments use the newest `stable` version by default and are automatically upd
 
 ## v0.20
 
-Latest version: `0.20.0rc3`
+Latest version: `0.20.0rc5`
 
 This minor line is still a release candidate. The last stable release is `0.19.3`.
 
@@ -46,6 +46,7 @@ This minor line is still a release candidate. The last stable release is `0.19.3
 * Crons accept the `tools` and `lifecycle` stream modes, and `GET /info` reports `flags.cron_stream_lifecycle`.
 * Adds `LS_APM_DATADOG_USE_EXTERNAL_AGENT` to send Datadog traces to an existing Datadog Agent (sidecar or host) instead of the embedded agent
 * Adds `CORE_LOG_FILE` to mirror core gRPC application logs to a file and support rename-based rotation.
+* Adds a `run_status` event to the thread stream (`lifecycle` and `run_modes` modes) for every run status change, keeps streaming to live subscribers when Redis reaches its memory limit, and fixes `langgraph dev` thread streams sometimes dropping an event.
 
 #### Fixes
 
@@ -67,6 +68,8 @@ This minor line is still a release candidate. The last stable release is `0.19.3
 * Mitigates run-creation lock timeouts caused by large thread GIN pending lists with opt-in background cleanup (`LS_GIN_CLEANUP_ENABLED`).
 * Keeps a long thread history read from holding up other requests and running streams on the same server.
 * Initialize run and sweep failure metrics at zero so Prometheus counts the first event after it has scraped the baseline.
+* Fixes thread values and status after a state update that forks from a past checkpoint or updates a subgraph, which stored the forked-from or subgraph state on the thread.
+* Fixes thread history paging with `before` when `before` is a checkpoint config, which returned the newest checkpoints again on the in-memory runtime and failed with a 500 on the Postgres runtime's Python checkpointer.
 
 #### Security
 
@@ -87,6 +90,26 @@ This minor line is still a release candidate. The last stable release is `0.19.3
 * Drops support for langgraph versions older than 1.2.6, which fixes nested subgraph checkpoints being saved under the parent's namespace.
 
 > [accordion] v0.20 releases
+>
+> **2026-12-04**
+>
+> ## v0.20.0rc5
+>
+> ### New Features
+>
+> * Adds a `run_status` event to the thread stream (`lifecycle` and `run_modes` modes) for every run status change, keeps streaming to live subscribers when Redis reaches its memory limit, and fixes `langgraph dev` thread streams sometimes dropping an event.
+>
+> ### Fixes
+>
+> * Fixes thread history paging with `before` when `before` is a checkpoint config, which returned the newest checkpoints again on the in-memory runtime and failed with a 500 on the Postgres runtime's Python checkpointer.
+>
+> **2026-12-04**
+>
+> ## v0.20.0rc4
+>
+> ### Fixes
+>
+> * Fixes thread values and status after a state update that forks from a past checkpoint or updates a subgraph, which stored the forked-from or subgraph state on the thread.
 >
 > **2026-12-02**
 >
@@ -183,6 +206,14 @@ Latest version: `0.19.3`
 * Adds the `A2A_ALLOWED_DATA_MIME_TYPES` setting, which lets agent data content blocks with the listed MIME types pass through A2A responses as DataParts with their metadata kept.
 * Adds `LS_APM_DATADOG_USE_EXTERNAL_AGENT` to send Datadog traces to an existing Datadog Agent (sidecar or host) instead of the embedded agent
 * Adds `CORE_LOG_FILE` to mirror core gRPC application logs to a file and support rename-based rotation.
+* Turns on optimized streaming (`FF_OPTIMIZED_STREAMING`) by default. Run joins and thread streams read each run's stored events, and a join from a checkpoint resumes any run, not only runs created with `stream_resumable`. To turn it off, set `FF_OPTIMIZED_STREAMING=false` in its own deploy after upgrading. If you set `FF_OPTIMIZED_STREAMING=true`, keep it through this upgrade and for at least an hour after it. On Redis Cluster, removing an explicit `true` takes two deploys. For the steps, see [`FF_OPTIMIZED_STREAMING`](env-var-cloud.md#ff_optimized_streaming).
+* Stores every run's stream events in Redis for `RESUMABLE_STREAM_TTL_SECONDS` (2 minutes by default), whatever `stream_resumable` says, so a client can rejoin any run, and a thread stream joined from the start replays every run still in that window. Redis memory for these events can reach the bytes your runs stream per second, times twice `RESUMABLE_STREAM_TTL_SECONDS`, times 1.35. See [Size Redis memory for streaming](agent-server-scale.md#size-redis-memory-for-streaming).
+* Adds a `namespace` query parameter to run streams (`GET /threads/{thread_id}/runs/{run_id}/stream`, `POST /threads/{thread_id}/runs/stream` and `POST /runs/stream`), so a client can stream one conversation: the main agent's (`namespace=`) or one subagent's (`namespace=tools:<task_id>`), each without the subagents it starts.
+* Adds `checkpoint_id` to the run join stream, so a client that loaded a thread's state rejoins the run after that checkpoint instead of replaying it. The stream sends a `gap` event when events the client should receive may be missing, and a run join rejects a malformed `Last-Event-ID` or `checkpoint_id` with 422.
+* Run streams now end with an `end` event that says how the run ended: `success` (also when the run stops at an interrupt), `error`, `timeout`, `interrupted` (cancelled), or `rollback` for a stateless run. Code that checked the last event to spot a failure should look for an `error` event instead.
+* Run streams accept the `lifecycle` stream mode, which sends an event when each subagent starts and ends, with the ID of the tool call that started it. The `tools` stream mode now sends tool events in the shape the React `useStream` hook reads (langgraph 1.2.19 or later, or @langchain/langgraph 1.6.0 or later). Except on `langgraph dev`, a join that names `stream_mode` also receives each attempt's `metadata` event.
+* A run that answers interrupts by ID now tells the thread's other clients which ones: thread streams get an `interrupts` event, and event streaming API clients get `input.answered`, so other tabs can hide them.
+* Thread streams in `lifecycle` mode now also send the `interrupts` event, including on `langgraph dev`, so a client watching a thread learns which interrupts another client answered.
 
 #### Fixes
 
@@ -197,6 +228,7 @@ Latest version: `0.19.3`
 * Fixes cancelled runs finishing their running step and saving its output when the graph streams faster than the server publishes its events, such as a model streaming tokens.
 * Initialize run and sweep failure metrics at zero so Prometheus counts the first event after it has scraped the baseline.
 * Keeps streaming events to live subscribers when Redis reaches its memory limit, frees expired stream entries so Redis recovers on its own, and tells resuming clients about events that could not be stored.
+* Fixes joins of a run that was cancelled before it started, or that had already ended, returning no outcome: a run stream join now ends with the run's error, and `/join` and `/wait` return it as `__error__`.
 
 #### Security
 
@@ -346,12 +378,21 @@ Latest version: `0.19.3`
 >
 > * `langgraph dev` runs on the Go core with SQLite, matching deployed servers more closely.
 > * On 0.19 only, set `FF_INMEM_CORE=false` to run `langgraph dev` on the Python in-memory runtime instead of the Go core; install `langgraph-runtime-inmem>=0.39,<0.40` if your environment doesn't already have it. Data saved by one runtime doesn't appear in the other.
+> * Turns on optimized streaming (`FF_OPTIMIZED_STREAMING`) by default. Run joins and thread streams read each run's stored events, and a join from a checkpoint resumes any run, not only runs created with `stream_resumable`. To turn it off, set `FF_OPTIMIZED_STREAMING=false` in its own deploy after upgrading. If you set `FF_OPTIMIZED_STREAMING=true`, keep it through this upgrade and for at least an hour after it. On Redis Cluster, removing an explicit `true` takes two deploys. For the steps, see [`FF_OPTIMIZED_STREAMING`](env-var-cloud.md#ff_optimized_streaming).
+> * Stores every run's stream events in Redis for `RESUMABLE_STREAM_TTL_SECONDS` (2 minutes by default), whatever `stream_resumable` says, so a client can rejoin any run, and a thread stream joined from the start replays every run still in that window. Redis memory for these events can reach the bytes your runs stream per second, times twice `RESUMABLE_STREAM_TTL_SECONDS`, times 1.35. See [Size Redis memory for streaming](agent-server-scale.md#size-redis-memory-for-streaming).
+> * Adds a `namespace` query parameter to run streams (`GET /threads/{thread_id}/runs/{run_id}/stream`, `POST /threads/{thread_id}/runs/stream` and `POST /runs/stream`), so a client can stream one conversation: the main agent's (`namespace=`) or one subagent's (`namespace=tools:<task_id>`), each without the subagents it starts.
+> * Adds `checkpoint_id` to the run join stream, so a client that loaded a thread's state rejoins the run after that checkpoint instead of replaying it. The stream sends a `gap` event when events the client should receive may be missing, and a run join rejects a malformed `Last-Event-ID` or `checkpoint_id` with 422.
+> * Run streams now end with an `end` event that says how the run ended: `success` (also when the run stops at an interrupt), `error`, `timeout`, `interrupted` (cancelled), or `rollback` for a stateless run. Code that checked the last event to spot a failure should look for an `error` event instead.
+> * Run streams accept the `lifecycle` stream mode, which sends an event when each subagent starts and ends, with the ID of the tool call that started it. The `tools` stream mode now sends tool events in the shape the React `useStream` hook reads (langgraph 1.2.19 or later, or @langchain/langgraph 1.6.0 or later). Except on `langgraph dev`, a join that names `stream_mode` also receives each attempt's `metadata` event.
+> * A run that answers interrupts by ID now tells the thread's other clients which ones: thread streams get an `interrupts` event, and event streaming API clients get `input.answered`, so other tabs can hide them.
+> * Thread streams in `lifecycle` mode now also send the `interrupts` event, including on `langgraph dev`, so a client watching a thread learns which interrupts another client answered.
 >
 > ### Fixes
 >
 > * Fixes checkpoint writes from JS graphs continuing to run after the graph's request to the checkpointer timed out.
 > * Fixes the per-priority queue metrics to count only runs that can start, and renames them to `lg_api_num_startable_runs` and `lg_api_startable_runs_wait_time_{max,med}`; the `/metrics?format=json` keys under `queue.by_priority` change to match.
 > * Fixes store reads over 4 MiB failing with `RESOURCE_EXHAUSTED`.
+> * Fixes joins of a run that was cancelled before it started, or that had already ended, returning no outcome: a run stream join now ends with the run's error, and `/join` and `/wait` return it as `__error__`.
 >
 > ### General Notes
 >

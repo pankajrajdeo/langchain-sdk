@@ -1,6 +1,6 @@
 ---
 title: "Revoke All Slack Tokens For Workspace"
-description: "Revoke ALL Slack tokens for the workspace. Admin-only action that disconnects Slack entirely."
+description: "Revoke ALL Slack tokens for the organization. Admin-only action that disconnects Slack entirely."
 source: "https://docs.langchain.com/api-reference/auth-service-v2/revoke-all-slack-tokens-for-workspace"
 category: "docs"
 tags: [docs, api-reference, auth-service-v2, revoke-all-slack-tokens-for-workspace]
@@ -8,10 +8,10 @@ tags: [docs, api-reference, auth-service-v2, revoke-all-slack-tokens-for-workspa
 
 # Revoke All Slack Tokens For Workspace
 
-> Revoke ALL Slack tokens for the workspace. Admin-only action that disconnects Slack entirely.
+> Revoke ALL Slack tokens for the organization. Admin-only action that disconnects Slack entirely.
 
 This is a destructive operation that:
-- Revokes all Slack tokens on Slack's side for all users in the workspace
+- Revokes all Slack tokens on Slack's side for all users in the organization
 - Deletes all Slack tokens from the database
 
 ## OpenAPI
@@ -69,13 +69,13 @@ paths:
         - Auth Service (v2)
       summary: Revoke All Slack Tokens For Workspace
       description: >-
-        Revoke ALL Slack tokens for the workspace. Admin-only action that
+        Revoke ALL Slack tokens for the organization. Admin-only action that
         disconnects Slack entirely.
 
         This is a destructive operation that:
 
         - Revokes all Slack tokens on Slack's side for all users in the
-        workspace
+        organization
 
         - Deletes all Slack tokens from the database
       operationId: >-

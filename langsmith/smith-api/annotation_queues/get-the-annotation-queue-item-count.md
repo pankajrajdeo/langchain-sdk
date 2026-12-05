@@ -224,15 +224,15 @@ paths:
           name: min_start_time
           in: query
           schema:
-            type: string
             format: date-time
+            type: string
             title: Min Start Time
         - description: Trace started at or before this time
           name: max_start_time
           in: query
           schema:
-            type: string
             format: date-time
+            type: string
             title: Max Start Time
         - description: >-
             Count only completed items whose reviewers disagreed on at least one
@@ -246,11 +246,10 @@ paths:
               - disagreed
             title: Agreement
         - description: >-
-            Count only completed items that do (true) or do not (false) still
-            have a disagreed rubric key with no final answer. Items with no
-            agreement result match neither value. Returns 501 unless
-            multi-reviewer queues are on for the workspace. Requires
-            status=archived
+            true: count only completed items with a disagreed rubric key that
+            has no final answer. false: count every other completed item.
+            Returns 501 unless multi-reviewer queues are on for the workspace.
+            Requires status=archived
           name: has_unresolved_keys
           in: query
           schema:

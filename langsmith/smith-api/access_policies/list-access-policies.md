@@ -269,6 +269,12 @@ components:
           type: string
         effect:
           type: string
+        expires_at:
+          description: When the policy stops applying. Null means the policy never expires.
+          anyOf:
+            - type: string
+              format: date-time
+            - type: 'null'
         id:
           type: string
         name:

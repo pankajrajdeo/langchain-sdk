@@ -241,10 +241,11 @@ paths:
         '409':
           description: >-
             volumes cannot change now, would discard saved memory, the sandbox
-            has booted before but its saved disk is missing on the host (it is
-            marked failed instead of re-created), or SandboxClusterConflict: a
-            volume is in another cluster than the sandbox, or
-            SnapshotNotInCluster (the snapshot is not in this sandbox cluster)
+            was deleted while it was starting, the sandbox has booted before but
+            its saved disk is missing on the host (it is marked failed instead
+            of re-created), or SandboxClusterConflict: a volume is in another
+            cluster than the sandbox, or SnapshotNotInCluster (the snapshot is
+            not in this sandbox cluster)
           content:
             application/json:
               schema:

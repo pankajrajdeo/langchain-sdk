@@ -1,13 +1,13 @@
 ---
 title: "reference/python/langchain-core/exceptions"
-description: "Index of 16 pages and 8 subdirectories under reference/python/langchain-core/exceptions."
+description: "Index of 17 pages and 8 subdirectories under reference/python/langchain-core/exceptions."
 category: "index"
 tags: [index, reference, python, langchain-core, exceptions]
 ---
 
 # reference/python/langchain-core/exceptions
 
-16 pages here, 33 pages including subdirectories.
+17 pages here, 34 pages including subdirectories.
 
 ## Directories
 
@@ -24,6 +24,7 @@ tags: [index, reference, python, langchain-core, exceptions]
 
 - [ContextOverflowError](ContextOverflowError.md) - Exception raised when input exceeds the model's context limit.
 - [ErrorCode](ErrorCode.md) - Error codes.
+- [ExpectedCancellation](ExpectedCancellation.md) - Cancel message for a task that is stopped on purpose.
 - [LangChainException](LangChainException.md) - General LangChain exception.
 - [ModelAPIError](ModelAPIError.md) - Exception raised when a model provider reports a server failure (HTTP 5xx).
 - [ModelAuthenticationError](ModelAuthenticationError.md) - Exception raised when model provider authentication fails (HTTP 401).

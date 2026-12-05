@@ -231,8 +231,8 @@ paths:
           name: include_undeployed
           in: query
           schema:
-            default: false
             type: boolean
+            default: false
             title: Include Undeployed
       responses:
         '200':

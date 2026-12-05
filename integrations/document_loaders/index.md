@@ -208,6 +208,7 @@ The below document loaders allow you to load data from common data formats.
 | [`Kinetica document loader`](https://github.com/kineticadb/langchain-kinetica) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-kinetica/month)](https://pypi.org/project/langchain-kinetica/) |
 | [`Google firestore in datastore mode`](google_datastore.md) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-google-datastore/month)](https://pypi.org/project/langchain-google-datastore/) |
 | [`AgentQLLoader`](https://docs.agentql.com/home) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-agentql/month)](https://pypi.org/project/langchain-agentql/) |
+| [`ImportlyLoader`](https://www.importly.io/docs/integrations/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-importly/month)](https://pypi.org/project/langchain-importly/) |
 | [`CVFileLoader`](https://cvfile.org) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-cvfile/month)](https://pypi.org/project/langchain-cvfile/) |
 | [`ProxyHatLoader`](https://docs.proxyhat.com) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-proxyhat/month)](https://pypi.org/project/langchain-proxyhat/) |
 | [`AirbyteLoader`](https://docs.airbyte.com/integrations/) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-airbyte/month)](https://pypi.org/project/langchain-airbyte/) |
@@ -233,6 +234,7 @@ The below document loaders allow you to load data from common data formats.
 | [`SectionAnythingLoader`](https://github.com/Omniwot/section-anything/tree/main/packages/langchain-section-anything) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-section-anything/month)](https://pypi.org/project/langchain-section-anything/) |
 | [`AgentReaderLoader`](https://github.com/agentreader-xyz/agentreader-python/tree/main/langchain-agentreader) | N/A |
 | [`LangSmithLoader`](langsmith.md) | N/A |
+| [`ReadAnyDocLoader`](https://readanydoc.com/docs/guides/integrations/) | N/A |
 | [`TranscriptFetchLoader`](https://transcriptfetch.com/docs/langchain) | N/A |
 
 ***

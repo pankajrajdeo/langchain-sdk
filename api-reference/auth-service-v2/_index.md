@@ -30,7 +30,7 @@ tags: [index, api-reference, auth-service-v2]
 - [Oauth Callback Get](oauth-callback-get.md) - Handle OAuth callback redirect from OAuth providers.
 - [Oauth Callback](oauth-callback.md) - Finalize an OAuth flow.
 - [Oauth Setup Callback](oauth-setup-callback.md) - Handle OAuth setup callback redirect from GitHub Apps.
-- [Revoke All Slack Tokens For Workspace](revoke-all-slack-tokens-for-workspace.md) - Revoke ALL Slack tokens for the workspace. Admin-only action that disconnects Slack entirely.
+- [Revoke All Slack Tokens For Workspace](revoke-all-slack-tokens-for-workspace.md) - Revoke ALL Slack tokens for the organization. Admin-only action that disconnects Slack entirely.
 - [Update Oauth Provider](update-oauth-provider.md) - Update an OAuth provider.
 - [Update Token Label](update-token-label.md) - Update a token's provider_account_label. Only the token owner can update.
 - [Wait For Auth Completion](wait-for-auth-completion.md) - Wait for OAuth authentication completion.

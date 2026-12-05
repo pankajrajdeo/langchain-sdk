@@ -25,7 +25,6 @@ Base classes and utilities for LangChain tools.
 - [`patch_config()`](https://reference.langchain.com/python/langchain-core/tools/base/patch_config)
 - [`run_in_executor()`](https://reference.langchain.com/python/langchain-core/tools/base/run_in_executor)
 - [`set_config_context()`](https://reference.langchain.com/python/langchain-core/tools/base/set_config_context)
-- [`coro_with_context()`](https://reference.langchain.com/python/langchain-core/tools/base/coro_with_context)
 - [`get_fields()`](https://reference.langchain.com/python/langchain-core/tools/base/get_fields)
 - [`is_basemodel_subclass()`](https://reference.langchain.com/python/langchain-core/tools/base/is_basemodel_subclass)
 - [`is_pydantic_v1_subclass()`](https://reference.langchain.com/python/langchain-core/tools/base/is_pydantic_v1_subclass)
@@ -36,4 +35,4 @@ Base classes and utilities for LangChain tools.
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langchain/blob/a2d98c255a705e577019bd7b747c5073747e25b5/libs/core/langchain_core/tools/base.py)
+[View source on GitHub](https://github.com/langchain-ai/langchain/blob/5069bb328ccc4fbb853ebd8c53556301f1274cf0/libs/core/langchain_core/tools/base.py)

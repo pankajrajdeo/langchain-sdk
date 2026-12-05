@@ -735,19 +735,19 @@ LangSmith performs tracing in a background thread to avoid obstructing your prod
 **Python**
 
 ```python
-  from langsmith import Client
+  from langsmith import Client, traceable
 
   client = Client()
 
   @traceable(client=client)
   async def my_traced_func():
-  # Your code here...
-  pass
+      # Your code here...
+      pass
 
   try:
-  await my_traced_func()
+      await my_traced_func()
   finally:
-  await client.flush()
+      client.flush()
 ```
 
 **TypeScript**

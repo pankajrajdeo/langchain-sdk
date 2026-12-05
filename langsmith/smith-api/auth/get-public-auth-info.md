@@ -206,9 +206,7 @@ components:
       type: object
       properties:
         langsmith_chat_byok_allowed:
-          description: >-
-            LangSmithChatBYOKAllowed is omitted outside monthly SaaS Chat
-            billing.
+          description: LangSmithChatBYOKAllowed is the effective BYOK Chat permission.
           type: boolean
         langsmith_chat_hosted_allowed:
           description: >-

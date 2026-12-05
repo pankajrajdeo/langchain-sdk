@@ -15,7 +15,7 @@ tags: [index, reference, python, langchain-core, messages, base, basemessage]
 - [content](content.md) - The contents of the message.
 - [content_blocks](content_blocks.md) - Load content blocks from the message content.
 - [get_lc_namespace](get_lc_namespace.md) - Get the namespace of the LangChain object.
-- [id](id.md) - An optional unique identifier for the message.
+- [id](id.md) - A unique identifier for the message.
 - [is_lc_serializable](is_lc_serializable.md) - BaseMessage is serializable.
 - [model_config](model_config.md) - View source on GitHub
 - [name](name.md) - An optional name for the message.

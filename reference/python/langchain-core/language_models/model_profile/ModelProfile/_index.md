@@ -1,19 +1,20 @@
 ---
 title: "reference/python/langchain-core/language_models/model_profile/ModelProfile"
-description: "Index of 30 pages and 0 subdirectories under reference/python/langchain-core/language_models/model_profile/ModelProfile."
+description: "Index of 31 pages and 0 subdirectories under reference/python/langchain-core/language_models/model_profile/ModelProfile."
 category: "index"
 tags: [index, reference, python, langchain-core, language_models, model_profile, modelprofile]
 ---
 
 # reference/python/langchain-core/language_models/model_profile/ModelProfile
 
-30 pages here.
+31 pages here.
 
 ## Files
 
 - [attachment](attachment.md) - Whether the model supports file attachments.
 - [audio_inputs](audio_inputs.md) - Whether audio inputs are supported.
 - [audio_outputs](audio_outputs.md) - Whether audio outputs are supported.
+- [cache](cache.md) - Provider-advertised prompt-cache policy from models.dev v2.
 - [image_inputs](image_inputs.md) - Whether image inputs are supported.
 - [image_outputs](image_outputs.md) - Whether image outputs are supported.
 - [image_tool_message](image_tool_message.md) - Whether images can be included in ToolMessage content.

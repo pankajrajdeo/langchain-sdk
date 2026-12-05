@@ -167,6 +167,7 @@ Configure `apiServer.serviceAccount` and `queue.serviceAccount` with the cloud p
 * [Self-host standalone servers](deploy-standalone-server.md)
 * [Self-hosted Agent Server environment variables](env-var-self-hosted.md)
 * [Self-hosted platform features](self-hosted-platform-features.md)
+* [Per-deployment identities](self-hosted-deployment-identities.md)
 * [Configure Agent Server for scale](agent-server-scale.md)
 
 ***

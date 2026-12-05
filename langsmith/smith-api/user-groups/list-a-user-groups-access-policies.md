@@ -333,6 +333,19 @@ components:
           enum:
             - allow
             - deny
+        expires_at:
+          description: >-
+            When the policy stops applying. Null means the policy never expires.
+            A policy
+
+            past its end time stays attached and listed, but no longer grants or
+            denies
+
+            access.
+          anyOf:
+            - type: string
+              format: date-time
+            - type: 'null'
         id:
           type: string
           format: uuid

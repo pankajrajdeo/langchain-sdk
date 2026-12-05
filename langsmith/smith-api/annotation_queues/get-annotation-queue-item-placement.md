@@ -240,8 +240,27 @@ components:
     annotationqueues.AnnotationQueueItemPlacementResponse:
       type: object
       properties:
+        agreement_cursor:
+          description: >-
+            Cursor for the items list with status=archived and, when
+
+            has_unresolved_keys is true,
+            agreement=disagreed&has_unresolved_keys=true,
+
+            otherwise has_unresolved_keys=false. Null opens the first page.
+          anyOf:
+            - type: string
+            - type: 'null'
         cursor:
           type: string
+        has_unresolved_keys:
+          description: >-
+            Whether an archived item has a disagreed rubric key with no final
+            answer.
+
+            Omitted unless the item is archived and multi-reviewer queues are
+            on.
+          type: boolean
         item_type:
           $ref: '#/components/schemas/annotationqueues.AnnotationQueueItemType'
         position:

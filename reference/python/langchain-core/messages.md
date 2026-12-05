@@ -38,9 +38,10 @@ tags: [reference, langchain-core, messages]
 - [`get_buffer_string()`](https://reference.langchain.com/python/langchain-core/messages/get_buffer_string)
 - [`merge_message_runs()`](https://reference.langchain.com/python/langchain-core/messages/merge_message_runs)
 - [`message_chunk_to_message()`](https://reference.langchain.com/python/langchain-core/messages/message_chunk_to_message)
+- [`messages_equal_ignoring_ids()`](https://reference.langchain.com/python/langchain-core/messages/messages_equal_ignoring_ids)
 - [`messages_from_dict()`](https://reference.langchain.com/python/langchain-core/messages/messages_from_dict)
 - [`trim_messages()`](https://reference.langchain.com/python/langchain-core/messages/trim_messages)
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langchain/blob/a2d98c255a705e577019bd7b747c5073747e25b5/libs/core/langchain_core/messages/__init__.py)
+[View source on GitHub](https://github.com/langchain-ai/langchain/blob/5069bb328ccc4fbb853ebd8c53556301f1274cf0/libs/core/langchain_core/messages/__init__.py)

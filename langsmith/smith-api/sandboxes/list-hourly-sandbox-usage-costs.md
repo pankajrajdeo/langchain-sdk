@@ -245,11 +245,11 @@ paths:
           name: granularity
           in: query
           schema:
-            default: HOUR
             type: string
             enum:
               - HOUR
               - RESOURCE
+            default: HOUR
             title: Granularity
         - description: Opaque pagination cursor
           name: cursor
@@ -265,8 +265,8 @@ paths:
           name: include_totals
           in: query
           schema:
-            default: false
             type: boolean
+            default: false
             title: Include Totals
         - description: >-
             Include bounded daily physical usage for the top 10 resources per
@@ -276,8 +276,8 @@ paths:
           name: include_daily
           in: query
           schema:
-            default: false
             type: boolean
+            default: false
             title: Include Daily
       responses:
         '200':

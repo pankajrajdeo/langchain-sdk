@@ -1,13 +1,13 @@
 ---
 title: "langsmith"
-description: "Index of 569 pages and 6 subdirectories under langsmith."
+description: "Index of 570 pages and 6 subdirectories under langsmith."
 category: "index"
 tags: [index, langsmith]
 ---
 
 # langsmith
 
-569 pages here, 1416 pages including subdirectories.
+570 pages here, 1417 pages including subdirectories.
 
 ## Directories
 
@@ -466,6 +466,7 @@ tags: [index, langsmith]
 - [Use an existing secret for your installation (Kubernetes)](self-host-using-an-existing-secret.md) - By default, LangSmith will provision several Kubernetes secrets to store sensitive information such as license keys, salts, and other configuration parameters. However, you may want to use an...
 - [Agent Server metrics](self-hosted-agent-server-metrics.md) - Reference for Agent Server OpenTelemetry metrics on self-hosted deployments, including Agent Server UI metrics, internal metrics, and Datadog export.
 - [Self-hosted LangSmith changelog](self-hosted-changelog.md) - Subscribe: Our changelog includes an RSS feed that can integrate with Slack, email, Discord bots like Readybot or RSS Feeds to Discord Bot, and other subscription tools.
+- [Configure per-deployment identities and SecretProviderClasses](self-hosted-deployment-identities.md) - Create a Kubernetes ServiceAccount and a Secrets Store CSI SecretProviderClass for each self-hosted LangSmith deployment, so each agent gets its own cloud identity and mounted secrets.
 - [Deployment namespaces for self-hosted Agent Server](self-hosted-deployment-namespaces.md) - Configure per-workspace Kubernetes namespaces for self-hosted LangSmith Agent Server deployments using the Helm chart, UI, and control plane API.
 - [Install Mission Control](self-hosted-mission-control.md) - Install Mission Control, an in-cluster console for monitoring, configuring, and operating self-hosted LangSmith on Kubernetes.
 - [Self-hosted platform features](self-hosted-platform-features.md) - Self-hosted-only platform features for LangSmith Agent Server, including custom databases, listeners, and resource customization.

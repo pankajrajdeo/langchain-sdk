@@ -37,7 +37,7 @@ from langchain_core.runnables.utils import ConfigurableField
 from langchain_openai import ChatOpenAI
 
 model = ChatAnthropic(
-    model_name="claude-sonnet-4-5-20250929"
+    model_name="claude-sonnet-5-5"
 ).configurable_alternatives(
     ConfigurableField(id="llm"),
     default_key="anthropic",
@@ -45,13 +45,13 @@ model = ChatAnthropic(
 )
 
 # uses the default model ChatAnthropic
-print(model.invoke("which organization created you?").content)
+print(model.invoke("which organization created you?").text)
 
 # uses ChatOpenAI
 print(
     model.with_config(configurable={"llm": "openai"})
     .invoke("which organization created you?")
-    .content
+    .text
 )
 ```
 
@@ -72,4 +72,4 @@ A new `Runnable` with the alternatives configured.
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langchain/blob/a2d98c255a705e577019bd7b747c5073747e25b5/libs/core/langchain_core/runnables/base.py#L2938)
+[View source on GitHub](https://github.com/langchain-ai/langchain/blob/5069bb328ccc4fbb853ebd8c53556301f1274cf0/libs/core/langchain_core/runnables/base.py#L2940)

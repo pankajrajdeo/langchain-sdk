@@ -45,7 +45,7 @@ tags: [index, javascript, langgraph]
 - [LangSmith Studio](studio.md) - When building agents with LangChain locally, it's helpful to visualize what's happening inside your agent, interact with it in real-time, and debug issues as they occur. LangSmith Studio is a free...
 - [Test](test.md) - After you've prototyped your LangGraph agent, a natural next step is to add tests. This guide covers some useful patterns you can use when writing unit tests.
 - [Thinking in the Graph API](thinking-in-graph-api.md) - Learn how to design agents with the LangGraph Graph API using nodes, edges, and shared state.
-- [Agent Chat UI](ui.md) - Agent Chat UI is a Next.js application that provides a conversational interface for interacting with any LangChain agent. It supports real-time chat, tool visualization, and advanced features like...
+- [Build a chat UI](ui.md) - Connect a chat UI to your agent with useStream and a component library such as AI Elements or CopilotKit
 - [Build checklist for the Graph API](use-graph-api.md) - Decide state, control flow, Send, Command, and node options as you build with the Graph API.
 - [Subgraphs](use-subgraphs.md) - This guide explains the mechanics of using subgraphs. A subgraph is a graph that is used as a node in another graph.
 - [Use time-travel](use-time-travel.md) - Replay past executions and fork to explore alternative paths in LangGraph

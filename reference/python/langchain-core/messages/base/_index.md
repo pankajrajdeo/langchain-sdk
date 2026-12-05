@@ -1,13 +1,13 @@
 ---
 title: "reference/python/langchain-core/messages/base"
-description: "Index of 12 pages and 1 subdirectory under reference/python/langchain-core/messages/base."
+description: "Index of 13 pages and 1 subdirectory under reference/python/langchain-core/messages/base."
 category: "index"
 tags: [index, reference, python, langchain-core, messages, base]
 ---
 
 # reference/python/langchain-core/messages/base
 
-12 pages here, 25 pages including subdirectories.
+13 pages here, 26 pages including subdirectories.
 
 ## Directories
 
@@ -18,6 +18,7 @@ tags: [index, reference, python, langchain-core, messages, base]
 - [BaseMessage](BaseMessage.md) - Base abstract message class.
 - [BaseMessageChunk](BaseMessageChunk.md) - Message chunk, which can be concatenated with other Message chunks.
 - [TextAccessor](TextAccessor.md) - String-like object that supports both property and method access patterns.
+- [ensure_id](ensure_id.md) - Ensure the ID is a valid string, generating a new UUID if not provided.
 - [get_bolded_text](get_bolded_text.md) - Get bolded text.
 - [get_msg_title_repr](get_msg_title_repr.md) - Get a title representation for a message.
 - [is_interactive_env](is_interactive_env.md) - Determine if running within IPython or Jupyter.

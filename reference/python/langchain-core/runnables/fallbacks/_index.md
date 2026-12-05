@@ -1,13 +1,13 @@
 ---
 title: "reference/python/langchain-core/runnables/fallbacks"
-description: "Index of 9 pages and 1 subdirectory under reference/python/langchain-core/runnables/fallbacks."
+description: "Index of 8 pages and 1 subdirectory under reference/python/langchain-core/runnables/fallbacks."
 category: "index"
 tags: [index, reference, python, langchain-core, runnables, fallbacks]
 ---
 
 # reference/python/langchain-core/runnables/fallbacks
 
-9 pages here, 28 pages including subdirectories.
+8 pages here, 27 pages including subdirectories.
 
 ## Directories
 
@@ -16,7 +16,6 @@ tags: [index, reference, python, langchain-core, runnables, fallbacks]
 ## Files
 
 - [RunnableWithFallbacks](RunnableWithFallbacks.md) - Runnable that can fallback to other Runnable objects if it fails.
-- [coro_with_context](coro_with_context.md) - Await a coroutine with a context.
 - [ensure_config](ensure_config.md) - Ensure that a config is a dict with all keys present.
 - [get_async_callback_manager_for_config](get_async_callback_manager_for_config.md) - Get an async callback manager for a config.
 - [get_callback_manager_for_config](get_callback_manager_for_config.md) - Get a callback manager for a config.

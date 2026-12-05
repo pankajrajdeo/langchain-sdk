@@ -40,7 +40,6 @@ Base classes and utilities for `Runnable` objects.
 - [`set_config_context()`](https://reference.langchain.com/python/langchain-core/runnables/base/set_config_context)
 - [`accepts_config()`](https://reference.langchain.com/python/langchain-core/runnables/base/accepts_config)
 - [`accepts_run_manager()`](https://reference.langchain.com/python/langchain-core/runnables/base/accepts_run_manager)
-- [`coro_with_context()`](https://reference.langchain.com/python/langchain-core/runnables/base/coro_with_context)
 - [`gated_coro()`](https://reference.langchain.com/python/langchain-core/runnables/base/gated_coro)
 - [`gather_with_concurrency()`](https://reference.langchain.com/python/langchain-core/runnables/base/gather_with_concurrency)
 - [`get_function_first_arg_dict_keys()`](https://reference.langchain.com/python/langchain-core/runnables/base/get_function_first_arg_dict_keys)
@@ -58,4 +57,4 @@ Base classes and utilities for `Runnable` objects.
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langchain/blob/a2d98c255a705e577019bd7b747c5073747e25b5/libs/core/langchain_core/runnables/base.py)
+[View source on GitHub](https://github.com/langchain-ai/langchain/blob/5069bb328ccc4fbb853ebd8c53556301f1274cf0/libs/core/langchain_core/runnables/base.py)

@@ -1,13 +1,13 @@
 ---
 title: "reference/python/langchain-core/runnables/base"
-description: "Index of 42 pages and 11 subdirectories under reference/python/langchain-core/runnables/base."
+description: "Index of 41 pages and 11 subdirectories under reference/python/langchain-core/runnables/base."
 category: "index"
 tags: [index, reference, python, langchain-core, runnables, base]
 ---
 
 # reference/python/langchain-core/runnables/base
 
-42 pages here, 203 pages including subdirectories.
+41 pages here, 202 pages including subdirectories.
 
 ## Directories
 
@@ -44,7 +44,6 @@ tags: [index, reference, python, langchain-core, runnables, base]
 - [call_func_with_variable_args](call_func_with_variable_args.md) - Call function that may optionally accept a run_manager and/or config.
 - [chain](chain.md) - Decorate a function to make it a Runnable.
 - [coerce_to_runnable](coerce_to_runnable.md) - Coerce a Runnable-like object into a Runnable.
-- [coro_with_context](coro_with_context.md) - Await a coroutine with a context.
 - [create_model_v2](create_model_v2.md) - Create a Pydantic model with the given field definitions.
 - [ensure_config](ensure_config.md) - Ensure that a config is a dict with all keys present.
 - [gated_coro](gated_coro.md) - Run a coroutine with a semaphore.
