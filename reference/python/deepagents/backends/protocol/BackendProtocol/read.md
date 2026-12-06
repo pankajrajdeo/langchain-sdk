@@ -59,4 +59,4 @@ lines longer than 5000 characters into continuation rows
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/f1137c03442eee73c72fe66687eabc786e880653/libs/deepagents/deepagents/backends/protocol.py#L454)
+[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/3b2b2452897bbf30d8907e24dbd1315fce00b245/libs/deepagents/deepagents/backends/protocol.py#L454)

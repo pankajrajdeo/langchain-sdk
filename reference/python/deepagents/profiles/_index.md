@@ -7,13 +7,13 @@ tags: [index, reference, python, deepagents, profiles]
 
 # reference/python/deepagents/profiles
 
-4 pages here, 128 pages including subdirectories.
+4 pages here, 130 pages including subdirectories.
 
 ## Directories
 
 - [_builtin_profiles/](_builtin_profiles/_index.md) - 1 page
 - [_keys/](_keys/_index.md) - 1 page
-- [harness/](harness/_index.md) - 103 pages
+- [harness/](harness/_index.md) - 105 pages
 - [provider/](provider/_index.md) - 19 pages
 
 ## Files

@@ -7,11 +7,11 @@ tags: [index, reference, python]
 
 # reference/python
 
-0 pages here, 6296 pages including subdirectories.
+0 pages here, 6298 pages including subdirectories.
 
 ## Directories
 
-- [deepagents/](deepagents/_index.md) - 863 pages
+- [deepagents/](deepagents/_index.md) - 865 pages
 - [langchain/](langchain/_index.md) - 628 pages
 - [langchain-core/](langchain-core/_index.md) - 3009 pages
 - [langgraph/](langgraph/_index.md) - 1430 pages

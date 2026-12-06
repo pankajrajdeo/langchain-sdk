@@ -7,7 +7,7 @@ tags: [index, reference, python, deepagents]
 
 # reference/python/deepagents
 
-9 pages here, 863 pages including subdirectories.
+9 pages here, 865 pages including subdirectories.
 
 ## Directories
 
@@ -19,7 +19,7 @@ tags: [index, reference, python, deepagents]
 - [deepagents/](deepagents/_index.md) - 3 pages
 - [graph/](graph/_index.md) - 10 pages
 - [middleware/](middleware/_index.md) - 387 pages
-- [profiles/](profiles/_index.md) - 128 pages
+- [profiles/](profiles/_index.md) - 130 pages
 
 ## Files
 
