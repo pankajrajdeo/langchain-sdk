@@ -220,6 +220,14 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/sandboxes.ErrorResponse'
+        '422':
+          description: >-
+            Validation error, including an image with no build for the requested
+            architecture or an architecture this deployment does not run
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/sandboxes.ErrorResponse'
         '500':
           description: Internal Server Error
           content:
@@ -247,6 +255,20 @@ components:
         - fs_capacity_bytes
         - name
       properties:
+        architecture:
+          description: >-
+            Architecture is the CPU architecture to build the snapshot for:
+            amd64 (x86-64) or arm64. The image must have a
+
+            build for it, and sandboxes created from the snapshot run on it.
+            Omitted, the snapshot is built for the deployment's
+
+            default architecture. A deployment with no hosts of the architecture
+            rejects the request.
+          type: string
+          enum:
+            - amd64
+            - arm64
         description:
           description: >-
             Description says what this snapshot's image can do, so a caller can
@@ -294,6 +316,17 @@ components:
     sandboxes.SnapshotResponse:
       type: object
       properties:
+        architecture:
+          description: >-
+            Architecture is the CPU architecture the snapshot is built for,
+            which sandboxes created from it run on. A snapshot
+
+            captured from a sandbox takes that sandbox's. Absent on snapshots
+            that predate recording it.
+          type: string
+          enum:
+            - amd64
+            - arm64
         created_at:
           type: string
         created_by:

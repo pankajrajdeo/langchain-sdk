@@ -142,7 +142,7 @@ Note that:
 * The graph needs an entry point: add an edge from the [START node](graph-api.md#start-node).
 * The graph halts when there are no more nodes to execute.
 
-Then [compile](graph-api.md#compiling-your-graph) the graph. Compile runs basic structure checks (for example, orphaned nodes). Pass a [checkpointer](persistence.md) here when the app needs persistence.
+Then [compile](graph-api.md#compiling-your-graph) the graph. Compile runs basic structure checks, such as an entry point from `START` and edges that point at existing nodes. It does not flag a node that no edge reaches. Pass a [checkpointer](persistence.md) here when the app needs persistence.
 
 ```python
 graph = builder.compile()

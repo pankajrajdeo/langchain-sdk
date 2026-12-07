@@ -31,4 +31,4 @@ Deprecated since version 1.4.2. Use asdict instead. Will be removed in version 2
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langchain/blob/5069bb328ccc4fbb853ebd8c53556301f1274cf0/libs/core/langchain_core/language_models/llms.py#L1384)
+[View source on GitHub](https://github.com/langchain-ai/langchain/blob/e11ad78ae947025a0d280b114a5a1736baf09f3b/libs/core/langchain_core/language_models/llms.py#L1384)

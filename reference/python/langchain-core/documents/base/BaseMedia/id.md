@@ -25,4 +25,4 @@ id: str | None = Field(default=None, coerce_numbers_to_str=True)
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langchain/blob/5069bb328ccc4fbb853ebd8c53556301f1274cf0/libs/core/langchain_core/documents/base.py#L48)
+[View source on GitHub](https://github.com/langchain-ai/langchain/blob/e11ad78ae947025a0d280b114a5a1736baf09f3b/libs/core/langchain_core/documents/base.py#L48)

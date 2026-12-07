@@ -376,6 +376,16 @@ components:
             at create.
           allOf:
             - $ref: '#/components/schemas/sandboxes.AccessDelegation'
+        architecture:
+          description: >-
+            Architecture is the CPU architecture the sandbox runs on, that of
+            the snapshot it was created from. Absent when that
+
+            snapshot predates recording its architecture or no longer exists.
+          type: string
+          enum:
+            - amd64
+            - arm64
         cpu_millicores:
           type: integer
         created_at:

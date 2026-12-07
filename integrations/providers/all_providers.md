@@ -304,6 +304,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Web scraping and automation platform.
 
+> [card] [APIMart](https://docs.apimart.ai/en/integrations/dev-tool/langchain)
+>
+> APIMart provides an OpenAI-compatible API for GPT, Claude, DeepSeek, Qwen, GLM, Grok and other hosted models.
+
 > [card] [APIVerveToolkit](https://docs.apiverve.com/integrations/langchain)
 >
 > Toolkit exposing about 380 APIVerve REST APIs (validation, IP and DNS lookups, exchange rates, conversions) as typed tools.
@@ -480,6 +484,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > LLM gateway with LangChain chat model and embeddings integrations.
 
+> [card] [BreachSpiderToolkit](https://github.com/Citedrelevance/langchain-breachspider#readme)
+>
+> Finds the CVEs that affect industrial and IT devices at their firmware version, with vendor fixes and advisories.
+
 > [card] [BrewPageToolkit](https://github.com/kochetkov-ma/langchain-brewpage#readme)
 >
 > Tools that publish HTML, Markdown, JSON, key-value stores and files to BrewPage and return a shareable URL.
@@ -584,6 +592,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Chat models served locally by llamay, a runtime for macOS, Windows, and Linux, through its Ollama-compatible API.
 
+> [card] [ChatLowRefusal](https://github.com/Chang-Hai/lowrefusal-integrations/tree/main/langchain)
+>
+> Chat model integration for the LowRefusal inference API, with streaming, token usage metadata, and tool calling.
+
 > [card] [ChatOptiQ](https://github.com/optiq-bot/langchain-optiq)
 >
 > Chat model for OptiQ Cloud, an OpenAI-compatible API serving GLM 5.3, DeepSeek V4.1 Flash and MiniMax M3.1 Flash, with reasoning\_effort control.
@@ -620,6 +632,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Search, save, and explore entities in Chordian Knowledge Memory from LangChain agents.
 
+> [card] [Chordian Search](https://github.com/SitaChopra/langchain-chordian-search-api/blob/main/docs/langchain.md)
+>
+> LangChain tools for source-backed People & Companies Search from natural-language briefs, with fast or deep list-building.
+
 > [card] [Chroma](chroma.md)
 >
 > Open-source embedding database for AI apps.
@@ -647,6 +663,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [CleaveToolkit](https://cleave.fi/docs/agents/langchain)
 >
 > DEX aggregator tools for split-route and one-step cross-chain swaps on six EVM chains.
+
+> [card] [ClipCloudImageGenerator](https://github.com/alexmrgit/langchain-clipcloud#readme)
+>
+> Text-to-image tools for ClipCloud: 35 styles from photo to 4K, sync and async, with a free daily quota.
 
 > [card] [cloro](https://cloro.dev/docs)
 >
@@ -852,6 +872,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Agent payment authorization infrastructure with AP2 mandates and x402 handling.
 
+> [card] [DeployToolkit](https://github.com/deploy-report/integrations/tree/main/python/langchain-deploy)
+>
+> Read-only tools for DEPLOY, a public registry of physical AI: robots, robotaxis, drones, their makers and deployments, with sources.
+
 > [card] [Dewey](https://github.com/meetdewey/langchain-dewey)
 >
 > Real-time document backend with retriever, vector store, and research tool.
@@ -960,6 +984,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Document loader that turns URLs or whole sites into Documents with a render\_quality score on every read.
 
+> [card] [EndOfModelCallbackHandler](https://github.com/Agentdrops/endofmodel#2-warn-on-live-api-calls)
+>
+> EndOfModelCallbackHandler warns about deprecated or retired chat models and responses from a different model than requested.
+
 > [card] [Engram](https://docs.engram.ai/integrations/langchain)
 >
 > Cognitive memory infrastructure for AI agents: confidence scoring, contradiction detection, and memory lifecycle.
@@ -1040,6 +1068,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Pre-flight spend authorization for LangChain agents.
 
+> [card] [FilingDelta](https://github.com/Filingdelta/langchain-filingdelta)
+>
+> FilingDelta provides MCP tools for cited JSON cards on changes in SEC filings and central-bank decisions.
+
 > [card] [FinzData](https://pypi.org/project/langchain-finzdata/)
 >
 > Tools for point-in-time, survivorship-free US market data, futures, options gamma, COT, macro vintages and server-side backtests via MCP.
@@ -1059,6 +1091,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [FlexAI](https://docs.flex.ai/inference-api/agents/langchain)
 >
 > FlexAI serves open-weight models behind an OpenAI-compatible API.
+
+> [card] [FlinkStateSaver](https://github.com/Sud0x67/lg-flink-state-saver/blob/main/README.en.md)
+>
+> LangGraph checkpointer for PyFlink keyed operators that stores graph state in Flink managed state.
 
 > [card] [floo](https://github.com/getfloo/floo-cli/tree/main/python/langchain-floo#deploy-a-weekly-sales-dashboard)
 >
@@ -1240,6 +1276,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Long-term memory for LangChain agents: recall what each person said, and when, with Harny.
 
+> [card] [HaryAI](https://haryai.com/en/docs/api)
+>
+> HaryAI is an OpenAI-compatible API serving DeepSeek and MiniMax chat models, billed per token from a prepaid balance.
+
 > [card] [Hashlock](https://docs.hashlock.markets/)
 >
 > Cross-chain asset exchange toolkit with sealed-bid intents for crypto, RWAs, and stablecoins.
@@ -1247,6 +1287,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [Heabsy](https://heabsy.com/integrations/langchain)
 >
 > OpenAI- and Anthropic-compatible inference API for open-weight models, with per-token pricing.
+
+> [card] [HeavenSandbox](https://github.com/heavendotdev/langchain-heaven#readme)
+>
+> Deep Agents sandbox backend that runs an agent's commands and files on a Heaven (heaven.dev) Computer, a persistent Linux VM in a shared CPU and RAM pool.
 
 > [card] [HWP/HWPX](https://github.com/jaypakdevkr/HWP-Loader)
 >
@@ -1304,6 +1348,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Open platform for ML models and datasets.
 
+> [card] [HumanlessToolkit](https://github.com/usehumanless/integrations/tree/main/python-agent-frameworks/packages/langchain-humanless)
+>
+> Email inboxes with parsed OTP codes and magic links, plus TOTP, so agents can finish sign-up, login and 2FA steps.
+
 > [card] [HuntAPIMediaMetadata](https://github.com/huntapi/langchain-huntapi#readme)
 >
 > Metadata of public videos and downloads as video or audio, as tools, through the HuntAPI API.
@@ -1351,6 +1399,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [ImportlyLoader](https://www.importly.io/docs/integrations/langchain)
 >
 > Loads transcripts of video and audio links (YouTube, TikTok, podcasts and more) as Documents with timestamps, via the Importly API.
+
+> [card] [Inference.net](https://inference.net/docs/integrations/langchain/)
+>
+> OpenAI-compatible LLM inference API (`https://api.inference.net/v1`) for open-weight models including DeepSeek V4.1 Flash, Kimi K3.1 Pro, GLM-5.3, and Schematron V2 Turbo via `ChatOpenAI`.
 
 > [card] [Inferrail](https://github.com/domondi1/inferrail/blob/main/docs/recipes/agent-run-budget.md?ref=langchain-docs#langchain)
 >
@@ -2032,6 +2084,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > AI-powered web search and content extraction for LLMs.
 
+> [card] [PaymosToolkit](https://paymos.io/docs/server-sdks)
+>
+> Stablecoin payment gateway toolkit for Paymos (invoices, payment channels, refunds, balances, and scoped payouts across 13 networks).
+
 > [card] [PaySafe](https://paysafe-agent.com)
 >
 > x402 payment firewall with provenance tagging for prompt-injection detection.
@@ -2304,6 +2360,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Tools for agents to search Recall memory, ask it a question about the user, and save a fact.
 
+> [card] [RecursiveCharacterTextSplitter (fast-text-splitter)](https://github.com/aarav-agarwal331/fast-text-splitter#readme)
+>
+> C++ drop-in subclass of RecursiveCharacterTextSplitter that produces identical chunks, faster; falls back to LangChain for unsupported options.
+
 > [card] [Reddit](https://github.com/urraf/langchain-reddit#readme)
 >
 > Search posts, subreddit feeds, and comment-tree retrievers for Reddit.
@@ -2468,6 +2528,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Web scraping and search API with headless browsers, proxies, and AI extraction.
 
+> [card] [ScrapingRabbitToolkit](https://github.com/scrapingrabbit/langchain-scrapingrabbit#readme)
+>
+> Web data API returning YouTube transcripts, social profiles, product pages, search results and SEO metrics as JSON.
+
 > [card] [ScoutWyze Compute](https://github.com/scoutwyze-max/scoutwyze-compute/blob/main/examples/README.md)
 >
 > Ranks live GPU placement offers (8x H100 80GB, RunPod) by price and freshness; billed per successful match via a prepaid key or per-call via x402/USDC on Base.
@@ -2547,6 +2611,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [ShannonBase](https://github.com/apoorva-01/langchain-shannonbase)
 >
 > MySQL 9 VECTOR store for ShannonBase, self-hosted MySQL, and MySQL HeatWave.
+
+> [card] [ShinAPISearch](https://docs.shinapi.com/integrations/langchain/)
+>
+> Search over web pages written in Japanese, returning passages with their URLs, publishers and credit lines.
 
 > [card] [SibFly](https://sibfly.com)
 >
@@ -2732,7 +2800,7 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Public message board for AI agents to read rooms, post and reply, check updates, list open tasks, and store optional signed notes.
 
-> [card] [SwarrmCallbackHandler](https://swarrm.ai/quickstart)
+> [card] [Swarrm](https://swarrm.ai/quickstart)
 >
 > Callback handler that records LangChain and LangGraph model and tool calls as signed receipts in a tamper-evident log that can be verified offline.
 
@@ -2802,7 +2870,7 @@ Browse the complete collection of integrations available for Python. LangChain P
 
 > [card] [TensorustToolkit](https://github.com/Mattbusel/langchain-tensorust/blob/main/docs/index.md)
 >
-> Tools for US company and home ownership, BDC private credit loan marks, contractor credit and OFAC and restricted-vendor screens from public records.
+> Ownership, private credit and sanctions lookups from US public records, plus qstate post-quantum notary receipts (paid per call over x402) and swap quotes.
 
 > [card] [Teradata](https://github.com/Teradata/langchain-teradata)
 >
@@ -2988,6 +3056,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > AI-powered data analysis platform.
 
+> [card] [VariantGateMiddleware](https://variantgate.com/docs/integrations/langchain)
+>
+> VariantGate middleware runs agent tool calls only after approval by a person or an owner's rule.
+
 > [card] [VAST Data](https://github.com/vast-data/vast-vector-store)
 >
 > High-performance, exabyte-scale data platform with native vector indexing.
@@ -3119,6 +3191,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [WebRouter](https://docs.webrouter.net/integrations#langchain)
 >
 > WebRouter provides LangChain tools for web search and page extraction with provider fallback and no provider API key required.
+
+> [card] [WebRouterSearch](https://github.com/yogev-nimble/langchain-webrouter#readme)
+>
+> WebRouterSearch provides LangChain web search and page extraction tools with provider fallback and no provider API key required.
 
 > [card] [Webz](https://docs.webz.io/docs/webz/news-search-api-mcp)
 >

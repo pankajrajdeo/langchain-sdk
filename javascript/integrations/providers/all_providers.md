@@ -128,6 +128,10 @@ Connect LangGraph agents to front ends and observability platforms.
 >
 > Ultra-fast inference with Groq's specialized hardware.
 
+> [card] [Inference.net](https://inference.net/docs/integrations/langchain/)
+>
+> OpenAI-compatible LLM inference API (`https://api.inference.net/v1`) for open-weight models including DeepSeek V4.1 Flash, Kimi K3.1 Pro, GLM-5.3, and Schematron V2 Turbo via `ChatOpenAI`.
+
 > [card] [Interfaze](https://interfaze.ai/docs)
 >
 > Multimodal chat model with structured output over an OpenAI-compatible API.
@@ -578,6 +582,10 @@ Connect LangGraph agents to front ends and observability platforms.
 >
 > Query databases using natural language.
 
+> [card] [PaymosToolkit](https://paymos.io/docs/server-sdks)
+>
+> Stablecoin payment gateway toolkit for Paymos (invoices, payment channels, refunds, balances, and scoped payouts across 13 networks).
+
 > [card] [Perplexity Search](../tools/perplexity_search.md)
 >
 > Web search results from the Perplexity Search API.
@@ -605,6 +613,10 @@ Connect LangGraph agents to front ends and observability platforms.
 > [card] [Pushary](https://pushary.com/docs/agents/build/langgraph?utm_source=langchain\&utm_medium=integration-directory\&utm_campaign=pushary-langgraph-js)
 >
 > Phone approvals for LangGraph.js agents: ask on the user's phone and route only on Approve; no answer means no action.
+
+> [card] [ScrapingRabbitToolkit](https://github.com/scrapingrabbit/langchain-scrapingrabbit#readme)
+>
+> Web data API returning YouTube transcripts, social profiles, product pages, search results and SEO metrics as JSON.
 
 > [card] [SerpbitCustomSearch](https://serpbit.com/custom-search-api-alternative/#frameworks)
 >

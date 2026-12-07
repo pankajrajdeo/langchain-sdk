@@ -232,7 +232,9 @@ paths:
               schema:
                 $ref: '#/components/schemas/sandboxes.ErrorResponse'
         '422':
-          description: Validation error
+          description: >-
+            Validation error, including an architecture the snapshot is not
+            built for or this deployment does not run
           content:
             application/json:
               schema:
@@ -290,6 +292,22 @@ components:
             access.
           allOf:
             - $ref: '#/components/schemas/sandboxes.AccessDelegation'
+        architecture:
+          description: >-
+            Architecture is the CPU architecture to run the sandbox on: amd64
+            (x86-64) or arm64. With no snapshot named, or a
+
+            system/ snapshot, the sandbox boots that architecture's build of it;
+            any other snapshot must be built for it.
+
+            Omitted, the sandbox runs on the architecture of its snapshot, or
+            the deployment's default for a system snapshot.
+
+            A deployment with no hosts of the architecture rejects the request.
+          type: string
+          enum:
+            - amd64
+            - arm64
         cpu_millicores:
           description: >-
             CPUMillicores optionally requests CPU at millicore granularity (e.g.
@@ -432,6 +450,16 @@ components:
             at create.
           allOf:
             - $ref: '#/components/schemas/sandboxes.AccessDelegation'
+        architecture:
+          description: >-
+            Architecture is the CPU architecture the sandbox runs on, that of
+            the snapshot it was created from. Absent when that
+
+            snapshot predates recording its architecture or no longer exists.
+          type: string
+          enum:
+            - amd64
+            - arm64
         cpu_millicores:
           type: integer
         created_at:

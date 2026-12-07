@@ -30,7 +30,11 @@ Thank you! Your submission has been received!Oops! Something went wrong while su
 
 ### Recent stories
 
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b11b1ca4f54eadd8556aacb_cover-engine-goals.png)LangSmithCompany Announcements
+![Ticketing systems for humans and agents](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b15df6c13f121e02623af94_6b15df009cd9141ebe34e1a8_ticketing-systems-matrix.png)Agent Architecture
+
+## The unreasonable effectiveness of ticketing systems for agents
+
+![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a056ea05f3880a1361b47cf_Harrison.avif)Harrison ChaseDecember 6, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)4min![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b11b1ca4f54eadd8556aacb_cover-engine-goals.png)LangSmithCompany Announcements
 
 ## Toward goal-oriented agent improvement with LangSmith Engine
 
@@ -90,11 +94,7 @@ Thank you! Your submission has been received!Oops! Something went wrong while su
 
 ## How our GTM Agent builds consistent, high-quality sales artifacts
 
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a5e44d7e5ccd8aef77c2f0c_nick_bray_pfp.jpeg)Nick BrayNovember 10, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)11min![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6af297c8697f15097e2487de_workday-langsmith-agent-platform.png)Case Studies
-
-## How Workday Built an Enterprise-Scale AI Agent Platform with LangGraph and LangSmith
-
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a10d5ed01e84b2e809523b1_sofia-sulikowski.jpeg)Sofia SulikowskiNovember 10, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)4min1...1 / 36
+![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a5e44d7e5ccd8aef77c2f0c_nick_bray_pfp.jpeg)Nick BrayNovember 10, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)11min1...1 / 36
 
 #### We couldn't find anything matching that.
 

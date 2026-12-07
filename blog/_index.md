@@ -1,13 +1,13 @@
 ---
 title: "blog"
-description: "Index of 571 pages and 0 subdirectories under blog."
+description: "Index of 572 pages and 0 subdirectories under blog."
 category: "index"
 tags: [index, blog]
 ---
 
 # blog
 
-571 pages here.
+572 pages here.
 
 ## Files
 
@@ -550,6 +550,7 @@ tags: [index, blog]
 - [Unify Launches Agents for Account Qualification using LangGraph and LangSmith](unify-launches-agents-for-account-qualification-using-langgraph-and-langsmith.md) - Learn how Unify built AI agents for account qualification with LangGraph and LangSmith. Architecture insights, speed optimizations, and UX lessons.
 - [Unifying AI endpoints with Genoss, powered by LangChain](unifying-ai-endpoints-with-genoss.md) - Switch between any LLM with one line of code. Genoss provides a unified API for OpenAI, AWS Bedrock, Hugging Face &amp; more with LangSmith observability.
 - [Unleashing the power of AI Collaboration with Parallelized LLM Agent Actor Trees](unleashing-the-power-of-ai-collaboration-with-parallelized-llm-agent-actor-trees.md) - Discover Agent Actors: a framework for parallelizing AI agents using the Actor Model. Build collaborative agent trees for complex task execution.
+- [The unreasonable effectiveness of ticketing systems for agents](unreasonable-effectiveness-of-ticketing-systems-for-agents.md) - Harrison Chase on why ticketing systems work so well for agents, depending on whether humans or agents create the tickets and who does them.
 - [Use Case Accelerant: Extraction Service](use-case-accelerant-extraction-service.md) - Today we’re excited to announce our newest OSS use-case accelerant: an extraction service. LLMs are a powerful tool for extracting structured data from unstructured sources. We've improved our...
 - [Using a Knowledge Graph to implement a DevOps RAG application](using-a-knowledge-graph-to-implement-a-devops-rag-application.md) - Build a DevOps RAG application using Neo4j knowledge graphs with LangChain. Combine structured and unstructured data for accurate AI responses.
 - [Using the ChatGPT API to evaluate the ChatGPT API](using-chatgpt-api-to-evaluate-chatgpt.md) - Compare ChatGPT API vs GPT-3 for question answering tasks. See evaluation results, prompt strategies, and insights on using ChatGPT to evaluate itself.

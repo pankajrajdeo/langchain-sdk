@@ -157,11 +157,14 @@ Certain model providers offer endpoints that are compatible with OpenAI's [Chat 
 | [`ChatSeekrFlow`](https://github.com/benfaircloth/langchain-seekrflow) | ✅ | ✅ | ✅ | ❌ | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-seekrflow/month)](https://pypi.org/project/langchain-seekrflow/) |
 | [`ChatKalibr`](https://kalibr.systems/docs) | | | | | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-kalibr/month)](https://pypi.org/project/langchain-kalibr/) |
 | [`ChatRuncrate`](https://www.runcrate.ai/docs/sdks/langchain?utm_source=langchain\&utm_medium=directory\&utm_campaign=integrations) | ✅ | ✅ | ✅ | | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-runcrate/month)](https://pypi.org/project/langchain-runcrate/) |
+| [`ChatHaryAI`](https://haryai.com/en/docs/api) | ✅ | ✅ | ✅ | | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-haryai/month)](https://pypi.org/project/langchain-haryai/) |
+| [`ChatAPIMart`](https://docs.apimart.ai/en/integrations/dev-tool/langchain) | ✅ | ✅ | ✅ | | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-apimart/month)](https://pypi.org/project/langchain-apimart/) |
 | [`ChatRevana`](https://github.com/Aribk7/langchain-revana#readme) | ✅ | ✅ | ✅ | | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-revana/month)](https://pypi.org/project/langchain-revana/) |
 | [`ChatGMI`](https://github.com/dhruvil-codes/langchain-gmi#readme) | ✅ | ✅ | ✅ | | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-gmi/month)](https://pypi.org/project/langchain-gmi/) |
 | [`ChatOutrun`](https://github.com/OutrunAIAPI/langchain-outrun#readme) | ✅ | ✅ | ✅ | | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-outrun/month)](https://pypi.org/project/langchain-outrun/) |
 | [`ChatMorse`](https://github.com/trymorse/langchain-morse#readme) | ✅ | ✅ | ✅ | ✅ | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-morse/month)](https://pypi.org/project/langchain-morse/) |
 | [`ChatLinkrra`](https://github.com/weare-linkrra/linkrra-synap/tree/main/langchain-linkrra#readme) | ✅ | ✅ | ✅ | | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-linkrra/month)](https://pypi.org/project/langchain-linkrra/) |
+| [`ChatLowRefusal`](https://github.com/Chang-Hai/lowrefusal-integrations/tree/main/langchain) | ✅ | ✅ | | | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-lowrefusal/month)](https://pypi.org/project/langchain-lowrefusal/) |
 | [`ChatStraitly`](https://github.com/Straitly-ai/langchain-straitly#readme) | ✅ | ✅ | ✅ | | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-straitly/month)](https://pypi.org/project/langchain-straitly/) |
 | [`1Claw`](https://docs.1claw.xyz) | ✅ | ✅ | ✅ | ❌ | N/A |
 | [`API-Route`](https://www.api-route.com/docs/overview) | | | | | N/A |

@@ -356,6 +356,17 @@ components:
     sandboxes.SnapshotResponse:
       type: object
       properties:
+        architecture:
+          description: >-
+            Architecture is the CPU architecture the snapshot is built for,
+            which sandboxes created from it run on. A snapshot
+
+            captured from a sandbox takes that sandbox's. Absent on snapshots
+            that predate recording it.
+          type: string
+          enum:
+            - amd64
+            - arm64
         created_at:
           type: string
         created_by:

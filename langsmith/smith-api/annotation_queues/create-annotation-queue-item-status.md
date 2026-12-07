@@ -1,6 +1,6 @@
 ---
 title: "Create annotation queue item status"
-description: "Log the caller's reviewer status for a RUN or THREAD annotation queue item. A null status re-shows the item for this reviewer."
+description: "Log the caller's reviewer status for a RUN or THREAD annotation queue item. A null status re-shows the item for this reviewer. is_archived in the response is true when this status closed the item..."
 source: "https://docs.langchain.com/langsmith/smith-api/annotation_queues/create-annotation-queue-item-status"
 category: "docs"
 tags: [docs, langsmith, smith-api, annotation_queues, create-annotation-queue-item-status]
@@ -8,7 +8,7 @@ tags: [docs, langsmith, smith-api, annotation_queues, create-annotation-queue-it
 
 # Create annotation queue item status
 
-> Log the caller's reviewer status for a RUN or THREAD annotation queue item. A null status re-shows the item for this reviewer.
+> Log the caller's reviewer status for a RUN or THREAD annotation queue item. A null status re-shows the item for this reviewer. `is_archived` in the response is true when this status closed the item. Service accounts are not reviewers. A service account's `completed` closes the item only in a queue with 1 review per item and no assigned reviewers. In every other queue, only people's completions count, and a service account's `completed` returns 409 and records nothing.
 
 ## OpenAPI
 
@@ -187,7 +187,12 @@ paths:
       summary: Create annotation queue item status
       description: >-
         Log the caller's reviewer status for a RUN or THREAD annotation queue
-        item. A null status re-shows the item for this reviewer.
+        item. A null status re-shows the item for this reviewer. `is_archived`
+        in the response is true when this status closed the item. Service
+        accounts are not reviewers. A service account's `completed` closes the
+        item only in a queue with 1 review per item and no assigned reviewers.
+        In every other queue, only people's completions count, and a service
+        account's `completed` returns 409 and records nothing.
       parameters:
         - description: Annotation queue item ID
           name: queue_item_id
@@ -224,6 +229,12 @@ paths:
                 $ref: '#/components/schemas/shared.ProblemDetails'
         '404':
           description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/shared.ProblemDetails'
+        '409':
+          description: Conflict
           content:
             application/json:
               schema:

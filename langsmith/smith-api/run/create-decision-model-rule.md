@@ -275,10 +275,13 @@ components:
             - typesafe
             - typesafe_compatible
             - openai_decisions
+            - azure_openai_decisions
           title: Provider
           description: >-
             typesafe for Jev and SemIf, typesafe_compatible for a
-            TypeSafe-compatible endpoint, or openai_decisions.
+            TypeSafe-compatible endpoint, openai_decisions, or
+            azure_openai_decisions for the Decisions API on an Azure OpenAI
+            resource.
           default: typesafe
         model:
           anyOf:
@@ -287,7 +290,8 @@ components:
           title: Model
           description: >-
             Defaults to jev-latest for typesafe and gpt-6-luna for
-            openai_decisions. Use semif-qwen3.5-4b for SemIf.
+            openai_decisions. Use semif-qwen3.5-4b for SemIf. For
+            azure_openai_decisions, the deployment name (required).
         base_url:
           anyOf:
             - type: string
@@ -296,7 +300,9 @@ components:
           description: >-
             Call this endpoint directly instead of through the LangSmith
             gateway, with the workspace's TYPESAFE_API_KEY or OPENAI_API_KEY
-            secret. Required for typesafe_compatible.
+            secret. Required for typesafe_compatible. For
+            azure_openai_decisions, the Azure OpenAI resource endpoint
+            (required), called with the AZURE_OPENAI_API_KEY secret.
         model_headers:
           anyOf:
             - type: object
@@ -312,13 +318,17 @@ components:
             - type: integer
             - type: 'null'
           title: Timeout Seconds
-          description: Seconds to wait for each model call. openai_decisions only.
+          description: >-
+            Seconds to wait for each model call. openai_decisions and
+            azure_openai_decisions only.
         max_retries:
           anyOf:
             - type: integer
             - type: 'null'
           title: Max Retries
-          description: How many times to retry a failed model call. openai_decisions only.
+          description: >-
+            How many times to retry a failed model call. openai_decisions and
+            azure_openai_decisions only.
         playground_settings_id:
           anyOf:
             - type: string

@@ -65,4 +65,4 @@ A fresh `dict` ready to spread into `init_chat_model`.
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/3b2b2452897bbf30d8907e24dbd1315fce00b245/libs/deepagents/deepagents/profiles/provider/provider_profiles.py#L345)
+[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/1d7190f4b0456cc6205d535acfeb22d2a47e4d48/libs/deepagents/deepagents/profiles/provider/provider_profiles.py#L345)

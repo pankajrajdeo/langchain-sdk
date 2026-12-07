@@ -51,4 +51,4 @@ The command output, exit code, and truncation status.
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/3b2b2452897bbf30d8907e24dbd1315fce00b245/libs/deepagents/deepagents/backends/local_shell.py#L465)
+[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/1d7190f4b0456cc6205d535acfeb22d2a47e4d48/libs/deepagents/deepagents/backends/local_shell.py#L465)

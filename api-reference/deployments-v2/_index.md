@@ -1,13 +1,13 @@
 ---
 title: "api-reference/deployments-v2"
-description: "Index of 22 pages and 0 subdirectories under api-reference/deployments-v2."
+description: "Index of 23 pages and 0 subdirectories under api-reference/deployments-v2."
 category: "index"
 tags: [index, api-reference, deployments-v2]
 ---
 
 # api-reference/deployments-v2
 
-22 pages here.
+23 pages here.
 
 ## Files
 
@@ -17,6 +17,7 @@ tags: [index, api-reference, deployments-v2]
 - [Delete Deployment](delete-deployment.md) - Delete a deployment by ID.
 - [Delete Deployments](delete-deployments.md) - Delete multiple deployments with partial success support.
 - [Delete Domain](delete-domain.md) - https://api.host.langchain.com/openapi.json delete /v2/deployments/{deployment_id}/custom-domain
+- [Get Deployment Presence](get-deployment-presence.md) - Check for existing deployments before offering a first deployment.
 - [Get Deployment](get-deployment.md) - Get a deployment by ID.
 - [Get Domain](get-domain.md) - https://api.host.langchain.com/openapi.json get /v2/deployments/{deployment_id}/custom-domain
 - [Get Free Deployment Count](get-free-deployment-count.md) - Return the number of free deployments used by the caller's organization.
