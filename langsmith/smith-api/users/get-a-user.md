@@ -235,12 +235,6 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/shared.ProblemDetails'
-        '501':
-          description: Users are not enabled for this workspace
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/shared.ProblemDetails'
       security:
         - API Key: []
         - Tenant ID: []

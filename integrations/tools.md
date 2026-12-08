@@ -31,7 +31,7 @@ The following table shows tools that execute online searches in some shape or fo
 | - | - | - |
 | [AgentSearch](https://agentsearchhq.com/blog/langchain-agent-search-then-read-page) | Free (25 searches/day per IP, no API key); paid per call via x402 | URL, Title, Content; page text via extract |
 | [Amazon Bedrock AgentCore Web Search](tools/bedrock_agentcore_web_search.md) | Pay-per-use (AWS) | Title, URL, Published date, Extract |
-| [BrightData SERP](https://docs.brightdata.com/scraping-automation/serp-api/introduction) | Pay-per-successful-request | URL, Snippet, Title, Search Rank |
+| [BrightDataSERP](https://docs.brightdata.com/integrations/langchain) | Pay-per-successful-request | URL, Title, Description |
 | [cloro](https://cloro.dev/docs) | 500 free credits/month, no card | URL, Snippet, Title, Answer |
 | [ContextSearch](https://docs.context.dev) | Free tier available | URL, Title, Description, Page Content |
 | [Crawleo](https://crawleo.dev/integrations/langchain) | Paid | URL, Snippet, Copilot Answer, Sidebar, Title, Published Date, Site Links, Page Content |
@@ -105,8 +105,8 @@ The following table shows tools that can be used to automate tasks in web browse
 | [Bowmark](https://bowmark.ai/docs/langchain) | Free \$10, then pay-as-you-go | ❌ |
 | [BrightData Browser API](https://docs.brightdata.com/scraping-automation/scraping-browser/introduction) | Pay-as-you-go, \$2 trial credit | ✅ |
 | [BrightData Scraper Studio](https://docs.brightdata.com/datasets/scraper-studio/introduction) | 5,000 free credits/month, then pay-as-you-go | ❌ |
-| [BrightData Unlocker](https://docs.brightdata.com/scraping-automation/web-unlocker/introduction) | Pay-as-you-go | ❌ |
-| [BrightData Web Scraper API](https://docs.brightdata.com/datasets/scrapers/overview) | Pay-as-you-go | ❌ |
+| [BrightDataWebFetch](https://docs.brightdata.com/integrations/langchain) | See partner docs | ❌ |
+| [BrightDataSearchScrapers / BrightDataRunScraper](https://docs.brightdata.com/integrations/langchain) | See partner docs | ❌ |
 | [Browser Use](providers/browser_use.md) | Pay-as-you-go | ✅ |
 | [Browserless](https://browserless.io) | Free tier, with usage-based plans after | ✅ |
 | [Context.dev](https://docs.context.dev) | Free tier available | ❌ |
@@ -269,9 +269,6 @@ The following table shows tools that generate video, image, or audio assets:
 | [`Taiga`](https://github.com/Shikenso-Analytics/langchain-taiga) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-taiga/month)](https://pypi.org/project/langchain-taiga/) |
 | [`AlexEvidenceVerifier`](https://pypi.org/project/langchain-alex/) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-alex/month)](https://pypi.org/project/langchain-alex/) |
 | [`BotsRatedPreflightTool`](https://github.com/botsrated/botsrated/tree/main/integrations/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-botsrated/month)](https://pypi.org/project/langchain-botsrated/) |
-| [`Brightdataserp`](https://docs.brightdata.com/scraping-automation/serp-api/introduction) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-brightdata/month)](https://pypi.org/project/langchain-brightdata/) |
-| [`Brightdataunlocker`](https://docs.brightdata.com/scraping-automation/web-unlocker/introduction) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-brightdata/month)](https://pypi.org/project/langchain-brightdata/) |
-| [`Brightdatawebscraperapi`](https://docs.brightdata.com/datasets/scrapers/overview) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-brightdata/month)](https://pypi.org/project/langchain-brightdata/) |
 | [`DecodoSearchTool`](https://github.com/Decodo/langchain/tree/master/libs/partners/decodo) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-decodo/month)](https://pypi.org/project/langchain-decodo/) |
 | [`DecodoWebScrapeTool`](https://github.com/Decodo/langchain/tree/master/libs/partners/decodo) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-decodo/month)](https://pypi.org/project/langchain-decodo/) |
 | [`DexPaprikaToolkit`](https://docs.dexpaprika.com) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-dexpaprika/month)](https://pypi.org/project/langchain-dexpaprika/) |
@@ -283,6 +280,10 @@ The following table shows tools that generate video, image, or audio assets:
 | [`SerpexSearchResults`](https://serpex.dev/docs) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-serpex-python/month)](https://pypi.org/project/langchain-serpex-python/) |
 | [`Synmerco`](https://synmerco.com/docs) | [  ![Downloads per month](https://static.pepy.tech/badge/synmerco-langchain/month)](https://pypi.org/project/synmerco-langchain/) |
 | [`UrlpipeToolkit`](https://urlpipe.dev/integrations/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-urlpipe/month)](https://pypi.org/project/langchain-urlpipe/) |
+| [`BrightDataRunScraper`](https://docs.brightdata.com/integrations/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-brightdata/month)](https://pypi.org/project/langchain-brightdata/) |
+| [`BrightDataSearchScrapers`](https://docs.brightdata.com/integrations/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-brightdata/month)](https://pypi.org/project/langchain-brightdata/) |
+| [`BrightDataSERP`](https://docs.brightdata.com/integrations/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-brightdata/month)](https://pypi.org/project/langchain-brightdata/) |
+| [`BrightDataWebFetch`](https://docs.brightdata.com/integrations/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-brightdata/month)](https://pypi.org/project/langchain-brightdata/) |
 | [`ShinAPISearch`](https://docs.shinapi.com/integrations/langchain/) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-shinapi/month)](https://pypi.org/project/langchain-shinapi/) |
 | [`Ads4gpts`](https://github.com/ADS4GPTs/ads4gpts) | [  ![Downloads per month](https://static.pepy.tech/badge/ads4gpts-langchain/month)](https://pypi.org/project/ads4gpts-langchain/) |
 | [`Algenta`](https://github.com/thyn-ai/algenta-integrations/tree/main/python/langchain-algenta#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-algenta/month)](https://pypi.org/project/langchain-algenta/) |
@@ -678,6 +679,7 @@ The following table shows tools that generate video, image, or audio assets:
 | [`ScrapeUnblockerToolkit`](https://docs.scrapeunblocker.com/sdks/langchain) | N/A |
 | [`SideQuest`](https://sidequestpays.com/docs#langchain) | N/A |
 | [`Stagehand`](tools/stagehand.md) | N/A |
+| [`WarToolsAI`](https://github.com/jmmana/WarToolsAI/tree/main/packages/langchain) | N/A |
 
 > [!NOTE]
 >

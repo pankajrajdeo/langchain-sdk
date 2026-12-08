@@ -96,7 +96,7 @@ Define subagents as dictionaries matching the [`SubAgent`](https://reference.lan
 | `middleware` | `AgentMiddleware[]` | Optional. Additional middleware for custom behavior, logging, or rate limiting. Does not inherit from the main agent. Appended to the [synchronous subagent stack](customization.md#synchronous-subagent-stack). |
 | `interruptOn` | `Record<string, boolean \| InterruptOnConfig>` | Optional. Configure [human-in-the-loop](human-in-the-loop.md) for specific tools. Options: `True`, `False`. or an `InterruptOnConfig` with `allowed_decisions`. Requires checkpointer. Inherits from main agent by default. Subagent value overrides the default. |
 | `skills` | `string[]` | Optional. [Skills](skills.md) source paths. When specified, the subagent will load skills from these directories (e.g., `["/skills/research/", "/skills/web-search/"]`). This allows subagents to have different skill sets than the main agent. Does not inherit from main agent. Only the general-purpose subagent inherits the main agent's skills. When a subagent has skills, it runs its own independent [`SkillsMiddleware`](https://reference.langchain.com/javascript/deepagents/middleware/createSkillsMiddleware) instance. Skill state is fully isolated—a subagent's loaded skills are not visible to the parent, and vice versa. |
-| `responseFormat` | `ResponseFormat` | Optional. [Structured output](../langchain/structured-output.md) schema for the subagent. When set, the parent receives the subagent's result as JSON instead of free-form text. Accepts Zod schemas, JSON schema objects, `toolStrategy(...)`, or `providerStrategy(...)`. See [Structured output](#structured-output). |
+| `responseFormat` | `ResponseFormat` | Optional. [Structured output](../langchain/structured-output.md) schema for the subagent. When set, the parent receives the subagent's result as JSON instead of free-form text. Accepts Zod schemas, JSON schema objects, `toolStrategy(...)`, or `providerStrategy(...)`. See [Structured output](#structured-output). A fork does not inherit the parent's `responseFormat`. To return structured output from a fork, set `responseFormat` on its spec. Matching the parent's format keeps the two provider requests closer for prompt caching, though a cache hit is not guaranteed. |
 | `permissions` | `FilesystemPermission[]` | Optional. [Filesystem permission rules](permissions.md) for the subagent. When set, **replaces** the parent agent's permissions entirely. Inherits from main agent by default. |
 
 ### CompiledSubAgent
@@ -105,7 +105,7 @@ For complex workflows, use a prebuilt LangGraph graph as a [`CompiledSubAgent`](
 
 | Field | Type | Description |
 | - | - | - |
-| `name` | `str` | Required. Unique identifier for the subagent. The subagent name becomes metadata for `AIMessage`s and for streaming, which helps to differentiate between agents. |
+| `name` | `str` | Required. Unique identifier for the subagent. The main agent uses this name when calling the `task()` tool. Deep Agents adds it to the subagent's runs as `lc_agent_name` metadata, which helps to differentiate between agents when [streaming](#streaming) and tracing. It does not set the `name` of the subagent's `AIMessage`s, which comes from the compiled graph. To use the same name in both places, also pass it to the graph when you create it, as in [Using CompiledSubAgent](#using-compiledsubagent). |
 | `description` | `str` | Required. What this subagent does. |
 | `runnable` | `Runnable` | Required. A compiled LangGraph graph (must call `.compile()` first). |
 | `mode` | `"isolated"` \| `"fork"` | Optional. Defaults to `"isolated"`. Set to `"fork"` to inherit the parent's message history. The compiled graph keeps its own system prompt either way. See [Forked subagents](#forked-subagents). |
@@ -551,6 +551,7 @@ const customGraph = createAgent({
   model: yourModel,
   tools: specializedTools,
   systemPrompt: "You are a specialized agent for data analysis...",
+  name: "data-analyzer",
 });
 
 // Use it as a custom subagent
@@ -596,6 +597,7 @@ const customGraph = createAgent({
   model: yourModel,
   tools: specializedTools,
   systemPrompt: "You are a specialized agent for data analysis...",
+  name: "data-analyzer",
 });
 
 // Use it as a custom subagent
@@ -641,6 +643,7 @@ const customGraph = createAgent({
   model: yourModel,
   tools: specializedTools,
   systemPrompt: "You are a specialized agent for data analysis...",
+  name: "data-analyzer",
 });
 
 // Use it as a custom subagent
@@ -686,6 +689,7 @@ const customGraph = createAgent({
   model: yourModel,
   tools: specializedTools,
   systemPrompt: "You are a specialized agent for data analysis...",
+  name: "data-analyzer",
 });
 
 // Use it as a custom subagent
@@ -731,6 +735,7 @@ const customGraph = createAgent({
   model: yourModel,
   tools: specializedTools,
   systemPrompt: "You are a specialized agent for data analysis...",
+  name: "data-analyzer",
 });
 
 // Use it as a custom subagent
@@ -776,6 +781,7 @@ const customGraph = createAgent({
   model: yourModel,
   tools: specializedTools,
   systemPrompt: "You are a specialized agent for data analysis...",
+  name: "data-analyzer",
 });
 
 // Use it as a custom subagent
@@ -821,6 +827,7 @@ const customGraph = createAgent({
   model: yourModel,
   tools: specializedTools,
   systemPrompt: "You are a specialized agent for data analysis...",
+  name: "data-analyzer",
 });
 
 // Use it as a custom subagent
@@ -885,6 +892,8 @@ The fork inherits the parent's skills; setting `skills` is not supported.
 Leave `systemPrompt` unset to use the parent's prompt. If set, its instructions are appended to the parent's prompt, shortening the shared prefix available for prompt caching across providers. Consequently, setting a fork-specific system prompt is not recommended unless the fork needs additional instructions.
 
 By default, the fork inherits all tools passed to the parent. Set `tools` to replace those tools, not add to them. For example, a list containing one tool replaces the inherited list with that one tool. Filesystem and other middleware-provided tools are added separately.
+
+A fork does not inherit the parent's `responseFormat`. To return structured output from a fork, set `responseFormat` on its spec. Matching the parent's format keeps the two provider requests closer for prompt caching, though a cache hit is not guaranteed.
 
 ```ts
 import { createDeepAgent } from "deepagents";
@@ -956,7 +965,7 @@ Here, forking means inheriting context for delegated work, not copying a persist
 ]
 ```
 
-A fork can reuse the parent's prompt cache for the matching prefix of their requests. Changing the system prompt, tools, or earlier messages shortens that shared prefix across providers. Leave the fork's configuration unchanged to maximize reuse, though cache hits are not guaranteed.
+A fork can reuse the parent's prompt cache for the matching prefix of their requests. Changing the system prompt, tools, or earlier messages shortens that shared prefix across providers. A fork does not inherit the parent's `responseFormat`; set `responseFormat` on the fork for structured output, and match the parent's format to keep the two requests closer. Leave the fork's configuration unchanged to maximize reuse, though cache hits are not guaranteed.
 
 A [`CompiledSubAgent`](https://reference.langchain.com/javascript/deepagents/middleware/CompiledSubAgent) supports `mode: "fork"` too, though it keeps its own system prompt since the graph is already built.
 

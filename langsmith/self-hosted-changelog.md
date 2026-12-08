@@ -261,6 +261,7 @@ LangSmith v0.18 is the recommended release for self-hosted deployments. It moves
 * **Blob storage is required**: `config.blobStorage.enabled` is removed, blob storage is always on, and LangSmith services do not start without it. If you already configure a bucket (S3 or GCS) or a container (Azure) under `config.blobStorage`, nothing changes. Otherwise, the Helm chart deploys RustFS, an S3-compatible store, in your cluster. For production, configure S3, GCS, or Azure under `config.blobStorage` before upgrading. Remove `config.blobStorage.enabled: false` from your values, or the chart fails. See [Blob storage](self-host-blob-storage.md).
 * Cloning a dashboard requires both `charts:read` and `charts:create`. Previously, only `charts:read` was required.
 * Engine fix branches start with `langsmith-engine/` instead of `issues-agent/`. Update branch protection rules or automation that match the old prefix.
+* **SCIM and SSO Groups Sync resolve membership in multiple groups alphabetically**: When a user belongs to multiple groups that grant different custom roles in the same workspace, LangSmith assigns the custom role whose name comes first alphabetically. Previously, the result depended on group creation order for SCIM or claim order for SSO Groups Sync, which may not be controllable. Your role assignments can change at the next group sync after you upgrade.
 
 ### Deprecations
 
@@ -4706,6 +4707,8 @@ Review the [upgrade guide](self-host-upgrades.md) before upgrading.
 
 **2026-08-05**
 
+<a id="langsmith-0-16-0"></a>
+
 ## langsmith-0.16.0
 
 LangSmith Self-Hosted v0.16 is our recommended release for all self-hosted deployments. It brings three major capabilities to Self-hosted: **SmithDB**, **Engine**, and **Sandboxes**, alongside broad improvements across the rest of our platform.
@@ -7189,8 +7192,6 @@ Follow the [upgrade instructions](self-host-upgrades.md) to get access to everyt
 **Download the Helm chart:** [`langsmith-0.13.13.tgz`](https://github.com/langchain-ai/helm/releases/download/langsmith-0.13.13/langsmith-0.13.13.tgz)
 
 **2026-02-12**
-
-<a id="langsmith-0-13-12"></a>
 
 ## langsmith-0.13.12
 

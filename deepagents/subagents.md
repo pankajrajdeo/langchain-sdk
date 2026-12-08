@@ -96,7 +96,7 @@ Define subagents as dictionaries matching the [`SubAgent`](https://reference.lan
 | `middleware` | `list[Middleware]` | Optional. Additional middleware for custom behavior, logging, or rate limiting. Isolated subagents do not inherit the main agent's custom middleware. For inheritance and overrides in fork mode, see [Configure a forked subagent](#configure-a-forked-subagent). Merged into the [synchronous subagent stack](customization.md#synchronous-subagent-stack): an instance whose `.name` matches a default replaces it in place, anything else lands after the last core middleware entry and before profile, prompt-caching, and memory. See [Override a default middleware instance](customization.md#override-a-default-middleware-instance). For example, include a [`FilesystemMiddleware`](https://reference.langchain.com/python/deepagents/middleware/filesystem/FilesystemMiddleware) instance with a `tools` allowlist here to restrict the subagent's filesystem tools independently of the main agent. For more information, see the "Restricting filesystem tools" section under [Virtual filesystem access](overview.md#virtual-filesystem-access). |
 | `interrupt_on` | `dict[str, bool \| InterruptOnConfig]` | Optional. Configure [human-in-the-loop](human-in-the-loop.md) for specific tools. Options:`True`, `False`, or an `InterruptOnConfig` with `allowed_decisions`. Requires checkpointer. Inherits from main agent by default. Subagent value overrides the default. |
 | `skills` | `list[str]` | Optional. [Skills](skills.md) source paths. When specified, the subagent loads skills from these directories (for example, `["/skills/researcher/"]`, a container whose subdirectories are skills). This allows subagents to have different skill sets than the main agent. Does not inherit from main agent. Only the general-purpose subagent inherits the main agent's skills. When a subagent has skills, it runs its own independent [`SkillsMiddleware`](https://reference.langchain.com/python/deepagents/middleware/skills/SkillsMiddleware) instance. Skill state is fully isolated—a subagent's loaded skills are not visible to the parent, and vice versa. |
-| `response_format` | `ResponseFormat` | Optional. [Structured output](../langchain/structured-output.md) schema for the subagent. When set, the parent receives the subagent's result as JSON instead of free-form text. Accepts Pydantic models, `ToolStrategy(...)`, `ProviderStrategy(...)`, or a raw schema type. See [Structured output](#structured-output). |
+| `response_format` | `ResponseFormat` | Optional. [Structured output](../langchain/structured-output.md) schema for the subagent. When set, the parent receives the subagent's result as JSON instead of free-form text. Accepts Pydantic models, `ToolStrategy(...)`, `ProviderStrategy(...)`, or a raw schema type. See [Structured output](#structured-output). A fork does not inherit the parent's `response_format`. To return structured output from a fork, set `response_format` on its spec. Matching the parent's format keeps the two provider requests closer for prompt caching, though a cache hit is not guaranteed. |
 | `permissions` | `list[FilesystemPermission]` | Optional. [Filesystem permission rules](permissions.md) for the subagent. When set, **replaces** the parent agent's permissions entirely. Inherits from main agent by default. |
 
 ### CompiledSubAgent
@@ -105,7 +105,7 @@ For complex workflows, use a prebuilt LangGraph graph as a [`CompiledSubAgent`](
 
 | Field | Type | Description |
 | - | - | - |
-| `name` | `str` | Required. Unique identifier for the subagent. The subagent name becomes metadata for `AIMessage`s and for streaming, which helps to differentiate between agents. |
+| `name` | `str` | Required. Unique identifier for the subagent. The main agent uses this name when calling the `task()` tool. Deep Agents adds it to the subagent's runs as `lc_agent_name` metadata, which helps to differentiate between agents when [streaming](#streaming) and tracing. It does not set the `name` of the subagent's `AIMessage`s, which comes from the compiled graph. To use the same name in both places, also pass it to the graph when you create it, as in [Using CompiledSubAgent](#using-compiledsubagent). |
 | `description` | `str` | Required. What this subagent does. |
 | `runnable` | `Runnable` | Required. A compiled LangGraph graph (must call `.compile()` first). |
 | `mode` | `"isolated"` \| `"fork"` | Optional. Defaults to `"isolated"`. Set to `"fork"` to inherit the parent's message history. The compiled graph keeps its own system prompt either way. See [Forked subagents](#forked-subagents). |
@@ -176,6 +176,7 @@ custom_graph = create_agent(
     model=your_model,
     tools=specialized_tools,
     system_prompt="You are a specialized agent for data analysis...",
+    name="data-analyzer",
 )
 
 # Use it as a custom subagent
@@ -214,6 +215,7 @@ custom_graph = create_agent(
     model=your_model,
     tools=specialized_tools,
     system_prompt="You are a specialized agent for data analysis...",
+    name="data-analyzer",
 )
 
 # Use it as a custom subagent
@@ -252,6 +254,7 @@ custom_graph = create_agent(
     model=your_model,
     tools=specialized_tools,
     system_prompt="You are a specialized agent for data analysis...",
+    name="data-analyzer",
 )
 
 # Use it as a custom subagent
@@ -290,6 +293,7 @@ custom_graph = create_agent(
     model=your_model,
     tools=specialized_tools,
     system_prompt="You are a specialized agent for data analysis...",
+    name="data-analyzer",
 )
 
 # Use it as a custom subagent
@@ -328,6 +332,7 @@ custom_graph = create_agent(
     model=your_model,
     tools=specialized_tools,
     system_prompt="You are a specialized agent for data analysis...",
+    name="data-analyzer",
 )
 
 # Use it as a custom subagent
@@ -366,6 +371,7 @@ custom_graph = create_agent(
     model=your_model,
     tools=specialized_tools,
     system_prompt="You are a specialized agent for data analysis...",
+    name="data-analyzer",
 )
 
 # Use it as a custom subagent
@@ -404,6 +410,7 @@ custom_graph = create_agent(
     model=your_model,
     tools=specialized_tools,
     system_prompt="You are a specialized agent for data analysis...",
+    name="data-analyzer",
 )
 
 # Use it as a custom subagent
@@ -468,6 +475,8 @@ Forks inherit the custom middleware passed to the parent's `create_deep_agent`. 
 By default, the fork inherits all tools passed to the parent. Set `tools` to replace those tools, not add to them. For example, a list containing one tool replaces the inherited list with that one tool. Filesystem and other middleware-provided tools are added separately.
 
 `skills` is rejected if provided. The fork keeps the parent's system prompt unchanged. If you set `system_prompt`, its instructions are added to the fork's task message, after the inherited conversation, so the fork can still reuse the parent's prompt cache.
+
+A fork does not inherit the parent's `response_format`. To return structured output from a fork, set `response_format` on its spec. Matching the parent's format keeps the two provider requests closer for prompt caching, though a cache hit is not guaranteed.
 
 > [!NOTE]
 >
@@ -553,7 +562,7 @@ Here, forking means inheriting context for delegated work, not copying a persist
 ]
 ```
 
-A fork can reuse the parent's prompt cache for the matching prefix of their requests. Changing tools or earlier messages shortens that shared prefix across providers. Setting `system_prompt` on the fork does not change the inherited system prompt. Those instructions go in the task message instead. Leave the fork's tools and model unchanged to maximize reuse, though cache hits are not guaranteed.
+A fork can reuse the parent's prompt cache for the matching prefix of their requests. Changing tools or earlier messages shortens that shared prefix across providers. Setting `system_prompt` on the fork does not change the inherited system prompt. Those instructions go in the task message instead. A fork does not inherit the parent's `response_format`; set `response_format` on the fork for structured output, and match the parent's format to keep the two requests closer. Leave the fork's tools and model unchanged to maximize reuse, though cache hits are not guaranteed.
 
 A [`CompiledSubAgent`](https://reference.langchain.com/python/deepagents/middleware/subagents/CompiledSubAgent) supports `mode: "fork"` too, though it keeps its own system prompt since the graph is already built.
 

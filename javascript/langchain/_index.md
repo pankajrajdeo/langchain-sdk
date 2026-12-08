@@ -7,16 +7,16 @@ tags: [index, javascript, langchain]
 
 # javascript/langchain
 
-35 pages here, 83 pages including subdirectories.
+35 pages here, 80 pages including subdirectories.
 
 ## Directories
 
 - [errors/](errors/_index.md) - 7 pages
 - [frontend/](frontend/_index.md) - 20 pages
-- [mcp/](mcp/_index.md) - 4 pages
+- [mcp/](mcp/_index.md) - 3 pages
 - [middleware/](middleware/_index.md) - 3 pages
-- [multi-agent/](multi-agent/_index.md) - 10 pages
-- [test/](test/_index.md) - 4 pages
+- [multi-agent/](multi-agent/_index.md) - 9 pages
+- [test/](test/_index.md) - 3 pages
 
 ## Files
 

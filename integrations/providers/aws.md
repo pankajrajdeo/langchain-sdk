@@ -255,6 +255,20 @@ finally:
     toolkit.close()
 ```
 
+## Middleware
+
+> [card] [Prompt caching](../middleware/aws.md#prompt-caching)
+>
+> Cache repeated prompt prefixes on Amazon Bedrock.
+
+> [card] [AgentCore Payments](../middleware/bedrock_agentcore_payments.md)
+>
+> Let an agent pay for x402 and MPP paid APIs.
+
+> [card] [AgentCore Payments checkout](../middleware/bedrock_agentcore_payments_checkout.md)
+>
+> Let an agent take card payments, with buyer approval (beta).
+
 ## Sandboxes
 
 > [card] [AgentCoreSandbox](../sandboxes/aws.md)

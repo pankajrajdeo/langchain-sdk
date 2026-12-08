@@ -227,7 +227,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/shared.ProblemDetails'
         '403':
-          description: Insufficient permission or reads unavailable for this workspace
+          description: Insufficient permission
           content:
             application/json:
               schema:

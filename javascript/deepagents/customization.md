@@ -125,6 +125,7 @@ const agent = await createDeepAgent({
 | `middleware` | Extra middleware appended to the [Deep Agents stack](#deep-agents-stack) |
 | `interruptOn` | Pause before tool calls for human approval |
 | `responseFormat` | Structured output schema |
+| [`stateSchema`](context-engineering.md#custom-state-schema) | Custom graph state schema |
 | [`contextSchema`](context-engineering.md#runtime-context) | Per-run runtime context schema (user IDs, API keys, feature flags) |
 
 For the full parameter list, see the [`createDeepAgent`](https://reference.langchain.com/javascript/deepagents/types/CreateDeepAgentParams) API reference. To compose a fully custom harness from scratch, see [Configure the harness](../langchain/agents.md#configure-the-harness) or follow the step-by-step [Build a deep agent from scratch](../langchain/deep-agent-from-scratch.md) guide.

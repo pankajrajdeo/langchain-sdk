@@ -34,7 +34,7 @@ Thank you! Your submission has been received!Oops! Something went wrong while su
 
 ## The unreasonable effectiveness of ticketing systems for agents
 
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a056ea05f3880a1361b47cf_Harrison.avif)Harrison ChaseDecember 6, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)4min![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b11b1ca4f54eadd8556aacb_cover-engine-goals.png)LangSmithCompany Announcements
+![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a056ea05f3880a1361b47cf_Harrison.avif)Harrison ChaseDecember 6, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)6min![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b11b1ca4f54eadd8556aacb_cover-engine-goals.png)LangSmithCompany Announcements
 
 ## Toward goal-oriented agent improvement with LangSmith Engine
 

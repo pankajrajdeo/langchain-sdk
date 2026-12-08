@@ -13,6 +13,8 @@ tags: [docs, langsmith, smith-api, model-price-map, delete-a-model-price]
 Only the workspace's own entries can be deleted; LangSmith default entries
 cannot. Deleting an ID that does not belong to the workspace succeeds
 without changing anything. Existing run costs are not recomputed.
+Deleting a model config's price also needs permission to edit that
+configuration.
 
 ## OpenAPI
 
@@ -198,6 +200,10 @@ paths:
         cannot. Deleting an ID that does not belong to the workspace succeeds
 
         without changing anything. Existing run costs are not recomputed.
+
+        Deleting a model config's price also needs permission to edit that
+
+        configuration.
       operationId: delete_model_price_api_v1_model_price_map__id__delete
       parameters:
         - name: id
@@ -215,6 +221,14 @@ paths:
               schema: {}
         '204':
           description: The entry was deleted or did not exist.
+        '403':
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+          description: >-
+            The entry belongs to a model config, and the caller can't edit model
+            configs.
         '422':
           description: Validation Error
           content:
@@ -227,6 +241,28 @@ paths:
         - Bearer Auth: []
 components:
   schemas:
+    ProblemDetails:
+      properties:
+        type:
+          type: string
+          title: Type
+        title:
+          type: string
+          title: Title
+        status:
+          type: integer
+          title: Status
+        detail:
+          type: string
+          title: Detail
+      type: object
+      required:
+        - type
+        - title
+        - status
+        - detail
+      title: ProblemDetails
+      description: Problem details describing an error response, as defined by RFC 7807.
     HTTPValidationError:
       properties:
         detail:

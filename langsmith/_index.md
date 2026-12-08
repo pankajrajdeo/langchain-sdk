@@ -1,13 +1,13 @@
 ---
 title: "langsmith"
-description: "Index of 570 pages and 6 subdirectories under langsmith."
+description: "Index of 572 pages and 6 subdirectories under langsmith."
 category: "index"
 tags: [index, langsmith]
 ---
 
 # langsmith
 
-570 pages here, 1417 pages including subdirectories.
+572 pages here, 1419 pages including subdirectories.
 
 ## Directories
 
@@ -36,6 +36,7 @@ tags: [index, langsmith]
 - [Agent environments](agent-environments.md) - How an agent's environments divide its traces, how to select one, and which parts of the set are fixed.
 - [Agent Registry](agent-registry.md) - What LangSmith Agent Registry is, what an agent is, how environments divide an agent's traces, and how an identifier differs from a display name.
 - [Agent Server changelog](agent-server-changelog.md) - Subscribe: Our changelog includes an RSS feed that can integrate with Slack, email, Discord bots like Readybot or RSS Feeds to Discord Bot, and other subscription tools.
+- [Set up a custom domain for an Agent Server](agent-server-custom-domain.md) - Connect a subdomain you own to an Agent Server on LangSmith Cloud.
 - [Distributed tracing with Agent Server](agent-server-distributed-tracing.md) - Unify traces when calling your deployed Agent Server from another service using RemoteGraph or the SDK.
 - [How to collect user feedback for Agent Server runs](agent-server-feedback.md) - This tutorial shows you how to collect user feedback for Agent Server runs and automatically link them to traces in LangSmith. When creating a run, include the keys in the feedback_keys field of the...
 - [LangSmith Agent Server](agent-server-overview.md) - Learn how the LangSmith Agent Server runtime works, from assistants, threads, and runs to persistence, the task queue, auth, and server customization.
@@ -168,6 +169,7 @@ tags: [index, langsmith]
 - [Deploy to self-hosted](deploy-to-self-hosted-overview.md) - Host LangSmith Agent Server on your own infrastructure with full control over data, networking, and resources.
 - [Deploy with LangSmith and Vite](deploy-vite-langsmith.md) - Deploy a LangChain deep agent to LangSmith Agent Server and stream from a Vite React chat UI on Vercel, Netlify, or Cloudflare Pages.
 - [Deploy with control plane](deploy-with-control-plane.md) - Build Docker images and deploy applications to a self-hosted LangSmith instance using the control plane UI.
+- [Restrict inbound access to an Agent Server](deployment-ip-allowlist.md) - Limit which IP addresses and CIDR ranges can reach an Agent Server on LangSmith Cloud.
 - [Deploy your app to cloud](deployment-quickstart.md) - Deploy your first application to LangSmith Cloud in GCP using the LangGraph CLI.
 - [Deploy agents](deployment.md) - Deploy agents to production on LangSmith Agent Server, on LangSmith Cloud, BYOC, your own infrastructure, or a standalone server.
 - [Deploy agents](deployments.md) - Deploy agents to production on LangSmith Agent Server, on LangSmith Cloud, BYOC, your own infrastructure, or a standalone server.
@@ -390,7 +392,7 @@ tags: [index, langsmith]
 - [LangSmith Sandboxes](sandboxes.md) - Use LangSmith managed sandboxes to safely execute code and interact with the filesystem in isolated environments.
 - [Scalability & resilience](scalability-and-resilience.md) - LangSmith is designed to scale horizontally with your workload. Each instance of the service is stateless, and keeps no resources in memory. The service is designed to gracefully handle new instances...
 - [Delete workspaces](script-delete-a-workspace.md) - Deleting a workspace is supported nativley in LangSmith Self-Hosted v0.10. View instructions for deleting a workspace.
-- [Delete organizations](script-delete-an-organization.md) - The LangSmith UI does not currently support the deletion of an individual organization from a self-hosted instance of LangSmith. This, however, can be accomplished by directly removing all traces...
+- [Delete organizations](script-delete-an-organization.md) - Delete an organization and all of its data from a self-hosted LangSmith instance with the LangSmith API.
 - [Delete traces](script-delete-traces.md) - The LangSmith UI does not currently support the deletion of an individual trace. This, however, can be accomplished by directly removing the trace from all materialized views in ClickHouse (except...
 - [Generate ClickHouse stats](script-generate-clickhouse-stats.md) - As part of troubleshooting your self-hosted instance of LangSmith, the LangChain team may ask you to generate Clickhouse statistics that will help us understand memory and CPU consumption and...
 - [Generate query stats](script-generate-query-stats.md) - As part of troubleshooting your self-hosted instance of LangSmith, the LangChain team may ask you to generate LangSmith query statistics that will help us understand the performance of various...

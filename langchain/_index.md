@@ -7,17 +7,17 @@ tags: [index, langchain]
 
 # langchain
 
-35 pages here, 84 pages including subdirectories.
+35 pages here, 82 pages including subdirectories.
 
 ## Directories
 
 - [errors/](errors/_index.md) - 7 pages
 - [frontend/](frontend/_index.md) - 20 pages
-- [mcp/](mcp/_index.md) - 4 pages
+- [mcp/](mcp/_index.md) - 3 pages
 - [middleware/](middleware/_index.md) - 3 pages
 - [multi-agent/](multi-agent/_index.md) - 10 pages
 - [streaming/](streaming/_index.md) - 1 page
-- [test/](test/_index.md) - 4 pages
+- [test/](test/_index.md) - 3 pages
 
 ## Files
 

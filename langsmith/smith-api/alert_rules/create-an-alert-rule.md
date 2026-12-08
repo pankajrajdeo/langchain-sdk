@@ -340,16 +340,16 @@ components:
           type: number
         threshold_window_minutes:
           type: integer
-          maximum: 60
+          maximum: 10080
         type:
           type: string
           enum:
             - threshold
             - change
         window_minutes:
-          description: 1-60 minutes for alert rule
+          description: 'threshold rules: up to 60; change rules: up to 1440'
           type: integer
-          maximum: 60
+          maximum: 1440
           minimum: 1
     alerts.AlertAction:
       type: object
@@ -416,6 +416,11 @@ components:
           type: string
         filter:
           type: string
+        history_started_at:
+          description: |-
+            HistoryStartedAt is when the rule began collecting the data it is
+            evaluated on. Edits that change what is counted move it forward.
+          type: string
         id:
           type: string
         name:
@@ -437,7 +442,7 @@ components:
           type: number
         threshold_window_minutes:
           type: integer
-          maximum: 60
+          maximum: 10080
         type:
           type: string
           enum:
@@ -446,9 +451,9 @@ components:
         updated_at:
           type: string
         window_minutes:
-          description: 1-60 minutes for alert rule
+          description: 'threshold rules: up to 60; change rules: up to 1440'
           type: integer
-          maximum: 60
+          maximum: 1440
           minimum: 1
   securitySchemes:
     API Key:

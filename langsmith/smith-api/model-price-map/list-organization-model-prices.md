@@ -219,6 +219,25 @@ paths:
             description: '`next_cursor` from the previous page. Treat as opaque.'
             title: Cursor
           description: '`next_cursor` from the previous page. Treat as opaque.'
+        - name: model_config_id
+          in: query
+          required: false
+          schema:
+            anyOf:
+              - items:
+                  type: string
+                  format: uuid
+                type: array
+                maxItems: 100
+              - type: 'null'
+            description: >-
+              Only return the prices of these saved model configurations.
+              Without it, prices that belong to a model configuration are left
+              out.
+            title: Model Config Id
+          description: >-
+            Only return the prices of these saved model configurations. Without
+            it, prices that belong to a model configuration are left out.
       responses:
         '200':
           description: Successful Response
@@ -334,6 +353,18 @@ components:
           description: >-
             Regular expression matched against the run's model name, for example
             `^gpt-4o-mini$`.
+        model_config_id:
+          anyOf:
+            - type: string
+              format: uuid
+            - type: 'null'
+          title: Model Config Id
+          description: >-
+            Saved model configuration this price belongs to. It prices only runs
+            made through that configuration, such as LLM gateway requests, and
+            takes precedence over prices matched by model name. Set exactly one
+            of this and `match_pattern`; a request with both or neither is
+            rejected with 422.
         prompt_cost:
           type: string
           pattern: ^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$

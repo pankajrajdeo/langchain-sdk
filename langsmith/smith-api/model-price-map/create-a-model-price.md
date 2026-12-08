@@ -19,6 +19,12 @@ Returns 409 if the workspace already has an entry with the same name,
 match pattern, match path, provider, start time, and prompt token
 threshold.
 
+To price one saved model configuration instead of a model name, set
+`model_config_id` and leave out `match_pattern`. The configuration must
+belong to this workspace, and the caller also needs permission to edit
+it: `prompts:update`, plus `workspaces:manage-model-configs` for a simple
+configuration.
+
 ## OpenAPI
 
 **/langsmith/langsmith-platform-openapi.json post /api/v1/model-price-map**
@@ -194,17 +200,33 @@ paths:
       tags:
         - model-price-map
       summary: Create a model price
-      description: |-
+      description: >-
         Create a custom model price for this workspace.
 
         The entry prices LLM runs whose model name matches `match_pattern`. It
+
         applies to runs ingested after it takes effect, which can take a few
+
         minutes; costs already recorded on existing runs are not recomputed.
+
         Costs are in US dollars per token.
 
         Returns 409 if the workspace already has an entry with the same name,
+
         match pattern, match path, provider, start time, and prompt token
+
         threshold.
+
+        To price one saved model configuration instead of a model name, set
+
+        `model_config_id` and leave out `match_pattern`. The configuration must
+
+        belong to this workspace, and the caller also needs permission to edit
+
+        it: `prompts:update`, plus `workspaces:manage-model-configs` for a
+        simple
+
+        configuration.
       operationId: create_new_model_price_api_v1_model_price_map_post
       requestBody:
         required: true
@@ -238,6 +260,20 @@ paths:
           description: >-
             A value in the entry can't be stored, for example text containing
             NUL characters or a match pattern that is too long.
+        '403':
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+          description: >-
+            The entry belongs to a model config, and the caller can't edit model
+            configs.
+        '404':
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+          description: '`model_config_id` names no saved model configuration in this scope.'
         '409':
           content:
             application/problem+json:
@@ -291,6 +327,18 @@ components:
           description: >-
             Regular expression matched against the run's model name, for example
             `^gpt-4o-mini$`.
+        model_config_id:
+          anyOf:
+            - type: string
+              format: uuid
+            - type: 'null'
+          title: Model Config Id
+          description: >-
+            Saved model configuration this price belongs to. It prices only runs
+            made through that configuration, such as LLM gateway requests, and
+            takes precedence over prices matched by model name. Set exactly one
+            of this and `match_pattern`; a request with both or neither is
+            rejected with 422.
         prompt_cost:
           anyOf:
             - type: number
@@ -359,7 +407,6 @@ components:
       type: object
       required:
         - name
-        - match_pattern
         - prompt_cost
         - completion_cost
       title: ModelPriceMapCreateSchema
@@ -441,6 +488,18 @@ components:
           description: >-
             Regular expression matched against the run's model name, for example
             `^gpt-4o-mini$`.
+        model_config_id:
+          anyOf:
+            - type: string
+              format: uuid
+            - type: 'null'
+          title: Model Config Id
+          description: >-
+            Saved model configuration this price belongs to. It prices only runs
+            made through that configuration, such as LLM gateway requests, and
+            takes precedence over prices matched by model name. Set exactly one
+            of this and `match_pattern`; a request with both or neither is
+            rejected with 422.
         prompt_cost:
           type: string
           pattern: ^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$

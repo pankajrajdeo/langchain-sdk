@@ -10,6 +10,8 @@ tags: [docs, langsmith, agent-server-api, thread-runs, delete-run]
 
 > Delete a run by ID.
 
+Deprecated. To stop a run and discard what it wrote, cancel it with `action=rollback`. A finished run stays in its thread's history until the thread is deleted.
+
 ## OpenAPI
 
 **/langsmith/agent-server-openapi.json delete /threads/{thread_id}/runs/{run_id}**
@@ -64,7 +66,12 @@ paths:
       tags:
         - Thread Runs
       summary: Delete Run
-      description: Delete a run by ID.
+      description: >-
+        Delete a run by ID.
+
+        Deprecated. To stop a run and discard what it wrote, cancel it with
+        `action=rollback`. A finished run stays in its thread's history until
+        the thread is deleted.
       operationId: delete_run_threads__thread_id__runs__run_id__delete
       parameters:
         - description: The ID of the thread.
@@ -103,6 +110,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+      deprecated: true
 components:
   schemas:
     ErrorResponse:

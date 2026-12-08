@@ -19,6 +19,9 @@ Returns 404 if the workspace has no entry with this ID, including
 LangSmith default entries. Returns 409 if the change would duplicate
 another entry's match conditions.
 
+A model config's price keeps its `model_config_id`, and updating it also
+needs permission to edit that configuration.
+
 ## OpenAPI
 
 **/langsmith/langsmith-platform-openapi.json put /api/v1/model-price-map/{id}**
@@ -205,6 +208,9 @@ paths:
         Returns 404 if the workspace has no entry with this ID, including
         LangSmith default entries. Returns 409 if the change would duplicate
         another entry's match conditions.
+
+        A model config's price keeps its `model_config_id`, and updating it also
+        needs permission to edit that configuration.
       operationId: update_model_price_api_v1_model_price_map__id__put
       parameters:
         - name: id
@@ -235,6 +241,14 @@ paths:
           description: >-
             A value in the entry can't be stored, for example text containing
             NUL characters or a match pattern that is too long.
+        '403':
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+          description: >-
+            The entry belongs to a model config, and the caller can't edit model
+            configs.
         '404':
           content:
             application/problem+json:
@@ -296,6 +310,18 @@ components:
           description: >-
             Regular expression matched against the run's model name, for example
             `^gpt-4o-mini$`.
+        model_config_id:
+          anyOf:
+            - type: string
+              format: uuid
+            - type: 'null'
+          title: Model Config Id
+          description: >-
+            Saved model configuration this price belongs to. It prices only runs
+            made through that configuration, such as LLM gateway requests, and
+            takes precedence over prices matched by model name. Set exactly one
+            of this and `match_pattern`; a request with both or neither is
+            rejected with 422.
         prompt_cost:
           anyOf:
             - type: number
@@ -364,7 +390,6 @@ components:
       type: object
       required:
         - name
-        - match_pattern
         - prompt_cost
         - completion_cost
       title: ModelPriceMapUpdateSchema
@@ -446,6 +471,18 @@ components:
           description: >-
             Regular expression matched against the run's model name, for example
             `^gpt-4o-mini$`.
+        model_config_id:
+          anyOf:
+            - type: string
+              format: uuid
+            - type: 'null'
+          title: Model Config Id
+          description: >-
+            Saved model configuration this price belongs to. It prices only runs
+            made through that configuration, such as LLM gateway requests, and
+            takes precedence over prices matched by model name. Set exactly one
+            of this and `match_pattern`; a request with both or neither is
+            rejected with 422.
         prompt_cost:
           type: string
           pattern: ^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$

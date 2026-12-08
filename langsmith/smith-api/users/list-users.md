@@ -219,8 +219,8 @@ paths:
           name: user_id_prefix
           in: query
           schema:
-            type: string
             maxLength: 512
+            type: string
             title: User Id Prefix
       responses:
         '200':
@@ -237,12 +237,6 @@ paths:
                 $ref: '#/components/schemas/shared.ProblemDetails'
         '403':
           description: Forbidden
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/shared.ProblemDetails'
-        '501':
-          description: Users are not enabled for this workspace
           content:
             application/json:
               schema:

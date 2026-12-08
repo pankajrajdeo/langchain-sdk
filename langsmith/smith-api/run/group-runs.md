@@ -1,6 +1,6 @@
 ---
 title: "Group runs"
-description: "Deprecated; sunset January 31, 2027. Use POST /api/v2/threads/query to query threads instead."
+description: "Deprecated; sunset February 15, 2027. Use POST /api/v2/threads/query to query threads instead."
 source: "https://docs.langchain.com/langsmith/smith-api/run/group-runs"
 category: "docs"
 tags: [docs, langsmith, smith-api, run, group-runs]
@@ -8,7 +8,7 @@ tags: [docs, langsmith, smith-api, run, group-runs]
 
 # Group runs
 
-> Deprecated; sunset January 31, 2027. Use POST /api/v2/threads/query to query threads instead.
+> Deprecated; sunset February 15, 2027. Use POST /api/v2/threads/query to query threads instead.
 
 ## OpenAPI
 
@@ -186,7 +186,7 @@ paths:
         - run
       summary: Group runs
       description: >-
-        Deprecated; sunset January 31, 2027. Use POST /api/v2/threads/query to
+        Deprecated; sunset February 15, 2027. Use POST /api/v2/threads/query to
         query threads instead.
       operationId: group_runs_api_v1_runs_group_post
       parameters:

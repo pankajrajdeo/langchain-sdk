@@ -18,7 +18,7 @@ tags: [index, langsmith, smith-api, run]
 - [Delete runs](delete-runs.md) - DELETE with body payload — removes the runs identified by the request payload.
 - [Generate query for runs](generate-query-for-runs.md) - Get runs filter expression query for a given natural language query.
 - [Get last applied rule](get-last-applied-rule.md) - Get the last applied rule.
-- [Group runs](group-runs.md) - Deprecated; sunset January 31, 2027. Use POST /api/v2/threads/query to query threads instead.
+- [Group runs](group-runs.md) - Deprecated; sunset February 15, 2027. Use POST /api/v2/threads/query to query threads instead.
 - [List rule logs (v2)](list-rule-logs-v2.md) - List logs for a particular rule with cursor-based pagination.
 - [List rule logs](list-rule-logs.md) - List logs for a particular rule
 - [List rules](list-rules.md) - List run rules. Supplied filters are combined; a rule must match all of them.

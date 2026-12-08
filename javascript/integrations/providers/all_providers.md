@@ -96,6 +96,10 @@ Connect LangGraph agents to front ends and observability platforms.
 >
 > Community-maintained EXAONE chat model integration for LangChain with streaming, tool calling, structured output, and reasoning history.
 
+> [card] [ChatLeanroute](https://leanroute.dev/docs/integrations/langchain)
+>
+> Chat model for Leanroute, an OpenAI-compatible AI gateway with spend caps and per-run cost tracking.
+
 > [card] [ChatWebLLM](https://github.com/ykoh42/web-llm-adapters/blob/main/packages/langchain-web-llm/README.md)
 >
 > Run WebLLM models locally with WebGPU through LangChain, LangGraph, and Deep Agents.
@@ -461,6 +465,14 @@ Connect LangGraph agents to front ends and observability platforms.
 > [card] [Channel3Toolkit](https://channel3.ai/docs/langchain)
 >
 > Product search across thousands of retailers, with each retailer's offer and live price.
+
+> [card] [check402Tool](https://github.com/agent402-dev/agent402-toolkit/tree/main/packages/langchain-tools#readme)
+>
+> check402Tool checks x402 paid APIs with one request without a payment header and reports problems in the 402 response without signing or paying.
+
+> [card] [Cite42](https://www.cite42.dev/docs/guides/langchain)
+>
+> Tools for AI search visibility and SEO data: brand mentions and citations in ChatGPT, Perplexity, Gemini, Claude and Google AI Overviews, plus keyword data.
 
 > [card] [ClawFetch](https://github.com/clawfetch/integrations#readme)
 >

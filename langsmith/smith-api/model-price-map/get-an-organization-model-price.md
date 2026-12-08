@@ -292,6 +292,18 @@ components:
           description: >-
             Regular expression matched against the run's model name, for example
             `^gpt-4o-mini$`.
+        model_config_id:
+          anyOf:
+            - type: string
+              format: uuid
+            - type: 'null'
+          title: Model Config Id
+          description: >-
+            Saved model configuration this price belongs to. It prices only runs
+            made through that configuration, such as LLM gateway requests, and
+            takes precedence over prices matched by model name. Set exactly one
+            of this and `match_pattern`; a request with both or neither is
+            rejected with 422.
         prompt_cost:
           type: string
           pattern: ^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$

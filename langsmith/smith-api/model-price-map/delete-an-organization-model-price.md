@@ -10,6 +10,9 @@ tags: [docs, langsmith, smith-api, model-price-map, delete-an-organization-model
 
 > Delete an organization model price, whether or not it exists.
 
+Deleting a model config's price also needs
+`organization:manage-model-configs`.
+
 ## OpenAPI
 
 **/langsmith/langsmith-platform-openapi.json delete /api/v1/orgs/current/model-price-map/{id}**
@@ -185,7 +188,11 @@ paths:
       tags:
         - model-price-map
       summary: Delete an organization model price
-      description: Delete an organization model price, whether or not it exists.
+      description: |-
+        Delete an organization model price, whether or not it exists.
+
+        Deleting a model config's price also needs
+        `organization:manage-model-configs`.
       operationId: >-
         delete_organization_model_price_api_v1_orgs_current_model_price_map__id__delete
       parameters:
@@ -199,6 +206,14 @@ paths:
       responses:
         '204':
           description: Successful Response
+        '403':
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+          description: >-
+            The entry belongs to a model config, and the caller can't edit model
+            configs.
         '422':
           description: Validation Error
           content:
@@ -211,6 +226,28 @@ paths:
         - Bearer Auth: []
 components:
   schemas:
+    ProblemDetails:
+      properties:
+        type:
+          type: string
+          title: Type
+        title:
+          type: string
+          title: Title
+        status:
+          type: integer
+          title: Status
+        detail:
+          type: string
+          title: Detail
+      type: object
+      required:
+        - type
+        - title
+        - status
+        - detail
+      title: ProblemDetails
+      description: Problem details describing an error response, as defined by RFC 7807.
     HTTPValidationError:
       properties:
         detail:

@@ -241,9 +241,9 @@ paths:
           name: agreement
           in: query
           schema:
-            type: string
             enum:
               - disagreed
+            type: string
             title: Agreement
         - description: >-
             true: count only completed items with a disagreed rubric key that

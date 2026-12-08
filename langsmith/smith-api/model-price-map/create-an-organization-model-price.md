@@ -10,6 +10,10 @@ tags: [docs, langsmith, smith-api, model-price-map, create-an-organization-model
 
 > Price a model for every workspace in the organization.
 
+To price one of the organization's saved model configurations instead,
+set `model_config_id` and leave out `match_pattern`. The caller also needs
+`organization:manage-model-configs`.
+
 ## OpenAPI
 
 **/langsmith/langsmith-platform-openapi.json post /api/v1/orgs/current/model-price-map**
@@ -185,7 +189,15 @@ paths:
       tags:
         - model-price-map
       summary: Create an organization model price
-      description: Price a model for every workspace in the organization.
+      description: >-
+        Price a model for every workspace in the organization.
+
+        To price one of the organization's saved model configurations instead,
+
+        set `model_config_id` and leave out `match_pattern`. The caller also
+        needs
+
+        `organization:manage-model-configs`.
       operationId: create_organization_model_price_api_v1_orgs_current_model_price_map_post
       requestBody:
         required: true
@@ -215,6 +227,20 @@ paths:
           description: >-
             A value in the entry can't be stored, for example text containing
             NUL characters or a match pattern that is too long.
+        '403':
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+          description: >-
+            The entry belongs to a model config, and the caller can't edit model
+            configs.
+        '404':
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+          description: '`model_config_id` names no saved model configuration in this scope.'
         '409':
           content:
             application/problem+json:
@@ -268,6 +294,18 @@ components:
           description: >-
             Regular expression matched against the run's model name, for example
             `^gpt-4o-mini$`.
+        model_config_id:
+          anyOf:
+            - type: string
+              format: uuid
+            - type: 'null'
+          title: Model Config Id
+          description: >-
+            Saved model configuration this price belongs to. It prices only runs
+            made through that configuration, such as LLM gateway requests, and
+            takes precedence over prices matched by model name. Set exactly one
+            of this and `match_pattern`; a request with both or neither is
+            rejected with 422.
         prompt_cost:
           anyOf:
             - type: number
@@ -336,7 +374,6 @@ components:
       type: object
       required:
         - name
-        - match_pattern
         - prompt_cost
         - completion_cost
       title: ModelPriceMapCreateSchema
@@ -418,6 +455,18 @@ components:
           description: >-
             Regular expression matched against the run's model name, for example
             `^gpt-4o-mini$`.
+        model_config_id:
+          anyOf:
+            - type: string
+              format: uuid
+            - type: 'null'
+          title: Model Config Id
+          description: >-
+            Saved model configuration this price belongs to. It prices only runs
+            made through that configuration, such as LLM gateway requests, and
+            takes precedence over prices matched by model name. Set exactly one
+            of this and `match_pattern`; a request with both or neither is
+            rejected with 422.
         prompt_cost:
           type: string
           pattern: ^(?!^[-+.]*$)[+-]?0*\d*\.?\d*$

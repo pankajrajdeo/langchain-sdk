@@ -64,6 +64,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > LangChain tool for fetching rendered public webpages via AdsCrawl’s /html API in HTML, Markdown, or article-JSON mode.
 
+> [card] [Agnost AI](https://pypi.org/project/langchain-agnost/)
+>
+> Conversation analytics and evals for AI agents. AgnostCallbackHandler records each LangChain or LangGraph run with its model and tool calls.
+
 > [card] [AICheckerHumanizerToolkit](https://aicheckerhumanizer.com/docs/langchain)
 >
 > AI Checker Humanizer can score up to 10,000 words for AI writing and rewrite up to 3,000 words in standard, academic, casual or concise mode.
@@ -580,6 +584,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > LangChain chat integration for GMI Cloud's OpenAI-compatible Inference Engine.
 
+> [card] [ChatLeanroute](https://leanroute.dev/docs/integrations/langchain)
+>
+> Chat model for Leanroute, an OpenAI-compatible AI gateway with spend caps and per-run cost tracking.
+
 > [card] [Cheaper Inference](https://cheaperinference.com/docs)
 >
 > OpenAI-compatible LLM gateway that serves models from many labs below list price.
@@ -804,6 +812,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Google and public LinkedIn data as structured JSON for search and agents.
 
+> [card] [CutoffGuardMiddleware](https://github.com/canblmz1/prefix-safe-json/blob/main/python/README.md)
+>
+> CutoffGuardMiddleware moves streamed tool calls without confirmed completion to `invalid_tool_calls` before tool execution.
+
 > [card] [CyberWareX](https://github.com/cyberwareX/langchain-cyberwarex#readme)
 >
 > Tools for live web search and reading web pages as Markdown, paid per call in USDC via x402 with no account or API key. Small free trial.
@@ -1015,6 +1027,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [Exa Search](exa_search.md)
 >
 > AI-powered search engine for developers.
+
+> [card] [Execlave](https://www.execlave.com/docs/integrations/langchain)
+>
+> Runtime policy enforcement for LangChain agents: checks each tool call before it runs and can monitor, warn, block, or route it for human approval.
 
 > [card] [Findcheap](https://github.com/llmbender/findcheap-sdks/tree/main/langchain#readme)
 >
@@ -1288,9 +1304,9 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > OpenAI- and Anthropic-compatible inference API for open-weight models, with per-token pricing.
 
-> [card] [HeavenSandbox](https://github.com/heavendotdev/langchain-heaven#readme)
+> [card] [Heaven](https://heaven.dev/docs/langchain)
 >
-> Deep Agents sandbox backend that runs an agent's commands and files on a Heaven (heaven.dev) Computer, a persistent Linux VM in a shared CPU and RAM pool.
+> Deep Agents sandbox backend that runs an agent's commands and files on a Heaven Computer, a persistent Linux VM in a shared CPU and RAM pool.
 
 > [card] [HWP/HWPX](https://github.com/jaypakdevkr/HWP-Loader)
 >
@@ -2084,6 +2100,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > AI-powered web search and content extraction for LLMs.
 
+> [card] [PastDevRetriever](https://github.com/pastdotdev/langchain-pastdotdev#use-pastdev-as-a-retriever)
+>
+> Recalls memories from past.dev, a long-term memory API for AI agents, as Documents: one per memory, with its date, rank, and the source quotations it came from.
+
 > [card] [PaymosToolkit](https://paymos.io/docs/server-sdks)
 >
 > Stablecoin payment gateway toolkit for Paymos (invoices, payment channels, refunds, balances, and scoped payouts across 13 networks).
@@ -2828,6 +2848,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Tools for verified places to eat, food festivals with dates, and bookable food tours and stays in 224 cities, from TableJourney's public MCP server.
 
+> [card] [TablewiseLoader](https://github.com/lfpalomaresg/tablewise-integrations/tree/main/langchain-tablewise)
+>
+> Document loader that converts PDF, Excel and Office files to Markdown via the Tablewise API, keeping table rows and cells intact.
+
 > [card] [Taiga](https://github.com/Shikenso-Analytics/langchain-taiga)
 >
 > Project management platform for agile teams.
@@ -3151,6 +3175,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [Vulnify](https://docs.vulnify.io/sdks/adapters/?utm_source=github\&utm_medium=directory\&utm_campaign=langchain-docs#langchain-create_agent-middleware)
 >
 > Runtime authorization for tool calls with ALLOW, REVIEW, or BLOCK decisions, risk scores, and optional human approval.
+
+> [card] [WarToolsAI](https://github.com/jmmana/WarToolsAI/tree/main/packages/langchain)
+>
+> LangChain tools that expose the enabled tools of a WarToolsAI runtime (time, KV store, files, web, JSON, text), all off by default.
 
 > [card] [WaveSpeed](https://github.com/WaveSpeedAI/langchain-wavespeed)
 >

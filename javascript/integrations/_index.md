@@ -1,39 +1,36 @@
 ---
 title: "javascript/integrations"
-description: "Index of 17 pages and 23 subdirectories under javascript/integrations."
+description: "Index of 17 pages and 20 subdirectories under javascript/integrations."
 category: "index"
 tags: [index, javascript, integrations]
 ---
 
 # javascript/integrations
 
-17 pages here, 187 pages including subdirectories.
+17 pages here, 172 pages including subdirectories.
 
 ## Directories
 
 - [agents/](agents/_index.md) - 1 page
-- [backends/](backends/_index.md) - 1 page
 - [chains/](chains/_index.md) - 1 page
-- [chat/](chat/_index.md) - 24 pages
-- [checkpointers/](checkpointers/_index.md) - 1 page
+- [chat/](chat/_index.md) - 23 pages
 - [decision_models/](decision_models/_index.md) - 2 pages
 - [document_compressors/](document_compressors/_index.md) - 3 pages
-- [document_loaders/](document_loaders/_index.md) - 12 pages
-- [document_transformers/](document_transformers/_index.md) - 2 pages
-- [embeddings/](embeddings/_index.md) - 20 pages
+- [document_loaders/](document_loaders/_index.md) - 11 pages
+- [document_transformers/](document_transformers/_index.md) - 1 page
+- [embeddings/](embeddings/_index.md) - 19 pages
 - [graphs/](graphs/_index.md) - 1 page
-- [llm_caching/](llm_caching/_index.md) - 2 pages
-- [llms/](llms/_index.md) - 13 pages
+- [llm_caching/](llm_caching/_index.md) - 1 page
+- [llms/](llms/_index.md) - 12 pages
 - [long-term-memory/](long-term-memory/_index.md) - 1 page
 - [memory/](memory/_index.md) - 2 pages
-- [middleware/](middleware/_index.md) - 3 pages
+- [middleware/](middleware/_index.md) - 2 pages
 - [providers/](providers/_index.md) - 16 pages
-- [retrievers/](retrievers/_index.md) - 9 pages
-- [sandboxes/](sandboxes/_index.md) - 1 page
-- [splitters/](splitters/_index.md) - 5 pages
-- [stores/](stores/_index.md) - 3 pages
-- [tools/](tools/_index.md) - 29 pages
-- [vectorstores/](vectorstores/_index.md) - 18 pages
+- [retrievers/](retrievers/_index.md) - 8 pages
+- [splitters/](splitters/_index.md) - 4 pages
+- [stores/](stores/_index.md) - 2 pages
+- [tools/](tools/_index.md) - 28 pages
+- [vectorstores/](vectorstores/_index.md) - 17 pages
 
 ## Files
 

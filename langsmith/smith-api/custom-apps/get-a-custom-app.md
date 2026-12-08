@@ -200,8 +200,8 @@ paths:
           name: include_files
           in: query
           schema:
-            type: boolean
             default: false
+            type: boolean
             title: Include Files
       responses:
         '200':

@@ -7,15 +7,15 @@ tags: [index, javascript]
 
 # javascript
 
-12 pages here, 382 pages including subdirectories.
+12 pages here, 364 pages including subdirectories.
 
 ## Directories
 
 - [concepts/](concepts/_index.md) - 5 pages
 - [contributing/](contributing/_index.md) - 8 pages
 - [deepagents/](deepagents/_index.md) - 37 pages
-- [integrations/](integrations/_index.md) - 187 pages
-- [langchain/](langchain/_index.md) - 83 pages
+- [integrations/](integrations/_index.md) - 172 pages
+- [langchain/](langchain/_index.md) - 80 pages
 - [langgraph/](langgraph/_index.md) - 43 pages
 - [migrate/](migrate/_index.md) - 3 pages
 - [reference/](reference/_index.md) - 1 page

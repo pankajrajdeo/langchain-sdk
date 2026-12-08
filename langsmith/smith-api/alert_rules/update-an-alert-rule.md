@@ -342,16 +342,16 @@ components:
           type: number
         threshold_window_minutes:
           type: integer
-          maximum: 60
+          maximum: 10080
         type:
           type: string
           enum:
             - threshold
             - change
         window_minutes:
-          description: 1-60 minutes for alert rule
+          description: 'threshold rules: up to 60; change rules: up to 1440'
           type: integer
-          maximum: 60
+          maximum: 1440
           minimum: 1
   securitySchemes:
     API Key:

@@ -264,7 +264,6 @@ paths:
           name: sort_by
           in: query
           schema:
-            type: string
             enum:
               - NAME
               - START_TIME
@@ -274,16 +273,17 @@ paths:
               - LATENCY_P99
               - FEEDBACK
             default: START_TIME
+            type: string
             title: Sort By
         - description: Sort direction
           name: sort_order
           in: query
           schema:
-            type: string
             enum:
               - asc
               - desc
             default: desc
+            type: string
             title: Sort Order
         - description: Feedback key to sort by; required when sort_by is FEEDBACK
           name: sort_by_feedback_key
@@ -297,10 +297,10 @@ paths:
           name: sort_by_feedback_source
           in: query
           schema:
-            type: string
             enum:
               - RUN
               - SESSION
+            type: string
             title: Sort By Feedback Source
         - description: >-
             Only return experiments run against this dataset version (RFC 3339
@@ -322,8 +322,8 @@ paths:
           name: include_facets
           in: query
           schema:
-            type: boolean
             default: false
+            type: boolean
             title: Include Facets
         - description: >-
             Compute statistics from pre-aggregated data, which is faster but up
