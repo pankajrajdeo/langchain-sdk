@@ -1,13 +1,13 @@
 ---
 title: "reference/python/langgraph/pregel/_algo"
-description: "Index of 20 pages and 3 subdirectories under reference/python/langgraph/pregel/_algo."
+description: "Index of 19 pages and 3 subdirectories under reference/python/langgraph/pregel/_algo."
 category: "index"
 tags: [index, reference, python, langgraph, pregel, algo]
 ---
 
 # reference/python/langgraph/pregel/_algo
 
-20 pages here, 34 pages including subdirectories.
+19 pages here, 33 pages including subdirectories.
 
 ## Directories
 
@@ -23,7 +23,6 @@ tags: [index, reference, python, langgraph, pregel, algo]
 - [LazyAtomicCounter](LazyAtomicCounter.md) - View source on GitHub
 - [PUSH_TRIGGER](PUSH_TRIGGER.md) - View source on GitHub
 - [PregelTaskWrites](PregelTaskWrites.md) - Simplest implementation of WritesProtocol, for usage with writes that don't originate from a runnable task, eg. graph input, update_state, etc.
-- [SUPPORTS_EXC_NOTES](SUPPORTS_EXC_NOTES.md) - View source on GitHub
 - [WritesProtocol](WritesProtocol.md) - Protocol for objects containing writes to be applied to checkpoint. Implemented by PregelTaskWrites and PregelExecutableTask.
 - [apply_writes](apply_writes.md) - Apply writes from a set of tasks (usually the tasks from a Pregel step) to the checkpoint and channels, and return managed values writes to be applied externally.
 - [checkpoint_null_version](checkpoint_null_version.md) - Get the null version for the checkpoint, if available.

@@ -45,6 +45,11 @@ answering, and the adapter leaves the client as the caller built it. Only a
 client with no handler is armed, and it is cloned first so the caller's own
 object is never mutated.
 
+A client the adapter builds gives up on each request after 300 seconds,
+through FastMCP's own `timeout`. A pre-built client keeps the limit it was
+built with, so pass `MCPAdapter(Client(target, timeout=...))` to choose
+another. FastMCP sets no limit by default.
+
 ## Signature
 
 ```python
@@ -96,4 +101,4 @@ __init__(
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langchain/blob/ced9bdb1a8899516b6c541fc0e19ab5f349aa0ea/libs/langchain_v1/langchain/mcp/adapter.py#L124)
+[View source on GitHub](https://github.com/langchain-ai/langchain/blob/8e4aab1e6fb2017a801324e97f1ec2fd50be29d2/libs/langchain_v1/langchain/mcp/adapter.py#L127)

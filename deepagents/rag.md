@@ -1508,7 +1508,7 @@ You implemented one RAG pattern with [`create_deep_agent`](https://reference.lan
 * [Evaluate a RAG application](../langsmith/evaluate-rag-tutorial.md) with LangSmith datasets and evaluators
 * [Chunk documents for retrieval](../langchain/chunking.md) to improve retrieval quality
 * Read [Context engineering](context-engineering.md) for offloading and subagent isolation strategies
-* Deploy with [Managed Deep Agents](../langsmith/python/managed-deep-agents-overview.md) to run production agents without having to manage infrastructure. Alternatively, for maximum flexibility while using the same Deep Agents harness, host agents yourself or use a custom [Agent Server](../langsmith/agent-server.md)
+* Deploy with [LangSmith Managed Agents](../langsmith/python/managed-agents-overview.md) to run production agents without having to manage infrastructure. Alternatively, for maximum flexibility while using the same Deep Agents harness, host agents yourself or use a custom [Agent Server](../langsmith/agent-server.md)
 * Use [Grading rubrics](rubric.md) to verify answers are grounded in retrieved source material
 
 ***

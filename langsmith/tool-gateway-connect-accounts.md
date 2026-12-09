@@ -14,7 +14,11 @@ tags: [docs, langsmith, tool-gateway-connect-accounts]
 >
 > Tool Gateway is in [beta](release-stages.md).
 
-Connecting an account stores the credential that [Tool Gateway](tool-gateway.md) attaches when it calls an MCP server. The credential is an OAuth token or an API key, depending on what the server expects.
+Connecting an account stores the credential that [Tool Gateway](tool-gateway.md) attaches when it calls an MCP server. The credential is an OAuth token or an API key, depending on what the server expects. Tool Gateway stores credentials in Agent Auth, the LangSmith service that holds the credentials agents use to call external services.
+
+> [!TIP]
+>
+> To see your workspace's Agent Auth connections, go to **Settings** > **Workspace** > **Agent Connections**.
 
 Each credential belongs to one owner. Therefore, the same server can run as a different account for each user, agent, or profile that calls it. For how Tool Gateway picks the owner on each call, see [Credential owners](tool-gateway-how-it-works.md#credential-owners).
 
@@ -194,7 +198,7 @@ To disconnect another owner, set **Connected as** to that owner in the UI and cl
 
 The request returns `204` if the owner is already disconnected.
 
-If the server uses [Manual OAuth](tool-gateway-servers.md#choose-what-credentials-the-server-needs), your credential lives in a shared [Agent Auth](agent-auth.md) connection. Disconnecting removes it from every server and integration that uses that connection.
+If the server uses [Manual OAuth](tool-gateway-servers.md#choose-what-credentials-the-server-needs), your credential lives in a shared Agent Auth connection. Disconnecting removes it from every server and integration that uses that connection.
 
 ## See also
 
@@ -202,7 +206,6 @@ If the server uses [Manual OAuth](tool-gateway-servers.md#choose-what-credential
 * [Add MCP servers](tool-gateway-servers.md)
 * [Act as users and agents](tool-gateway-identity.md)
 * [Call tools](tool-gateway-call-tools.md)
-* [Agent Auth](agent-auth.md)
 
 ***
 

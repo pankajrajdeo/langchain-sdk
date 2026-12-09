@@ -1,22 +1,22 @@
 ---
-title: "Add custom tools to Managed Deep Agents"
-description: "Define authored tools for managed deep agents projects."
+title: "Add custom tools to Managed Agents"
+description: "Define authored tools for managed agents projects."
 source: "https://docs.langchain.com/langsmith/python/managed-deep-agents-tools"
 category: "docs"
 tags: [docs, langsmith, managed-deep-agents-tools]
 ---
 
-# Add custom tools to Managed Deep Agents
+# Add custom tools to Managed Agents
 
-> Define authored tools for managed deep agents projects.
+> Define authored tools for managed agents projects.
 
-Custom tools are application code the agent can call for fetching real-time data, querying databases, executing code, and taking actions. Unlike [instructions](managed-deep-agents-instructions.md) and [skills](managed-deep-agents-skills.md), MDA does not discover them automatically.
+Custom tools are application code the agent can call for fetching real-time data, querying databases, executing code, and taking actions. Unlike [instructions](managed-agents-instructions.md) and [skills](managed-agents-skills.md), LangSmith Managed Agents does not discover them automatically.
 
-To load tools from a remote MCP server, see [Connect to MCP servers](managed-deep-agents-mcp-connectors.md).
+To load tools from a remote MCP server, see [Connect to MCP servers](managed-agents-mcp-connectors.md).
 
 > [!NOTE]
 >
-> Managed Deep Agents is in [beta](../release-stages.md) on [LangSmith Cloud](../cloud.md) and [Bring Your Own Cloud (BYOC)](../byoc.md). Use Managed Deep Agents CLI and SDK v0.10 or later for BYOC.
+> LangSmith Managed Agents is in [beta](../release-stages.md) on [LangSmith Cloud](../cloud.md) and [Bring Your Own Cloud (BYOC)](../byoc.md). Use Managed Agents CLI and SDK v0.10 or later for BYOC.
 
 Put authored tools under `tools/`, import them into the agent entry, and pass them to the agent definition:
 
@@ -27,9 +27,9 @@ my-agent/
     customer.py
 ```
 
-For the full project layout, see [Project structure](managed-deep-agents-project-structure.md).
+For the full project layout, see [Project structure](managed-agents-project-structure.md).
 
-To load tools from a remote MCP server without importing them into the agent entry, use an [MCP connector](managed-deep-agents-mcp-connectors.md) instead.
+To load tools from a remote MCP server without importing them into the agent entry, use an [MCP connector](managed-agents-mcp-connectors.md) instead.
 
 MCP connectors are declared under `tools/` as well, so the `tools/mcp.py` file name is reserved for that declaration.
 
@@ -103,15 +103,15 @@ For decision types (approve, edit, reject), conditional interrupts, and permissi
 
 To resume a paused run, see [Respond to an interrupt](#respond-to-an-interrupt).
 
-To pause on a form your own tool posts in Slack instead, see [Agent-owned interrupts](managed-deep-agents-agent-owned-interrupts.md).
+To pause on a form your own tool posts in Slack instead, see [Agent-owned interrupts](managed-agents-agent-owned-interrupts.md).
 
-For a full project that pauses campaign changes for Slack approval, see the [paid media agent template](managed-deep-agents-paid-media-agent.md).
+For a full project that uses tools with Slack approval flows, see the [persistent agent template](https://github.com/langchain-samples/Persistent-Agent).
 
 ## Use secrets and context
 
 A tool reads fixed configuration, such as a region or an endpoint URL, from an environment variable. Put local values in `.env` for `mda dev`. `mda deploy` forwards non-reserved `.env` values as hosted deployment secrets.
 
-Credentials belong in a [connection](managed-deep-agents-connections.md) instead. A connection keeps the value in your LangSmith workspace rather than the project. It can also resolve a different credential for each caller. See [Use tools that require authentication](#use-tools-that-require-authentication).
+Credentials belong in a [connection](managed-agents-connections.md) instead. A connection keeps the value in your LangSmith workspace rather than the project. It can also resolve a different credential for each caller. See [Use tools that require authentication](#use-tools-that-require-authentication).
 
 For per-run values such as request metadata or feature flags, see [Access runtime context](#access-runtime-context).
 
@@ -119,18 +119,16 @@ For per-run values such as request metadata or feature flags, see [Access runtim
 
 `mda dev` and `mda deploy` copy project files into the compiled build, including modules under `tools/`. Tools are not synced to Context Hub; they ship with the agent code.
 
-<a id="human-in-the-loop"></a>
-
 ## When to use tools
 
 | Concept | Kind | How it reaches the agent |
 | - | - | - |
 | **Tools** | Application code | Import and pass in the agent definition |
-| **[MCP connectors](managed-deep-agents-mcp-connectors.md)** | Managed configuration | Declared in the MCP module under `tools/`; no import into the agent entry |
-| **[Skills](managed-deep-agents-skills.md)** | Managed context | Procedures the agent loads when relevant |
-| **[Instructions](managed-deep-agents-instructions.md)** | Managed context | Always-on system prompt |
+| **[MCP connectors](managed-agents-mcp-connectors.md)** | Managed configuration | Declared in the MCP module under `tools/`; no import into the agent entry |
+| **[Skills](managed-agents-skills.md)** | Managed context | Procedures the agent loads when relevant |
+| **[Instructions](managed-agents-instructions.md)** | Managed context | Always-on system prompt |
 
-For more information, see [Project structure](managed-deep-agents-project-structure.md).
+For more information, see [Project structure](managed-agents-project-structure.md).
 
 ## Respond to an interrupt
 
@@ -143,9 +141,9 @@ Human-in-the-loop needs durable thread state to pause and resume. The managed ru
 
 ## Use tools that require authentication
 
-If a tool requires an API key or an OAuth token, resolve it at runtime with a [connection](managed-deep-agents-connections.md). `connections.get(...)` takes the connection slug and the credential owner, and returns the credential as a string.
+If a tool requires an API key or an OAuth token, resolve it at runtime with a [connection](managed-agents-connections.md). `connections.get(...)` takes the connection slug and the credential owner, and returns the credential as a string.
 
-The second argument selects the owner. Pass `{"type": "agent"}` for one credential that the whole deployment shares, such as a team search key. Pass `{"type": "user"}` for the calling person's own credential, so the agent acts as them. For more information, see [Choose a credential owner](managed-deep-agents-connections.md#choose-a-credential-owner).
+The second argument selects the owner. Pass `{"type": "agent"}` for one credential that the whole deployment shares, such as a team search key. Pass `{"type": "user"}` for the calling person's own credential, so the agent acts as them. For more information, see [Choose a credential owner](managed-agents-connections.md#choose-a-credential-owner).
 
 This tool resolves the caller's own GitHub credential:
 
@@ -170,20 +168,20 @@ async def get_github_user() -> str:
         return response.json()["login"]
 ```
 
-A user-owned connection needs a grant from each caller. The first run for someone who has not authorized the service pauses on a [`credential_authorization_required` interrupt](managed-deep-agents-connections.md#handle-the-authorization-interrupt). Slack and LangSmith Studio complete that interrupt for the caller.
+A user-owned connection needs a grant from each caller. The first run for someone who has not authorized the service pauses on a [`credential_authorization_required` interrupt](managed-agents-connections.md#handle-the-authorization-interrupt). Slack and LangSmith Studio complete that interrupt for the caller.
 
-Create the connection itself with `mda connections create`. For create modes, local development, and the authorization interrupt, see [Manage connections](managed-deep-agents-connections.md).
+Create the connection itself with `mda connections create`. For create modes, local development, and the authorization interrupt, see [Manage connections](managed-agents-connections.md).
 
 ## Access runtime context
 
 For per-run values such as request metadata or feature flags, use the normal LangChain runtime context patterns for tools. See [how to access context from within your tools](../../langchain/tools.md#access-context).
 
-For the caller, channel, and sandbox fields that Managed Deep Agents adds, see [Runtime](managed-deep-agents-runtime.md).
+For the caller, channel, and sandbox fields that LangSmith Managed Agents adds, see [Runtime](managed-agents-runtime.md).
 
-To read or write files in the thread's sandbox from a tool, use `runtime.backend`. See [Read and write sandbox files from code](managed-deep-agents-sandboxes.md#read-and-write-sandbox-files-from-code).
+To read or write files in the thread's sandbox from a tool, use `runtime.backend`. See [Read and write sandbox files from code](managed-agents-sandboxes.md#read-and-write-sandbox-files-from-code).
 
 ***
 
 [Connect these docs](../../use-these-docs.md) to your agent of choice via MCP for real-time answers.
 
-[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/managed-deep-agents-tools.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/managed-agents-tools.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).

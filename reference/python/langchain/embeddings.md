@@ -512,7 +512,7 @@ tags: [reference, langchain, embeddings]
 - [`structured_content`](https://reference.langchain.com/python/langchain/mcp/tools/_ToolCallResult/structured_content)
 - [`is_error`](https://reference.langchain.com/python/langchain/mcp/tools/_ToolCallResult/is_error)
 - [`structured_content`](https://reference.langchain.com/python/langchain/mcp/tools/MCPToolArtifact/structured_content)
-- [`tool_content`](https://reference.langchain.com/python/langchain/mcp/tools/_MCPToolExecutionError/tool_content)
+- [`tool_content`](https://reference.langchain.com/python/langchain/mcp/tools/_MCPToolError/tool_content)
 - [`msg`](https://reference.langchain.com/python/langchain/mcp/adapter/msg)
 - [`client`](https://reference.langchain.com/python/langchain/mcp/adapter/MCPAdapter/client)
 - [`ELICITATION_INTERRUPT_TYPE`](https://reference.langchain.com/python/langchain/mcp/elicitation/ELICITATION_INTERRUPT_TYPE)

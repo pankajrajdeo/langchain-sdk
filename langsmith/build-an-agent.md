@@ -1,18 +1,18 @@
 ---
-title: "Build an agent with LangSmith Studio"
+title: "Get started with Studio"
 description: "Describe an agent in Studio, let LangSmith Chat draft its configuration, then review, save, and test it without writing code."
 source: "https://docs.langchain.com/langsmith/build-an-agent"
 category: "docs"
 tags: [docs, langsmith, build-an-agent]
 ---
 
-# Build an agent with LangSmith Studio
+# Get started with Studio
 
 > Describe an agent in Studio, let LangSmith Chat draft its configuration, then review, save, and test it without writing code.
 
-LangSmith Studio builds a no-code agent from a description. You describe what the agent should do, [LangSmith Chat](chat.md) drafts its configuration, and you review each step before you save. Then you test the agent and see its traces without leaving Studio.
+Studio is the easiest way to build with [LangSmith Managed Agents](python/managed-agents-overview.md). You describe what the agent should do, [LangSmith Chat](chat.md) drafts its configuration, and you review each step before you save. Then you test the agent and see its traces without leaving Studio.
 
-Use it when you want a working agent without a local project or a deployment. To build an agent from files on your own machine instead, see [Managed Deep Agents](python/managed-deep-agents-overview.md). The result is a regular [agent](agent-registry.md#agent), so its traces, dashboards, and evaluators behave the same as one you instrumented yourself. Studio builds the same kind of no-code agent as [Fleet](fleet.md), so the Fleet pages on tools, channels, schedules, and skills apply to it.
+Use Studio when you want a working agent without writing code. The result is a regular [agent](agent-registry.md#agent) and you can later edit the code if you need to. To define the agent as files on your machine instead, see [Get started locally](python/managed-agents-quickstart.md).
 
 Creating an agent requires the `fleet-agents:create` [permission](fleet/access-and-oversight.md), which covers all no-code agents, including those built in Studio. Without it, Studio shows "Ask a workspace admin for permission to create agents."
 
@@ -33,7 +33,7 @@ To describe the agent:
 2. (Optional) From the model menu in the bottom-left corner of the box, choose the model Chat uses to draft the agent. **Auto** uses the LangSmith-hosted model when it is available. Otherwise, the menu starts on your workspace's default model for Chat. This choice applies to Chat only. You set the agent's own model in the [Basics step](#configure-the-agent).
 3. Click the **Build with AI**  icon.
 
-To build the agent in code instead, click **Build in code** below the template cards. It opens the **Build with code** pane, which offers [Managed Deep Agents](python/managed-deep-agents-overview.md) hosted by LangSmith, or the open source frameworks to host yourself. For more information, see [Create an agent](create-an-agent.md#start-from-the-new-agent-menu).
+To build the agent in code instead, click **Build in code** below the template cards. It opens the **Build with code** pane, which offers [LangSmith Managed Agents](python/managed-agents-overview.md) hosted by LangSmith, or the open source frameworks to host yourself. For more information, see [Create an agent](create-an-agent.md#start-from-the-new-agent-menu).
 
 ## Generate the draft
 
@@ -117,6 +117,8 @@ LangSmith runs the agent on a Studio runtime, so you cannot create an Agent Serv
 
 ## See also
 
+* [LangSmith Managed Agents overview](python/managed-agents-overview.md)
+* [Get started locally](python/managed-agents-quickstart.md)
 * [Test from Studio](studio.md)
 * [Create an agent](create-an-agent.md)
 * [Navigate agents](navigate-agents.md)

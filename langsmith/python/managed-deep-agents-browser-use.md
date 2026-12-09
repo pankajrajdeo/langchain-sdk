@@ -1,6 +1,6 @@
 ---
 title: "Browser use"
-description: "Configure browser sharing, website logins, and human handoff for a managed deep agent."
+description: "Configure browser sharing, website logins, and human handoff for a managed agent."
 source: "https://docs.langchain.com/langsmith/python/managed-deep-agents-browser-use"
 category: "docs"
 tags: [docs, langsmith, managed-deep-agents-browser-use]
@@ -8,15 +8,15 @@ tags: [docs, langsmith, managed-deep-agents-browser-use]
 
 # Browser use
 
-> Configure browser sharing, website logins, and human handoff for a managed deep agent.
+> Configure browser sharing, website logins, and human handoff for a managed agent.
 
-Give a managed deep agent a browser to act on websites without a public API, such as booking a restaurant reservation, research a topic by following links across sites, or test an app through its UI after changing its code. The agent can navigate, click, fill forms, and inspect the result. Managed Deep Agents manages the browser and its tools.
+Give a managed agent a browser to act on websites without a public API, such as booking a restaurant reservation, research a topic by following links across sites, or test an app through its UI after changing its code. The agent can navigate, click, fill forms, and inspect the result. LangSmith Managed Agents manages the browser and its tools.
 
-Use a direct API when one supports the task. See [Connections](managed-deep-agents-connections.md) to authenticate API calls with a user's connected account. For browser choices and open source setup, see [Browser use with Deep Agents](../../deepagents/browser-use.md).
+Use a direct API when one supports the task. See [Connections](managed-agents-connections.md) to authenticate API calls with a user's connected account. For browser choices and open source setup, see [Browser use with Deep Agents](../../deepagents/browser-use.md).
 
 ## Declare a browser
 
-Export a named `browser` at the [project root](managed-deep-agents-project-structure.md):
+Export a named `browser` at the [project root](managed-agents-project-structure.md):
 
 **browser.py**
 
@@ -55,7 +55,7 @@ from managed_deepagents import define_browser
 browser = define_browser(scope="user", idle_ttl_seconds=600)
 ```
 
-For example, sign in to a booking site in one conversation, then request another reservation in a new thread. The same user's new window can reuse the login. Other authenticated people get different browsers. User scope follows [verified caller identity](managed-deep-agents-identity.md), not a name in a prompt; non-person principals use thread scope.
+For example, sign in to a booking site in one conversation, then request another reservation in a new thread. The same user's new window can reuse the login. Other authenticated people get different browsers. User scope follows [verified caller identity](managed-agents-identity.md), not a name in a prompt; non-person principals use thread scope.
 
 Shared login state is not account isolation: logging out or switching accounts can affect the person's other threads. Coordinate purchases and bookings across conversations. Finishing a run releases the client, not the login; the idle timeout stops the browser rather than logging out. Website expiry or browser replacement can still invalidate saved state.
 
@@ -81,13 +81,13 @@ Include hosts needed for login, redirects, and page resources.
 
 A hostname allows all ports. See [sandbox proxy pattern syntax](../sandbox-auth-proxy.md#pattern-syntax) for ports and wildcards.
 
-![Browser sandbox proxy allows a vendor portal and refuses an unlisted site](https://mintcdn.com/langchain-5e9cc07a/eAhdQQhsRs1hG_qe/images/managed-deep-agents-browser-allow-list-light.png?fit=max\&auto=format\&n=eAhdQQhsRs1hG_qe\&q=85\&s=93abb50332a6b8f98c89210ac5abaf10)
+![Browser sandbox proxy allows a vendor portal and refuses an unlisted site](https://mintcdn.com/langchain-5e9cc07a/thS4HkS_3Rt77iD3/images/managed-agents-browser-allow-list-light.png?fit=max\&auto=format\&n=thS4HkS_3Rt77iD3\&q=85\&s=6f216fad0218b1f0334f076b69dd55f5)
 
 [Organization-level restricted egress](../sandbox-auth-proxy.md#organization-level-restricted-egress) replaces the browser's allow list. Only hosts in the organization policy are allowed.
 
 ## Browser tools
 
-Managed Deep Agents includes these tools automatically when a browser is defined:
+LangSmith Managed Agents includes these tools automatically when a browser is defined:
 
 | Tool | What it does |
 | - | - |
@@ -97,7 +97,7 @@ Managed Deep Agents includes these tools automatically when a browser is defined
 | `browser_handoff` | Gives a person control of the window for login, CAPTCHA, or two-factor authentication |
 | `browser_record` | Starts or stops an MP4 recording of the browser tab and saves it to the agent's sandbox |
 
-Take a new snapshot after navigation or when element IDs become stale. Browsing and saving screenshots do not require an agent [sandbox](managed-deep-agents-sandboxes.md). Without a sandbox, screenshot files are saved in thread state, where the agent's file tools can read them. Browser recordings require a sandbox.
+Take a new snapshot after navigation or when element IDs become stale. Browsing and saving screenshots do not require an agent [sandbox](managed-agents-sandboxes.md). Without a sandbox, screenshot files are saved in thread state, where the agent's file tools can read them. Browser recordings require a sandbox.
 
 ## Record a browser task
 
@@ -130,13 +130,13 @@ To complete a login and return control:
 3. Click **Hand back** in the browser window when you are finished.
 4. The agent is notified that you handed control back. It inspects the current page to check whether login succeeded, then continues the task.
 
-![Animated demo of an agent handing a travel website to a person for login and continuing after control is returned](https://mintcdn.com/langchain-5e9cc07a/oBWRTKyHBthUkwnX/images/managed-deep-agents-browser-handoff-demo.gif?s=2bd14a5bebbfee3087b53cef765b288c)
+![Animated demo of an agent handing a travel website to a person for login and continuing after control is returned](https://mintcdn.com/langchain-5e9cc07a/thS4HkS_3Rt77iD3/images/managed-agents-browser-handoff-demo.gif?s=fbca019f0bb2baf47f68eaab122092d6)
 
 Animated browser handoff demo: sign in on the website, then hand control back to the agent.
 
 In Studio, the handoff card embeds the browser and shows when you have control. Use **Hand back** to return control to the agent:
 
-![Studio chat showing The agent needs you in the browser, an embedded Hacker News page, and the Hand back control](https://mintcdn.com/langchain-5e9cc07a/oBWRTKyHBthUkwnX/images/managed-deep-agents-studio-browser-handoff.png?fit=max\&auto=format\&n=oBWRTKyHBthUkwnX\&q=85\&s=9f4d9ef969bb00ba2a62c12e5ac4dcc5)
+![Studio chat showing The agent needs you in the browser, an embedded Hacker News page, and the Hand back control](https://mintcdn.com/langchain-5e9cc07a/thS4HkS_3Rt77iD3/images/managed-agents-studio-browser-handoff.png?fit=max\&auto=format\&n=thS4HkS_3Rt77iD3\&q=85\&s=86fdc8dbaa64043c2aca3983cca1a383)
 
 Browser handoff in Studio, with Hacker News open and the Hand back control above the page.
 
@@ -150,7 +150,7 @@ After you hand back control, the agent receives a notification to continue. If t
 
 ## Choose a browser per run
 
-Set `browser` explicitly in a [graph factory](managed-deep-agents-agent-definition.md#select-configuration-per-run) to choose the scope and idle timeout for a run:
+Set `browser` explicitly in a [graph factory](managed-agents-agent-definition.md#select-configuration-per-run) to choose the scope and idle timeout for a run:
 
 **agent.py**
 
@@ -171,12 +171,12 @@ To disable browser tools for a run, pass `browser=None` in Python or `browser: n
 ## See also
 
 * [Browser use](../../deepagents/browser-use.md)
-* [Project structure](managed-deep-agents-project-structure.md)
-* [Sandboxes](managed-deep-agents-sandboxes.md)
-* [Identity](managed-deep-agents-identity.md)
+* [Project structure](managed-agents-project-structure.md)
+* [Sandboxes](managed-agents-sandboxes.md)
+* [Identity](managed-agents-identity.md)
 
 ***
 
 [Connect these docs](../../use-these-docs.md) to your agent of choice via MCP for real-time answers.
 
-[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/managed-deep-agents-browser-use.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/managed-agents-browser-use.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).

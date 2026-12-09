@@ -713,24 +713,42 @@ components:
         name:
           type: string
           title: Name
-          description: Name of the secret
+          description: Name of the environment variable
         value:
           type: string
           title: Value
-          description: Value of the secret
+          description: >-
+            Value of the variable. A `secret` value reads as `***` to callers
+            who cannot update the deployment; sending `***` back keeps the
+            stored value.
+        type:
+          anyOf:
+            - type: string
+              enum:
+                - plain
+                - secret
+            - type: 'null'
+          title: Type
+          description: >-
+            `secret` masks the value as `***` for callers who cannot update the
+            deployment; `plain` always shows it. Making a `secret` variable
+            `plain` requires sending its value. When omitted on write, an
+            existing variable keeps its type and a new one is `secret`.
+            Responses always include it.
       type: object
       required:
         - name
         - value
       title: Secret
       description: >-
-        Secret for a deployment.<br>
+        Environment variable for a deployment.<br>
 
         <br>
 
-        Secrets are accessible as environment variables in the deployment's
-        container. In addition to user-defined secrets, Agent Server supports
-        [pre-defined environment
+        The `secrets` list holds all of a deployment's environment variables,
+        secret or not; each entry's `type` says which. Values are accessible as
+        environment variables in the deployment's container. In addition to
+        user-defined secrets, Agent Server supports [pre-defined environment
         variables](https://docs.langchain.com/langsmith/env-var) that can be
         configured to augment the functionality of a deployment. When updating a
         deployment (`PATCH`), setting this field to a non-null value will

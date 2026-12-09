@@ -1,6 +1,6 @@
 ---
 title: "Manage connections"
-description: "Store API keys and OAuth grants so Managed Deep Agents can authenticate with external services at runtime."
+description: "Store API keys and OAuth grants so LangSmith Managed Agents can authenticate with external services at runtime."
 source: "https://docs.langchain.com/langsmith/python/managed-deep-agents-connections"
 category: "docs"
 tags: [docs, langsmith, managed-deep-agents-connections]
@@ -8,18 +8,18 @@ tags: [docs, langsmith, managed-deep-agents-connections]
 
 # Manage connections
 
-> Store API keys and OAuth grants so Managed Deep Agents can authenticate with external services at runtime.
+> Store API keys and OAuth grants so LangSmith Managed Agents can authenticate with external services at runtime.
 
-A connection links a managed deep agent to an external service such as GitHub, Notion, or Tavily. The credential lives in your LangSmith workspace. Use `connections.get(...)` in an authored tool or MCP server definition to resolve it at runtime.
+A connection links a managed agent to an external service such as GitHub, Notion, or Tavily. The credential lives in your LangSmith workspace. Use `connections.get(...)` in an authored tool or MCP server definition to resolve it at runtime.
 
 Connections let you:
 
 * **Keep credentials out of your project**: `mda deploy` collects `.env` values as deployment secrets on every deploy. A connection value stays in the workspace instead.
 * **Give each caller their own identity**: A user-owned connection resolves the credential of the person who made the request, so the agent reads that person's documents and acts under their name. An environment variable holds one value for everyone.
-* **Skip the OAuth plumbing**: Managed Deep Agents runs the authorization round-trip, so a project needs no callback route, token store, or consent screen. These flows are handled automatically by your Managed Deep Agent.
+* **Skip the OAuth plumbing**: LangSmith Managed Agents runs the authorization round-trip, so a project needs no callback route, token store, or consent screen. These flows are handled automatically by your Managed Agent.
 * **Reuse one slug across agents**: Connections belong to the workspace, so several deployments can resolve the same slug. Each deployment holds its own credential under that slug: run `mda connections create <slug>` once from each project root. Rotating a deployment's value takes effect on its next run, with no redeploy.
 
-Storing a credential in LangSmith to use across your Managed Deep Agents takes one command:
+Storing a credential in LangSmith to use across your Managed Agents takes one command:
 
 ```bash
 uv run mda connections create organization-tavily --secret-from-env TAVILY_API_KEY
@@ -35,7 +35,7 @@ The rest of this page covers the two choices around those steps: who owns the cr
 
 > [!NOTE]
 >
-> Managed Deep Agents is in [beta](../release-stages.md) on [LangSmith Cloud](../cloud.md) and [Bring Your Own Cloud (BYOC)](../byoc.md). Use Managed Deep Agents CLI and SDK v0.10 or later for BYOC.
+> LangSmith Managed Agents is in [beta](../release-stages.md) on [LangSmith Cloud](../cloud.md) and [Bring Your Own Cloud (BYOC)](../byoc.md). Use Managed Agents CLI and SDK v0.10 or later for BYOC.
 
 ## Choose a credential owner
 
@@ -61,19 +61,19 @@ A connection groups credentials under one slug. It belongs to the workspace rath
 
 `connections.get(...)` selects an owner. It does not create one. Asking for an owner with no credential of its own fails the run for `agent`, and raises a [`credential_authorization_required` interrupt](#handle-the-authorization-interrupt) for `user`. A credential stored under the same slug for a different owner does not satisfy the lookup.
 
-Agent-owned credentials belong to the project's deployment, so create them after at least one successful [`mda deploy`](managed-deep-agents-deploy.md). A deployment reads only the credential it owns. To resolve the same slug from a second deployment, run `mda connections create <slug>` again from that project root: on an existing slug the command attaches a new agent-owned credential instead of failing.
+Agent-owned credentials belong to the project's deployment, so create them after at least one successful [`mda deploy`](managed-agents-deploy.md). A deployment reads only the credential it owns. To resolve the same slug from a second deployment, run `mda connections create <slug>` again from that project root: on an existing slug the command attaches a new agent-owned credential instead of failing.
 
 ### Identify the caller
 
-A user-owned connection resolves against the caller identity that Managed Deep Agents attaches to the run. Where that identity comes from depends on how the agent is called:
+A user-owned connection resolves against the caller identity that LangSmith Managed Agents attaches to the run. Where that identity comes from depends on how the agent is called:
 
 | Surface | Caller identity |
 | - | - |
-| [Slack channel](managed-deep-agents-channels-slack.md) | The Slack user who sent the message. |
+| [Slack channel](managed-agents-channels-slack.md) | The Slack user who sent the message. |
 | LangSmith Studio | The signed-in LangSmith user. |
-| SDK client or custom frontend | The identity that the project's [identity declaration](managed-deep-agents-identity.md) authenticates. |
+| SDK client or custom frontend | The identity that the project's [identity declaration](managed-agents-identity.md) authenticates. |
 
-The default identity declaration verifies a LangSmith API key. That key authenticates the calling client, not an individual person, so every caller who presents it resolves to the same identity. To give each signed-in person their own credentials, declare [Supabase identity](managed-deep-agents-identity.md#configure-identity-with-supabase).
+The default identity declaration verifies a LangSmith API key. That key authenticates the calling client, not an individual person, so every caller who presents it resolves to the same identity. To give each signed-in person their own credentials, declare [Supabase identity](managed-agents-identity.md#configure-identity-with-supabase).
 
 Code never passes a user ID to `connections.get(...)`. The runtime resolves the caller and returns that person's credential.
 
@@ -173,7 +173,7 @@ async def search_web(query: str) -> str:
         return response.text
 ```
 
-See [Custom tools](managed-deep-agents-tools.md) to add the tool to the agent.
+See [Custom tools](managed-agents-tools.md) to add the tool to the agent.
 
 ## Create a general OAuth connection
 
@@ -362,7 +362,7 @@ async def get_github_user() -> str:
 
 ## Create an MCP OAuth connection
 
-For remote MCP servers that support OAuth client registration, Managed Deep Agents discovers the server's OAuth metadata and registers a client automatically. You do not supply a client ID or client secret.
+For remote MCP servers that support OAuth client registration, LangSmith Managed Agents discovers the server's OAuth metadata and registers a client automatically. You do not supply a client ID or client secret.
 
 ### Declare the MCP server first
 
@@ -384,7 +384,7 @@ mcp = define_mcp(
 )
 ```
 
-For more information, see [Connect to MCP servers](managed-deep-agents-mcp-connectors.md).
+For more information, see [Connect to MCP servers](managed-agents-mcp-connectors.md).
 
 ### Create from the project declaration
 
@@ -410,13 +410,13 @@ If the server cannot register a client automatically, the CLI says so and points
 
 ## Handle the authorization interrupt
 
-Managed Deep Agents runs the OAuth round-trip for you. A project needs no callback route, no token store, no refresh logic, and no consent screen. The run pauses, the caller grants access, and the run resumes with that person's credential.
+LangSmith Managed Agents runs the OAuth round-trip for you. A project needs no callback route, no token store, no refresh logic, and no consent screen. The run pauses, the caller grants access, and the run resumes with that person's credential.
 
 A caller who already connected the service goes straight to the tool call. A caller without a grant takes the authorization round-trip first, then reaches the same tool call:
 
 ![A caller sends a message and the run checks whether that caller connected Notion. A connected caller goes straight to a tool that gets the caller's token. An unconnected caller pauses the run, which sends a connect link; the caller signs in to Notion, the run resumes, and the tool gets the same token.](https://mintcdn.com/langchain-5e9cc07a/3q5FS3Rl6Grxuv-3/langsmith/images/mda-connections-interrupt-light.png?fit=max\&auto=format\&n=3q5FS3Rl6Grxuv-3\&q=85\&s=05d4da1e74df24c4bcd755b043a6b1f5)
 
-Before the first model turn, Managed Deep Agents checks every user-owned connection the run needs. If the caller is missing one or more grants, the credential gate raises a single LangGraph interrupt. Slack and LangSmith Studio handle that interrupt for the caller. A custom frontend reads the same payload from the LangChain frontend SDK and resumes after the caller connects.
+Before the first model turn, Managed Agents checks every user-owned connection the run needs. If the caller is missing one or more grants, the credential gate raises a single LangGraph interrupt. Slack and LangSmith Studio handle that interrupt for the caller. A custom frontend reads the same payload from the LangChain frontend SDK and resumes after the caller connects.
 
 User-owned connections require an authenticated caller. Anonymous or agent-only runs cannot complete the credential gate. See [Identify the caller](#identify-the-caller) for where that identity comes from.
 
@@ -690,7 +690,7 @@ User-owned connections require an authenticated caller and Agent Auth. Deploy th
 
 ## Review current limitations
 
-Connections are part of the Managed Deep Agents [beta](../release-stages.md). The following gaps apply to the current release:
+Connections are part of the LangSmith Managed Agents [beta](../release-stages.md). The following gaps apply to the current release:
 
 * **User-owned API keys**: A user-owned connection holds an OAuth grant. Slack and Studio do not collect a per-caller API key, and the CLI does not create an empty slot for one. Use an agent-owned secret instead, or collect the key in a custom frontend as described in the following section.
 * **Custom channels**: Slack and Studio resolve caller identity and complete authorization for the caller. A custom frontend handles the [authorization interrupt](#handle-the-authorization-interrupt) itself.
@@ -718,20 +718,19 @@ Connections are part of the Managed Deep Agents [beta](../release-stages.md). Th
 > }
 ```
 >
-> Agent Auth reuses the existing connection for that slug and attaches the caller's secret. Secret material is write-only. After a successful create, mark that slug connected and resume the run. For more information, see [Set up Agent Auth](../agent-auth.md).
+> Agent Auth reuses the existing connection for that slug and attaches the caller's secret. Secret material is write-only. After a successful create, mark that slug connected and resume the run.
 
 ## See also
 
-* [Managed Deep Agents CLI reference](managed-deep-agents-cli.md)
-* [Connect to MCP servers](managed-deep-agents-mcp-connectors.md)
-* [Add custom tools](managed-deep-agents-tools.md)
-* [Add identity to Managed Deep Agents](managed-deep-agents-identity.md)
-* [Deploy an agent](managed-deep-agents-deploy.md)
+* [LangSmith Managed Agents CLI reference](managed-agents-cli.md)
+* [Connect to MCP servers](managed-agents-mcp-connectors.md)
+* [Add custom tools](managed-agents-tools.md)
+* [Add identity to Managed Agents](managed-agents-identity.md)
+* [Deploy an agent](managed-agents-deploy.md)
 * [Human-in-the-loop](../../langchain/frontend/human-in-the-loop.md)
-* [Set up Agent Auth](../agent-auth.md)
 
 ***
 
 [Connect these docs](../../use-these-docs.md) to your agent of choice via MCP for real-time answers.
 
-[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/managed-deep-agents-connections.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/managed-agents-connections.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).

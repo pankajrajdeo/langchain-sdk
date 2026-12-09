@@ -1,6 +1,6 @@
 ---
 title: "LangChain Blog"
-description: "Thank you! Your submission has been received!Oops! Something went wrong while submitting the form.Company Announcements"
+description: "Thank you! Your submission has been received!Oops! Something went wrong while submitting the form.Agent ArchitectureLangSmithObservability & EvalsDeployment"
 source: "https://www.langchain.com/blog"
 category: "blog"
 tags: [blog]
@@ -10,11 +10,11 @@ tags: [blog]
 
 ### Featured stories
 
-Thank you! Your submission has been received!Oops! Something went wrong while submitting the form.![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6af52a0047907d0f9587a24f_Social%20Announcement.png)Company Announcements
+Thank you! Your submission has been received!Oops! Something went wrong while submitting the form.![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b184173a43c8c8efef3baf5_persistent-agents-cover-a-v7.png)Agent ArchitectureLangSmithObservability & EvalsDeployment
 
-## LangChain Raises $300M to Enable Every Company to Own Its Intelligence
+## Building Persistent Agents
 
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a056ea05f3880a1361b47cf_Harrison.avif)Harrison ChaseNovember 13, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)3min![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b0510da8c773799da085909_The%20Agent%20Lake.png)LangSmith
+![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69dcee60745f0e15b18ad4d5_sydney-runkle.png)![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69dceef7db73f884ac4cfb40_victor-moreira.png)![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a056ea05f3880a1361b47cf_Harrison.avif)![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6ab416d4dafca27a7246c1d0_Nathan%20Drezner.jpg)Sydney RunkleVictor MoreiraHarrison ChaseNathan DreznerDecember 8, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)42min![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b0510da8c773799da085909_The%20Agent%20Lake.png)LangSmith
 
 ## The Agent Lake
 
@@ -30,11 +30,27 @@ Thank you! Your submission has been received!Oops! Something went wrong while su
 
 ### Recent stories
 
-![Ticketing systems for humans and agents](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b15df6c13f121e02623af94_6b15df009cd9141ebe34e1a8_ticketing-systems-matrix.png)Agent Architecture
+![Introducing LangSmith Managed Agents](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b18cf93671e5aee80c113db_6b18cf7a2a0d1649c4969353_introducing-langsmith-managed-agents-cover.png)LangSmith
+
+## Introducing LangSmith Managed Agents
+
+![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6ab416d4dafca27a7246c1d0_Nathan%20Drezner.jpg)Nathan DreznerDecember 9, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)14min![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b178e010fb9634333d2196f_Cogent_dark-57%20characters%20max.png)Case StudiesLangSmith
+
+## How Cogent Security Is Building the First AI-Native Cyber Defense Factory with LangSmith
+
+![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a10d5ed01e84b2e809523b1_sofia-sulikowski.jpeg)Sofia SulikowskiDecember 8, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)10min![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b184173a43c8c8efef3baf5_persistent-agents-cover-a-v7.png)Agent ArchitectureLangSmithObservability & EvalsDeployment
+
+## Building Persistent Agents
+
+![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69dcee60745f0e15b18ad4d5_sydney-runkle.png)![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69dceef7db73f884ac4cfb40_victor-moreira.png)![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a056ea05f3880a1361b47cf_Harrison.avif)![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6ab416d4dafca27a7246c1d0_Nathan%20Drezner.jpg)Sydney RunkleVictor MoreiraHarrison ChaseNathan DreznerDecember 8, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)42min![Ticketing systems for humans and agents](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b15df6c13f121e02623af94_6b15df009cd9141ebe34e1a8_ticketing-systems-matrix.png)Agent Architecture
 
 ## The unreasonable effectiveness of ticketing systems for agents
 
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a056ea05f3880a1361b47cf_Harrison.avif)Harrison ChaseDecember 6, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)6min![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b11b1ca4f54eadd8556aacb_cover-engine-goals.png)LangSmithCompany Announcements
+![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a056ea05f3880a1361b47cf_Harrison.avif)Harrison ChaseDecember 6, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)6min![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b18dd6753e0cf85cd472522_citizen%20eval.png)Observability & Evals
+
+## The Citizen Evaluator: the missing half of the Citizen Developer
+
+![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b18e0876995e3216d918028_Joel%20Johnson.jpg)Joel JohnsonDecember 4, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)9min![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b11b1ca4f54eadd8556aacb_cover-engine-goals.png)LangSmithCompany Announcements
 
 ## Toward goal-oriented agent improvement with LangSmith Engine
 
@@ -78,23 +94,7 @@ Thank you! Your submission has been received!Oops! Something went wrong while su
 
 ## From tasks to goals
 
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a056ea05f3880a1361b47cf_Harrison.avif)Harrison ChaseNovember 16, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)5min![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6afb4ca64506aba208c3894f_we-rebuilt-langsmith-cover-centered-bird-left.png)LangSmith
-
-## We rebuilt LangSmith around the agent
-
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69ebb0ba47307bda72996a96_sam-crowder.png)Sam CrowderNovember 16, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)8min![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6af667f57ac0e019ab9e0159_Goal%20Engineering.png)Harrison's In the Loop
-
-## Goal Engineering: How to Design Goals
-
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a056ea05f3880a1361b47cf_Harrison.avif)![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6afade3a5ca36d8007bda0f7_mihir.jpeg)![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6afae001093f8f40a6a84ffa_anshul.jpg)Harrison ChaseMihir Garimella (Actively AI)Anshul Gupta (Actively AI)November 14, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)6min![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6af52a0047907d0f9587a24f_Social%20Announcement.png)Company Announcements
-
-## LangChain Raises $300M to Enable Every Company to Own Its Intelligence
-
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a056ea05f3880a1361b47cf_Harrison.avif)Harrison ChaseNovember 13, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)3min![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6af3b3e9c07c79843a4bf1f8_GTM%20Agent.png)Deep Agents
-
-## How our GTM Agent builds consistent, high-quality sales artifacts
-
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a5e44d7e5ccd8aef77c2f0c_nick_bray_pfp.jpeg)Nick BrayNovember 10, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)11min1...1 / 36
+![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a056ea05f3880a1361b47cf_Harrison.avif)Harrison ChaseNovember 16, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)5min1...1 / 36
 
 #### We couldn't find anything matching that.
 

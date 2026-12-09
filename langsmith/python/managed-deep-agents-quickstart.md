@@ -1,22 +1,22 @@
 ---
-title: "Managed Deep Agents quickstart"
-description: "Create and deploy your first Managed Deep Agent with the mda CLI."
+title: "Get started locally"
+description: "Create and deploy your first managed agent with the mda CLI."
 source: "https://docs.langchain.com/langsmith/python/managed-deep-agents-quickstart"
 category: "docs"
 tags: [docs, langsmith, managed-deep-agents-quickstart]
 ---
 
-# Managed Deep Agents quickstart
+# Get started locally
 
-> Create and deploy your first Managed Deep Agent with the mda CLI.
+> Create and deploy your first managed agent with the mda CLI.
 
-Create and deploy your first Managed Deep Agent: scaffold a project, configure the model and instructions, add search, test in [LangSmith Studio](../studio.md), and deploy with the [`mda` CLI](managed-deep-agents-cli.md). Managed Deep Agents supplies the [Deep Agents harness](../../deepagents/overview.md) and hosted runtime.
+Create and deploy your first managed agent: scaffold a project, configure the model and instructions, add search, test in [LangSmith Studio](../studio.md), and deploy with the [`mda` CLI](managed-agents-cli.md). LangSmith Managed Agents supplies the [Deep Agents harness](../../deepagents/overview.md) and hosted runtime.
 
-After this quickstart, the [daily digest](managed-deep-agents-tutorial.md) pattern adds durable memory and a daily schedule on the same project.
+After this quickstart, explore [LangSmith Managed Agents patterns](managed-agents-patterns.md) to add Slack watch mode, memory-backed goals, heartbeats, dreaming, adoptable playbooks, or parallel subagents.
 
 > [!NOTE]
 >
-> Managed Deep Agents is in [beta](../release-stages.md) on [LangSmith Cloud](../cloud.md) and [Bring Your Own Cloud (BYOC)](../byoc.md). Use Managed Deep Agents CLI and SDK v0.10 or later for BYOC.
+> LangSmith Managed Agents is in [beta](../release-stages.md) on [LangSmith Cloud](../cloud.md) and [Bring Your Own Cloud (BYOC)](../byoc.md). Use Managed Agents CLI and SDK v0.10 or later for BYOC.
 
 ## Prerequisites
 
@@ -28,7 +28,7 @@ To follow along, you need:
 
 ## Add the `langchain-managed-deep-agents` skill
 
-The [`langchain-managed-deep-agents` skill](https://github.com/langchain-ai/langchain-skills/blob/main/skills/langchain-managed-deep-agents/SKILL.md) walks a coding agent through building, testing, and deploying a Managed Deep Agent with the `mda` CLI. To add it to the current project, run:
+The [`langchain-managed-deep-agents` skill](https://github.com/langchain-ai/langchain-skills/blob/main/skills/langchain-managed-deep-agents/SKILL.md) walks a coding agent through building, testing, and deploying a managed agent with the `mda` CLI. To add it to the current project, run:
 
 ```bash
 npx skills add langchain-ai/langchain-skills --skill langchain-managed-deep-agents --yes
@@ -36,13 +36,13 @@ npx skills add langchain-ai/langchain-skills --skill langchain-managed-deep-agen
 
 Or paste this prompt into your coding agent:
 
-Build a Managed Deep Agent with the quickstart
+Build a managed agent with the quickstart
 
-Create and deploy a Managed Deep Agent in this working directory by following the Managed Deep Agents quickstart.
+Create and deploy a managed agent in this working directory by following the LangSmith Managed Agents quickstart.
 
 ## Step 1: Read the guide
 
-Fetch and follow [https://docs.langchain.com/langsmith/managed-deep-agents-quickstart.md](../managed-deep-agents-quickstart.md) as the source of truth for CLI commands, project layout, and deployment steps. Prefer the Python or TypeScript path that matches this project.
+Fetch and follow [https://docs.langchain.com/langsmith/managed-agents-quickstart.md](../managed-agents-quickstart.md) as the source of truth for CLI commands, project layout, and deployment steps. Prefer the Python or TypeScript path that matches this project.
 
 ## Step 2: Install the skill
 
@@ -104,13 +104,13 @@ This quickstart uses OpenAI by default. For Google, Anthropic, or Microsoft Foun
 
 **3. Set up LangSmith**
 
-Managed Deep Agents runs on LangSmith. Your LangSmith API key authenticates local development with `mda dev`, deploys the agent with `mda deploy`, and opens the agent in [LangSmith Studio](../studio.md) so you can chat with it and inspect traces.
+LangSmith Managed Agents runs on LangSmith. Your LangSmith API key authenticates local development with `mda dev`, deploys the agent with `mda deploy`, and opens the agent in [LangSmith Studio](../studio.md) so you can chat with it and inspect traces.
 
-[Sign up for LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-managed-deep-agents-quickstart) if you do not already have an account.
+[Sign up for LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-managed-agents-quickstart) if you do not already have an account.
 
 To create a LangSmith API key, open [Settings](https://smith.langchain.com/settings), go to **API Keys**, and click **Create API Key**. For more details, see [Create an account and API key](../create-account-api-key.md).
 
-On [BYOC](../byoc.md), sign in to your own data plane and create the key there. Set `LANGSMITH_ENDPOINT` to the data plane's API URL as well. See [Select a BYOC data plane](managed-deep-agents-deploy.md#select-a-byoc-data-plane).
+On [BYOC](../byoc.md), sign in to your own data plane and create the key there. Set `LANGSMITH_ENDPOINT` to the data plane's API URL as well. See [Select a BYOC data plane](managed-agents-deploy.md#select-a-byoc-data-plane).
 
 Add your LangSmith API key to `.env`:
 
@@ -133,7 +133,7 @@ You are a careful research assistant. Use internet search to find sources,
 keep notes, and return concise answers with citations.
 ```
 
-When you deploy, Managed Deep Agents syncs these instructions to [LangSmith Context Hub](managed-deep-agents-context-hub.md), where you can update them without redeploying the agent.
+When you deploy, Managed Agents syncs these instructions to [LangSmith Context Hub](managed-agents-context-hub.md), where you can update them without redeploying the agent.
 
 **5. Configure your model and search**
 
@@ -206,7 +206,7 @@ The agent name is also the default deployment name. For model concepts and provi
 
 > [accordion] Using another provider?
 >
-> You can use a Tavily search tool instead. Store the key in a [connection](managed-deep-agents-connections.md) so it lives in your LangSmith workspace rather than the project.
+> You can use a Tavily search tool instead. Store the key in a [connection](managed-agents-connections.md) so it lives in your LangSmith workspace rather than the project.
 >
 > This accordion uses the connection slug `research-tavily`. For `mda dev`, an agent-owned connection reads its value from `MDA_DEV_`. Add a [Tavily API key](https://app.tavily.com) to `.env` as `MDA_DEV_RESEARCH_TAVILY`:
 >
@@ -272,7 +272,7 @@ The agent name is also the default deployment name. For model concepts and provi
 > uv run mda connections create research-tavily --secret-from-env MDA_DEV_RESEARCH_TAVILY
 ```
 >
-> Rotating this value later takes effect on the next run, with no redeploy. For more authored tools, see [Custom tools](managed-deep-agents-tools.md). For other create modes and per-caller credentials, see [Manage connections](managed-deep-agents-connections.md).
+> Rotating this value later takes effect on the next run, with no redeploy. For more authored tools, see [Custom tools](managed-agents-tools.md). For other create modes and per-caller credentials, see [Manage connections](managed-agents-connections.md).
 
 **6. Run locally**
 
@@ -293,7 +293,7 @@ What were the main announcements from the latest LangChain release?
 
 You should see the agent call the web search tool, then return a concise answer that cites sources. If search never appears in the trace, confirm the provider tool dict matches the model you set in `agent.py` or `agent.ts`.
 
-Tracing results in errors until you register the agent. For details, see [Trace local runs](managed-deep-agents-local-development.md#trace-local-runs).
+Tracing results in errors until you register the agent. For details, see [Trace local runs](managed-agents-local-development.md#trace-local-runs).
 
 **7. Deploy the agent**
 
@@ -305,29 +305,29 @@ Deploy the project by running:
 uv run mda deploy
 ```
 
-Managed Deep Agents packages the project and runs it as a hosted deployment on [LangSmith Agent Server](../agent-server.md). When deployment finishes, the CLI prints the deployment dashboard URL.
+Managed Agents packages the project and runs it as a hosted deployment on [LangSmith Agent Server](../agent-server.md). When deployment finishes, the CLI prints the deployment dashboard URL.
 
-Open that URL. You should see the deployment in a ready state. Send the same research question from the previous step and confirm the hosted agent returns an answer with a search tool call. For deployment options and secrets handling, see [Deploy a Managed Deep Agent](managed-deep-agents-deploy.md). To inspect the agent's execution after it runs, use [LangSmith observability](../observability-quickstart.md).
+Open that URL. You should see the deployment in a ready state. Send the same research question from the previous step and confirm the hosted agent returns an answer with a search tool call. For deployment options and secrets handling, see [Deploy a Managed Agent](managed-agents-deploy.md). To inspect the agent's execution after it runs, use [LangSmith observability](../observability-quickstart.md).
 
 ## Next steps
 
-> [card] [Daily digest](managed-deep-agents-tutorial.md)
+> [card] [Patterns](managed-agents-patterns.md)
 >
-> Add durable memory and a daily schedule to the research assistant.
+> Combine memory, schedules, Slack channels, and async subagents into working agents.
 
-> [card] [Design agent template](managed-deep-agents-design-agent.md)
+> [card] [Design agent template](managed-agents-design-agent.md)
 >
 > Deploy LangChain's open-source design agent instead of scaffolding from scratch.
 
-> [card] [Paid media agent template](managed-deep-agents-paid-media-agent.md)
+> [card] [Persistent Agent template](https://github.com/langchain-samples/Persistent-Agent)
 >
-> Deploy LangChain's open-source paid media agent for Slack campaign analysis.
+> Deploy the open-source persistent agent: memory-backed goals, Slack watching, overnight dreaming, and background subagents.
 
-> [card] [Custom tools](managed-deep-agents-tools.md)
+> [card] [Custom tools](managed-agents-tools.md)
 >
 > Add authored LangChain tools from your project.
 
-> [card] [Connections](managed-deep-agents-connections.md)
+> [card] [Connections](managed-agents-connections.md)
 >
 > Authenticate with external services, as the agent or as the caller.
 
@@ -335,4 +335,4 @@ Open that URL. You should see the deployment in a ready state. Send the same res
 
 [Connect these docs](../../use-these-docs.md) to your agent of choice via MCP for real-time answers.
 
-[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/managed-deep-agents-quickstart.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/managed-agents-quickstart.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).

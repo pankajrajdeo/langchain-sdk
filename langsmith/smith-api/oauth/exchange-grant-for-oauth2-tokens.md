@@ -220,6 +220,19 @@ paths:
                 refresh_token:
                   type: string
                   description: Refresh token (refresh_token grant)
+                client_assertion_type:
+                  type: string
+                  description: >-
+                    Client assertion type for clients that authenticate with a
+                    JWT
+                    (urn:ietf:params:oauth:client-assertion-type:jwt-bearer).
+                    client_id is still required and identifies the client the
+                    assertion must match.
+                client_assertion:
+                  type: string
+                  description: >-
+                    Client assertion JWT. Sent with client_id, not instead of
+                    it.
               required:
                 - grant_type
                 - client_id

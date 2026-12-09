@@ -1,13 +1,13 @@
 ---
 title: "blog"
-description: "Index of 572 pages and 0 subdirectories under blog."
+description: "Index of 576 pages and 0 subdirectories under blog."
 category: "index"
 tags: [index, blog]
 ---
 
 # blog
 
-572 pages here.
+576 pages here.
 
 ## Files
 
@@ -84,6 +84,7 @@ tags: [index, blog]
 - [Building Long-Running Agents with ScaleDown and Deep Agents](building-long-running-agents-with-scaledown-and-deep-agents.md) - Use ScaleDown&#39;s constrained decoding models with LangChain and Deep Agents to summarize history, compress tool results, and extract data faster and cheaper.
 - [Building monday.com Sidekick: why capable agents need more than just tools](building-monday-com-sidekick-why-capable-agents-need-more-than-just-tools.md) - This is a guest post from Omri Bruchim, AI Engineering Group Lead, monday.com
 - [Building Multi-Agent Applications with Deep Agents](building-multi-agent-applications-with-deep-agents.md) - Breaking down complex tasks across specialized agents is one of the most effective approaches to building capable AI systems. In this post, we&#39;ll show you how to build multi-agent systems with...
+- [Building Persistent Agents](building-persistent-agents.md) - Persistent agents work toward goals, stay always on, improve over time, and span teams and tools. Learn how to design, observe, and govern their behavior.
 - [Building Prod with Jev and LangGraph](building-prod-with-jev-and-langgraph.md) - See how LangGraph orchestrates Jev, TypeSafe AI&#39;s decision model, to build faster, cheaper production agents.
 - [Callbacks Improvements](callbacks.md) - LangChain&#39;s improved callbacks system enables concurrent runs, nested component tracing, and request-scoped handlers for logging, streaming, and integrations.
 - [How Captide agents running on LangGraph Platform compress investment research from days to seconds](captide.md) - See how Captide is using LangGraph Platform and LangSmith for their investment research and equity modeling agents.
@@ -95,6 +96,7 @@ tags: [index, blog]
 - [Boost Your Bottom Line and Performance: OpenAI’s 3.5T Fine-Tuning with LangSmith](chatopensource-x-langchain-the-future-is-fine-tuning-2.md) - Fine-tune GPT-3.5 Turbo with LangSmith: achieve 99% accuracy, 3x cost savings vs GPT-4, and 4x faster responses on a budget.
 - [Choosing the Right Multi-Agent Architecture](choosing-the-right-multi-agent-architecture.md) - In this post, we’ll explore when multi-agent architectures become necessary, the four main patterns we’ve observed, and how LangChain empowers you to effectively build multi-agent systems.
 - [How Outshift by Cisco achieved a 10x productivity boost with their Agentic AI Platform Engineer](cisco-outshift.md) - See how Cisco Outshift built an AI Platform Engineer to boost productivity 10x, taking tasks like setting up CI/CD pipelines from a week to under an hour.
+- [The Citizen Evaluator: the missing half of the Citizen Developer](citizen-evaluator-developer.md) - To get agents into production successfully, SMEs also need to evaluate and improve agent behavior over time. We call this role the Citizen Evaluator. Learn more.
 - [LangGraph for Code Generation](code-execution-with-langgraph.md) - Build better code generation with LangGraph. Implement error checking, reflection, and iterative improvement to boost execution accuracy by 47%.
 - [Code Interpreter API](code-interpreter-api.md) - Open-source Code Interpreter API built with LangChain Agents. Execute Python code, analyze data, generate plots with internet access—all through a simple API.
 - [Command: A new tool for building multi-agent architectures in LangGraph](command-a-new-tool-for-multi-agent-architectures-in-langgraph.md) - Learn about Command, a new tool in LangGraph that helps facilitate multi-agent communication.
@@ -233,6 +235,7 @@ tags: [index, blog]
 - [How Captide is redefining equity research with agentic workflows running on LangGraph Platform](how-captide-is-redefining-equity-research-with-agentic-workflows-built-on-langgraph-and-langsmith.md) - Learn how Captide automates financial analysis with AI agents on LangGraph Platform, extracting insights from regulatory filings for custom datasets.
 - [How Chaos Labs built a multi-agent system for resolution in prediction markets](how-chaos-labs-built-a-multi-agent-system-for-resolution-in-prediction-markets.md) - Learn how Chaos Labs built Edge AI Oracle with LangGraph&#39;s multi-agent system for objective, transparent prediction market resolutions.
 - [How Coding Agents Are Reshaping Engineering, Product and Design](how-coding-agents-are-reshaping-engineering-product-and-design.md) - Coding agents are transforming EPD teams by shifting bottlenecks from implementation to review, elevating generalists, and redefining builder vs reviewer roles.
+- [How Cogent Security Is Building the First AI-Native Cyber Defense Factory with LangSmith](how-cogent-security-is-building-the-first-ai-native-cyber-defense-factory-with-langsmith.md) - Cogent Security builds agents for enterprise cybersecurity. The platform consolidates vulnerabilities from across an organization's environment, prioritizes them, and deploys agents to remediate and...
 - [How &quot;Correct&quot; are LLM Evaluators?](how-correct-are-llm-evaluators.md) - Learn which LLM evaluators deliver reliable results for Q&amp;A, translation, and extraction. GPT-4 leads in accuracy vs GPT-3.5 and Claude-2.
 - [How Credit Genie uses OpenWiki to keep codebase knowledge fresh, searchable, and automated](how-credit-genie-uses-openwiki-to-keep-codebase-knowledge-fresh-searchable-and-automated.md) - See how Credit Genie uses OpenWiki to automate repo documentation, reduce tribal knowledge, and give engineers and coding agents searchable codebase context.
 - [AI Agent Latency 101: How do I speed up my AI agent?](how-do-i-speed-up-my-agent.md) - Learn proven strategies to speed up your AI agent: reduce latency, optimize LLM calls, enable parallelism, and improve UX. Expert tips from LangChain.
@@ -286,7 +289,7 @@ tags: [index, blog]
 - [Improving Document Retrieval with Contextual Compression](improving-document-retrieval-with-contextual-compression.md) - Extract relevant information from retrieved documents with LangChain&#39;s contextual compression. Improve LLM accuracy, reduce tokens, build smarter Q&amp;A.
 - [In software, the code documents the app. In AI, the traces do.](in-software-the-code-documents-the-app-in-ai-the-traces-do.md) - Discover how traces for documentation replace code as the source of truth for AI agents. Learn to debug, test, and optimize agent behavior effectively.
 - [Incorporating domain specific knowledge in SQL-LLM solutions](incorporating-domain-specific-knowledge-in-sql-llm-solutions.md) - Extend LangChain&#39;s SQL Toolkit with domain-specific knowledge using RAG. Improve query accuracy, reduce tokens, and build custom SQL-LLM solutions.
-- [LangChain Blog](index.md) - Thank you! Your submission has been received!Oops! Something went wrong while submitting the form.Company Announcements
+- [LangChain Blog](index.md) - Thank you! Your submission has been received!Oops! Something went wrong while submitting the form.Agent ArchitectureLangSmithObservability & EvalsDeployment
 - [Improve agent quality with Insights Agent and Multi-turn Evals, now in LangSmith](insights-agent-multiturn-evals-langsmith.md) - LangSmith&#39;s new Insights Agent and Multi-turn Evals help you understand what your agents are doing in production and whether they&#39;re accomplishing user goals.
 - [Tavrn x LangChain: Integrating Noah: ChatGPT with Google Drive and Notion data](integrating-chatgpt-with-google-drive-and-notion-data.md) - Learn how Tavrn built Noah, an AI assistant integrating ChatGPT with Google Drive and Notion using LangChain for context-aware responses.
 - [Integrating LangChain with Azure Container Apps dynamic sessions](integrating-langchain-with-azure-container-apps-dynamic-sessions.md) - Safely execute LLM-generated Python code with LangChain and Azure Container Apps dynamic sessions. Build secure AI agents with isolated sandboxes and fast startup.
@@ -402,6 +405,7 @@ tags: [index, blog]
 - [LangSmith is Now Available in Google Cloud Marketplace](langsmith-is-now-available-in-google-cloud-marketplace.md) - LangSmith is now available in Google Cloud Marketplace. Procure through your GCP account, draw down committed spend, and build production-ready AI agents.
 - [How LangSmith and LangChain OSS Help You Meet EU AI Act Requirements](langsmith-langchain-oss-eu-ai-act.md) - The EU AI Act compliance deadline is August 2, 2026. Learn what the EU AI Act requires, and how LangSmith and LangChain OSS products help you meet each requirement.
 - [LangSmith LLM Gateway: runtime controls for production agents](langsmith-llm-gateway-runtime-controls-for-production-agents.md) - LangSmith LLM Gateway is in public beta: spend caps, rate limits, model fallbacks and PII redaction for production agents, without provider lock-in.
+- [Introducing LangSmith Managed Agents](langsmith-managed-agents.md) - LangSmith Managed Agents gives teams a simple path to build, deploy and improve persistent agents on any model provider, in LangSmith Cloud, BYOC or self-hosted.
 - [Managed Deep Agents v0.8: new auth, memory, and channels](langsmith-managed-deep-agents-whats-new.md) - Managed Deep Agents is the simplest way to build, deploy, and run agents in production. The 0.8 release adds support for user-owned credentials, user-level memory, HTTP channels, file transfer in...
 - [LangSmith Preview Builds: Test agent changes before production](langsmith-preview-builds-test-agent-changes-before-production.md) - Preview Builds let teams test pull request branches in temporary, production-like LangSmith deployments before merging agent changes.
 - [LangSmith: Production Monitoring &amp; Automations](langsmith-production-logging-automations.md) - Key Links:

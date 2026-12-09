@@ -379,6 +379,7 @@ components:
         - agent-auth-credentials:use
         - annotation-queues:create
         - annotation-queues:delete
+        - annotation-queues:export
         - annotation-queues:read
         - annotation-queues:update
         - bulk-exports:manage
@@ -562,6 +563,7 @@ components:
         - AgentAuthCredentialsUse
         - AnnotationQueuesCreate
         - AnnotationQueuesDelete
+        - AnnotationQueuesExport
         - AnnotationQueuesRead
         - AnnotationQueuesUpdate
         - BulkExportsManage

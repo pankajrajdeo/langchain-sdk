@@ -578,6 +578,10 @@ Connect LangGraph agents to front ends and observability platforms.
 >
 > MCP tools from SilberArrows for Mercedes-Benz Service A/B reminders, service explanations, and warning-light guidance.
 
+> [card] [MIND](https://github.com/theastraway/mind-langchainjs#readme)
+>
+> MIND long-term memory and knowledge graph for agents: tools to store, search and load context and manage to-dos, plus a retriever.
+
 > [card] [OceanAltPayeeCheckTool](https://oceanalt.com/en/developers/langchain)
 >
 > Pre-payment checks for agents: allow, review or decline for a payee address or payment URL, plus a fail-closed payment tool guard.
@@ -807,6 +811,10 @@ Connect LangGraph agents to front ends and observability platforms.
 > [card] [BRYDGE](https://github.com/contactkontey-dotcom/langchain-brydge#readme)
 >
 > Supervises an agent's tool calls with BRYDGE and checks the destination system's own records to report whether each action happened as permitted.
+
+> [card] [guardChatOpenAI](https://github.com/canblmz1/prefix-safe-json#langchainjs--langgraphjs)
+>
+> Refuses streamed ChatOpenAI tool calls in LangGraph.js agents before ToolNode runs them when the stream does not confirm completion.
 
 > [card] [Nace](https://github.com/nace-ai/langchain-nace-js#readme)
 >

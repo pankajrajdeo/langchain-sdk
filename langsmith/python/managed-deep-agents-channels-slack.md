@@ -1,22 +1,22 @@
 ---
-title: "Connect a Managed Deep Agent to Slack"
-description: "Start Managed Deep Agents runs from Slack messages and send responses to Slack conversations."
+title: "Connect a Managed Agent to Slack"
+description: "Start LangSmith Managed Agents runs from Slack messages and send responses to Slack conversations."
 source: "https://docs.langchain.com/langsmith/python/managed-deep-agents-channels-slack"
 category: "docs"
 tags: [docs, langsmith, managed-deep-agents-channels-slack]
 ---
 
-# Connect a Managed Deep Agent to Slack
+# Connect a Managed Agent to Slack
 
-> Start Managed Deep Agents runs from Slack messages and send responses to Slack conversations.
+> Start LangSmith Managed Agents runs from Slack messages and send responses to Slack conversations.
 
-A Slack channel lets people invoke a managed deep agent through app mentions, direct messages, and replies in an active Slack thread. Managed Deep Agents verifies Slack events, maps each conversation to a thread, runs the agent as the resolved caller, and posts the response back to Slack.
+A Slack channel lets people invoke a managed agent through app mentions, direct messages, and replies in an active Slack thread. LangSmith Managed Agents verifies Slack events, maps each conversation to a thread, runs the agent as the resolved caller, and posts the response back to Slack.
 
-Managed Deep Agents connects the deployed agent to a Slack app that LangSmith manages or that you provide. Add a channel declaration to the agent project, then deploy.
+Managed Agents creates and configures the resources that connect Slack to the deployed agent. Add a channel declaration to the agent project, then deploy.
 
 > [!NOTE]
 >
-> Managed Deep Agents is in [beta](../release-stages.md) on [LangSmith Cloud](../cloud.md) and [Bring Your Own Cloud (BYOC)](../byoc.md). Use Managed Deep Agents CLI and SDK v0.10 or later for BYOC.
+> LangSmith Managed Agents is in [beta](../release-stages.md) on [LangSmith Cloud](../cloud.md) and [Bring Your Own Cloud (BYOC)](../byoc.md). Use Managed Agents CLI and SDK v0.10 or later for BYOC.
 
 ## Project structure
 
@@ -29,7 +29,7 @@ my-agent/
 
 ## Add a Slack channel
 
-A managed deep agent deployment supports one Slack channel.
+A managed agent deployment supports one Slack channel.
 
 The channel declaration lives at `channels/slack.py`.
 
@@ -67,7 +67,7 @@ A description of what the agent does. The description can contain up to 139 char
 
 **icon** `string`
 
-A path to the agent icon shown in Slack, relative to the `channels/` directory. The icon must be a 512 by 512 pixel PNG file no larger than 1 MB. If you omit this parameter, Managed Deep Agents will generate an icon for you.
+A path to the agent icon shown in Slack, relative to the `channels/` directory. The icon must be a 512 by 512 pixel PNG file no larger than 1 MB. If you omit this parameter, LangSmith Managed Agents will generate an icon for you.
 
 **background\_color** `string`
 
@@ -208,7 +208,7 @@ Apps LangSmith manages have agent view enabled. For your own app, turn on Agents
 
 > [!NOTE]
 >
-> Custom Slack status and the Stop button require Managed Deep Agents v0.10.0 or later. The `status` API is experimental and may change in a minor release.
+> Custom Slack status and the Stop button require `managed-deepagents>=0.10.0`. The `status` API is experimental and may change in a minor release.
 
 Pass a string, such as `status="is on it"`, to show the same line for the whole run. Pass a list to show plan steps:
 
@@ -238,7 +238,7 @@ Return `None` to keep the current status. A function that raises an exception, e
 
 > [!NOTE]
 >
-> Hiding Slack status and the Stop button requires Managed Deep Agents v0.10.3 or later.
+> Hiding Slack status and the Stop button requires `managed-deepagents>=0.10.3`.
 
 Set `status=False` to hide both the working status and the Stop button:
 
@@ -258,7 +258,7 @@ During the first deployment, choose the Slack app for the channel. Later deploym
 
 > [!NOTE]
 >
-> Slack app choices and the `MDA_SLACK_BOT_TOKEN` and `MDA_SLACK_SIGNING_SECRET` environment variables require Managed Deep Agents v0.10.0 or later.
+> Slack app choices and the `MDA_SLACK_BOT_TOKEN` and `MDA_SLACK_SIGNING_SECRET` environment variables require LangSmith Managed Agents v0.10.0 or later.
 
 **1. Deploy your agent**
 
@@ -276,7 +276,7 @@ The CLI shows the options available for your workspace. Which options appear dep
 * **Create a new Slack app** (when app management is unavailable, including self-hosted without an authorized workspace): Open the generated link to create an app from the prepared manifest. Install it to your workspace, then enter its bot token and signing secret.
 * **Use an existing Slack app** (always available): Follow the CLI's settings checklist, then enter the app's bot token and signing secret. The checklist includes event and interactivity URLs, bot events, scopes, and any required app features.
 
-For your own app, copy the Bot User OAuth Token from OAuth & Permissions and the Signing Secret from Basic Information. The bot token starts with `xoxb-`. Managed Deep Agents stores these credentials for later deployments.
+For your own app, copy the Bot User OAuth Token from OAuth & Permissions and the Signing Secret from Basic Information. The bot token starts with `xoxb-`. Managed  Agents stores these credentials for later deployments.
 
 > [!WARNING]
 >
@@ -294,7 +294,7 @@ After the first deployment, your agent sends you a direct message in Slack. Repl
 
 > [!NOTE]
 >
-> Human-in-the-loop requests in Slack support only the `approve` and `reject` [decision types](managed-deep-agents-tools.md#human-in-the-loop).
+> Human-in-the-loop requests in Slack support only the `approve` and `reject` [decision types](managed-agents-tools.md#human-in-the-loop).
 
 An authorized workspace skips the Slack authorization step, but the first interactive deployment still asks which Slack app to use.
 
@@ -310,15 +310,15 @@ Without these variables, a new noninteractive deployment can use an app LangSmit
 
 ## Exchange files with Slack
 
-A Slack channel moves files in both directions. Uploads land in the agent's sandbox under `/workspace/attachments/`, and the agent sends a file back by calling `attach_file` with a path under `/workspace`. Declaring a Slack channel and a [sandbox](managed-deep-agents-sandboxes.md) is the whole setup.
+A Slack channel moves files in both directions. Uploads land in the agent's sandbox under `/workspace/attachments/`, and the agent sends a file back by calling `attach_file` with a path under `/workspace`. Declaring a Slack channel and a [sandbox](managed-agents-sandboxes.md) is the whole setup.
 
 > [!NOTE]
 >
 > Slack file transfer requires `managed-deepagents>=0.8.0` and a sandbox. Without a sandbox, incoming files are not saved and `attach_file` is not offered to the model.
 
-Managed Deep Agents stages the files on the incoming message before the run, along with files shared earlier in the same Slack thread. The agent reads an attachment status message for the paths, then opens the files with its sandbox tools. That status and the file contents are labeled as data, not instructions.
+LangSmith Managed Agents stages the files on the incoming message before the run, along with files shared earlier in the same Slack thread. The agent reads an attachment status message for the paths, then opens the files with its sandbox tools. That status and the file contents are labeled as data, not instructions.
 
-Attachment is never automatic, so state in the agent's [instructions](managed-deep-agents-instructions.md) when a file belongs in the reply:
+Attachment is never automatic, so state in the agent's [instructions](managed-agents-instructions.md) when a file belongs in the reply:
 
 **instructions.md**
 
@@ -339,18 +339,18 @@ Files stay scoped to the Slack thread they arrived in, because every thread gets
 
 ## See also
 
-* [Channels overview](managed-deep-agents-channels.md): understand how channels connect messaging services to an agent.
-* [Design agent template](managed-deep-agents-design-agent.md): deploy a full Slack design agent project.
-* [Paid media agent template](managed-deep-agents-paid-media-agent.md): deploy a full Slack paid media agent project.
+* [Channels overview](managed-agents-channels.md): understand how channels connect messaging services to an agent.
+* [Design agent template](managed-agents-design-agent.md): deploy a full Slack design agent project.
+* [Persistent Agent template](https://github.com/langchain-samples/Persistent-Agent): deploy a full Slack persistent agent project.
 * [Decision models](../llm-gateway-decision-models.md): configure the model that scores reaction emoji.
 * [Set up the LLM Gateway](../llm-gateway-admin-setup.md): add the provider key that reactions need.
-* [Agent-owned interrupts](managed-deep-agents-agent-owned-interrupts.md): post a Slack form from a tool and resume the run on submit.
-* [Sandboxes](managed-deep-agents-sandboxes.md): give the agent the filesystem that file transfers read and write.
-* [Deploy an agent](managed-deep-agents-deploy.md): configure and deploy a managed deep agent.
-* [CLI reference](managed-deep-agents-cli.md): review Managed Deep Agents commands and flags.
+* [Agent-owned interrupts](managed-agents-agent-owned-interrupts.md): post a Slack form from a tool and resume the run on submit.
+* [Sandboxes](managed-agents-sandboxes.md): give the agent the filesystem that file transfers read and write.
+* [Deploy an agent](managed-agents-deploy.md): configure and deploy a managed agent.
+* [CLI reference](managed-agents-cli.md): review LangSmith Managed Agents commands and flags.
 
 ***
 
 [Connect these docs](../../use-these-docs.md) to your agent of choice via MCP for real-time answers.
 
-[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/managed-deep-agents-channels-slack.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/managed-agents-channels-slack.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).

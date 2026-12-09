@@ -39,6 +39,7 @@ You can send traces from all your coding agents to one LangSmith agent. That let
 | Claude Code | [Install the plugin](trace-claude-code.md#install-the-plugin) |
 | OpenAI Codex | [Install the plugin](trace-with-codex.md#install-the-plugin) |
 | Cursor | [Install the plugin](trace-with-cursor.md#install-the-plugin) |
+| Devin | [Install the plugin](trace-with-devin.md#install-the-plugin) |
 | GitHub Copilot | [Configure tracing](trace-with-vscode-copilot.md#configure-tracing) |
 | Deep Agents Code | [Trace with LangSmith](../deepagents/code/quickstart.md#trace-with-langsmith) |
 
@@ -101,6 +102,7 @@ When your team switches models, group cost over time by model to compare spend b
 * [Trace Claude Code sessions](trace-claude-code.md)
 * [Trace OpenAI Codex](trace-with-codex.md)
 * [Trace Cursor](trace-with-cursor.md)
+* [Trace Devin sessions](trace-with-devin.md)
 * [Trace GitHub Copilot](trace-with-vscode-copilot.md)
 * [Trace Deep Agents Code](../deepagents/code/quickstart.md#trace-with-langsmith)
 * [Route coding agents through the LLM Gateway](llm-gateway-coding-agents.md)

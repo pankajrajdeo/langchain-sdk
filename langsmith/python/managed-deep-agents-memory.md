@@ -1,22 +1,22 @@
 ---
-title: "Add memory to Managed Deep Agents"
-description: "Opt in to durable agent, assistant, and user memory layers for a managed deep agent."
+title: "Add memory to Managed Agents"
+description: "Opt in to durable agent, assistant, and user memory layers for a managed agent."
 source: "https://docs.langchain.com/langsmith/python/managed-deep-agents-memory"
 category: "docs"
 tags: [docs, langsmith, managed-deep-agents-memory]
 ---
 
-# Add memory to Managed Deep Agents
+# Add memory to Managed Agents
 
-> Opt in to durable agent, assistant, and user memory layers for a managed deep agent.
+> Opt in to durable agent, assistant, and user memory layers for a managed agent.
 
-Normally, a managed deep agent's conversational memory is scoped to a thread or session. Durable memory is optional knowledge that an agent can retain across threads, sessions, and deployments. Managed Deep Agents do not have durable memory by default.
+Normally, a managed agent's conversational memory is scoped to a thread or session. Durable memory is optional knowledge that an agent can retain across threads, sessions, and deployments. Managed agents do not have durable memory by default.
 
 Durable memory is backed by the [Context Hub](../use-the-context-hub.md) and comes in three independent layers. Enable the layer you need.
 
 > [!NOTE]
 >
-> Managed Deep Agents is in [beta](../release-stages.md) on [LangSmith Cloud](../cloud.md) and [Bring Your Own Cloud (BYOC)](../byoc.md). Use Managed Deep Agents CLI and SDK v0.10 or later for BYOC.
+> LangSmith Managed Agents is in [beta](../release-stages.md) on [LangSmith Cloud](../cloud.md) and [Bring Your Own Cloud (BYOC)](../byoc.md). Use Managed Agents CLI and SDK v0.10 or later for BYOC.
 
 > [!NOTE]
 >
@@ -30,7 +30,7 @@ my-agent/
   memory.py
 ```
 
-For the full project layout, see [Project structure](managed-deep-agents-project-structure.md).
+For the full project layout, see [Project structure](managed-agents-project-structure.md).
 
 ## Choose a layer
 
@@ -64,13 +64,13 @@ Omitting a layer disables it. Removing the memory declaration turns durable memo
 
 Turning memory off deletes nothing. The Context Hub repositories behind each layer keep their contents, and the agent can no longer read or write them. Declaring the layer again mounts the same repositories, with everything stored before still in place. The runtime never copies content between layers.
 
-Use durable memory for knowledge the agent should learn while it runs and reuse later. For always-on behavior, use [instructions](managed-deep-agents-instructions.md) instead. For task-specific procedures, use [skills](managed-deep-agents-skills.md) instead.
+Use durable memory for knowledge the agent should learn while it runs and reuse later. For always-on behavior, use [instructions](managed-agents-instructions.md) instead. For task-specific procedures, use [skills](managed-agents-skills.md) instead.
 
 User memory is stored in an opaque Context Hub repository keyed on the caller's authenticated principal, so one person cannot reach another person's memory.
 
 > [!NOTE]
 >
-> **User memory prerequisite**: user memory mounts only for a caller the deployment authenticates as a person. A LangSmith API key authenticates a service, so the default identity provider never mounts user memory. To authenticate signed-in end users, configure [Supabase](managed-deep-agents-identity.md#configure-identity-with-supabase). Runs that arrive through a connected Slack workspace resolve to the linked person and satisfy this requirement.
+> **User memory prerequisite**: user memory mounts only for a caller the deployment authenticates as a person. A LangSmith API key authenticates a service, so the default identity provider never mounts user memory. To authenticate signed-in end users, configure [Supabase](managed-agents-identity.md#configure-identity-with-supabase). Runs that arrive through a connected Slack workspace resolve to the linked person and satisfy this requirement.
 >
 > Agent memory has no identity requirement. Skip this prerequisite if you enable only the agent layer.
 
@@ -161,7 +161,7 @@ Declaring a layer makes it available. Whether the agent reaches it on a given ru
 2. The agent factory selects the layers for that run, or the project's declaration applies when no factory selects them.
 3. Layers that pass mount at their paths, and their hot memory loads.
 
-When nothing selects layers for a run, Managed Deep Agents applies these defaults:
+When nothing selects layers for a run, LangSmith Managed Agents applies these defaults:
 
 | Run source | Agent memory | Assistant memory | User memory |
 | - | - | - | - |
@@ -176,7 +176,7 @@ Agent memory is deployment-shared, so it is available by default. User memory is
 
 ### Select layers for each run
 
-To decide per run, export an agent factory and pass `memory` to the definition it returns. The factory receives the runtime, so it can read the application context the caller sent, or the [channel](managed-deep-agents-runtime.md#channel) the run arrived on. For the factory itself, see [Select configuration per run](managed-deep-agents-agent-definition.md#select-configuration-per-run).
+To decide per run, export an agent factory and pass `memory` to the definition it returns. The factory receives the runtime, so it can read the application context the caller sent, or the [channel](managed-agents-runtime.md#channel) the run arrived on. For the factory itself, see [Select configuration per run](managed-agents-agent-definition.md#select-configuration-per-run).
 
 A direct API run is denied user memory by default, because the runtime cannot determine whether the run is private. Your application has that information. It knows which end user it acts for, and whether that person asked the agent to remember them. Send that decision in the run's `context` field, then read it in the factory.
 
@@ -226,11 +226,11 @@ await client.runs.create(
 
 A factory selection overrides the project's memory declaration for that run. The table above applies only to runs where no factory selected the layers.
 
-One rule survives the override: user memory mounts only for an authenticated person. A user layer selected for a service principal does not mount. Configure [Supabase](managed-deep-agents-identity.md#configure-identity-with-supabase) or your own backend before any run reaches user memory.
+One rule survives the override: user memory mounts only for an authenticated person. A user layer selected for a service principal does not mount. Configure [Supabase](managed-agents-identity.md#configure-identity-with-supabase) or your own backend before any run reaches user memory.
 
 Pass `memory=None` to give a run no durable memory. Omit `memory` to keep what the project declares.
 
-Agent Server calls the factory to inspect the graph as well as to run it, so keep the selection a pure function of the runtime it receives. See [Keep the factory repeatable](managed-deep-agents-agent-definition.md#keep-the-factory-repeatable).
+Agent Server calls the factory to inspect the graph as well as to run it, so keep the selection a pure function of the runtime it receives. See [Keep the factory repeatable](managed-agents-agent-definition.md#keep-the-factory-repeatable).
 
 ### Migrate from an allow policy
 
@@ -311,7 +311,7 @@ User memory is keyed on the authenticated principal for the run, not on anything
 | Slack | The person in the connected workspace that the event resolves to |
 | Studio on a deployment | The logged-in LangSmith user |
 | `mda dev` | Your own `langsmith-dev` Agent Auth principal, resolved from your personal LangSmith API key |
-| Direct API run | Whoever your [identity](managed-deep-agents-identity.md) provider authenticates as a person |
+| Direct API run | Whoever your [identity](managed-agents-identity.md) provider authenticates as a person |
 
 Each person's memory lives in a separate Context Hub repository derived from the deployment and the principal. Two deployments therefore never share a person's memory, even for the same person in the same Slack workspace. Agent memory is the layer to use for knowledge that should reach everyone on one deployment.
 
@@ -351,21 +351,19 @@ Local memory and deployed memory are separate stores, so a fact you teach the ag
 
 Access decisions are the exception. See [Test memory access](#test-memory-access).
 
-For more information, see [Local development](managed-deep-agents-local-development.md).
+For more information, see [Local development](managed-agents-local-development.md).
 
 ## Deployment
 
-When you run `mda deploy`, Managed Deep Agents enables the layers declared in the project and backs them with Context Hub. Deploys do not overwrite durable content already stored in Context Hub.
+When you run `mda deploy`, LangSmith Managed Agents enables the layers declared in the project and backs them with Context Hub. Deploys do not overwrite durable content already stored in Context Hub.
 
-For how memory relates to deploy-owned instructions and skills in Context Hub, see [Context Hub](managed-deep-agents-context-hub.md).
-
-<a id="guide-what-to-remember"></a>
+For how memory relates to deploy-owned instructions and skills in Context Hub, see [Context Hub](managed-agents-context-hub.md).
 
 ## When to use memory
 
 | Concept | Role | Scope |
 | - | - | - |
-| **[Instructions](managed-deep-agents-instructions.md) and [skills](managed-deep-agents-skills.md)** | Deploy-owned agent behavior | Shared by the deployment and read-only to the agent |
+| **[Instructions](managed-agents-instructions.md) and [skills](managed-agents-skills.md)** | Deploy-owned agent behavior | Shared by the deployment and read-only to the agent |
 | **Thread state** | Conversation continuity | One thread |
 | **Agent memory** | Knowledge learned and retained in Context Hub | Shared by the deployment across threads |
 | **Assistant memory** | Knowledge learned and retained in Context Hub | One assistant in a deployment across threads |
@@ -373,12 +371,12 @@ For how memory relates to deploy-owned instructions and skills in Context Hub, s
 
 ## See also
 
-* [Project structure](managed-deep-agents-project-structure.md)
-* [Identity](managed-deep-agents-identity.md)
+* [Project structure](managed-agents-project-structure.md)
+* [Identity](managed-agents-identity.md)
 * [Context Hub](../use-the-context-hub.md)
 
 ***
 
 [Connect these docs](../../use-these-docs.md) to your agent of choice via MCP for real-time answers.
 
-[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/managed-deep-agents-memory.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/managed-agents-memory.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).

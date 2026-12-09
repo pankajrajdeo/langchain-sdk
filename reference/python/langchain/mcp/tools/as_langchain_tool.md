@@ -28,8 +28,11 @@ behavior matches whatever it was armed with.
 
 An MCP tool that runs and reports failure reaches the model as a
 `ToolMessage` with `status="error"`, carrying the server's own error
-content, so an agent can correct itself and retry. Transport failures and
-unconvertible content propagate instead, since a model cannot act on them.
+content, so an agent can correct itself and retry. A call that times out
+against the client's limit, loses its connection, or gets a JSON-RPC error
+also becomes an error `ToolMessage`, naming only the timeout, the failure's
+type, or the error code. A URL elicitation request, a configuration error
+such as a missing stdio command, and unconvertible content propagate.
 
 ## Signature
 
@@ -70,4 +73,4 @@ A LangChain tool that invokes the MCP tool asynchronously.
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langchain/blob/ced9bdb1a8899516b6c541fc0e19ab5f349aa0ea/libs/langchain_v1/langchain/mcp/tools.py#L234)
+[View source on GitHub](https://github.com/langchain-ai/langchain/blob/8e4aab1e6fb2017a801324e97f1ec2fd50be29d2/libs/langchain_v1/langchain/mcp/tools.py#L291)

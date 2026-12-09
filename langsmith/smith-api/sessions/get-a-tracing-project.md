@@ -210,8 +210,8 @@ paths:
           name: stats_start_time
           in: query
           schema:
-            format: date-time
             type: string
+            format: date-time
             title: Stats Start Time
       responses:
         '200':

@@ -1,20 +1,20 @@
 ---
-title: "Add custom middleware to Managed Deep Agents"
-description: "Add built-in or custom middleware to a managed deep agent."
+title: "Add custom middleware to Managed Agents"
+description: "Add built-in or custom middleware to a managed agent."
 source: "https://docs.langchain.com/langsmith/managed-deep-agents-middleware"
 category: "docs"
 tags: [docs, langsmith, managed-deep-agents-middleware]
 ---
 
-# Add custom middleware to Managed Deep Agents
+# Add custom middleware to Managed Agents
 
-> Add built-in or custom middleware to a managed deep agent.
+> Add built-in or custom middleware to a managed agent.
 
-Middleware adds behavior around model calls, tool calls, and the agent lifecycle. Like [custom tools](python/managed-deep-agents-tools.md), MDA does not discover middleware automatically. Import it and pass it to the agent definition.
+Middleware adds behavior around model calls, tool calls, and the agent lifecycle. Like [custom tools](python/managed-agents-tools.md), LangSmith Managed Agents does not discover middleware automatically. Import it and pass it to the agent definition.
 
 > [!NOTE]
 >
-> Managed Deep Agents is in [beta](release-stages.md) on [LangSmith Cloud](cloud.md) and [Bring Your Own Cloud (BYOC)](byoc.md). Use Managed Deep Agents CLI and SDK v0.10 or later for BYOC.
+> LangSmith Managed Agents is in [beta](release-stages.md) on [LangSmith Cloud](cloud.md) and [Bring Your Own Cloud (BYOC)](byoc.md). Use Managed Agents CLI and SDK v0.10 or later for BYOC.
 
 Put custom middleware under `middleware/`, import it into the agent entry, and pass it to the agent definition:
 
@@ -25,7 +25,7 @@ my-agent/
     audit.py
 ```
 
-For the full project layout, see [Project structure](python/managed-deep-agents-project-structure.md).
+For the full project layout, see [Project structure](python/managed-agents-project-structure.md).
 
 The managed runtime still owns `backend`, `store`, `checkpointer`, `memory`, `skills`, and the system prompt. Middleware should focus on agent behavior around model calls, tool calls, and lifecycle hooks.
 
@@ -59,7 +59,7 @@ For a more advanced option, define [custom middleware](../langchain/middleware/c
 
 > [!NOTE]
 >
-> Middleware is a shared LangChain primitive. Managed Deep Agents always invoke the agent with `ainvoke` and `astream`, so custom middleware must use async hooks. Synchronous hooks remain available when you call [Deep Agents](../deepagents/overview.md) with `invoke` or `stream`.
+> Middleware is a shared LangChain primitive. LangSmith Managed Agents always invokes the agent with `ainvoke` and `astream`, so custom middleware must use async hooks. Synchronous hooks remain available when you call [Deep Agents](../deepagents/overview.md) with `invoke` or `stream`.
 
 **middleware/audit.py**
 
@@ -106,9 +106,9 @@ Middleware can read per-run context through the normal LangChain runtime APIs. U
 
 For examples, see [Custom middleware](../langchain/middleware/custom.md).
 
-For the caller, channel, and sandbox fields that Managed Deep Agents adds, see [Runtime](python/managed-deep-agents-runtime.md).
+For the caller, channel, and sandbox fields that LangSmith Managed Agents adds, see [Runtime](python/managed-agents-runtime.md).
 
-To read or write files in the thread's sandbox from a middleware hook, use `runtime.backend`. See [Read and write sandbox files from code](python/managed-deep-agents-sandboxes.md#read-and-write-sandbox-files-from-code).
+To read or write files in the thread's sandbox from a middleware hook, use `runtime.backend`. See [Read and write sandbox files from code](python/managed-agents-sandboxes.md#read-and-write-sandbox-files-from-code).
 
 ## Deployment
 
@@ -119,13 +119,13 @@ To read or write files in the thread's sandbox from a middleware hook, use `runt
 | Concept | Kind | How it reaches the agent |
 | - | - | - |
 | **Middleware** | Application code | Import and pass in the agent definition |
-| **[Custom tools](python/managed-deep-agents-tools.md)** | Application code | Import and pass in the agent definition |
-| **[Instructions](python/managed-deep-agents-instructions.md)** | Managed context | Always-on system prompt |
+| **[Custom tools](python/managed-agents-tools.md)** | Application code | Import and pass in the agent definition |
+| **[Instructions](python/managed-agents-instructions.md)** | Managed context | Always-on system prompt |
 
-For more information, see [Project structure](python/managed-deep-agents-project-structure.md).
+For more information, see [Project structure](python/managed-agents-project-structure.md).
 
 ***
 
 [Connect these docs](../use-these-docs.md) to your agent of choice via MCP for real-time answers.
 
-[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/managed-deep-agents-middleware.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/managed-agents-middleware.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).

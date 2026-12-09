@@ -1,6 +1,6 @@
 ---
 title: "Prompt Slack users with agent-owned interrupts"
-description: "Post a Slack form from a Managed Deep Agents tool, pause the run, and resume it when the user submits the form."
+description: "Post a Slack form from a LangSmith Managed Agents tool, pause the run, and resume it when the user submits the form."
 source: "https://docs.langchain.com/langsmith/python/managed-deep-agents-agent-owned-interrupts"
 category: "docs"
 tags: [docs, langsmith, managed-deep-agents-agent-owned-interrupts]
@@ -8,25 +8,25 @@ tags: [docs, langsmith, managed-deep-agents-agent-owned-interrupts]
 
 # Prompt Slack users with agent-owned interrupts
 
-> Post a Slack form from a Managed Deep Agents tool, pause the run, and resume it when the user submits the form.
+> Post a Slack form from a LangSmith Managed Agents tool, pause the run, and resume it when the user submits the form.
 
-An agent-owned interrupt is a pause that your own code creates. A tool posts a Slack message or modal that you design in [Block Kit](https://api.slack.com/block-kit), then calls `interrupt()`. When the user presses a button or submits the modal, Managed Deep Agents delivers the answer to the deployment as a `user_prompt_response` channel event and resumes the paused run with it. You can ask a user for structured input mid-run, such as an approval, a choice, or a set of form fields, without building a Slack app or a webhook of your own.
+An agent-owned interrupt is a pause that your own code creates. A tool posts a Slack message or modal that you design in [Block Kit](https://api.slack.com/block-kit), then calls `interrupt()`. When the user presses a button or submits the modal, LangSmith Managed Agents delivers the answer to the deployment as a `user_prompt_response` channel event and resumes the paused run with it. You can ask a user for structured input mid-run, such as an approval, a choice, or a set of form fields, without building a Slack app or a webhook of your own.
 
-This differs from the platform-owned interrupts that `interrupt_on` creates. Those pause before a tool call, and Slack or Studio renders the approval card for you. With an agent-owned interrupt, you own the blocks, the form state, and what happens after the answer arrives. The platform only carries the answer back. For platform-owned interrupts, see [Human-in-the-loop](managed-deep-agents-tools.md#human-in-the-loop).
-
-> [!NOTE]
->
-> Managed Deep Agents is in [beta](../release-stages.md) on [LangSmith Cloud](../cloud.md) and [Bring Your Own Cloud (BYOC)](../byoc.md). Use Managed Deep Agents CLI and SDK v0.10 or later for BYOC.
+This differs from the platform-owned interrupts that `interrupt_on` creates. Those pause before a tool call, and Slack or Studio renders the approval card for you. With an agent-owned interrupt, you own the blocks, the form state, and what happens after the answer arrives. The platform only carries the answer back. For platform-owned interrupts, see [Human-in-the-loop](managed-agents-tools.md#human-in-the-loop).
 
 > [!NOTE]
 >
-> Agent-owned interrupts require `managed-deepagents>=0.8.0` and a [Slack channel](managed-deep-agents-channels-slack.md) on a deployed agent. Forms render only in Slack. LangSmith Studio shows the raw interrupt value.
+> LangSmith Managed Agents is in [beta](../release-stages.md) on [LangSmith Cloud](../cloud.md) and [Bring Your Own Cloud (BYOC)](../byoc.md). Use Managed Agents CLI and SDK v0.10 or later for BYOC.
+
+> [!NOTE]
+>
+> Agent-owned interrupts require `managed-deepagents>=0.8.0` and a [Slack channel](managed-agents-channels-slack.md) on a deployed agent. Forms render only in Slack. LangSmith Studio shows the raw interrupt value.
 
 ## How it works
 
 1. A run starts from a Slack message. Your tool reads the conversation from `runtime.thread.origin.channel` and posts a Block Kit message into the same Slack thread, using the deployment's bot token.
 2. The tool calls `interrupt()` with a value that carries a correlation ID. The thread parks at a checkpoint.
-3. The user presses a button or submits a modal. Slack sends the interaction to Managed Deep Agents, which forwards it to the deployment as a `user_prompt_response` event.
+3. The user presses a button or submits a modal. Slack sends the interaction to LangSmith Managed Agents, which forwards it to the deployment as a `user_prompt_response` event.
 4. The SDK matches the event to the parked interrupt and resumes the run. `interrupt()` returns the user's response, and the tool continues.
 
 A tool that pauses this way runs again from the top when the run resumes, which is standard LangGraph interrupt behavior. Guard the post so it happens only once. See [Post a form and pause](#post-a-form-and-pause).
@@ -36,7 +36,7 @@ A tool that pauses this way runs again from the top when the run resumes, which 
 The tool needs three things: the Slack conversation to post into, the bot token, and a correlation ID that ties the form to the interrupt.
 
 * **Conversation**: `runtime.thread.origin.channel.raw_event` is the Slack event that started the run. It carries `channel`, `ts`, and, for a threaded message, `thread_ts`. Post into that thread so the answer routes back to the same agent thread.
-* **Bot token**: `connections.get("mda/slack-bot-token", {"type": "agent"})` resolves the token of the Slack app that Managed Deep Agents provisioned for the deployment. The slug is reserved and cannot be created with `mda connections create`.
+* **Bot token**: `connections.get("mda/slack-bot-token", {"type": "agent"})` resolves the token of the Slack app that LangSmith Managed Agents provisioned for the deployment. The slug is reserved and cannot be created with `mda connections create`.
 * **Correlation ID**: put the same string under `INTERRUPT_CORRELATION_KEY` in each button's `value` (as JSON) and in the value you pass to `interrupt()`.
 
 The built-in Slack channel's `post` sends text only, so post Block Kit through the Slack Web API directly.
@@ -117,7 +117,7 @@ async def post_approval_form(raw_event: dict, amount: str, correlation_id: str) 
             raise RuntimeError(f"Slack rejected the form: {body.get('error')}")
 ```
 
-Register the tool in the agent definition as you would any other [custom tool](managed-deep-agents-tools.md). The interrupt inherits the managed checkpointer, so no extra persistence setup is needed.
+Register the tool in the agent definition as you would any other [custom tool](managed-agents-tools.md). The interrupt inherits the managed checkpointer, so no extra persistence setup is needed.
 
 Any `action_id` works for a button in a message, except one that starts with `mda_modal::`. That prefix opens a modal instead. See [Open a modal](#open-a-modal).
 
@@ -134,7 +134,7 @@ Any `action_id` works for a button in a message, except one that starts with `md
 
 The same response is available on run context as `runtime.thread.origin.channel.event`, with `type` set to `user_prompt_response`. Slack's verbatim interaction payload is on `runtime.thread.origin.channel.raw_event`. For a form with inputs inside the message, the user's entries are at `raw_event["state"]["values"]`, keyed by block ID and action ID.
 
-Managed Deep Agents reads only the first action in a Slack interaction payload, so one press must mean one event.
+LangSmith Managed Agents reads only the first action in a Slack interaction payload, so one press must mean one event.
 
 ## How a response finds its interrupt
 
@@ -152,9 +152,9 @@ Carry a correlation ID whenever an agent might have more than one interrupt park
 
 ## Open a modal
 
-A modal gives you more room than a message and supports the full set of Block Kit input elements. Slack calls a modal a view. You author the view, and Managed Deep Agents opens it.
+A modal gives you more room than a message and supports the full set of Block Kit input elements. Slack calls a modal a view. You author the view, and LangSmith Managed Agents opens it.
 
-Slack issues a single-use `trigger_id` with each click that expires in about three seconds, and it is the only authorization to open a modal. Forwarding the click to the deployment and waiting for a run would miss that window, so Managed Deep Agents opens the view itself from content already in the click. The agent is not told about the click.
+Slack issues a single-use `trigger_id` with each click that expires in about three seconds, and it is the only authorization to open a modal. Forwarding the click to the deployment and waiting for a run would miss that window, so Managed Agents opens the view itself from content already in the click. The agent is not told about the click.
 
 To open a modal, post a button whose `action_id` starts with `mda_modal::` and whose `value` is the complete view as JSON:
 
@@ -174,7 +174,7 @@ Two fields on the view belong to the platform:
 * **`callback_id`**: Set to the button's `action_id` so the submission is identifiable.
 * **`private_metadata`**: Holds the encrypted channel and thread the modal was opened from. A modal submission carries no channel or thread, so this is the only route back to the conversation. If your view already sets `private_metadata`, the modal does not open.
 
-Every other field goes to Slack exactly as you wrote it. Managed Deep Agents does not validate the view, so a view that Slack rejects shows the user nothing.
+Every other field goes to Slack exactly as you wrote it. Managed Agents does not validate the view, so a view that Slack rejects shows the user nothing.
 
 Modal submissions never carry a `correlation_id`. A modal can answer a thread only while exactly one interrupt is parked.
 
@@ -198,7 +198,7 @@ Names the platform reserves:
 | `private_metadata` | App-defined view | Set by the platform. Supplying it prevents the modal from opening. |
 | `mda/slack-bot-token` | Connection slug | The deployment's Slack bot token. Cannot be created or overwritten with the CLI. |
 
-Slack limits that Managed Deep Agents does not check before forwarding a view:
+Slack limits that LangSmith Managed Agents does not check before forwarding a view:
 
 | Limit | Value |
 | - | - |
@@ -220,13 +220,13 @@ Exceeding the last three makes the modal fail to open with nothing shown to the 
 
 ## See also
 
-* [Human-in-the-loop](managed-deep-agents-tools.md#human-in-the-loop): pause before selected tool calls with platform-rendered approval cards.
-* [Connect a Managed Deep Agent to Slack](managed-deep-agents-channels-slack.md): add the Slack channel that delivers form responses.
-* [Manage connections](managed-deep-agents-connections.md): how `connections.get(...)` resolves agent-owned credentials.
-* [Add custom tools](managed-deep-agents-tools.md): register the tool that posts the form.
+* [Human-in-the-loop](managed-agents-tools.md#human-in-the-loop): pause before selected tool calls with platform-rendered approval cards.
+* [Connect a Managed Agent to Slack](managed-agents-channels-slack.md): add the Slack channel that delivers form responses.
+* [Manage connections](managed-agents-connections.md): how `connections.get(...)` resolves agent-owned credentials.
+* [Add custom tools](managed-agents-tools.md): register the tool that posts the form.
 
 ***
 
 [Connect these docs](../../use-these-docs.md) to your agent of choice via MCP for real-time answers.
 
-[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/managed-deep-agents-agent-owned-interrupts.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/managed-agents-agent-owned-interrupts.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).

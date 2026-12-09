@@ -1,6 +1,6 @@
 ---
 title: "Connect an MCP client to a tool kit"
-description: "Connect Claude Code, Cursor, Managed Deep Agents, or another MCP client to a Tool Gateway tool kit, and use search mode for large kits."
+description: "Connect Claude Code, Cursor, LangSmith Managed Agents, or another MCP client to a Tool Gateway tool kit, and use search mode for large kits."
 source: "https://docs.langchain.com/langsmith/tool-gateway-clients"
 category: "docs"
 tags: [docs, langsmith, tool-gateway-clients]
@@ -8,7 +8,7 @@ tags: [docs, langsmith, tool-gateway-clients]
 
 # Connect an MCP client to a tool kit
 
-> Connect Claude Code, Cursor, Managed Deep Agents, or another MCP client to a Tool Gateway tool kit, and use search mode for large kits.
+> Connect Claude Code, Cursor, LangSmith Managed Agents, or another MCP client to a Tool Gateway tool kit, and use search mode for large kits.
 
 > [!NOTE]
 >
@@ -32,7 +32,7 @@ A kit's MCP URL has the form `<langsmith-api-url>/v1/managed-tools/kits/<kit-id>
 To copy it, go to **Tools** > **Tool kits** and open the kit. The kit's panel shows:
 
 * The **MCP URL**, with your region's API URL filled in.
-* Setup for **Claude Code**, **Managed Deep Agents**, and **Cursor**, with the kit's URL already in each snippet.
+* Setup for **Claude Code**, **LangSmith Managed Agents**, and **Cursor**, with the kit's URL already in each snippet.
 * A **Search mode** switch that changes the URL and every snippet to [search mode](#use-search-mode-for-large-kits).
 
 To give a client every tool you can use, use the [me kit](tool-gateway-tool-kits.md#use-the-me-kit) instead of a curated kit. Its path is `/v1/managed-tools/kits/me/mcp`, and it replaces the kit URL in any of the following steps.
@@ -74,13 +74,13 @@ Add the kit to your `mcp.json` file, and replace `<langsmith-api-key>` with your
 
 After you save `mcp.json`, open **Settings** > **MCPs** in Cursor and click **Reload** so that Cursor picks up the kit.
 
-### Managed Deep Agents
+### LangSmith Managed Agents
 
-A [Managed Deep Agents](python/managed-deep-agents.md) project declares the kit as an MCP server with `"auth": "langsmith"`. The agent then sends the deployment's LangSmith API key and workspace on each call. Tool Gateway uses the credentials of the person running the agent, or of the agent in an agent-owned schedule.
+A [Managed Agents](python/managed-agents.md) project declares the kit as an MCP server with `"auth": "langsmith"`. The agent then sends the deployment's LangSmith API key and workspace on each call. Tool Gateway uses the credentials of the person running the agent, or of the agent in an agent-owned schedule.
 
 > [!NOTE]
 >
-> Using Tool Gateway with Managed Deep Agents requires `managed-deepagents` version 0.10.5 or later, in both the Python and TypeScript packages.
+> Using Tool Gateway with Managed Agents requires `managed-deepagents` version 0.10.5 or later, in both the Python and TypeScript packages.
 
 In `tools/mcp.py` or `tools/mcp.ts`, add the kit to the `servers` map:
 
@@ -118,7 +118,7 @@ export const mcp = defineMcp({
 
 Define `mcp` once per project, and add each kit or server as an entry in its `servers` map. To run the agent locally in Studio, set `LANGSMITH_WORKSPACE_ID` to your workspace ID and `LANGSMITH_API_KEY` to a personal access token in your environment.
 
-`"auth": "langsmith"` cannot be combined with a `connection`, or with headers that choose whose credentials to use. To use a [profile](tool-gateway-connect-accounts.md#connect-an-account-for-a-profile) on every run instead, set `"auth": {"type": "langsmith", "profile": "<profile-id>"}`. For other MCP server options, see [MCP connectors](python/managed-deep-agents-mcp-connectors.md).
+`"auth": "langsmith"` cannot be combined with a `connection`, or with headers that choose whose credentials to use. To use a [profile](tool-gateway-connect-accounts.md#connect-an-account-for-a-profile) on every run instead, set `"auth": {"type": "langsmith", "profile": "<profile-id>"}`. For other MCP server options, see [MCP connectors](python/managed-agents-mcp-connectors.md).
 
 ### Other MCP clients
 
@@ -223,7 +223,7 @@ Search mode changes only what the kit lists:
 * [Connect accounts](tool-gateway-connect-accounts.md)
 * [Act as users and agents](tool-gateway-identity.md)
 * [Call tools](tool-gateway-call-tools.md)
-* [MCP connectors in Managed Deep Agents](python/managed-deep-agents-mcp-connectors.md)
+* [MCP connectors in LangSmith Managed Agents](python/managed-agents-mcp-connectors.md)
 
 ***
 

@@ -201,11 +201,11 @@ paths:
           name: view
           in: query
           schema:
+            type: string
+            default: FULL
             enum:
               - FULL
               - SUMMARY
-            default: FULL
-            type: string
             title: View
       responses:
         '200':

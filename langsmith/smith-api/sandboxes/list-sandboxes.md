@@ -201,8 +201,8 @@ paths:
           name: page_size
           in: query
           schema:
-            default: 20
             type: integer
+            default: 20
             title: Page Size
         - description: Opaque pagination cursor from a prior response's next_cursor
           name: cursor
@@ -214,8 +214,8 @@ paths:
           name: limit
           in: query
           schema:
-            default: 50
             type: integer
+            default: 50
             title: Limit
         - description: 'Deprecated: use cursor. Pagination offset'
           name: offset
@@ -242,9 +242,9 @@ paths:
           style: form
           explode: true
           schema:
+            type: array
             items:
               type: string
-            type: array
             title: Tag Value Id
         - description: Filter by creator identity. Only 'me' is supported.
           name: created_by
@@ -260,9 +260,9 @@ paths:
           style: form
           explode: true
           schema:
+            type: array
             items:
               type: string
-            type: array
             title: Label
         - description: >-
             Sort column (name, status, created_at, stopped_at, idle_ttl_seconds,
@@ -270,22 +270,22 @@ paths:
           name: sort_by
           in: query
           schema:
-            default: created_at
             type: string
+            default: created_at
             title: Sort By
         - description: Sort direction (asc, desc)
           name: sort_order
           in: query
           schema:
-            default: desc
             type: string
+            default: desc
             title: Sort Order
         - description: 'Deprecated: use sort_order. Sort direction (asc, desc)'
           name: sort_direction
           in: query
           schema:
-            default: desc
             type: string
+            default: desc
             title: Sort Direction
       responses:
         '200':
@@ -571,6 +571,17 @@ components:
           type: string
         read_only:
           type: boolean
+        refresh_interval_seconds:
+          description: >-
+            RefreshIntervalSeconds is the longest a bucket or git mount goes
+            without picking up a change made at its source, such as an object
+            another client added to the bucket.
+
+            Defaults to 300 for bucket mounts and 30 for git mounts. A bucket
+            mount lists each directory it reads again once per interval, so a
+            short interval on a very large directory slows access to it.
+          type: integer
+          minimum: 1
         s3:
           $ref: '#/components/schemas/sandboxapi.S3MountSpec'
         type:
@@ -855,6 +866,9 @@ components:
         ref:
           $ref: '#/components/schemas/sandboxapi.GitMountRefSpec'
         refresh_interval_seconds:
+          description: >-
+            RefreshIntervalSeconds is equivalent to the mount's
+            refresh_interval_seconds. Set only one of the two.
           type: integer
           minimum: 1
         remote_url:
@@ -908,6 +922,17 @@ components:
           type: string
         read_only:
           type: boolean
+        refresh_interval_seconds:
+          description: >-
+            RefreshIntervalSeconds is the longest a bucket or git mount goes
+            without picking up a change made at its source, such as an object
+            another client added to the bucket.
+
+            Defaults to 300 for bucket mounts and 30 for git mounts. A bucket
+            mount lists each directory it reads again once per interval, so a
+            short interval on a very large directory slows access to it.
+          type: integer
+          minimum: 1
         s3:
           $ref: '#/components/schemas/sandboxapi.S3MountSpec'
         type:
@@ -944,6 +969,17 @@ components:
           type: string
         read_only:
           type: boolean
+        refresh_interval_seconds:
+          description: >-
+            RefreshIntervalSeconds is the longest a bucket or git mount goes
+            without picking up a change made at its source, such as an object
+            another client added to the bucket.
+
+            Defaults to 300 for bucket mounts and 30 for git mounts. A bucket
+            mount lists each directory it reads again once per interval, so a
+            short interval on a very large directory slows access to it.
+          type: integer
+          minimum: 1
         type:
           enum:
             - gcs
@@ -978,6 +1014,17 @@ components:
           type: string
         read_only:
           type: boolean
+        refresh_interval_seconds:
+          description: >-
+            RefreshIntervalSeconds is the longest a bucket or git mount goes
+            without picking up a change made at its source, such as an object
+            another client added to the bucket.
+
+            Defaults to 300 for bucket mounts and 30 for git mounts. A bucket
+            mount lists each directory it reads again once per interval, so a
+            short interval on a very large directory slows access to it.
+          type: integer
+          minimum: 1
         type:
           enum:
             - git
@@ -1033,6 +1080,8 @@ components:
               - cache
           - required:
               - encryption
+          - required:
+              - refresh_interval_seconds
     sandboxapi.AzureBlobContainerMountSpec:
       type: object
       required:
@@ -1052,6 +1101,17 @@ components:
           type: string
         read_only:
           type: boolean
+        refresh_interval_seconds:
+          description: >-
+            RefreshIntervalSeconds is the longest a bucket or git mount goes
+            without picking up a change made at its source, such as an object
+            another client added to the bucket.
+
+            Defaults to 300 for bucket mounts and 30 for git mounts. A bucket
+            mount lists each directory it reads again once per interval, so a
+            short interval on a very large directory slows access to it.
+          type: integer
+          minimum: 1
         type:
           enum:
             - azure_blob

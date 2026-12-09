@@ -1,6 +1,6 @@
 ---
 title: "Use Fleet agents in code"
-description: "Invoke Fleet agents via the LangGraph SDK or REST API, or download and run them locally with the fleet-deepagents-export package."
+description: "Invoke Fleet agents via the LangGraph SDK or REST API, or export them as LangSmith Managed Agents projects or standalone Python projects."
 source: "https://docs.langchain.com/langsmith/fleet/code"
 category: "docs"
 tags: [docs, langsmith, fleet, code]
@@ -8,12 +8,12 @@ tags: [docs, langsmith, fleet, code]
 
 # Use Fleet agents in code
 
-> Invoke Fleet agents via the LangGraph SDK or REST API, or download and run them locally with the fleet-deepagents-export package.
+> Invoke Fleet agents via the LangGraph SDK or REST API, or export them as LangSmith Managed Agents projects or standalone Python projects.
 
 There are two main ways to use Fleet agents programmatically:
 
 * **[Call from code](#call-from-code)**: Invoke your agent remotely via the LangGraph SDK or REST API, without downloading anything.
-* **[Export to code](#export-to-code)**: Download your agent's configuration and run it locally as a self-contained Python project using the `fleet-deepagents-export` package.
+* **[Export to code](#export-to-code)**: Start a Python or TypeScript LangSmith Managed Agents project, or download a standalone Python project.
 
 To call an agent from an MCP client such as Claude Code, or from another agent over A2A, see [Call Fleet agents over MCP and A2A](mcp-a2a-endpoints.md).
 
@@ -555,7 +555,9 @@ Forwarded headers follow these rules:
 
 ## Export to code
 
-The **Export to code** feature lets you download your Fleet agent as a self-contained Python project and run it locally. This is useful when you want to:
+To start a Python or TypeScript [LangSmith Managed Agents](../python/managed-agents-overview.md) project from the **Continue in code** pane in Studio, see [Export a Studio agent](../python/managed-agents-export-from-fleet.md). That workflow uses `mda init --from` and leaves the existing Fleet agent unchanged.
+
+The **Export to code** workflow below lets you download your Fleet agent as a self-contained Python project and run it locally. This is useful when you want to:
 
 * Run your agent in your own infrastructure without calling the Fleet API
 * Extend or customize the agent beyond what the Fleet UI supports (add custom tools, middleware, or skills)

@@ -137,7 +137,7 @@ LangSmith Tool Gateway provides an easy, streamlined path to adding a new tool s
 
 ## Deploy persistent agents you can trust
 
-Persistent agents are most valuable when you can trust them to work in the background without oversight. Safe tool access and end-to-end visibility as the default is key to ensuring that trust. Tool Gateway gives agents the access they need, with authentication, guardrails you set, and a record of every call, so your team can focus on building agents rather than maintaining connections.
+[Persistent agents](https://www.langchain.com/blog/building-persistent-agents) are most valuable when you can trust them to work in the background without oversight. Safe tool access and end-to-end visibility as the default is key to ensuring that trust. Tool Gateway gives agents the access they need, with authentication, guardrails you set, and a record of every call, so your team can focus on building agents rather than maintaining connections.
 
 > 🛠️ Open **Tools** in [LangSmith](https://smith.langchain.com/) and add your first server today!
 

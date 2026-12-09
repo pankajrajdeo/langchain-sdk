@@ -1,13 +1,13 @@
 ---
 title: "integrations/embeddings"
-description: "Index of 27 pages and 0 subdirectories under integrations/embeddings."
+description: "Index of 28 pages and 0 subdirectories under integrations/embeddings."
 category: "index"
 tags: [index, integrations, embeddings]
 ---
 
 # integrations/embeddings
 
-27 pages here.
+28 pages here.
 
 ## Files
 
@@ -23,6 +23,7 @@ tags: [index, integrations, embeddings]
 - [Gemini Enterprise Agent Platform integration](google_vertex_ai.md) - Integrate with the Gemini Enterprise Agent Platform embedding model using LangChain Python.
 - [Hugging Face integration](huggingfacehub.md) - Integrate with Hugging Face embedding models using LangChain Python.
 - [WatsonxEmbeddings integration](ibm_watsonx.md) - Integrate with the WatsonxEmbeddings embedding model using LangChain Python.
+- [Embedding model integrations](index.md) - Integrate with embedding models using LangChain Python.
 - [Instructor embeddings on Hugging Face integration](instruct_embeddings.md) - Integrate with Instructor-style embedding models on Hugging Face using LangChain Python.
 - [MistralAIEmbeddings integration](mistralai.md) - Integrate with the MistralAIEmbeddings embedding model using LangChain
 - [NVIDIAEmbeddings integration](nvidia_ai_endpoints.md) - Integrate with the NVIDIAEmbeddings embedding model using LangChain Python.

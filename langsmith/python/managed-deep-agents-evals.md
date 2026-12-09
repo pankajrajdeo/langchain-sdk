@@ -1,28 +1,28 @@
 ---
-title: "Evaluate Managed Deep Agents"
-description: "Develop Harbor evals for Managed Deep Agents with a coding agent and the langchain-eval-engineering skill."
+title: "Evaluate Managed Agents"
+description: "Develop Harbor evals for LangSmith Managed Agents with a coding agent and the langchain-eval-engineering skill."
 source: "https://docs.langchain.com/langsmith/python/managed-deep-agents-evals"
 category: "docs"
 tags: [docs, langsmith, managed-deep-agents-evals]
 ---
 
-# Evaluate Managed Deep Agents
+# Evaluate Managed Agents
 
-> Develop Harbor evals for Managed Deep Agents with a coding agent and the langchain-eval-engineering skill.
+> Develop Harbor evals for LangSmith Managed Agents with a coding agent and the langchain-eval-engineering skill.
 
-Managed Deep Agents evals are [Harbor](https://www.harborframework.com/docs/tasks) tasks. Use a coding agent with the [`langchain-eval-engineering` skill](https://github.com/langchain-ai/langchain-skills/blob/main/skills/langchain-eval-engineering/SKILL.md) to inspect the project, draft a Task Spec for your review, and write complete tasks under `evals/`.
+LangSmith Managed Agents evals are [Harbor](https://www.harborframework.com/docs/tasks) tasks. Use a coding agent with the [`langchain-eval-engineering` skill](https://github.com/langchain-ai/langchain-skills/blob/main/skills/langchain-eval-engineering/SKILL.md) to inspect the project, draft a Task Spec for your review, and write complete tasks under `evals/`.
 
-Managed Deep Agents initializes the Harbor workspace. Harbor runs the managed agent against each task in an isolated environment and records the result.
+Managed Agents initializes the Harbor workspace. Harbor runs the managed agent against each task in an isolated environment and records the result.
 
 > [!NOTE]
 >
-> Managed Deep Agents is in [beta](../release-stages.md) on [LangSmith Cloud](../cloud.md) and [Bring Your Own Cloud (BYOC)](../byoc.md). Use Managed Deep Agents CLI and SDK v0.10 or later for BYOC.
+> LangSmith Managed Agents is in [beta](../release-stages.md) on [LangSmith Cloud](../cloud.md) and [Bring Your Own Cloud (BYOC)](../byoc.md). Use Managed Agents CLI and SDK v0.10 or later for BYOC.
 
 ## Prerequisites
 
 Before you evaluate, make sure you have:
 
-* A Managed Deep Agents project created with `mda init`, or an existing project with an agent entry.
+* A LangSmith Managed Agents project created with `mda init`, or an existing project with an agent entry.
 * [`uv`](https://docs.astral.sh/uv/), which runs the pinned Harbor version and plugins.
 * [Docker](https://docs.docker.com/get-docker/), which Harbor uses for task environments.
 * A coding agent. Agents that support Agent Skills can install `langchain-eval-engineering` directly. For other agents, provide the skill instructions in the session.
@@ -71,18 +71,18 @@ my-agent/
         └── harbor-adapter/
 ```
 
-`evals/harbor-job.json` is user-owned. Managed Deep Agents writes it only when it is missing, so later edits are preserved. Files under `.mda/evals/` are generated.
+`evals/harbor-job.json` is user-owned. LangSmith Managed Agents writes it only when it is missing, so later edits are preserved. Files under `.mda/evals/` are generated.
 
 **2. Start the coding-agent session**
 
 The handoff asks the selected coding agent to install the `eval-engineering` skill, which points it to `langchain-eval-engineering`, and use it for the project. If you already added the skill, continue in that session.
 
-Ask the coding agent to follow the skill's review flow and use the Managed Deep Agents task layout:
+Ask the coding agent to follow the skill's review flow and use the Managed Agents task layout:
 
 Develop Harbor evals with the langchain-eval-engineering skill
 
 Use the langchain-eval-engineering skill to develop Harbor evals for this Managed
-Deep Agent. Inspect the project and existing evals first. Draft the Task
+Agent. Inspect the project and existing evals first. Draft the Task
 Spec and wait for my review before implementing the approved task directly
 under evals/\<task>/.
 
@@ -142,7 +142,7 @@ Review failed trials with your coding agent. Update the task or verifier when th
 
 ## Edit the Harbor job
 
-Edit `evals/harbor-job.json` to change datasets, attempts, concurrency, environment settings, or agent environment variables. Managed Deep Agents preserves the file when you run `mda evals init` again.
+Edit `evals/harbor-job.json` to change datasets, attempts, concurrency, environment settings, or agent environment variables. LangSmith Managed Agents preserves the file when you run `mda evals init` again.
 
 ## Record runs in LangSmith
 
@@ -150,8 +150,8 @@ When `LANGSMITH_API_KEY` is available, the LangSmith plugin records the Harbor r
 
 ## See also
 
-* [CLI reference](managed-deep-agents-cli.md): review `mda evals init` and related flags.
-* [Deploy an agent](managed-deep-agents-deploy.md): deploy the agent after its evals pass.
+* [CLI reference](managed-agents-cli.md): review `mda evals init` and related flags.
+* [Deploy an agent](managed-agents-deploy.md): deploy the agent after its evals pass.
 * [Deep Agents Code quickstart](../../deepagents/code/quickstart.md): install and run `dcode`.
 * [Harbor integrations](../harbor-integrations.md): record Harbor jobs in LangSmith.
 * [Harbor task documentation](https://www.harborframework.com/docs/tasks): configure tasks, environments, and verifiers.
@@ -160,4 +160,4 @@ When `LANGSMITH_API_KEY` is available, the LangSmith plugin records the Harbor r
 
 [Connect these docs](../../use-these-docs.md) to your agent of choice via MCP for real-time answers.
 
-[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/managed-deep-agents-evals.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/managed-agents-evals.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).

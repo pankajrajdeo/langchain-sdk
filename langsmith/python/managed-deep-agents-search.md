@@ -1,6 +1,6 @@
 ---
 title: "Web search"
-description: "Add web search powered by Parallel to Managed Deep Agents without a separate account or API key."
+description: "Add web search powered by Parallel to LangSmith Managed Agents without a separate account or API key."
 source: "https://docs.langchain.com/langsmith/python/managed-deep-agents-search"
 category: "docs"
 tags: [docs, langsmith, managed-deep-agents-search]
@@ -8,9 +8,9 @@ tags: [docs, langsmith, managed-deep-agents-search]
 
 # Web search
 
-> Add web search powered by Parallel to Managed Deep Agents without a separate account or API key.
+> Add web search powered by Parallel to LangSmith Managed Agents without a separate account or API key.
 
-[Managed Deep Agents](managed-deep-agents-overview.md) includes built-in web search powered by [Parallel](https://parallel.ai). Give your agent access to current information from the web to help answer questions.
+[LangSmith Managed Agents](managed-agents-overview.md) includes built-in web search powered by [Parallel](https://parallel.ai). Give your agent access to current information from the web to help answer questions.
 
 LangSmith manages the search infrastructure, so you can add search without hosting a service or creating a separate Parallel account or API key. The integration offers zero data retention.
 
@@ -22,7 +22,7 @@ LangSmith manages the search infrastructure, so you can add search without hosti
 
 ## Before you begin
 
-You need an existing [Managed Deep Agents project](managed-deep-agents-quickstart.md), your LangSmith workspace ID, and a personal LangSmith API key for use in Studio.
+You need an existing [LangSmith Managed Agents project](managed-agents-quickstart.md), your LangSmith workspace ID, and a personal LangSmith API key for use in Studio.
 
 > [!NOTE]
 >
@@ -106,12 +106,12 @@ Your use of this integration must comply with Parallel's terms of service, inclu
 
 ## See also
 
-* [Connect to MCP servers](managed-deep-agents-mcp-connectors.md)
-* [Use Tool Gateway tools](managed-deep-agents-mcp-connectors.md#use-tool-gateway-tools)
-* [Add custom tools](managed-deep-agents-tools.md)
+* [Connect to MCP servers](managed-agents-mcp-connectors.md)
+* [Use Tool Gateway tools](managed-agents-mcp-connectors.md#use-tool-gateway-tools)
+* [Add custom tools](managed-agents-tools.md)
 
 ***
 
 [Connect these docs](../../use-these-docs.md) to your agent of choice via MCP for real-time answers.
 
-[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/managed-deep-agents-search.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/managed-agents-search.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).

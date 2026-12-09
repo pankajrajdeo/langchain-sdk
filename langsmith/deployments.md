@@ -34,9 +34,9 @@ Agent Server is framework-agnostic. You can deploy agents built with:
 >
 > Deploy Claude Agent SDK, Strands, CrewAI, AutoGen, and other agent frameworks with the Functional API or `deployments-wrap-sdk`.
 
-> [card] [Looking to deploy Deep Agents?](python/managed-deep-agents-overview.md)
+> [card] [Looking to deploy Deep Agents?](python/managed-agents-overview.md)
 >
-> Use Managed Deep Agents: the managed runtime for deploying code-first Deep Agents.
+> Use LangSmith Managed Agents: the managed runtime for deploying code-first Deep Agents.
 
 ## Choose a hosting environment
 

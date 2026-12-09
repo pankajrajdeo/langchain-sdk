@@ -145,7 +145,7 @@ These controls govern which models and tools your agents use, and keep provider 
 * **[Model configurations](model-configurations.md)**: Choose which model providers and models are available across LangSmith features, such as the Playground and evaluators. LangSmith stores provider secrets server-side.
 * **[LLM Gateway](llm-gateway.md)** (beta): Route model calls through LangSmith to apply [spend policies](llm-gateway-spend-policies.md) and [data policies](llm-gateway-data-policy.md) that redact sensitive data.
 * **[Tool Gateway](tool-gateway.md)** (beta): Store MCP server credentials in LangSmith, and set [policies](tool-gateway-policies.md) that block tool calls or require approval.
-* **[Agent Auth](agent-auth.md)** (beta): Let agents authenticate to external services on behalf of users with OAuth 2.0.
+* **[Agent Auth](tool-gateway-connect-accounts.md)** (beta): Store the OAuth tokens and API keys that agents use to call external services.
 * **[Sandboxes](sandboxes.md)**: Run agent-generated code in isolated environments.
 * **[LLM auth proxy](llm-auth-proxy-self-hosted.md)**: Run an Envoy-based proxy in your environment that authenticates every model call, so provider credentials are never exposed to end users. The LLM auth proxy requires an Enterprise plan.
 

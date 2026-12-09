@@ -35,7 +35,7 @@ LLMToolEmulator(
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
 | `tools` | `list[str \| BaseTool] \| None` | No | List of tool names (`str`) or `BaseTool` instances to emulate.  If `None`, ALL tools will be emulated.  If empty list, no tools will be emulated. (default: `None`) |
-| `model` | `str \| BaseChatModel \| None` | No | Model to use for emulation.  Defaults to `'anthropic:claude-sonnet-4-5-20250929'`, which requires `langchain-anthropic` to be installed.  !!! warning "Deprecated"     Relying on the implicit default is deprecated and will be     removed in a future release, since it makes this middleware     depend on `langchain-anthropic` even when unspecified. Pass     `model` explicitly instead.  Can be a model identifier string or `BaseChatModel` instance. (default: `None`) |
+| `model` | `str \| BaseChatModel \| None` | No | Model to use for emulation.  Defaults to `'anthropic:claude-sonnet-4-6'`, which requires `langchain-anthropic` to be installed.  !!! warning "Deprecated"     Relying on the implicit default is deprecated and will be     removed in a future release, since it makes this middleware     depend on `langchain-anthropic` even when unspecified. Pass     `model` explicitly instead.  Can be a model identifier string or `BaseChatModel` instance. (default: `None`) |
 
 ## Extends
 
@@ -71,4 +71,4 @@ __init__(
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langchain/blob/ced9bdb1a8899516b6c541fc0e19ab5f349aa0ea/libs/langchain_v1/langchain/agents/middleware/tool_emulator.py#L27)
+[View source on GitHub](https://github.com/langchain-ai/langchain/blob/8e4aab1e6fb2017a801324e97f1ec2fd50be29d2/libs/langchain_v1/langchain/agents/middleware/tool_emulator.py#L27)

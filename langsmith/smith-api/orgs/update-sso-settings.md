@@ -236,6 +236,16 @@ components:
               type: array
             - type: 'null'
           title: Default Workspace Ids
+        default_organization_role_id:
+          anyOf:
+            - type: string
+              format: uuid
+            - type: 'null'
+          title: Default Organization Role Id
+          description: >-
+            Organization role JIT provisioning gives new members: a built-in or
+            custom organization role other than Organization Admin or
+            Organization Operator. Null resets it to Organization User.
         metadata_url:
           anyOf:
             - type: string
@@ -300,6 +310,15 @@ components:
             format: uuid
           type: array
           title: Default Workspace Ids
+        default_organization_role_id:
+          anyOf:
+            - type: string
+              format: uuid
+            - type: 'null'
+          title: Default Organization Role Id
+          description: >-
+            Organization role JIT provisioning gives new members. Null means
+            Organization User.
         metadata_url:
           anyOf:
             - type: string

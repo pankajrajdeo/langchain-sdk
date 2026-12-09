@@ -17,7 +17,7 @@ tags: [index, langsmith, fleet]
 - [Auth-aware tool responses](auth-format.md) - Format tool responses to trigger OAuth flows and resume execution automatically.
 - [LangSmith Fleet changelog](changelog.md) - Weekly updates to LangSmith Fleet
 - [Channels](channels.md) - Configure channels to trigger your Fleet agents automatically.
-- [Use Fleet agents in code](code.md) - Invoke Fleet agents via the LangGraph SDK or REST API, or download and run them locally with the fleet-deepagents-export package.
+- [Use Fleet agents in code](code.md) - Invoke Fleet agents via the LangGraph SDK or REST API, or export them as LangSmith Managed Agents projects or standalone Python projects.
 - [Agent platform comparison](comparison.md) - Compare LangSmith Fleet with Claude Cowork, Amazon Quick, Google Workspace Studio, and Microsoft Copilot to choose the right enterprise agent platform for your team
 - [Computer use](computer-use.md) - Run code, manage files, and call authenticated APIs from a persistent virtual computer attached to your Fleet agent.
 - [Essentials](essentials.md) - Fleet's core features

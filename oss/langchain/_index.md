@@ -1,13 +1,17 @@
 ---
 title: "oss/langchain"
-description: "Index of 2 pages and 0 subdirectories under oss/langchain."
+description: "Index of 2 pages and 1 subdirectory under oss/langchain."
 category: "index"
 tags: [index, oss, langchain]
 ---
 
 # oss/langchain
 
-2 pages here.
+2 pages here, 3 pages including subdirectories.
+
+## Directories
+
+- [frontend/](frontend/_index.md) - 1 page
 
 ## Files
 

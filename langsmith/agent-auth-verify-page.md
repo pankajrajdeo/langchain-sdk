@@ -16,7 +16,7 @@ tags: [docs, langsmith, agent-auth-verify-page]
 
 An OAuth connect link lets a user sign in to a provider and connect their account. A verify page checks that the person signed in to your app is the intended user before sending them to the provider. If someone else opens a forwarded or leaked link, they cannot connect an account in that user's place.
 
-[Agent Auth](agent-auth.md) stores the provider accounts that your users connect for [Tool Gateway](tool-gateway.md) calls, such as their Google or GitHub accounts.
+[Agent Auth](tool-gateway-connect-accounts.md) stores the provider accounts that your users connect for [Tool Gateway](tool-gateway.md) calls, such as their Google or GitHub accounts.
 
 ## Who needs a verify page
 

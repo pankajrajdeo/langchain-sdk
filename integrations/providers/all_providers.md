@@ -516,6 +516,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Headless browser automation platform.
 
+> [card] [Browz](https://gobrowz.com/integrations/ai-agents/langchain)
+>
+> MCP server and Python helpers for Browz, a desktop browser that keeps a separate persistent profile for each agent or account.
+
 > [card] [CAEL provenance tool](https://github.com/Vovala14/CAEL/tree/codex/agent-provenance/examples/agent_provenance)
 >
 > Local logical-premise tool with source quotes, replayable proofs and explicit unknown/conflicting results; separately licensed CAEL engine.
@@ -575,6 +579,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [ChartQueryChart](https://github.com/chartquery/langchain-chartquery#readme)
 >
 > Charts from data or a plain-language description, diagrams and QR codes, returned as image links, through the ChartQuery API.
+
+> [card] [ChatAtmoRouter](https://github.com/atmorouterdev/langchain-atmorouter)
+>
+> AtmoRouter is a prepaid, pay-per-token gateway with an OpenAI-compatible API for GLM, DeepSeek, Grok and other hosted models.
 
 > [card] [ChatEXAONE](https://github.com/ykoh42/exaone-integrations/tree/main/packages/langchain-exaone-py)
 >
@@ -1348,6 +1356,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Memory-first vector database with HNSW search, metadata filters, and persistent WAL storage.
 
+> [card] [HROTSTransformer](https://github.com/hallymgitoslab/langchain-h-rots#readme)
+>
+> Deterministic preprocessing of complex and nested HTML tables into hierarchical semantic text for RAG without LLM calls.
+
 > [card] [Hubris](https://hubris.pro/docs/integrations/langchain)
 >
 > Ruble-billed OpenAI-compatible LLM gateway with 400+ models.
@@ -2100,6 +2112,14 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > AI-powered web search and content extraction for LLMs.
 
+> [card] [PastDevRecallTool](https://github.com/pastdotdev/langchain-pastdotdev#use-pastdev-as-agent-tools)
+>
+> Recall and Ingest tools for past.dev, a long-term memory API for AI agents.
+
+> [card] [PastDevMemoryMiddleware](https://github.com/pastdotdev/langchain-pastdotdev#readme)
+>
+> PastDevMemoryMiddleware gives create\_agent agents long-term memory from past.dev and ingests each finished turn.
+
 > [card] [PastDevRetriever](https://github.com/pastdotdev/langchain-pastdotdev#use-pastdev-as-a-retriever)
 >
 > Recalls memories from past.dev, a long-term memory API for AI agents, as Documents: one per memory, with its date, rank, and the source quotations it came from.
@@ -2667,6 +2687,14 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [SingleStore](https://docs.singlestore.com/managed-service/en/developer-resources/functional-extensions/working-with-vector-data.html)
 >
 > Distributed database with vector capabilities.
+
+> [card] [SitelasToolkit](https://github.com/sitelas-hq/sitelas-agent-tools/tree/main/langchain-sitelas)
+>
+> Tools to create Sitelas websites, ask its assistant to edit a site's pages and copy, and read the site's form submissions.
+
+> [card] [SkewtapeToolkit](https://github.com/skewtape/langchain-skewtape#readme)
+>
+> SkewtapeToolkit provides prediction-market data and live feeds across venues in one schema, with a cross-venue backtest tool.
 
 > [card] [SkillLite](https://github.com/EXboys/langchain-skilllite)
 >

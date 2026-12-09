@@ -17,11 +17,6 @@ Access LangGraph [`StreamWriter`][langgraph.types.StreamWriter] from inside a gr
 Can be called from inside any [`StateGraph`][langgraph.graph.StateGraph] node or
 functional API [`task`][langgraph.func.task].
 
-!!! warning "Async with Python < 3.11"
-
-    If you are using Python < 3.11 and are running LangGraph asynchronously,
-    `get_stream_writer()` won't work since it uses [`contextvar`](https://docs.python.org/3/library/contextvars.html) propagation (only available in [Python >= 3.11](https://docs.python.org/3/library/asyncio-task.html#asyncio.create_task)).
-
 ## Signature
 
 ```python
@@ -86,4 +81,4 @@ for chunk in workflow.stream(1, stream_mode="custom"):
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langgraph/blob/c8a9bdda08070810f3f138f7d8f86236adc9a3bd/libs/langgraph/langgraph/config.py#L126)
+[View source on GitHub](https://github.com/langchain-ai/langgraph/blob/07eb85e580a8cb5611dd9a87672a84a9bb6cb39d/libs/langgraph/langgraph/config.py#L110)

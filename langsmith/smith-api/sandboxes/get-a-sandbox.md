@@ -438,6 +438,17 @@ components:
           type: string
         read_only:
           type: boolean
+        refresh_interval_seconds:
+          description: >-
+            RefreshIntervalSeconds is the longest a bucket or git mount goes
+            without picking up a change made at its source, such as an object
+            another client added to the bucket.
+
+            Defaults to 300 for bucket mounts and 30 for git mounts. A bucket
+            mount lists each directory it reads again once per interval, so a
+            short interval on a very large directory slows access to it.
+          type: integer
+          minimum: 1
         s3:
           $ref: '#/components/schemas/sandboxapi.S3MountSpec'
         type:
@@ -722,6 +733,9 @@ components:
         ref:
           $ref: '#/components/schemas/sandboxapi.GitMountRefSpec'
         refresh_interval_seconds:
+          description: >-
+            RefreshIntervalSeconds is equivalent to the mount's
+            refresh_interval_seconds. Set only one of the two.
           type: integer
           minimum: 1
         remote_url:
@@ -775,6 +789,17 @@ components:
           type: string
         read_only:
           type: boolean
+        refresh_interval_seconds:
+          description: >-
+            RefreshIntervalSeconds is the longest a bucket or git mount goes
+            without picking up a change made at its source, such as an object
+            another client added to the bucket.
+
+            Defaults to 300 for bucket mounts and 30 for git mounts. A bucket
+            mount lists each directory it reads again once per interval, so a
+            short interval on a very large directory slows access to it.
+          type: integer
+          minimum: 1
         s3:
           $ref: '#/components/schemas/sandboxapi.S3MountSpec'
         type:
@@ -811,6 +836,17 @@ components:
           type: string
         read_only:
           type: boolean
+        refresh_interval_seconds:
+          description: >-
+            RefreshIntervalSeconds is the longest a bucket or git mount goes
+            without picking up a change made at its source, such as an object
+            another client added to the bucket.
+
+            Defaults to 300 for bucket mounts and 30 for git mounts. A bucket
+            mount lists each directory it reads again once per interval, so a
+            short interval on a very large directory slows access to it.
+          type: integer
+          minimum: 1
         type:
           enum:
             - gcs
@@ -845,6 +881,17 @@ components:
           type: string
         read_only:
           type: boolean
+        refresh_interval_seconds:
+          description: >-
+            RefreshIntervalSeconds is the longest a bucket or git mount goes
+            without picking up a change made at its source, such as an object
+            another client added to the bucket.
+
+            Defaults to 300 for bucket mounts and 30 for git mounts. A bucket
+            mount lists each directory it reads again once per interval, so a
+            short interval on a very large directory slows access to it.
+          type: integer
+          minimum: 1
         type:
           enum:
             - git
@@ -900,6 +947,8 @@ components:
               - cache
           - required:
               - encryption
+          - required:
+              - refresh_interval_seconds
     sandboxapi.AzureBlobContainerMountSpec:
       type: object
       required:
@@ -919,6 +968,17 @@ components:
           type: string
         read_only:
           type: boolean
+        refresh_interval_seconds:
+          description: >-
+            RefreshIntervalSeconds is the longest a bucket or git mount goes
+            without picking up a change made at its source, such as an object
+            another client added to the bucket.
+
+            Defaults to 300 for bucket mounts and 30 for git mounts. A bucket
+            mount lists each directory it reads again once per interval, so a
+            short interval on a very large directory slows access to it.
+          type: integer
+          minimum: 1
         type:
           enum:
             - azure_blob

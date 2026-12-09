@@ -1,30 +1,30 @@
 ---
-title: "Add schedules to Managed Deep Agents"
-description: "Run Managed Deep Agents on a schedule so agents act without a user message, with static declarations or runtime tools."
+title: "Add schedules to Managed Agents"
+description: "Run LangSmith Managed Agents on a schedule so agents act without a user message, with static declarations or runtime tools."
 source: "https://docs.langchain.com/langsmith/python/managed-deep-agents-schedules"
 category: "docs"
 tags: [docs, langsmith, managed-deep-agents-schedules]
 ---
 
-# Add schedules to Managed Deep Agents
+# Add schedules to Managed Agents
 
-> Run Managed Deep Agents on a schedule so agents act without a user message, with static declarations or runtime tools.
+> Run LangSmith Managed Agents on a schedule so agents act without a user message, with static declarations or runtime tools.
 
-Schedules make a Managed Deep Agents agent proactive: it can run without a user message. Declare fixed schedules in `schedules/`, or let the agent create recurring and one-time schedules at runtime through tools you expose.
+Schedules make a managed agent proactive: it can run without a user message. Declare fixed schedules in `schedules/`, or let the agent create recurring and one-time schedules at runtime through tools you expose.
 
 When you deploy the project, `mda deploy` provisions each declaration in `schedules/` as a LangSmith cron after the deployment is live.
 
 Common patterns:
 
-* **Memory refresh**: A daily or nightly cron reviews [durable memory](managed-deep-agents-memory.md) and stores condensed learnings. Use a [persistent thread](#choose-thread-behavior) when runs should share history.
+* **Memory refresh**: A daily or nightly cron reviews [durable memory](managed-agents-memory.md) and stores condensed learnings. Use a [persistent thread](#choose-thread-behavior) when runs should share history.
 * **Proactive digests**: A fixed schedule prompts the agent to surface deadlines, open threads, or progress toward a goal. See [Add a schedule](#add-a-schedule).
-* **Smart triage**: A frequent cron checks a stream such as Slack or email and notifies only when something matters. Pair with [channels](managed-deep-agents-channels.md) and [Slack delivery](#deliver-results-to-slack).
+* **Smart triage**: A frequent cron checks a stream such as Slack or email and notifies only when something matters. Pair with [channels](managed-agents-channels.md) and [Slack delivery](#deliver-results-to-slack).
 * **Follow-ups and reminders**: Runtime tools create one-time or recurring schedules when a user asks. See [Create schedules at runtime](#create-schedules-at-runtime).
 * **Orchestration check-ins**: A one-time schedule wakes the agent after a background job or subagent finishes. See [Create a one-time schedule](#create-a-one-time-schedule).
 
 > [!NOTE]
 >
-> Managed Deep Agents is in [beta](../release-stages.md) on [LangSmith Cloud](../cloud.md) and [Bring Your Own Cloud (BYOC)](../byoc.md). Use Managed Deep Agents CLI and SDK v0.10 or later for BYOC.
+> LangSmith Managed Agents is in [beta](../release-stages.md) on [LangSmith Cloud](../cloud.md) and [Bring Your Own Cloud (BYOC)](../byoc.md). Use Managed Agents CLI and SDK v0.10 or later for BYOC.
 
 ## Project structure
 
@@ -59,7 +59,7 @@ schedule = define_schedule(
 
 Each schedule must define exactly one of:
 
-* `prompt`: A natural-language prompt. Managed Deep Agents converts it to a user message when the cron fires.
+* `prompt`: A natural-language prompt. LangSmith Managed Agents converts it to a user message when the cron fires.
 * `input`: A structured LangGraph input object. Use this when you need to pass custom graph input instead of a single prompt.
 
 **schedules/nightly_sweep.py**
@@ -81,7 +81,7 @@ schedule = define_schedule(
 
 ## Choose thread behavior
 
-Schedules use ephemeral threads by default. Managed Deep Agents creates a fresh thread for each run and asks LangSmith to delete that temporary thread after the run completes.
+Schedules use ephemeral threads by default. LangSmith Managed Agents creates a fresh thread for each run and asks LangSmith to delete that temporary thread after the run completes.
 
 Use a persistent thread when scheduled runs should share one thread history. When you omit `id`, `mda deploy` creates a thread for the schedule, keyed on the agent and schedule names. Renaming the schedule file starts a new thread. To use a specific thread, set `id` to a UUID. `mda deploy` creates the thread if it does not exist, and refuses a thread that another caller owns.
 
@@ -93,7 +93,7 @@ Use a persistent thread when scheduled runs should share one thread history. Whe
 
 > [!NOTE]
 >
-> The following example requires [durable memory](managed-deep-agents-memory.md).
+> The following example requires [durable memory](managed-agents-memory.md).
 
 **schedules/nightly_memory.py**
 
@@ -109,7 +109,7 @@ schedule = define_schedule(
 
 ## Deliver results to Slack
 
-Set `deliver_to` to post the final response through a configured [Slack channel](managed-deep-agents-channels-slack.md).
+Set `deliver_to` to post the final response through a configured [Slack channel](managed-agents-channels-slack.md).
 
 Use a Slack channel ID because scheduled runs have no originating thread.
 
@@ -157,7 +157,7 @@ Schedule declarations are extracted at compile time. Keep schedule configuration
 
 ## Deploy schedules
 
-Test the project locally with [`mda dev`](managed-deep-agents-cli.md#develop-locally), then deploy it with [`mda deploy`](managed-deep-agents-deploy.md). Open deployment traces in LangSmith to inspect model calls, tool calls, errors, and latency.
+Test the project locally with [`mda dev`](managed-agents-cli.md#develop-locally), then deploy it with [`mda deploy`](managed-agents-deploy.md). Open deployment traces in LangSmith to inspect model calls, tool calls, errors, and latency.
 
 When the deployment reaches `DEPLOYED`, `mda deploy` deletes the cron jobs that earlier `schedules/` declarations created and creates cron jobs for the current declarations. Removing a local schedule file and redeploying removes the corresponding managed cron. Schedules created at runtime are unaffected.
 
@@ -171,11 +171,11 @@ When the deployment reaches `DEPLOYED`, `mda deploy` deletes the cron jobs that 
 >
 > Runtime schedules require `managed-deepagents` 0.9.0 or later.
 
-Declarations in `schedules/` are fixed when you deploy. `runtime.schedules` creates schedules while the agent runs, so the agent can set up recurring or one-time work in response to a conversation. It is available on the runtime that tools and [middleware](managed-deep-agents-middleware.md) receive, and it acts for the caller of the current run. Each schedule belongs to the current user or to the agent.
+Declarations in `schedules/` are fixed when you deploy. `runtime.schedules` creates schedules while the agent runs, so the agent can set up recurring or one-time work in response to a conversation. It is available on the runtime that tools and [middleware](managed-agents-middleware.md) receive, and it acts for the caller of the current run. Each schedule belongs to the current user or to the agent.
 
 The agent reaches this API only through tools that you write. Expose the calls the agent needs, and leave out the ones it should not reach.
 
-When a tool creates a schedule during a [channel](managed-deep-agents-channels.md) run, such as a Slack conversation, the schedule inherits that channel. Each run posts its final answer back to it. A new thread posts a new Slack message, and the current thread replies in the existing Slack thread.
+When a tool creates a schedule during a [channel](managed-agents-channels.md) run, such as a Slack conversation, the schedule inherits that channel. Each run posts its final answer back to it. A new thread posts a new Slack message, and the current thread replies in the existing Slack thread.
 
 `new_thread` decides which of the two a schedule uses.
 
@@ -268,6 +268,14 @@ Create the schedule without running it.
 
 JSON metadata for your own use. Keys that start with `mda_` are reserved.
 
+**key** `string`
+
+Optional stable key that identifies a schedule once per agent and owner across threads. Repeated creates with the same key raise `ScheduleExistsError` unless `if_exists` is `"do_nothing"`. Requires `managed-deepagents` version 0.11 or later.
+
+**if\_exists** `"raise" | "do_nothing"` (default: "raise")
+
+Action when a schedule with the same `key` already exists. Requires `key`. With `"do_nothing"`, returns the existing schedule unchanged when both calls target the same thread or both start new threads, and raises `ScheduleExistsError` otherwise. Requires `managed-deepagents` version 0.11 or later.
+
 ### Manage schedules
 
 `list`, `get`, `update`, and `delete` on `runtime.schedules` cover the rest of a schedule's life. Expose them as tools when the agent should manage the schedules it created. An agent with `list` and `delete` can answer "what reminders do I have?" and cancel one on request. Pause a schedule with `update` instead of deleting it when the person wants it back later.
@@ -281,7 +289,7 @@ await runtime.schedules.update(item["id"], {"paused": True}, owner=owner)
 await runtime.schedules.delete(item["id"], owner=owner)
 ```
 
-`update` accepts `cron`, `at`, `timezone`, `prompt`, `input`, `paused`, and `metadata`. The channel and the thread choice are fixed at creation. `list` hides expired one-time schedules unless you pass `include_expired=True`. For the agent owner, `list` and `get` also return the schedules in `schedules/`, which you change in code.
+`update` accepts `cron`, `at`, `timezone`, `prompt`, `input`, `paused`, and `metadata`. The channel and the thread choice are fixed at creation. `list` hides expired one-time schedules unless you pass `include_expired=True`, and filters server-side to one thread when you pass `thread_id` (requires `managed-deepagents` version 0.11 or later). For the agent owner, `list` and `get` also return the schedules in `schedules/`, which you change in code.
 
 ### Schedule limits
 
@@ -318,15 +326,15 @@ To change the limit, set these variables in the deployment environment:
 
 ## Next steps
 
-> [card] [Deploy an agent](managed-deep-agents-deploy.md)
+> [card] [Deploy an agent](managed-agents-deploy.md)
 >
 > Deploy and reconcile schedule changes.
 
-> [card] [Paid media agent template](managed-deep-agents-paid-media-agent.md)
+> [card] [Persistent Agent template](https://github.com/langchain-samples/Persistent-Agent)
 >
-> A full project with weekly and monthly report schedules.
+> A full project with an hourly heartbeat schedule and overnight dreaming.
 
-> [card] [CLI reference](managed-deep-agents-cli.md)
+> [card] [CLI reference](managed-agents-cli.md)
 >
 > Look up `mda deploy` flags and troubleshooting.
 
@@ -334,4 +342,4 @@ To change the limit, set these variables in the deployment environment:
 
 [Connect these docs](../../use-these-docs.md) to your agent of choice via MCP for real-time answers.
 
-[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/managed-deep-agents-schedules.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/managed-agents-schedules.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).

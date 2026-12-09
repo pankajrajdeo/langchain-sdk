@@ -608,6 +608,7 @@ components:
         - resolve_agent_auth_agent
         - create_agent_auth_app
         - mint_agent_access_token
+        - read_fleet_agent_with_oversight
         - create_channel_subscription
         - delete_channel_subscription
         - create_tool
@@ -933,6 +934,13 @@ components:
         - cancel_taskset_run
         - upload_taskset_run_artifacts
         - download_taskset_run_artifacts
+        - create_taskset_build_reply
+        - cancel_taskset_build
+        - resolve_taskset_build_flag
+        - resolve_taskset_build_blocker
+        - create_red_team_target
+        - create_red_team_run
+        - cancel_red_team_run
         - test_op_generic
       title: AuditLogOperation
       description: Operations that are logged in audit_logs database table.

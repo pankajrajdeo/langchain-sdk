@@ -1,6 +1,6 @@
 ---
 title: "Deploy to an agent environment"
-description: "How the LangGraph and Managed Deep Agents CLIs bind a deployment to an agent and an environment, which values each flag takes, and which CLI versions accept them."
+description: "How the LangGraph and LangSmith Managed Agents CLIs bind a deployment to an agent and an environment, which values each flag takes, and which CLI versions accept them."
 source: "https://docs.langchain.com/langsmith/deploy-to-agent-environment"
 category: "docs"
 tags: [docs, langsmith, deploy-to-agent-environment]
@@ -8,7 +8,7 @@ tags: [docs, langsmith, deploy-to-agent-environment]
 
 # Deploy to an agent environment
 
-> How the LangGraph and Managed Deep Agents CLIs bind a deployment to an agent and an environment, which values each flag takes, and which CLI versions accept them.
+> How the LangGraph and LangSmith Managed Agents CLIs bind a deployment to an agent and an environment, which values each flag takes, and which CLI versions accept them.
 
 Deploying to an agent environment binds a [deployment](deploy-overview.md) to one [agent](agent-registry.md#agent) and one of that agent's [environments](agent-environments.md). Two flags carry the binding, and the LangGraph CLI and the `mda` CLI both accept them.
 
@@ -101,7 +101,7 @@ These flags require `managed-deepagents` 0.7.5.dev4 in Python, or 0.7.5-dev.4 in
    npx mda deploy . --agent-id my-agent --agent-environment staging
 ```
 
-In Python, installing the CLI as a tool and pinning the same version as a project dependency keeps the global `mda` binary and the project's own dependency on one version. For the rest of the flags, see [Deploy projects](python/managed-deep-agents-cli.md#deploy-projects), and for deploying without the agent flags, see [Deploy a Managed Deep Agent](python/managed-deep-agents-deploy.md).
+In Python, installing the CLI as a tool and pinning the same version as a project dependency keeps the global `mda` binary and the project's own dependency on one version. For the rest of the flags, see [Deploy projects](python/managed-agents-cli.md#deploy-projects), and for deploying without the agent flags, see [Deploy a Managed Agent](python/managed-agents-deploy.md).
 
 ## Confirm the binding
 

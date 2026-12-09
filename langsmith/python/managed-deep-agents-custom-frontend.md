@@ -1,31 +1,31 @@
 ---
-title: "Build a custom frontend for a Managed Deep Agent"
-description: "Call a Managed Deep Agents deployment from your own web or Python application with the LangChain frontend SDKs and the LangGraph SDK."
+title: "Build a custom frontend for a Managed Agent"
+description: "Call a LangSmith Managed Agents deployment from your own web or Python application with the LangChain frontend SDKs and the LangGraph SDK."
 source: "https://docs.langchain.com/langsmith/python/managed-deep-agents-custom-frontend"
 category: "docs"
 tags: [docs, langsmith, managed-deep-agents-custom-frontend]
 ---
 
-# Build a custom frontend for a Managed Deep Agent
+# Build a custom frontend for a Managed Agent
 
-> Call a Managed Deep Agents deployment from your own web or Python application with the LangChain frontend SDKs and the LangGraph SDK.
+> Call a LangSmith Managed Agents deployment from your own web or Python application with the LangChain frontend SDKs and the LangGraph SDK.
 
-A custom frontend is any application you write that calls a deployment directly instead of reaching the agent through a [channel](managed-deep-agents-channels.md) or [LangSmith Studio](managed-deep-agents-local-development.md#start-local-studio). Use one when the agent belongs inside a product surface you control, such as a support console, an internal dashboard, or a customer-facing chat page.
+A custom frontend is any application you write that calls a deployment directly instead of reaching the agent through a [channel](managed-agents-channels.md) or [LangSmith Studio](managed-agents-local-development.md#start-local-studio). Use one when the agent belongs inside a product surface you control, such as a support console, an internal dashboard, or a customer-facing chat page.
 
-Managed Deep Agents deployments run on [LangSmith Agent Server](../agent-server.md), so a frontend talks to the same threads, runs, and streaming endpoints that every Agent Server client uses. Nothing on the agent side changes to support one.
+LangSmith Managed Agents deployments run on [LangSmith Agent Server](../agent-server.md), so a frontend talks to the same threads, runs, and streaming endpoints that every Agent Server client uses. Nothing on the agent side changes to support one.
 
 > [!NOTE]
 >
-> Managed Deep Agents is in [beta](../release-stages.md) on [LangSmith Cloud](../cloud.md) and [Bring Your Own Cloud (BYOC)](../byoc.md). Use Managed Deep Agents CLI and SDK v0.10 or later for BYOC.
+> LangSmith Managed Agents is in [beta](../release-stages.md) on [LangSmith Cloud](../cloud.md) and [Bring Your Own Cloud (BYOC)](../byoc.md). Use Managed Agents CLI and SDK v0.10 or later for BYOC.
 
 ## Choose an identity mode
 
-Where your frontend code runs determines which [identity](managed-deep-agents-identity.md) mode it can use. A LangSmith API key grants access to the whole workspace, so it must never reach a browser.
+Where your frontend code runs determines which [identity](managed-agents-identity.md) mode it can use. A LangSmith API key grants access to the whole workspace, so it must never reach a browser.
 
 | Frontend | Credential lives in | Identity mode |
 | - | - | - |
-| Browser application (React, Vue, Svelte, Angular) | The user's browser | [Supabase](managed-deep-agents-identity.md#configure-identity-with-supabase) |
-| Server route or proxy that forwards browser requests | Your server | [LangSmith API key](managed-deep-agents-identity.md#configure-identity-with-a-langsmith-api-key) or [your own backend](managed-deep-agents-identity.md#configure-identity-with-your-own-backend) |
+| Browser application (React, Vue, Svelte, Angular) | The user's browser | [Supabase](managed-agents-identity.md#configure-identity-with-supabase) |
+| Server route or proxy that forwards browser requests | Your server | [LangSmith API key](managed-agents-identity.md#configure-identity-with-a-langsmith-api-key) or [your own backend](managed-agents-identity.md#configure-identity-with-your-own-backend) |
 | Python application (Streamlit, Gradio, Dash) | Your server | LangSmith API key |
 | Local development with `mda dev` | No credential required | Any |
 
@@ -39,9 +39,9 @@ With backend identity, the browser never calls the deployment. Your API authenti
 
 A frontend needs two values.
 
-**Deployment API URL.** `mda deploy` prints the LangSmith deployment dashboard URL, not the API URL. Open that dashboard, then copy the **API URL** from the deployment details view. The local server started by [`mda dev`](managed-deep-agents-local-development.md) serves the same routes at the URL the CLI prints.
+**Deployment API URL.** `mda deploy` prints the LangSmith deployment dashboard URL, not the API URL. Open that dashboard, then copy the **API URL** from the deployment details view. The local server started by [`mda dev`](managed-agents-local-development.md) serves the same routes at the URL the CLI prints.
 
-**Assistant ID.** Clients pass the agent's `name` from the [agent definition](managed-deep-agents-agent-definition.md#parameters), which Managed Deep Agents also uses as the graph ID:
+**Assistant ID.** Clients pass the agent's `name` from the [agent definition](managed-agents-agent-definition.md#parameters), which LangSmith Managed Agents also uses as the graph ID:
 
 **agent.py**
 
@@ -110,11 +110,11 @@ export function Chat() {
 
 `defaultHeaders` carries the Supabase access token that the signed-in user obtained from your auth flow. For the API-key default, pass `apiKey` instead, which the SDK sends as `x-api-key`. Only do so from code that runs on a server.
 
-These patterns apply unchanged to a Managed Deep Agents deployment: [tool-call rendering](../../langchain/frontend/tool-calling.md), [generative UI](../../langchain/frontend/generative-ui-overview.md), [human-in-the-loop approval](../../langchain/frontend/human-in-the-loop.md), [queued submissions](../../langchain/frontend/message-queues.md), and [durable rejoin](../../langchain/frontend/join-rejoin.md).
+These patterns apply unchanged to a LangSmith Managed Agents deployment: [tool-call rendering](../../langchain/frontend/tool-calling.md), [generative UI](../../langchain/frontend/generative-ui-overview.md), [human-in-the-loop approval](../../langchain/frontend/human-in-the-loop.md), [queued submissions](../../langchain/frontend/message-queues.md), and [durable rejoin](../../langchain/frontend/join-rejoin.md).
 
 ### Handle authorization interrupts
 
-When the agent needs a [user-owned connection](managed-deep-agents-connections.md) the caller has not granted, the run pauses and `stream.interrupt` carries a credential gate payload. A browser frontend renders the consent links and resumes with `stream.respond`. For the payload shape and a worked example, see [Handle the authorization interrupt](managed-deep-agents-connections.md#handle-the-authorization-interrupt).
+When the agent needs a [user-owned connection](managed-agents-connections.md) the caller has not granted, the run pauses and `stream.interrupt` carries a credential gate payload. A browser frontend renders the consent links and resumes with `stream.respond`. For the payload shape and a worked example, see [Handle the authorization interrupt](managed-agents-connections.md#handle-the-authorization-interrupt).
 
 ## Build a Python frontend
 
@@ -221,14 +221,14 @@ Gradio and Dash use the same client and the same loop. Substitute their streamin
 
 ## See also
 
-* [Identity](managed-deep-agents-identity.md): configure how callers authenticate to the deployment.
+* [Identity](managed-agents-identity.md): configure how callers authenticate to the deployment.
 * [Frontend overview](../../langchain/frontend/overview.md): message rendering, tool calls, interrupts, and generative UI patterns.
-* [Connections](managed-deep-agents-connections.md): handle the credential authorization interrupt in your UI.
-* [MCP endpoint](managed-deep-agents-mcp-endpoint.md): expose the agent to MCP clients instead of calling the API.
-* [Channels](managed-deep-agents-channels.md): reach the agent from Slack or your own HTTP service.
+* [Connections](managed-agents-connections.md): handle the credential authorization interrupt in your UI.
+* [MCP endpoint](managed-agents-mcp-endpoint.md): expose the agent to MCP clients instead of calling the API.
+* [Channels](managed-agents-channels.md): reach the agent from Slack or your own HTTP service.
 
 ***
 
 [Connect these docs](../../use-these-docs.md) to your agent of choice via MCP for real-time answers.
 
-[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/managed-deep-agents-custom-frontend.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/managed-agents-custom-frontend.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).

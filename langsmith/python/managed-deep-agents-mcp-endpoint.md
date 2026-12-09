@@ -1,24 +1,24 @@
 ---
-title: "Connect MCP clients to a Managed Deep Agent"
-description: "Expose a deployed Managed Deep Agent as a tool to MCP clients such as Claude Code."
+title: "Connect MCP clients to a Managed Agent"
+description: "Expose a deployed LangSmith Managed Agent as a tool to MCP clients such as Claude Code."
 source: "https://docs.langchain.com/langsmith/python/managed-deep-agents-mcp-endpoint"
 category: "docs"
 tags: [docs, langsmith, managed-deep-agents-mcp-endpoint]
 ---
 
-# Connect MCP clients to a Managed Deep Agent
+# Connect MCP clients to a Managed Agent
 
-> Expose a deployed Managed Deep Agent as a tool to MCP clients such as Claude Code.
+> Expose a deployed LangSmith Managed Agent as a tool to MCP clients such as Claude Code.
 
-Managed Deep Agents deployments run on [LangSmith Agent Server](../agent-server.md), so every deployment serves the Agent Server [Model Context Protocol](https://modelcontextprotocol.io/introduction) (MCP) endpoint at `/mcp`. Any MCP client that supports the Streamable HTTP transport can call the deployed agent as a tool, so another assistant or agent can delegate work to it without calling the deployment API directly.
+LangSmith Managed Agents deployments run on [LangSmith Agent Server](../agent-server.md), so every deployment serves the Agent Server [Model Context Protocol](https://modelcontextprotocol.io/introduction) (MCP) endpoint at `/mcp`. Any MCP client that supports the Streamable HTTP transport can call the deployed agent as a tool, so another assistant or agent can delegate work to it without calling the deployment API directly.
 
-This page covers how to find the Managed Deep Agents URL and authenticate. For protocol behavior and generic Agent Server client setup, see [MCP endpoint in Agent Server](../server-mcp.md).
+This page covers how to find the Managed Agents URL and authenticate. For protocol behavior and generic Agent Server client setup, see [MCP endpoint in Agent Server](../server-mcp.md).
 
 > [!NOTE]
 >
-> Managed Deep Agents is in [beta](../release-stages.md) on [LangSmith Cloud](../cloud.md) and [Bring Your Own Cloud (BYOC)](../byoc.md). Use Managed Deep Agents CLI and SDK v0.10 or later for BYOC.
+> LangSmith Managed Agents is in [beta](../release-stages.md) on [LangSmith Cloud](../cloud.md) and [Bring Your Own Cloud (BYOC)](../byoc.md). Use Managed Agents CLI and SDK v0.10 or later for BYOC.
 
-The endpoint is the outbound direction. An [MCP connector](managed-deep-agents-mcp-connectors.md) points the other way: it adds tools from a remote MCP server to your agent. A deployment can use both.
+The endpoint is the outbound direction. An [MCP connector](managed-agents-mcp-connectors.md) points the other way: it adds tools from a remote MCP server to your agent. A deployment can use both.
 
 ## Find the endpoint URL
 
@@ -30,11 +30,11 @@ The endpoint is `/mcp` on the deployment's API URL:
 
 `mda deploy` prints the LangSmith deployment dashboard URL, not the API URL. Open that dashboard, copy the **API URL** from the deployment details view, then append `/mcp`.
 
-The local server started by [`mda dev`](managed-deep-agents-local-development.md) serves the same endpoint. Append `/mcp` to the local server URL the CLI prints.
+The local server started by [`mda dev`](managed-agents-local-development.md) serves the same endpoint. Append `/mcp` to the local server URL the CLI prints.
 
 ## Authenticate requests
 
-The MCP endpoint uses the deployment's [identity](managed-deep-agents-identity.md) configuration, the same as every other route on the deployment. Send the credential that matches the configured mode:
+The MCP endpoint uses the deployment's [identity](managed-agents-identity.md) configuration, the same as every other route on the deployment. Send the credential that matches the configured mode:
 
 | Identity mode | Header |
 | - | - |
@@ -65,7 +65,7 @@ The local server started by `mda dev` requires no credential. It grants every ca
 
 The Agent Server exposes the agent as an MCP tool:
 
-* **Tool name**: The agent `name` set in the [agent definition](managed-deep-agents-agent-definition.md#parameters).
+* **Tool name**: The agent `name` set in the [agent definition](managed-agents-agent-definition.md#parameters).
 * **Tool input schema**: The agent's input schema.
 
 For transport details and other Agent Server MCP behavior, see [MCP endpoint in Agent Server](../server-mcp.md).
@@ -136,31 +136,31 @@ Read credentials from the environment. Do not hard-code them in client code.
 
 Agent Server MCP requests do not use [sessions](../server-mcp.md#session-behavior): separate tool calls do not share thread state. A tool call that pauses for input keeps its own state until the client answers. For more information, see [Human-in-the-loop over MCP](../server-mcp-elicitation.md).
 
-To retain knowledge across calls, [opt in to durable memory](managed-deep-agents-memory.md). Durable memory is optional and shared by every caller of the deployment. Do not enable it when MCP clients should not influence one another.
+To retain knowledge across calls, [opt in to durable memory](managed-agents-memory.md). Durable memory is optional and shared by every caller of the deployment. Do not enable it when MCP clients should not influence one another.
 
 ## When to use the MCP endpoint
 
 | Concept | Kind | How it reaches the agent |
 | - | - | - |
 | **MCP endpoint** | Deployment API | Exposes the agent as a tool to MCP clients |
-| **[MCP connectors](managed-deep-agents-mcp-connectors.md)** | Managed configuration | Add tools hosted by remote MCP servers to the agent |
-| **[Channels](managed-deep-agents-channels.md)** | Managed configuration | Receive messages from an external messaging service that start agent runs and deliver responses |
+| **[MCP connectors](managed-agents-mcp-connectors.md)** | Managed configuration | Add tools hosted by remote MCP servers to the agent |
+| **[Channels](managed-agents-channels.md)** | Managed configuration | Receive messages from an external messaging service that start agent runs and deliver responses |
 
 ## Next steps
 
 > [card] [Agent Server](../agent-server.md)
 >
-> Explore the runtime that hosts every Managed Deep Agents deployment.
+> Explore the runtime that hosts every LangSmith Managed Agents deployment.
 
 > [card] [Agent Server MCP](../server-mcp.md)
 >
 > Read the Agent Server MCP protocol reference.
 
-> [card] [MCP connectors](managed-deep-agents-mcp-connectors.md)
+> [card] [MCP connectors](managed-agents-mcp-connectors.md)
 >
 > Add tools from remote MCP servers to the agent.
 
-> [card] [Identity](managed-deep-agents-identity.md)
+> [card] [Identity](managed-agents-identity.md)
 >
 > Authenticate callers to the deployment.
 
@@ -168,4 +168,4 @@ To retain knowledge across calls, [opt in to durable memory](managed-deep-agents
 
 [Connect these docs](../../use-these-docs.md) to your agent of choice via MCP for real-time answers.
 
-[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/managed-deep-agents-mcp-endpoint.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/managed-agents-mcp-endpoint.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).

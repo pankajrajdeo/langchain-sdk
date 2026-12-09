@@ -1,13 +1,13 @@
 ---
 title: "reference/python/langgraph/graph/message"
-description: "Index of 5 pages and 1 subdirectory under reference/python/langgraph/graph/message."
+description: "Index of 6 pages and 1 subdirectory under reference/python/langgraph/graph/message."
 category: "index"
 tags: [index, reference, python, langgraph, graph, message]
 ---
 
 # reference/python/langgraph/graph/message
 
-5 pages here, 6 pages including subdirectories.
+6 pages here, 7 pages including subdirectories.
 
 ## Directories
 
@@ -19,4 +19,5 @@ tags: [index, reference, python, langgraph, graph, message]
 - [Messages](Messages.md) - Type Alias in langgraph
 - [MessagesState](MessagesState.md) - - TypedDict
 - [add_messages](add_messages.md) - Merges two lists of messages, updating existing messages by ID.
+- [input_message_id](input_message_id.md) - The id a run's input message gets when it has none.
 - [push_message](push_message.md) - Write a message manually to the messages / messages-tuple stream mode.

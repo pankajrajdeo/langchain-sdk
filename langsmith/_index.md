@@ -1,21 +1,21 @@
 ---
 title: "langsmith"
-description: "Index of 572 pages and 6 subdirectories under langsmith."
+description: "Index of 573 pages and 6 subdirectories under langsmith."
 category: "index"
 tags: [index, langsmith]
 ---
 
 # langsmith
 
-572 pages here, 1419 pages including subdirectories.
+573 pages here, 1447 pages including subdirectories.
 
 ## Directories
 
 - [agent-server-api/](agent-server-api/_index.md) - 74 pages
 - [fleet/](fleet/_index.md) - 25 pages
-- [javascript/](javascript/_index.md) - 38 pages
-- [python/](python/_index.md) - 39 pages
-- [smith-api/](smith-api/_index.md) - 638 pages
+- [javascript/](javascript/_index.md) - 40 pages
+- [python/](python/_index.md) - 67 pages
+- [smith-api/](smith-api/_index.md) - 635 pages
 - [tool-gateway-api/](tool-gateway-api/_index.md) - 33 pages
 
 ## Files
@@ -30,7 +30,7 @@ tags: [index, langsmith]
 - [Use advanced code evaluators](advanced-code-evaluators.md) - Install packages, make network requests, and authenticate with workspace secrets from an advanced code evaluator that runs in a LangSmith sandbox.
 - [Configure AES encryption at rest](aes-encryption.md) - Configure built-in AES encryption and lazy key rotation for Agent Server data.
 - [Build a verify page for connect links](agent-auth-verify-page.md) - Verify that the intended user is signed in to your app before they connect an OAuth account through Tool Gateway.
-- [Set up Agent Auth](agent-auth.md) - Enable secure access from agents to any system using OAuth 2.0 credentials with Agent Auth.
+- [Connect accounts to Tool Gateway](agent-auth.md) - Store the credentials Tool Gateway uses to call MCP servers, for yourself, for an agent, for a profile, or for the whole workspace.
 - [Quickstart](agent-builder-quickstart.md) - Build an agent from a template
 - [Remote MCP servers](agent-builder-remote-mcp-servers.md) - Connect Fleet to popular remote MCP servers
 - [Agent environments](agent-environments.md) - How an agent's environments divide its traces, how to select one, and which parts of the set are fixed.
@@ -66,7 +66,7 @@ tags: [index, langsmith]
 - [Export trace data to BigQuery](big-query-bulk-export.md) - Load LangSmith trace data into BigQuery using bulk export to GCS.
 - [Manage billing in your account](billing.md) - This page describes how to manage billing for your LangSmith organization:
 - [Automatically run evaluators on experiments](bind-evaluator-to-dataset.md) - LangSmith supports two ways to grade experiments created via the SDK:
-- [Build an agent with LangSmith Studio](build-an-agent.md) - Describe an agent in Studio, let LangSmith Chat draft its configuration, then review, save, and test it without writing code.
+- [Get started with Studio](build-an-agent.md) - Describe an agent in Studio, let LangSmith Chat draft its configuration, then review, save, and test it without writing code.
 - [BYOC architecture on AWS](byoc-architecture-aws.md) - How a LangSmith BYOC deployment is structured across the LangChain control plane and the data plane in your AWS account.
 - [BYOC architecture on Azure](byoc-architecture-azure.md) - What LangSmith BYOC deploys in your Azure subscription, how the data plane connects to the LangChain control plane, the access LangSmith gets, and how your data is protected.
 - [BYOC architecture on GCP](byoc-architecture-gcp.md) - What LangSmith BYOC deploys in your GCP project, how the data plane connects to the LangChain control plane, and the access LangSmith gets in your project.
@@ -163,7 +163,7 @@ tags: [index, langsmith]
 - [Reference](deploy-reference-overview.md) - Reference for the LangSmith Agent Server SDKs, CLI, and APIs for deploying and interacting with agents.
 - [Self-host standalone servers](deploy-standalone-server.md) - Deploy standalone Agent Servers using Docker, Docker Compose, or Kubernetes without the LangSmith control plane.
 - [Deploy with SvelteKit](deploy-sveltekit.md) - Deploy a LangChain deep agent in a SvelteKit project on Cloudflare Workers with streaming chat and thread history.
-- [Deploy to an agent environment](deploy-to-agent-environment.md) - How the LangGraph and Managed Deep Agents CLIs bind a deployment to an agent and an environment, which values each flag takes, and which CLI versions accept them.
+- [Deploy to an agent environment](deploy-to-agent-environment.md) - How the LangGraph and LangSmith Managed Agents CLIs bind a deployment to an agent and an environment, which values each flag takes, and which CLI versions accept them.
 - [Deploy to Cloud](deploy-to-cloud-overview.md) - Deploy LangSmith agents to LangChain-managed Cloud infrastructure on AWS, Azure, and GCP.
 - [Create an Agent Server](deploy-to-cloud.md) - Create an Agent Server on LangSmith Cloud from the LangSmith UI or LangGraph CLI.
 - [Deploy to self-hosted](deploy-to-self-hosted-overview.md) - Host LangSmith Agent Server on your own infrastructure with full control over data, networking, and resources.
@@ -306,18 +306,18 @@ tags: [index, langsmith]
 - [Manage prompts](manage-prompts.md) - Manage prompt versions, environments, and access controls in LangSmith.
 - [Manage a trace](manage-trace.md) - Share traces publicly, and view server logs from the Details view in LangSmith.
 - [Manage LangSmith with Terraform](manage-with-terraform.md) - Use the official LangSmith Terraform provider to manage workspaces, access controls, resource tags, evaluators, run rules, and alert rules as code.
-- [Connect a Managed Deep Agent to Slack](managed-deep-agents-channels-slack.md) - Start Managed Deep Agents runs from Slack messages and send responses to Slack conversations.
-- [Connect Managed Deep Agents to channels](managed-deep-agents-channels.md) - Connect Managed Deep Agents to external messaging services that can start runs and receive responses.
-- [Add memory to Managed Deep Agents](managed-deep-agents-memory.md) - Opt in to durable agent, assistant, and user memory layers for a managed deep agent.
-- [Add custom middleware to Managed Deep Agents](managed-deep-agents-middleware.md) - Add built-in or custom middleware to a managed deep agent.
-- [Managed Deep Agents](managed-deep-agents-overview.md) - Build your agent as a directory of files while LangSmith runs the harness and runtime.
-- [Managed Deep Agents quickstart](managed-deep-agents-quickstart.md) - Create and deploy your first Managed Deep Agent with the mda CLI.
-- [Add custom tools to Managed Deep Agents](managed-deep-agents-tools.md) - Define authored tools for managed deep agents projects.
+- [Get started locally](managed-agents-quickstart.md) - Create and deploy your first managed agent with the mda CLI.
+- [Connect a Managed Agent to Slack](managed-deep-agents-channels-slack.md) - Start LangSmith Managed Agents runs from Slack messages and send responses to Slack conversations.
+- [Connect Managed Agents to channels](managed-deep-agents-channels.md) - Connect LangSmith Managed Agents to external messaging services that can start runs and receive responses.
+- [Add memory to Managed Agents](managed-deep-agents-memory.md) - Opt in to durable agent, assistant, and user memory layers for a managed agent.
+- [Add custom middleware to Managed Agents](managed-deep-agents-middleware.md) - Add built-in or custom middleware to a managed agent.
+- [Managed Agents](managed-deep-agents-overview.md) - Build agents in Studio or in code while LangSmith runs the harness and runtime.
+- [Add custom tools to Managed Agents](managed-deep-agents-tools.md) - Define authored tools for managed agents projects.
 - [Configure prompt settings](managing-model-configurations.md) - The Playground enables you to control various settings for your prompts. The Prompt Settings window contains:
 - [Prevent logging of sensitive data in traces](mask-inputs-outputs.md) - When working with LangSmith traces, you may need to prevent sensitive information from being logged to maintain privacy and comply with security requirements. LangSmith provides multiple approaches...
 - [How to return categorical vs numerical metrics](metric-type.md) - LangSmith supports both categorical and numerical metrics, and you can return either when writing a custom evaluator.
 - [Manage model configurations](model-configurations.md) - Manage model configurations and control their availability across LangSmith features.
-- [Monitor an Agent Server](monitor-agent-server.md) - View build logs, server logs, and metrics for an Agent Server on LangSmith Cloud.
+- [Monitor an Agent Server](monitor-agent-server.md) - View build logs, server logs, and metrics for an Agent Server on LangSmith Cloud, and send its alerts to Slack.
 - [Monorepo support](monorepo-support.md) - LangSmith supports deploying agents from monorepo setups where your agent code may depend on shared packages located elsewhere in the repository. This guide shows how to structure your monorepo and...
 - [How to simulate multi-turn interactions](multi-turn-simulation.md) - AI applications with conversational interfaces, like chatbots, operate over multiple interactions with a user, also called conversation turns. When evaluating the performance of such applications...
 - [Include multimodal content in a prompt](multimodal-content.md) - Some applications are based around multimodal content, like a chatbot that can answer questions about a PDF or image. In these cases, you'll want to include multimodal content in your prompt and test...
@@ -509,7 +509,7 @@ tags: [index, langsmith]
 - [Configure threads](threads.md) - Many LLM applications have a chatbot-like interface in which the user and the LLM application engage in a multi-turn conversation. In order to track these conversations, you can use threads in...
 - [Tool Gateway API reference](tool-gateway-api-ref.md) - Browse the Tool Gateway API for MCP servers, credentials, tool kits, profiles, and MCP calls.
 - [Call tools through Tool Gateway](tool-gateway-call-tools.md) - Send MCP requests to Tool Gateway tool kits and servers over HTTP, handle connection and approval prompts, and fix common errors.
-- [Connect an MCP client to a tool kit](tool-gateway-clients.md) - Connect Claude Code, Cursor, Managed Deep Agents, or another MCP client to a Tool Gateway tool kit, and use search mode for large kits.
+- [Connect an MCP client to a tool kit](tool-gateway-clients.md) - Connect Claude Code, Cursor, LangSmith Managed Agents, or another MCP client to a Tool Gateway tool kit, and use search mode for large kits.
 - [Connect accounts to Tool Gateway](tool-gateway-connect-accounts.md) - Store the credentials Tool Gateway uses to call MCP servers, for yourself, for an agent, for a profile, or for the whole workspace.
 - [How Tool Gateway works](tool-gateway-how-it-works.md) - Learn how Tool Gateway authenticates callers, chooses the credential for each call, divides work between tool kits and policies, and the limits that apply.
 - [Act as users and agents](tool-gateway-identity.md) - Choose whose credentials each Tool Gateway call uses, so agents can call tools as each end user, as themselves, or with shared profile credentials.
@@ -541,6 +541,7 @@ tags: [index, langsmith]
 - [Trace OpenAI Codex sessions](trace-with-codex.md) - Capture OpenAI Codex agent turns, tool calls, model metadata, and subagent threads in LangSmith.
 - [Trace CrewAI agents](trace-with-crewai.md) - LangSmith can capture traces generated by CrewAI using OpenTelemetry instrumentation. This guide shows you how to automatically capture traces from your CrewAI multi-agent workflows and send them to...
 - [Trace Cursor sessions](trace-with-cursor.md) - Capture Cursor agent turns, tool calls, model metadata, token usage, attachments, and subagents in LangSmith.
+- [Trace Devin sessions](trace-with-devin.md) - Capture Devin Cloud agent turns, tool calls, and session activity in LangSmith.
 - [Trace Google ADK agents](trace-with-google-adk.md) - This guide shows you how to trace Google Agent Development Kit (ADK) agents in LangSmith. You'll configure automatic tracing for your ADK agents to capture agent invocations, tool calls, and LLM...
 - [Trace with Google Gemini](trace-with-google-gemini.md) - This guide shows you how to trace and log Google's Gemini models in LangSmith. You'll instrument Gemini calls using the latest google-genai SDK (Python) or @google/genai SDK (JavaScript), wrap the...
 - [Trace with Instructor](trace-with-instructor.md) - LangSmith provides a convenient integration with Instructor, a popular open-source library for generating structured output with LLMs.

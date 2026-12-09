@@ -18,7 +18,7 @@ LangChain provides open source, model-agnostic harnesses for building agents. La
 
 > [card] [Build](build-overview.md)
 >
-> Build agents with Managed Deep Agents, Deep Agents, LangChain, and LangGraph.
+> Build agents with LangSmith Managed Agents, Deep Agents, LangChain, and LangGraph.
 
 > [card] [Deploy](langsmith/deploy-overview.md)
 >

@@ -1,262 +1,214 @@
 ---
-title: "Set up Agent Auth"
-description: "Enable secure access from agents to any system using OAuth 2.0 credentials with Agent Auth."
+title: "Connect accounts to Tool Gateway"
+description: "Store the credentials Tool Gateway uses to call MCP servers, for yourself, for an agent, for a profile, or for the whole workspace."
 source: "https://docs.langchain.com/langsmith/agent-auth"
 category: "docs"
 tags: [docs, langsmith, agent-auth]
 ---
 
-# Set up Agent Auth
+# Connect accounts to Tool Gateway
 
-> Enable secure access from agents to any system using OAuth 2.0 credentials with Agent Auth.
+> Store the credentials Tool Gateway uses to call MCP servers, for yourself, for an agent, for a profile, or for the whole workspace.
 
 > [!NOTE]
 >
-> Agent Auth is in **[beta](release-stages.md)** and under active development. To provide feedback or use this feature, reach out to the [LangChain team](https://forum.langchain.com/c/help/langsmith/8).
+> Tool Gateway is in [beta](release-stages.md).
 
-## Installation
+Connecting an account stores the credential that [Tool Gateway](tool-gateway.md) attaches when it calls an MCP server. The credential is an OAuth token or an API key, depending on what the server expects. Tool Gateway stores credentials in Agent Auth, the LangSmith service that holds the credentials agents use to call external services.
 
-> [tab] Python
+> [!TIP]
 >
-**pip**
+> To see your workspace's Agent Auth connections, go to **Settings** > **Workspace** > **Agent Connections**.
 
-```bash
-> pip install langchain-auth
-```
+Each credential belongs to one owner. Therefore, the same server can run as a different account for each user, agent, or profile that calls it. For how Tool Gateway picks the owner on each call, see [Credential owners](tool-gateway-how-it-works.md#credential-owners).
+
+Connect an account after the server is added. A public server needs no credential, so it has nothing to connect. To add a server, see [Add MCP servers](tool-gateway-servers.md).
+
+| Owner | Who connects it | Where |
+| - | - | - |
+| [You](#connect-your-own-account) | Any user who can call the server | **Connected as** > **You** |
+| [An agent](#connect-an-account-for-an-agent) | A workspace admin | **Connected as** > **Agent** |
+| [A profile](#connect-an-account-for-a-profile) | A workspace admin | **Connected as** > **Profile** |
+| [The workspace](#connect-one-api-key-for-the-workspace) | A workspace admin | When adding the server, or the API |
+
+The **Connected as** selector is on **Tools** > **MCP servers**, in the **Workspace** view.
+
+The API examples on this page use the environment variables from the [quickstart](tool-gateway-quickstart.md#before-you-begin). Managing another owner's credentials requires a user credential, such as a personal access token, not a service key.
+
+## Connect your own account
+
+Connect your own account to call a server as yourself, for example from an MCP client that uses your API key. Each user connects separately. Other users cannot use your credential. The only other callers that can use it are ones with permission to act as you, such as a service key that names you. See [Act as users and agents](tool-gateway-identity.md).
+
+> [tab] UI
 >
-**uv**
-
-```bash
-> uv add langchain-auth
-```
-
-> [tab] JavaScript
+> 1. Go to **Tools** > **MCP servers**.
+> 2. On the server's row, click **Connect**.
+> 3. Complete the step for the server's credential type:
+>    * **OAuth**: In the tab that opens, approve access with the service. A LangSmith page confirms that authentication succeeded.
+>    * **API key**: Enter your key, then click **Save and connect**.
 >
-```bash
-> npm install @langchain/auth
-```
+> The server's status changes to **Connected**.
 
-## Quickstart
-
-### 1. Initialize the client
-
-> [tab] Python
+> [tab] API
 >
-```python
-> from langchain_auth import Client
->
-> client = Client(api_key="your-langsmith-api-key")
-```
-
-> [tab] JavaScript
->
-```javascript
-> import { Client } from '@langchain/auth';
->
-> const client = new Client({ apiKey: 'your-langsmith-api-key' });
-```
-
-#### Self-hosted configuration
-
-For self-hosted LangSmith instances, specify the API URL using the `/api-host` path on your instance.
-
-> [tab] Environment Variable
+> For an OAuth server, start the connection and print the sign-in link:
 >
 ```bash
-> export LANGSMITH_API_URL="https://your-langsmith-instance.com/api-host"
+> curl -sS -X POST "$LANGSMITH_ENDPOINT/v1/managed-tools/kits/me/connections/<server-id>" \
+>   -H "X-Api-Key: $LANGSMITH_API_KEY" \
+>   -H "X-Tenant-Id: $LANGSMITH_WORKSPACE_ID" \
+>   | jq -r '.verification_url'
 ```
 >
-> Then initialize the client normally:
+> Open the link and approve access. The request returns `204` with no link if you are already connected, or if the server needs no credential.
 >
-```python
-> client = Client(api_key="your-langsmith-api-key")
-```
-
-> [tab] Explicit Configuration (Python)
+> For a server that expects an API key, store your key directly. The keys of `fields` are the header names the server declares. Each value is the complete header value, including any prefix such as `Bearer `:
 >
-```python
-> client = Client(
->     api_key="your-langsmith-api-key",
->     api_url="https://your-langsmith-instance.com/api-host"
-> )
-```
-
-> [tab] Explicit Configuration (JavaScript)
->
-```javascript
-> const client = new Client({
->     apiKey: 'your-langsmith-api-key',
->     apiUrl: 'https://your-langsmith-instance.com/api-host'
-> });
-```
-
-### 2. Set up OAuth providers
-
-Before agents can authenticate, you need to configure an OAuth provider using the following process:
-
-1. Select a unique identifier for your OAuth provider to use in LangChain's platform (e.g., "github-local-dev", "google-workspace-prod").
-
-2. Go to your OAuth provider's developer console and create a new OAuth application.
-
-3. Set the callback URL in your OAuth provider:
-
-> [tab] LangSmith Cloud
->
-```
-> https://smith.langchain.com/host-oauth-callback/{provider_id}
+```bash
+> curl -sS -X PUT "$LANGSMITH_ENDPOINT/v1/managed-tools/servers/<server-id>/credential" \
+>   -H "X-Api-Key: $LANGSMITH_API_KEY" \
+>   -H "X-Tenant-Id: $LANGSMITH_WORKSPACE_ID" \
+>   -H "Content-Type: application/json" \
+>   -d '{"fields": {"X-Api-Key": "<your-service-api-key>"}}'
 ```
 >
-> For example, if your provider\_id is "github-local-dev", use:
+> Sending the request again replaces the stored key. Tool Gateway never returns stored values.
+
+You can also connect when you first need to. A tool call on a server you have not connected returns a sign-in link. See [Call tools](tool-gateway-call-tools.md).
+
+## Connect an account for an agent
+
+An agent's credential lets the agent call a server as itself, on calls made with an API key bound to the agent's environment. Each [agent environment](agent-environments.md) holds its own credentials, so an agent's development and production environments can use different accounts.
+
+Connecting for an agent requires the `workspaces:credentials:manage` permission, plus `projects:update` on the tracing project of the agent environment.
+
+> [tab] UI
 >
-```
-> https://smith.langchain.com/host-oauth-callback/github-local-dev
-```
+> 1. Go to **Tools** > **MCP servers**, and set **Connected as** to **Agent**.
+> 2. Choose the agent, then choose the environment.
+> 3. On the server's row, click **Connect**, and complete the sign-in or enter the API key for the agent.
 
-> [tab] Self-hosted
+> [tab] API
 >
-```
-> https://{your-langsmith-instance}/host-oauth-callback/{provider_id}
+> Find the agent environment ID with `GET /api/v1/agents/<agent-id>`, or copy it from the UI with **Copy agent environment ID**. Then start a credential session for the agent:
+>
+```bash
+> curl -sS -X POST "$LANGSMITH_ENDPOINT/v1/managed-tools/servers/<server-id>/credential-sessions?credential_owner_type=agent_identity&credential_owner_id=<agent-environment-id>" \
+>   -H "X-Api-Key: $LANGSMITH_API_KEY" \
+>   -H "X-Tenant-Id: $LANGSMITH_WORKSPACE_ID"
 ```
 >
-> For example, if your instance is `langsmith.example.com` and provider\_id is "github", use:
+> Open the `verification_url` from the response and sign in with the account the agent should use, or enter its API key. The link is single-use and expires after 10 minutes. For an OAuth server that uses client credentials, the response has `"status": "completed"` and no link, because Tool Gateway connects it during the request.
 >
-```
-> https://langsmith.example.com/host-oauth-callback/github
-```
+> For a server that expects an API key, you can store the agent's key directly instead, with `PUT /v1/managed-tools/servers/<server-id>/credential` and the same query parameters.
 
-4. Use `client.create_oauth_provider()` with the credentials from your OAuth app:
+An agent cannot connect its own credentials. If one is missing, the agent's tool call returns `409` until an admin connects it.
 
-> [tab] Python
+To bind the API key the agent calls with, see [Call as an agent](tool-gateway-identity.md#call-as-an-agent).
+
+## Connect an account for a profile
+
+A profile is a named set of credentials that an admin connects once, for agents or other callers that run with no one signed in. A caller selects the profile by sending its ID in the `X-LangSmith-Profile` header. See [Act as users and agents](tool-gateway-identity.md).
+
+Creating a profile and connecting its credentials require the `workspaces:credentials:manage` permission. Connecting a server also requires permission to call that server.
+
+> [tab] UI
 >
-```python
-> new_provider = await client.create_oauth_provider(
->     provider_id="{provider_id}",  # Provide any unique ID
->     name="{provider_display_name}",  # Provide any display name
->     client_id="{your_client_id}",
->     client_secret="{your_client_secret}",
->     auth_url="{auth_url_of_your_provider}",
->     token_url="{token_url_of_your_provider}",
-> )
-```
-
-> [tab] JavaScript
+> 1. Go to **Tools** > **MCP servers**, and set **Connected as** to **Profile**.
+> 2. Click **Add profile**, enter a name, such as `Support agent`, and click **Create profile**.
+> 3. On each server's row, click **Connect**, and complete the sign-in or enter the API key for the profile.
 >
-```javascript
-> const newProvider = await client.createOAuthProvider({
->     providerId: '{provider_id}',  // Provide any unique ID
->     name: '{provider_display_name}',  // Provide any display name
->     clientId: '{your_client_id}',
->     clientSecret: '{your_client_secret}',
->     authUrl: '{auth_url_of_your_provider}',
->     tokenUrl: '{token_url_of_your_provider}',
-> });
-```
+> To copy the header that selects the profile, click **Copy profile header**.
 
-### 3. Authenticate from an agent
-
-The client `authenticate()` API is used to get OAuth tokens from pre-configured providers. On the first call, it takes the caller through an OAuth 2.0 auth flow.
-
-#### In LangGraph context
-
-By default, tokens are scoped to the calling agent using the Assistant ID parameter.
-
-```python
-auth_result = await client.authenticate(
-    provider="{provider_id}",
-    scopes=["scopeA"],
-    user_id="your_user_id"  # Any unique identifier to scope this token to the human caller
-)
-
-# Or explicitly specify an agent_id for agent-scoped tokens
-auth_result = await client.authenticate(
-    provider="{provider_id}",
-    scopes=["scopeA"],
-    user_id="your_user_id",
-    agent_id="specific-agent-id"  # Optional: explicitly set agent scope
-)
-```
-
-During execution, if authentication is required, the SDK will throw an [interrupt](add-human-in-the-loop.md). The agent execution pauses and presents the OAuth URL to the user:
-
-![](https://mintcdn.com/langchain-5e9cc07a/Xbr8HuVd9jPi6qTU/images/langgraph-auth-interrupt.png?fit=max\&auto=format\&n=Xbr8HuVd9jPi6qTU\&q=85\&s=94f84dd7ec822ca69f9a27b4458dca9f)
-
-Studio interrupt showing OAuth URL
-
-After the user completes OAuth authentication and we receive the callback from the provider, they will see the auth success page.
-
-![](https://mintcdn.com/langchain-5e9cc07a/Xbr8HuVd9jPi6qTU/images/github-auth-success.png?fit=max\&auto=format\&n=Xbr8HuVd9jPi6qTU\&q=85\&s=72e6492f074507bc8888804066205fcb)
-
-GitHub OAuth success page
-
-The agent then resumes execution from the point it left off at, and the token can be used for any API calls. We store and refresh OAuth tokens so that future uses of the service by either the user or agent do not require an OAuth flow.
-
-```python
-token = auth_result.token
-```
-
-#### Outside LangGraph context
-
-Provide the `auth_url` to the user for out-of-band OAuth flows.
-
-> [tab] Python
+> [tab] API
 >
-```python
-> auth_result = await client.authenticate(
->     provider="{provider_id}",
->     scopes=["scopeA"],
->     user_id="your_user_id"
-> )
+> Create the profile and save its ID:
 >
-> if auth_result.status == "pending":
->     print(f"Complete OAuth at: {auth_result.url}")
->     # Wait for user to complete OAuth
->     completed_auth = await client.wait_for_completion(auth_result.auth_id)
->     print("Authentication completed!")
-> else:
->     token = auth_result.token
->     print(f"Already authenticated, token: {token}")
+```bash
+> export PROFILE_ID=$(curl -sS -X POST "$LANGSMITH_ENDPOINT/v1/managed-tools/profiles" \
+>   -H "X-Api-Key: $LANGSMITH_API_KEY" \
+>   -H "X-Tenant-Id: $LANGSMITH_WORKSPACE_ID" \
+>   -H "Content-Type: application/json" \
+>   -d '{"name": "Support agent"}' \
+>   | jq -r '.id')
 ```
-
-> [tab] JavaScript
 >
-```javascript
-> const authResult = await client.authenticate({
->     provider: '{provider_id}',
->     scopes: ['scopeA'],
->     userId: 'your_user_id'
-> });
+> Start a credential session for each server the profile needs:
 >
-> if (authResult.status === 'pending') {
->     console.log(`Complete OAuth at: ${authResult.authUrl}`);
->     // Wait for user to complete OAuth
->     const completedAuth = await client.waitForCompletion(authResult.authId);
->     console.log('Authentication completed!');
-> } else {
->     const token = authResult.token;
->     console.log(`Already authenticated, token: ${token}`);
-> }
+```bash
+> curl -sS -X POST "$LANGSMITH_ENDPOINT/v1/managed-tools/profiles/$PROFILE_ID/servers/<server-id>/credential-sessions" \
+>   -H "X-Api-Key: $LANGSMITH_API_KEY" \
+>   -H "X-Tenant-Id: $LANGSMITH_WORKSPACE_ID"
 ```
+>
+> Open the `verification_url` from the response, and sign in or enter the API key on the profile's behalf. As with agents, the link is single-use and expires after 10 minutes, and an OAuth server that uses client credentials connects with no link.
+>
+> For a server that expects an API key, you can store the key directly with `PUT /v1/managed-tools/profiles/$PROFILE_ID/servers/<server-id>/credential` and a `fields` body.
 
-## Troubleshooting
+A caller that uses a profile cannot connect a missing credential. Its tool call returns `409` until an admin connects one.
 
-### Self-hosted: 405 Method Not Allowed
+To rename or delete a profile, use the profile's actions menu in the UI, or `PATCH` or `DELETE /v1/managed-tools/profiles/<profile-id>`. Deleting a profile deletes every credential connected to it and revokes its OAuth tokens with the provider. Agents that use the profile stop working.
 
-If you receive a `405 Method Not Allowed` error, ensure `LANGSMITH_API_URL` points to the `/api-host` path:
+## Connect one API key for the workspace
+
+A workspace credential is one API key that every caller of a server uses, including agents in the workspace. Use it for a service where everyone shares one account, so that no user needs to connect their own key.
+
+You can set a workspace credential only on a server that expects an API key and was added for the whole workspace, not as a personal server. For the built-in servers that take an API key, such as Exa or Tavily, add the key as a [workspace secret](workspace-secrets.md), such as `EXA_API_KEY`, instead. Setting a workspace credential requires the `workspaces:credentials:manage` permission.
+
+> [!WARNING]
+>
+> Storing a workspace credential permanently deletes every other credential on the server, for every user, agent, and profile. While the workspace credential is stored, no other owner can connect one.
+
+The **Add MCP server** form does not take a workspace key. In the API, include `"credential": {"owner_type": "workspace", "fields": {...}}` in the `POST /v1/managed-tools/servers` request. Alternatively, set the key later with the following `PUT` request. See [Add MCP servers](tool-gateway-servers.md).
+
+To set or replace the key on a server that already exists, use the API:
 
 ```bash
-export LANGSMITH_API_URL="https://your-instance.com/api-host"
+curl -sS -X PUT "$LANGSMITH_ENDPOINT/v1/managed-tools/servers/<server-id>/credential?credential_owner_type=workspace&credential_owner_id=$LANGSMITH_WORKSPACE_ID" \
+  -H "X-Api-Key: $LANGSMITH_API_KEY" \
+  -H "X-Tenant-Id: $LANGSMITH_WORKSPACE_ID" \
+  -H "Content-Type: application/json" \
+  -d '{"fields": {"X-Api-Key": "<shared-service-api-key>"}}'
 ```
 
-### Self-hosted: Malformed OAuth callback URL
+The request returns `409` for a built-in server or a server that does not expect an API key. A personal server returns `404`.
 
-Ensure your OAuth provider's redirect URI matches your LangSmith instance URL:
+A workspace server that signs in with an OAuth app (client credentials) also takes a workspace credential: the app's token, which needs no key. To connect it for the workspace, send `POST /v1/managed-tools/servers/<server-id>/credential-sessions?credential_owner_type=workspace&credential_owner_id=$LANGSMITH_WORKSPACE_ID`. Other owners keep their credentials.
 
+## Disconnect an account
+
+Disconnecting deletes one owner's credential and keeps the server and every other owner's credentials. Calls that relied on the credential fail until the owner connects again. Disconnecting revokes OAuth tokens with the provider.
+
+To disconnect your own account:
+
+* **UI**: On **Tools** > **MCP servers**, open the server, then click **Disconnect**. Do not use the row's delete action, which deletes the server for everyone.
+* **API**:
+
+```bash
+  curl -sS -X DELETE "$LANGSMITH_ENDPOINT/v1/managed-tools/servers/<server-id>/credential" \
+    -H "X-Api-Key: $LANGSMITH_API_KEY" \
+    -H "X-Tenant-Id: $LANGSMITH_WORKSPACE_ID"
 ```
-https://your-instance.com/host-oauth-callback/{provider_id}
-```
+
+To disconnect another owner, set **Connected as** to that owner in the UI and click **Disconnect** on the server's row. In the API, send the same request with the owner named:
+
+* **An agent**: Add `?credential_owner_type=agent_identity&credential_owner_id=<agent-environment-id>`.
+* **A profile**: Send `DELETE /v1/managed-tools/profiles/<profile-id>/servers/<server-id>/credential`.
+* **The workspace**: Add `?credential_owner_type=workspace&credential_owner_id=$LANGSMITH_WORKSPACE_ID`. Callers then have no credential for the server until they connect their own.
+
+The request returns `204` if the owner is already disconnected.
+
+If the server uses [Manual OAuth](tool-gateway-servers.md#choose-what-credentials-the-server-needs), your credential lives in a shared Agent Auth connection. Disconnecting removes it from every server and integration that uses that connection.
+
+## See also
+
+* [How Tool Gateway works](tool-gateway-how-it-works.md)
+* [Add MCP servers](tool-gateway-servers.md)
+* [Act as users and agents](tool-gateway-identity.md)
+* [Call tools](tool-gateway-call-tools.md)
 
 ***
 
 [Connect these docs](../use-these-docs.md) to your agent of choice via MCP for real-time answers.
 
-[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/agent-auth.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/tool-gateway-connect-accounts.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).

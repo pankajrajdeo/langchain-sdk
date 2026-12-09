@@ -1,13 +1,13 @@
 ---
 title: "reference/python/langgraph/_internal/_runnable"
-description: "Index of 14 pages and 2 subdirectories under reference/python/langgraph/_internal/_runnable."
+description: "Index of 13 pages and 2 subdirectories under reference/python/langgraph/_internal/_runnable."
 category: "index"
 tags: [index, reference, python, langgraph, internal, runnable]
 ---
 
 # reference/python/langgraph/_internal/_runnable
 
-14 pages here, 33 pages including subdirectories.
+13 pages here, 32 pages including subdirectories.
 
 ## Directories
 
@@ -17,7 +17,6 @@ tags: [index, reference, python, langgraph, internal, runnable]
 ## Files
 
 - [ANY_TYPE](ANY_TYPE.md) - View source on GitHub
-- [ASYNCIO_ACCEPTS_CONTEXT](ASYNCIO_ACCEPTS_CONTEXT.md) - View source on GitHub
 - [KWARGS_CONFIG_KEYS](KWARGS_CONFIG_KEYS.md) - List of kwargs that can be passed to functions, and their corresponding config keys, default values and type annotations.
 - [RunnableCallable](RunnableCallable.md) - A much simpler version of RunnableLambda that requires sync and async functions.
 - [RunnableLike](RunnableLike.md) - Type Alias in langgraph

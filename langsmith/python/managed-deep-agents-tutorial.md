@@ -1,89 +1,296 @@
 ---
-title: "Build a daily digest agent"
-description: "Build an agent that remembers the topics you follow and sends a digest every weekday."
+title: "Build adoptable playbooks"
+description: "Turn shared skills into adoptable recurring workflows with per-user preferences, state, and schedules."
 source: "https://docs.langchain.com/langsmith/python/managed-deep-agents-tutorial"
 category: "docs"
 tags: [docs, langsmith, managed-deep-agents-tutorial]
 ---
 
-# Build a daily digest agent
+# Build adoptable playbooks
 
-> Build an agent that remembers the topics you follow and sends a digest every weekday.
+> Turn shared skills into adoptable recurring workflows with per-user preferences, state, and schedules.
 
-A daily digest agent combines durable memory and a schedule. Tell it which topics you follow, and each weekday morning it searches for recent news and writes a short digest.
+Teams often want one agent to run recurring jobs for everyone, such as a morning brief, a weekly planner, or a release watchlist. Hardcoding one deployment schedule forces every person onto the same cadence and filters. Letting each person prompt from scratch means improvements to the workflow never reach the rest of the team.
 
-> [!NOTE]
->
-> Managed Deep Agents is in [beta](../release-stages.md) on [LangSmith Cloud](../cloud.md) and [Bring Your Own Cloud (BYOC)](../byoc.md). Use Managed Deep Agents CLI and SDK v0.10 or later for BYOC.
+Playbooks separate shared workflow logic from personal configuration. You define a repeatable job once as a shared [skill](managed-agents-skills.md). Anyone can run it on demand, or adopt it on their own schedule and timezone. When you update the skill and redeploy, every adopter receives the improvement on their next run without losing their preferences or state.
 
 > [!NOTE]
 >
-> This Python example requires `managed-deepagents>=0.10.4` and the matching `mda` CLI.
+> LangSmith Managed Agents is in [beta](../release-stages.md) on [LangSmith Cloud](../cloud.md) and [Bring Your Own Cloud (BYOC)](../byoc.md). Use Managed Agents CLI and SDK v0.10 or later for BYOC.
 
-![Mock chat interface showing two threads: a Monday thread saving topics to /memories/agent/topics.md and a Tuesday 8:00 AM scheduled thread delivering a cited daily digest.](https://mintcdn.com/langchain-5e9cc07a/bdTAbHGS6Uo5z-4d/langsmith/images/managed-deep-agents-daily-digest-light.png?fit=max\&auto=format\&n=bdTAbHGS6Uo5z-4d\&q=85\&s=f4f4c9f8504f6b6a1d3b2031e6e9bf2d)
+## How it works
 
-## Configure the agent
+Each adopted playbook separates three responsibilities:
 
-Start with the research assistant from the [quickstart](managed-deep-agents-quickstart.md), which already has web search. Enable shared [memory](managed-deep-agents-memory.md):
+| Piece | Where it lives | Purpose |
+| - | - | - |
+| **Playbook skill** | `skills/<name>/SKILL.md` (shared code) | Defines how the job runs and its default cadence. Updated on deploy. |
+| **Settings file** | `/memories/user/playbooks/<slug>.md` ([user memory](managed-agents-memory.md)) | Stores one person's overrides (`preferences`) and data carried between runs (`state`). |
+| **Personal schedule** | User-owned [runtime schedule](managed-agents-schedules.md#create-schedules-at-runtime) | Stores when the playbook runs for that person, tagged with `metadata`. |
+
+The example below builds a **Watchlist** playbook: a person asks the agent to watch a topic, repo, or release feed, and the agent reports only what changed since its last check, staying silent when nothing is new.
+
+## Author the playbook and lifecycle skills
+
+Define the concrete playbook first. Any skill whose description starts with `Playbook:` can run immediately on request or be adopted on a schedule:
+
+**skills/watchlist/SKILL.md**
+
+```markdown
+---
+name: watchlist
+description: "Playbook: watch a topic, repo, or release feed and report only what changed or needs the person."
+---
+
+# Watchlist
+
+Follow the `playbooks` skill to adopt, change, or stop this on a schedule.
+Each watch uses its own slug (`watchlist-<slug>`) and settings file.
+
+- **Default schedule**: `0 9,15 * * 1-5` (twice per weekday).
+- **Preferences**: `question` (what to watch), `sources` (URLs or searches),
+  and `needs_them` (what is worth reporting).
+- **State**: `last_pass` (ISO timestamp of the last completed check).
+
+## Each run
+
+1. Check `sources` for updates since `last_pass`.
+2. Report only items matching `needs_them`, each with a source link.
+3. Update `last_pass` after checking all sources. Do not advance past an
+   unreadable source without noting the gap.
+4. Send a short DM with what changed, or reply exactly `[quiet]` if nothing is new.
+```
+
+Add a second skill that defines how the agent adopts, edits, stops, and runs any playbook:
+
+**skills/playbooks/SKILL.md**
+
+```markdown
+---
+name: playbooks
+description: "How playbooks (skills whose description starts with \"Playbook:\") are adopted on a schedule, changed, stopped, and run with personal settings."
+---
+
+# Playbooks
+
+Only adopt, change, or stop playbooks in a DM where `/memories/user/` is
+mounted. Running a playbook once on request needs no settings file or schedule.
+
+## Settings file
+
+Store one file per adoption at `/memories/user/playbooks/<slug>.md` with YAML
+frontmatter holding `playbook`, `preferences`, and `state`. Keep only personal
+overrides and working state here; never copy the skill's steps or defaults.
+The schedule is the single record of timing: inspect it with `list_schedules`
+rather than copying schedule IDs or crons into memory.
+
+## Lifecycle
+
+- **Adopt** (after explicit confirmation): Write `/memories/user/playbooks/<slug>.md`,
+  call `schedule_playbook` with the skill's default cron (or the person's
+  choice), their IANA timezone, and the task `"Run the <playbook> playbook with
+  /memories/user/playbooks/<slug>.md."` Record adoption under `## Playbooks` in
+  `/memories/user/AGENTS.md`.
+- **Change**: Edit `preferences` in the settings file. To change timing, cancel
+  the schedule and create a new one.
+- **Stop**: Cancel the schedule and mark it stopped in `AGENTS.md`. Keep the
+  settings file so the person can resume later.
+- **Run**: Read the playbook's skill and the settings file, apply `preferences`,
+  perform the work, and update `state`.
+```
+
+Point the agent to both skills in `instructions.md`:
+
+**instructions.md**
+
+```markdown
+# Playbook agent
+
+Skills whose description starts with `Playbook:` are repeatable workflows.
+Run one immediately when asked. When someone wants a playbook on a schedule,
+or wants to change or stop one, follow the `playbooks` skill in their DM.
+On a scheduled run with nothing new to report, reply exactly `[quiet]`.
+```
+
+## Add schedule tools
+
+Add [custom tools](managed-agents-tools.md) that create, list, and cancel user-owned schedules tagged with the playbook slug. Passing `key` makes each playbook adoption idempotent, `metadata` lets `list_schedules` label each playbook schedule, and the privacy check blocks personal schedule calls from shared channels:
+
+> [!NOTE]
+>
+> Keyed schedules and `SlackChannelAddress` require `managed-deepagents` version 0.11 or later and the matching `mda` CLI.
+
+**tools/playbooks.py**
+
+```python
+import re
+
+from langchain.tools import tool
+from managed_deepagents import (
+    ManagedDeepAgentRuntime,
+    ScheduleExistsError,
+    ScheduleNotFoundError,
+    SlackChannelAddress,
+)
+
+USER = {"type": "user"}
+_SLUG = re.compile(r"[a-z0-9][a-z0-9-]*")
+
+def _is_private(runtime: ManagedDeepAgentRuntime) -> bool:
+    """Allow direct conversations and one-on-one Slack DMs; block shared channels."""
+    origin = runtime.thread.origin
+    if origin is None:
+        return True
+    address = origin.channel.address
+    return isinstance(address, SlackChannelAddress) and address.conversation_id.startswith("D")
+
+@tool
+async def schedule_playbook(
+    playbook: str,
+    task: str,
+    cron: str,
+    runtime: ManagedDeepAgentRuntime,
+    tz: str = "UTC",
+) -> str:
+    """Schedule an adopted playbook for the current person on a 5-field cron."""
+    if not _is_private(runtime):
+        return "Adopt playbooks in a private conversation or direct message."
+    if not _SLUG.fullmatch(playbook):
+        return "Use a lowercase playbook slug such as watchlist-releases."
+    try:
+        item = await runtime.schedules.create(
+            owner=USER,
+            cron=cron,
+            timezone=tz,
+            new_thread=True,
+            prompt=task,
+            key=f"playbook:{playbook}",
+            metadata={"kind": "playbook", "playbook": playbook},
+        )
+    except ScheduleExistsError:
+        return f"Playbook {playbook} is already scheduled. Cancel it first to change timing."
+    return f"Scheduled playbook {playbook} ({item['id']})."
+
+@tool
+async def list_schedules(runtime: ManagedDeepAgentRuntime) -> str:
+    """List the current person's schedules."""
+    if not _is_private(runtime):
+        return "Personal schedules are private; ask in a private conversation or direct message."
+    page = await runtime.schedules.list(owner=USER, limit=100)
+    lines = []
+    for item in page["items"]:
+        metadata = item.get("metadata") or {}
+        tag = (
+            f" [playbook {metadata.get('playbook')}]"
+            if metadata.get("kind") == "playbook"
+            else ""
+        )
+        when = item.get("cron") or item.get("at")
+        lines.append(f"{item['id']} {when}{tag}: {item.get('prompt', '')}")
+    return "\n".join(lines) or "No schedules."
+
+@tool
+async def cancel_schedule(
+    schedule_id: str, runtime: ManagedDeepAgentRuntime
+) -> str:
+    """Cancel one of the current person's schedules."""
+    try:
+        await runtime.schedules.delete(schedule_id, owner=USER)
+    except ScheduleNotFoundError:
+        return f"No schedule {schedule_id} of yours."
+    return f"Cancelled {schedule_id}."
+```
+
+## Configure Slack, user memory, and the agent factory
+
+Enable a [Slack channel](managed-agents-channels-slack.md#add-a-slack-channel) with working status off (so `[quiet]` runs stay silent) and declare user memory at the project root:
+
+**channels/slack.py**
+
+```python
+from managed_deepagents import channels
+
+channel = channels.slack(
+    name="Playbook Agent",
+    status=False,
+)
+```
 
 **memory.py**
 
 ```python
 from managed_deepagents import MemoryLayer, define_memory
 
-memory = define_memory(agent=MemoryLayer())
+memory = define_memory(user=MemoryLayer())
 ```
 
-Replace `instructions.md`:
+Scheduled runs do not carry a live channel event, so default memory access denies user memory on them. Use an [agent factory](managed-agents-agent-definition.md#select-configuration-per-run) to mount user memory on private conversations and their scheduled runs (direct conversations with no channel origin, or one-on-one Slack DMs via [channel address](managed-agents-runtime.md#channel)):
 
-**instructions.md**
+Install the model provider package (factory definitions do not auto-install provider packages):
 
-```markdown
-# Digest agent
-
-You are a research assistant. When someone asks you to follow or stop
-following a topic, update /memories/agent/topics.md and confirm the change.
-
-When asked for a digest, read that file, search for news from the last day on
-each topic, and write a short digest with one or two cited items per topic.
+```bash
+uv add langchain-openai
 ```
 
-## Add a schedule
-
-Add a [schedule](managed-deep-agents-schedules.md) that runs every weekday at 8:00 AM Pacific:
-
-**schedules/daily_digest.py**
+**agent.py**
 
 ```python
-from managed_deepagents import define_schedule
-
-schedule = define_schedule(
-    cron="0 8 * * 1-5",
-    timezone="America/Los_Angeles",
-    prompt="Write today's digest.",
+from managed_deepagents import (
+    ManagedServerRuntime,
+    MemoryLayer,
+    SlackChannelAddress,
+    define_deep_agent,
+    define_memory,
 )
+
+from tools.playbooks import cancel_schedule, list_schedules, schedule_playbook
+
+def is_private(runtime: ManagedServerRuntime) -> bool:
+    if runtime.thread is None:
+        return False
+    origin = runtime.thread.origin
+    if origin is None:
+        return True
+    address = origin.channel.address
+    return isinstance(address, SlackChannelAddress) and address.conversation_id.startswith("D")
+
+def agent(runtime: ManagedServerRuntime):
+    extra = (
+        {"memory": define_memory(user=MemoryLayer())}
+        if is_private(runtime)
+        else {}
+    )
+    return define_deep_agent(
+        name="playbook-agent",
+        model="openai:gpt-6.1-sol",
+        tools=[
+            {"type": "web_search"},
+            schedule_playbook,
+            list_schedules,
+            cancel_schedule,
+        ],
+        **extra,
+    )
 ```
 
 ## Try it
 
-Run the agent with `mda dev` and tell it to follow a topic, such as "Follow LangChain releases." Start a new thread and ask for today's digest. The agent reads your saved topics from memory even though the new thread has no history.
-
-[Deploy the agent](managed-deep-agents-deploy.md) to run the schedule automatically. Each scheduled run starts a new thread on the deployment.
+[Deploy the agent](managed-agents-deploy.md) and message it in a Slack direct message: "Watch LangChain releases for breaking changes twice a weekday in Pacific time." Confirm the agent creates `/memories/user/playbooks/watchlist-langchain-releases.md` and schedules a user-owned cron tagged `[playbook watchlist-langchain-releases]`. Edit `skills/watchlist/SKILL.md`, redeploy, and verify the next run uses the updated procedure while keeping the saved preferences and `last_pass` state.
 
 ## Extend the pattern
 
-* Post the digest to Slack with [schedule delivery](managed-deep-agents-schedules.md#deliver-results-to-slack).
-* Let people set their own digest time with [runtime schedules](managed-deep-agents-schedules.md#create-schedules-at-runtime).
-* Switch to built-in [web search](managed-deep-agents-search.md) so search requires no separate API key.
+* Add more shared playbooks (such as `skills/morning-brief/SKILL.md` or `skills/weekly-planner/SKILL.md`) with descriptions starting with `Playbook:`.
+* Connect [MCP servers](managed-agents-mcp-connectors.md) such as Calendar, Gmail, GitHub, or Linear so playbooks inspect internal tools.
+* Combine playbooks with [Goals](managed-agents-goal-oriented.md) and [Dreaming](managed-agents-dreaming.md) in one multi-user assistant: goals share one hourly heartbeat, while adopted playbooks keep their own schedules.
 
 ## See also
 
-* [Memory](managed-deep-agents-memory.md): choose and control durable memory layers.
-* [Schedules](managed-deep-agents-schedules.md): configure and manage scheduled runs.
-* [Web search](managed-deep-agents-search.md): add built-in search without a separate API key.
+* [Skills](managed-agents-skills.md): author shared procedures loaded on demand.
+* [Memory](managed-agents-memory.md): configure per-user durable memory.
+* [Schedules](managed-agents-schedules.md): create keyed user-owned runtime schedules.
 
 ***
 
 [Connect these docs](../../use-these-docs.md) to your agent of choice via MCP for real-time answers.
 
-[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/managed-deep-agents-tutorial.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/managed-agents-playbooks.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).

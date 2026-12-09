@@ -1,20 +1,20 @@
 ---
-title: "Add a sandbox to Managed Deep Agents"
-description: "Configure an isolated filesystem and shell for a managed deep agent."
+title: "Add a sandbox to Managed Agents"
+description: "Configure an isolated filesystem and shell for a managed agent."
 source: "https://docs.langchain.com/langsmith/python/managed-deep-agents-sandboxes"
 category: "docs"
 tags: [docs, langsmith, managed-deep-agents-sandboxes]
 ---
 
-# Add a sandbox to Managed Deep Agents
+# Add a sandbox to Managed Agents
 
-> Configure an isolated filesystem and shell for a managed deep agent.
+> Configure an isolated filesystem and shell for a managed agent.
 
-A sandbox gives a managed deep agent an isolated filesystem and shell for working with files, running code, and executing commands.
+A sandbox gives a managed agent an isolated filesystem and shell for working with files, running code, and executing commands.
 
 > [!NOTE]
 >
-> Managed Deep Agents is in [beta](../release-stages.md) on [LangSmith Cloud](../cloud.md) and [Bring Your Own Cloud (BYOC)](../byoc.md). Use Managed Deep Agents CLI and SDK v0.10 or later for BYOC.
+> LangSmith Managed Agents is in [beta](../release-stages.md) on [LangSmith Cloud](../cloud.md) and [Bring Your Own Cloud (BYOC)](../byoc.md). Use Managed Agents CLI and SDK v0.10 or later for BYOC.
 
 Put the sandbox declaration under `sandbox/`. To provision a snapshot, add `sandbox/setup.sh` or [build from `sandbox/Dockerfile`](#build-from-a-dockerfile). Use only one of these files.
 
@@ -26,17 +26,17 @@ my-agent/
     setup.sh   # optional
 ```
 
-For the full project layout, see [Project structure](managed-deep-agents-project-structure.md).
+For the full project layout, see [Project structure](managed-agents-project-structure.md).
 
 ## Configure a sandbox
 
 Use a sandbox when the agent needs to write files, run code, or execute shell commands.
 
-`mda init` scaffolds a sandbox declaration. Managed Deep Agents enables the sandbox only while the `sandbox/` directory is present.
+`mda init` scaffolds a sandbox declaration. LangSmith Managed Agents enables the sandbox only while the `sandbox/` directory is present.
 
 `mda init` does not create `setup.sh`. Add that file yourself if the snapshot should install packages, clone a tree, or otherwise change the image.
 
-Managed Deep Agents uses [LangSmith Sandboxes](../sandboxes.md) for this backend. Reuse is thread-scoped. Once a thread binds to a sandbox, Managed Deep Agents does not replace it. If that sandbox is deleted or replaced externally, later sandbox operations fail with `SandboxMissingError`. Start a new thread for a new workspace.
+Managed Agents uses [LangSmith Sandboxes](../sandboxes.md) for this backend. Reuse is thread-scoped. Once a thread binds to a sandbox, Managed Agents does not replace it. If that sandbox is deleted or replaced externally, later sandbox operations fail with `SandboxMissingError`. Start a new thread for a new workspace.
 
 Declare the sandbox with `define_sandbox`:
 
@@ -64,9 +64,9 @@ A sandbox resolver selects creation options and a proxy configuration from the c
 >
 > Sandbox `resolve` requires `managed-deepagents>=0.10.7`.
 
-Managed Deep Agents calls `resolve` on the run's first sandbox use, including its first model call to determine whether to offer `execute`. It caches the result for that run, not in the compiled graph. Schema and state inspection do not call the resolver. The sandbox itself opens only when an operation needs it.
+Managed Agents calls `resolve` on the run's first sandbox use, including its first model call to determine whether to offer `execute`. It caches the result for that run, not in the compiled graph. Schema and state inspection do not call the resolver. The sandbox itself opens only when an operation needs it.
 
-This example adds resources when the run context sets `large`. Otherwise, it keeps the declared options. Declare `large` in the agent's [context schema](managed-deep-agents-agent-definition.md#select-configuration-per-run).
+This example adds resources when the run context sets `large`. Otherwise, it keeps the declared options. Declare `large` in the agent's [context schema](managed-agents-agent-definition.md#select-configuration-per-run).
 
 **sandbox/__init__.py**
 
@@ -87,13 +87,13 @@ sandbox = define_sandbox(
 )
 ```
 
-The resolver receives the same runtime as an [agent factory](managed-deep-agents-agent-definition.md#select-configuration-per-run), including the current run context and channel. It must be synchronous. Return a sandbox definition, not a plain options object.
+The resolver receives the same runtime as an [agent factory](managed-agents-agent-definition.md#select-configuration-per-run), including the current run context and channel. It must be synchronous. Return a sandbox definition, not a plain options object.
 
 Return `None` to disable the sandbox for that run. Set `default_timeout` and `api_key` on the declaring `define_sandbox`, not the returned definition. A returned `proxy_config` replaces the declared proxy configuration rather than merging its rules.
 
 Other returned options override declared options by key. A returned definition cannot declare another `resolve` or add user-owned connection references to its proxy. Keep those references on the outer declaration. When the resolver disables the sandbox, the model has no `execute` tool, and filesystem operations use run state instead.
 
-Creation options do not resize or replace a thread's existing sandbox. When later runs select different resources, Managed Deep Agents reuses the existing sandbox and logs a warning. Start a new thread to use new creation options. Changing mounts selects a separate sandbox binding.
+Creation options do not resize or replace a thread's existing sandbox. When later runs select different resources, Managed Agents reuses the existing sandbox and logs a warning. Start a new thread to use new creation options. Changing mounts selects a separate sandbox binding.
 
 When a project has `sandbox/setup.sh`, a returned bake base must match the declared base. Omit the bake base to use the baked recipe snapshot. A different base fails the run instead of skipping the setup script.
 
@@ -131,7 +131,7 @@ For configuration options and network restrictions, see [Sandbox auth proxy](../
 
 ### Use connections in proxy headers
 
-Use [Connections](managed-deep-agents-connections.md) in sandboxes to authenticate CLI commands and API requests.
+Use [Connections](managed-agents-connections.md) in sandboxes to authenticate CLI commands and API requests.
 
 For example, to call the GitHub API from the sandbox as the current user, create the `github` connection first, then configure the proxy:
 
@@ -156,7 +156,7 @@ sandbox = define_sandbox(
 )
 ```
 
-Use a connection reference as the header value, or format it with `bearer(ref)` or `basic(username, ref)`. Omit the header's `type` for connection values. Managed Deep Agents sets it to `opaque`.
+Use a connection reference as the header value, or format it with `bearer(ref)` or `basic(username, ref)`. Omit the header's `type` for connection values. LangSmith Managed Agents sets it to `opaque`.
 
 ## Provision a snapshot
 
@@ -184,7 +184,7 @@ Editing `setup.sh` and redeploying does not wipe `/workspace` on live threads. T
 
 > [!NOTE]
 >
-> Sandbox Dockerfile builds and private `FROM` images require Managed Deep Agents CLI v0.10.7 or later. Use `managed-deepagents>=0.10.7` for the declarations below.
+> Sandbox Dockerfile builds and private `FROM` images require `mda` CLI v0.10.7 or later. Use `managed-deepagents>=0.10.7` for the declarations below.
 
 Keep the sandbox declaration and add a Dockerfile:
 
@@ -196,7 +196,7 @@ RUN apt-get update && apt-get install -y jq
 RUN mkdir -p /workspace
 ```
 
-Run `mda deploy` or `mda dev` to build the recipe. Managed Deep Agents uploads the `sandbox/` build context to a temporary LangSmith builder, builds the image, and captures a snapshot. You do not need a local Docker daemon or a registry to publish the built image.
+Run `mda deploy` or `mda dev` to build the recipe. Managed Agents uploads the `sandbox/` build context to a temporary LangSmith builder, builds the image, and captures a snapshot. You do not need a local Docker daemon or a registry to publish the built image.
 
 The Dockerfile is the whole recipe. It cannot coexist with `sandbox/setup.sh` or an explicit snapshot or Docker image bake base. Put setup commands in `RUN` instructions and select the base with `FROM`.
 
@@ -205,7 +205,7 @@ The Dockerfile is the whole recipe. It cannot coexist with `sandbox/setup.sh` or
 `COPY` and `ADD` paths are relative to `sandbox/`, not the project root. Put any required files under that directory.
 
 * **Ignore files**: Use `sandbox/.dockerignore` to exclude files from the upload and recipe digest. If present, `sandbox/Dockerfile.dockerignore` takes precedence.
-* **Environment files**: Managed Deep Agents excludes `.env` files and the selected environment file from the upload. Do not put other secrets in the build context or Dockerfile.
+* **Environment files**: Managed Agents excludes `.env` files and the selected environment file from the upload. Do not put other secrets in the build context or Dockerfile.
 * **Upload size**: The default limit is 200 MiB of context file contents. Set `MDA_SANDBOX_MAX_UPLOAD_MB` to change the limit in whole MiB.
 * **Filesystem capacity**: If you set `fs_capacity_bytes` in Python or `fsCapacityBytes` in TypeScript, use an integer literal or a top-level constant. This sizes the built snapshot.
 
@@ -236,7 +236,7 @@ sandbox = define_sandbox(
 )
 ```
 
-Put `GHCR_TOKEN` in the project `.env` or process environment. Managed Deep Agents sends the credential to the temporary builder's Docker configuration, not as a build argument or command-line value. It deletes the builder after the build. The credential is not part of the exported image or forwarded to the running Agent Server. Dockerfile builds do not create a deployment-owned Host registry.
+Put `GHCR_TOKEN` in the project `.env` or process environment. Managed Agents sends the credential to the temporary builder's Docker configuration, not as a build argument or command-line value. It deletes the builder after the build. The credential is not part of the exported image or forwarded to the running Agent Server. Dockerfile builds do not create a deployment-owned Host registry.
 
 ## Choose a bake base
 
@@ -259,7 +259,7 @@ sandbox = define_sandbox(
 )
 ```
 
-For a private image, pass the image and a `registry`. Managed Deep Agents creates or updates a deployment-owned Host registry at bake time. Only the variable name is compiled; the credential value does not enter the build or the snapshot.
+For a private image, pass the image and a `registry`. LangSmith Managed Agents creates or updates a deployment-owned Host registry at bake time. Only the variable name is compiled; the credential value does not enter the build or the snapshot.
 
 Name the password in `password_env`:
 
@@ -278,15 +278,15 @@ sandbox = define_sandbox(
 )
 ```
 
-Put `GHCR_TOKEN` in the project `.env` or the process environment. After bake, Managed Deep Agents does not forward that value to the running Agent Server.
+Put `GHCR_TOKEN` in the project `.env` or the process environment. After bake, Managed Agents does not forward that value to the running Agent Server.
 
 ## How the agent uses the sandbox
 
-The agent uses built-in filesystem tools such as [`ls`](../../deepagents/tools.md#built-in-harness-tools), [`read_file`](../../deepagents/tools.md#built-in-harness-tools), [`write_file`](../../deepagents/tools.md#built-in-harness-tools), [`edit_file`](../../deepagents/tools.md#built-in-harness-tools), [`delete`](../../deepagents/tools.md#built-in-harness-tools), [`glob`](../../deepagents/tools.md#built-in-harness-tools), and [`grep`](../../deepagents/tools.md#built-in-harness-tools), and runs shell commands with [`execute`](../../deepagents/tools.md#built-in-harness-tools). Use [instructions](managed-deep-agents-instructions.md) to specify where the agent should work and what it must not modify.
+The agent uses built-in filesystem tools such as [`ls`](../../deepagents/tools.md#built-in-harness-tools), [`read_file`](../../deepagents/tools.md#built-in-harness-tools), [`write_file`](../../deepagents/tools.md#built-in-harness-tools), [`edit_file`](../../deepagents/tools.md#built-in-harness-tools), [`delete`](../../deepagents/tools.md#built-in-harness-tools), [`glob`](../../deepagents/tools.md#built-in-harness-tools), and [`grep`](../../deepagents/tools.md#built-in-harness-tools), and runs shell commands with [`execute`](../../deepagents/tools.md#built-in-harness-tools). Use [instructions](managed-agents-instructions.md) to specify where the agent should work and what it must not modify.
 
 ## Read and write sandbox files from code
 
-[Authored tools](managed-deep-agents-tools.md) and [middleware](managed-deep-agents-middleware.md) reach the sandbox filesystem through `runtime.backend`. Use it when your own code needs a file, rather than prompting the agent to fetch one for you.
+[Authored tools](managed-agents-tools.md) and [middleware](managed-agents-middleware.md) reach the sandbox filesystem through `runtime.backend`. Use it when your own code needs a file, rather than prompting the agent to fetch one for you.
 
 > [!NOTE]
 >
@@ -375,7 +375,7 @@ Each result carries `path` and `error`, and a download also carries `content`. O
 
 ### Limits
 
-`runtime.backend` covers the sandbox only. It has no route to [Context Hub](managed-deep-agents-context-hub.md), so [skills](managed-deep-agents-skills.md), [instructions](managed-deep-agents-instructions.md), and [memory](managed-deep-agents-memory.md) are not reachable through it.
+`runtime.backend` covers the sandbox only. It has no route to [Context Hub](managed-agents-context-hub.md), so [skills](managed-agents-skills.md), [instructions](managed-agents-instructions.md), and [memory](managed-agents-memory.md) are not reachable through it.
 
 Without a sandbox, `runtime.backend` is `None`. Guard on it before every call, because a project can remove `sandbox/` after the tool ships.
 
@@ -389,20 +389,20 @@ For existing deployments, deleting the deployment with `mda delete` also deletes
 
 ## Deployment
 
-Managed Deep Agents owns sandbox naming, recipe bake, reuse, recovery, and cleanup. Each durable thread gets its own sandbox, cloned from the current recipe snapshot. For platform-level lifecycle details, see [Sandboxes](../sandboxes.md).
+LangSmith Managed Agents owns sandbox naming, recipe bake, reuse, recovery, and cleanup. Each durable thread gets its own sandbox, cloned from the current recipe snapshot. For platform-level lifecycle details, see [Sandboxes](../sandboxes.md).
 
 ## When to use a sandbox
 
 | Goal | Use |
 | - | - |
 | Write files, run code, or execute shell commands in isolation | Sandbox |
-| Store durable knowledge across threads | [Memory](managed-deep-agents-memory.md) |
-| Always-on behavior without a filesystem | [Instructions](managed-deep-agents-instructions.md) |
+| Store durable knowledge across threads | [Memory](managed-agents-memory.md) |
+| Always-on behavior without a filesystem | [Instructions](managed-agents-instructions.md) |
 
-For more information, see [Project structure](managed-deep-agents-project-structure.md). For a project that publishes a larger sandbox snapshot before deploy, see the [design agent template](managed-deep-agents-design-agent.md).
+For more information, see [Project structure](managed-agents-project-structure.md). For a project that publishes a larger sandbox snapshot before deploy, see the [design agent template](managed-agents-design-agent.md).
 
 ***
 
 [Connect these docs](../../use-these-docs.md) to your agent of choice via MCP for real-time answers.
 
-[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/managed-deep-agents-sandboxes.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/managed-agents-sandboxes.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).

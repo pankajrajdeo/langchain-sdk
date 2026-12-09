@@ -16,7 +16,7 @@ LangSmith Agent Server runs any framework. For agents not built on Deep Agents, 
 
 > [!TIP]
 >
-> For new builds, consider [Managed Deep Agents](python/managed-deep-agents-overview.md): a managed open-source harness for agents that plan, use tools, delegate to subagents, and work over long horizons. Alternatively, for maximum flexibility while using the same Deep Agents harness, use the [Deep Agents SDK](../deepagents/overview.md#self-host-with-the-sdk) and host agents yourself, or run a custom [Agent Server](agent-server.md).
+> For new builds, consider [LangSmith Managed Agents](python/managed-agents-overview.md): a managed open-source harness for agents that plan, use tools, delegate to subagents, and work over long horizons. Alternatively, for maximum flexibility while using the same Deep Agents harness, use the [Deep Agents SDK](../deepagents/overview.md#self-host-with-the-sdk) and host agents yourself, or run a custom [Agent Server](agent-server.md).
 
 ## Supported frameworks
 

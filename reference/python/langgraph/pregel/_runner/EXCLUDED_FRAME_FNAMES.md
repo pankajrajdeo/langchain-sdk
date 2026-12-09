@@ -20,4 +20,4 @@ EXCLUDED_FRAME_FNAMES = ('langgraph/pregel/retry.py', 'langgraph/pregel/runner.p
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langgraph/blob/c8a9bdda08070810f3f138f7d8f86236adc9a3bd/libs/langgraph/langgraph/pregel/_runner.py#L61)
+[View source on GitHub](https://github.com/langchain-ai/langgraph/blob/07eb85e580a8cb5611dd9a87672a84a9bb6cb39d/libs/langgraph/langgraph/pregel/_runner.py#L61)

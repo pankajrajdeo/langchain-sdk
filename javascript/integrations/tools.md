@@ -143,6 +143,7 @@ The following table shows tools that generate video, image, or audio assets:
 | [`GloryCloud`](https://github.com/GoProxyTeam/langchain-glorycloud#readme) | N/A |
 | [`Gnani Speech`](https://github.com/ANAMASGARD/gnani-langchain#readme) | N/A |
 | [`JSON agent toolkit`](tools/json.md) | N/A |
+| [`MIND`](https://github.com/theastraway/mind-langchainjs#readme) | N/A |
 | [`NotteBrowserToolkit`](https://docs.notte.cc/integrations/langchain) | N/A |
 | [`SQLToolkit`](tools/sql.md) | N/A |
 | [`VectorStoreToolkit`](tools/vectorstore.md) | N/A |

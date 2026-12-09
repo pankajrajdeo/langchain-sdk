@@ -12,7 +12,7 @@ tags: [index, reference, python, langchain, mcp, tools]
 ## Directories
 
 - [MCPToolArtifact/](MCPToolArtifact/_index.md) - 1 page
-- [_MCPToolExecutionError/](_MCPToolExecutionError/_index.md) - 1 page
+- [_MCPToolError/](_MCPToolError/_index.md) - 1 page
 - [_ToolCallResult/](_ToolCallResult/_index.md) - 3 pages
 
 ## Files

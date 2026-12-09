@@ -1,13 +1,13 @@
 ---
 title: "reference/python/langgraph/pregel/_retry"
-description: "Index of 5 pages and 4 subdirectories under reference/python/langgraph/pregel/_retry."
+description: "Index of 3 pages and 4 subdirectories under reference/python/langgraph/pregel/_retry."
 category: "index"
 tags: [index, reference, python, langgraph, pregel, retry]
 ---
 
 # reference/python/langgraph/pregel/_retry
 
-5 pages here, 45 pages including subdirectories.
+3 pages here, 43 pages including subdirectories.
 
 ## Directories
 
@@ -18,8 +18,6 @@ tags: [index, reference, python, langgraph, pregel, retry]
 
 ## Files
 
-- [SUPPORTS_EXC_NOTES](SUPPORTS_EXC_NOTES.md) - View source on GitHub
-- [SUPPORTS_TASK_CANCELLING](SUPPORTS_TASK_CANCELLING.md) - View source on GitHub
 - [arun_with_retry](arun_with_retry.md) - Run a task asynchronously with retries.
 - [logger](logger.md) - View source on GitHub
 - [run_with_retry](run_with_retry.md) - Run a task with retries.

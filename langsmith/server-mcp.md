@@ -20,7 +20,7 @@ Agent Server supports MCP protocol revisions `2024-11-05` through `2026-07-28`. 
 >
 > The protocol revisions, tool fields, result format, session behavior, and `Origin` check described on this page require `langgraph-api>=0.18.0`.
 
-Managed Deep Agents deployments run on Agent Server, so they expose the same `/mcp` endpoint. For Managed Deep Agents URL discovery and identity headers, see [Connect MCP clients to a managed deep agent](python/managed-deep-agents-mcp-endpoint.md).
+LangSmith Managed Agents deployments run on Agent Server, so they expose the same `/mcp` endpoint. For Managed Agents URL discovery and identity headers, see [Connect MCP clients to a managed agent](python/managed-agents-mcp-endpoint.md).
 
 You can set up [custom authentication middleware](custom-auth.md) to authenticate a user with an MCP server to get access to user-scoped tools within your LangSmith deployment.
 

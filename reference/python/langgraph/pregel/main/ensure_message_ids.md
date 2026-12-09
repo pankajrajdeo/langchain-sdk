@@ -24,6 +24,11 @@ A `StateGraph` input is one write to `START`; the values in it get ids by
 the channel they go to, so the input checkpoint saves them. In a graph
 with one root channel, the whole input goes to that channel.
 
+`input_run_id` marks `writes` as the input of that run. A message in them
+without an id, or with an empty one, gets `input_message_id`; others get a
+random id. A run id that is not a UUID gives random ids too, and so does
+an id already used by a message in `saved`, the thread's channels.
+
 A write that changes is replaced in `writes`: lists and dicts the caller
 passed in are never changed, only the ids of message objects.
 
@@ -33,9 +38,12 @@ passed in are never changed, only the ids of message objects.
 ensure_message_ids(
     channels: Mapping[str, object],
     writes: Sequence[tuple[str, object]],
+    *,
+    input_run_id: str | UUID | None = None,
+    saved: Mapping[str, BaseChannel] | None = None,
 ) -> None
 ```
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langgraph/blob/c8a9bdda08070810f3f138f7d8f86236adc9a3bd/libs/langgraph/langgraph/pregel/_messages.py#L534)
+[View source on GitHub](https://github.com/langchain-ai/langgraph/blob/07eb85e580a8cb5611dd9a87672a84a9bb6cb39d/libs/langgraph/langgraph/pregel/_messages.py#L746)

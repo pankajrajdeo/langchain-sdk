@@ -1,20 +1,20 @@
 ---
-title: "Connect Managed Deep Agents to channels"
-description: "Connect Managed Deep Agents to external messaging services that can start runs and receive responses."
+title: "Connect Managed Agents to channels"
+description: "Connect LangSmith Managed Agents to external messaging services that can start runs and receive responses."
 source: "https://docs.langchain.com/langsmith/managed-deep-agents-channels"
 category: "docs"
 tags: [docs, langsmith, managed-deep-agents-channels]
 ---
 
-# Connect Managed Deep Agents to channels
+# Connect Managed Agents to channels
 
-> Connect Managed Deep Agents to external messaging services that can start runs and receive responses.
+> Connect LangSmith Managed Agents to external messaging services that can start runs and receive responses.
 
-A channel makes a managed deep agent available in an external messaging service. Messages from the service can start agent runs, and the agent's final responses return through the same service.
+A channel makes a managed agent available in an external messaging service. Messages from the service can start agent runs, and the agent's final responses return through the same service.
 
 > [!NOTE]
 >
-> Managed Deep Agents is in [beta](release-stages.md) on [LangSmith Cloud](cloud.md) and [Bring Your Own Cloud (BYOC)](byoc.md). Use Managed Deep Agents CLI and SDK v0.10 or later for BYOC.
+> LangSmith Managed Agents is in [beta](release-stages.md) on [LangSmith Cloud](cloud.md) and [Bring Your Own Cloud (BYOC)](byoc.md). Use Managed Agents CLI and SDK v0.10 or later for BYOC.
 
 ## Project structure
 
@@ -35,7 +35,7 @@ A channel combines three parts of an external messaging integration:
 * **Outbound messaging**: Send the agent's response back to the originating conversation.
 * **Provisioning**: Create and configure the provider resources that connect the service to the deployed agent.
 
-In Managed Deep Agents, a channel connects a deployed agent to a messaging provider.
+In LangSmith Managed Agents, a channel connects a deployed agent to a messaging provider.
 
 The managed runtime handles the channel lifecycle:
 
@@ -55,7 +55,7 @@ flowchart LR
     class Reply output;
 ```
 
-Provider adapters determine which events are accepted, how provider conversations map to Managed Deep Agents threads, and how responses are delivered. The channel declaration exposes the supported configuration for that provider.
+Provider adapters determine which events are accepted, how provider conversations map to Managed Agents threads, and how responses are delivered. The channel declaration exposes the supported configuration for that provider.
 
 ### Send messages to a running agent
 
@@ -67,7 +67,7 @@ Steering lets a user add to a run that is already in progress. When the same use
 
 For example, a user asks the agent to compare vendors and then sends "Only include SOC 2 compliant vendors" while the agent searches. The search finishes, and the model reads the new message together with the results so far. The same run continues with the narrower request.
 
-![A user asks the agent to compare vendors, then sends Only include SOC 2 compliant vendors during the tool call. The message waits as a queued run, the queued run is cancelled as taken, and the message joins the next model call. After the final answer, the agent checks again for late messages.](https://mintcdn.com/langchain-5e9cc07a/EkGVG8izoFmMhuwL/langsmith/images/managed-deep-agents-steering-light.svg?fit=max\&auto=format\&n=EkGVG8izoFmMhuwL\&q=85\&s=08772aeebc34de34d8f7296c79021143)
+![A user asks the agent to compare vendors, then sends Only include SOC 2 compliant vendors during the tool call. The message waits as a queued run, the queued run is cancelled as taken, and the message joins the next model call. After the final answer, the agent checks again for late messages.](https://mintcdn.com/langchain-5e9cc07a/GZ2-k0Jyy-4RHwQC/langsmith/images/managed-agents-steering-light.svg?fit=max\&auto=format\&n=GZ2-k0Jyy-4RHwQC\&q=85\&s=35c15bbec374df2af7870623a65176d8)
 
 #### How a message joins the run
 
@@ -112,29 +112,29 @@ See the provider guide for its declaration, app configuration, and deployment pr
 
 ## Distinguish channels from connectors
 
-A channel receives messages that start agent runs and delivers responses. An [MCP connector](python/managed-deep-agents-mcp-connectors.md) gives the agent tools from a remote MCP server. A project can use either or both.
+A channel receives messages that start agent runs and delivers responses. An [MCP connector](python/managed-agents-mcp-connectors.md) gives the agent tools from a remote MCP server. A project can use either or both.
 
 ## Supported channels
 
-> [card] [Slack](python/managed-deep-agents-channels-slack.md)
+> [card] [Slack](python/managed-agents-channels-slack.md)
 >
 > Start runs from Slack mentions, direct messages, and thread replies.
 
-> [card] [Custom (HTTP)](python/managed-deep-agents-channels-http.md)
+> [card] [Custom (HTTP)](python/managed-agents-channels-http.md)
 >
 > Start runs from any service that can send a JSON webhook.
 
-An HTTP adapter can also live in a community-maintained package. See [Share a channel adapter as a package](python/managed-deep-agents-channels-http.md#share-a-channel-adapter-as-a-package) to publish reusable provider code that users import into their channel declarations.
+An HTTP adapter can also live in a community-maintained package. See [Share a channel adapter as a package](python/managed-agents-channels-http.md#share-a-channel-adapter-as-a-package) to publish reusable provider code that users import into their channel declarations.
 
 ## See also
 
-* [Identity](python/managed-deep-agents-identity.md): authenticate callers and scope channel runs to the resolved user.
-* [Schedules](python/managed-deep-agents-schedules.md): deliver scheduled results through a configured channel.
-* [Deploy an agent](python/managed-deep-agents-deploy.md): deploy project changes and configure secrets.
-* [CLI reference](python/managed-deep-agents-cli.md): review channel project-file conventions.
+* [Identity](python/managed-agents-identity.md): authenticate callers and scope channel runs to the resolved user.
+* [Schedules](python/managed-agents-schedules.md): deliver scheduled results through a configured channel.
+* [Deploy an agent](python/managed-agents-deploy.md): deploy project changes and configure secrets.
+* [CLI reference](python/managed-agents-cli.md): review channel project-file conventions.
 
 ***
 
 [Connect these docs](../use-these-docs.md) to your agent of choice via MCP for real-time answers.
 
-[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/managed-deep-agents-channels.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/managed-agents-channels.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).

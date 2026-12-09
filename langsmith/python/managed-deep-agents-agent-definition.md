@@ -1,20 +1,20 @@
 ---
-title: "Define a Managed Deep Agent"
-description: "Configure the model and core capabilities of a managed deep agent."
+title: "Define a Managed Agent"
+description: "Configure the model and core capabilities of a managed agent."
 source: "https://docs.langchain.com/langsmith/python/managed-deep-agents-agent-definition"
 category: "docs"
 tags: [docs, langsmith, managed-deep-agents-agent-definition]
 ---
 
-# Define a Managed Deep Agent
+# Define a Managed Agent
 
-> Configure the model and core capabilities of a managed deep agent.
+> Configure the model and core capabilities of a managed agent.
 
-The agent definition selects the model and core capabilities of a managed deep agent.
+The agent definition selects the model and core capabilities of a managed agent.
 
 > [!NOTE]
 >
-> Managed Deep Agents is in [beta](../release-stages.md) on [LangSmith Cloud](../cloud.md) and [Bring Your Own Cloud (BYOC)](../byoc.md). Use Managed Deep Agents CLI and SDK v0.10 or later for BYOC.
+> LangSmith Managed Agents is in [beta](../release-stages.md) on [LangSmith Cloud](../cloud.md) and [Bring Your Own Cloud (BYOC)](../byoc.md). Use Managed Agents CLI and SDK v0.10 or later for BYOC.
 
 The agent entry lives at the project root:
 
@@ -23,7 +23,7 @@ my-agent/
   agent.py
 ```
 
-For the full project layout, see [Project structure](managed-deep-agents-project-structure.md).
+For the full project layout, see [Project structure](managed-agents-project-structure.md).
 
 To define the agent, use `define_deep_agent`:
 
@@ -81,21 +81,21 @@ agent = define_deep_agent(
 )
 ```
 
-Configure the system prompt, skills, memory, sandbox, identity, channels, and schedules through their project files rather than the agent definition. See [Project structure](managed-deep-agents-project-structure.md). To select the system prompt, skills, MCP servers, memory, or sandbox for each run, see [Select configuration per run](#select-configuration-per-run).
+Configure the system prompt, skills, memory, sandbox, identity, channels, and schedules through their project files rather than the agent definition. See [Project structure](managed-agents-project-structure.md). To select the system prompt, skills, MCP servers, memory, or sandbox for each run, see [Select configuration per run](#select-configuration-per-run).
 
-`define_deep_agent` does not compile an agent. It returns a definition, and the managed runtime compiles it with [create\_deep\_agent](https://reference.langchain.com/python/deepagents/graph/create_deep_agent) at deploy time. The parameters below are the [create\_deep\_agent](https://reference.langchain.com/python/deepagents/graph/create_deep_agent) surface without the ones the runtime owns. See [Relationship to Deep Agents](managed-deep-agents-overview.md#relationship-to-deep-agents).
+`define_deep_agent` does not compile an agent. It returns a definition, and the managed runtime compiles it with [create\_deep\_agent](https://reference.langchain.com/python/deepagents/graph/create_deep_agent) at deploy time. The parameters below are the [create\_deep\_agent](https://reference.langchain.com/python/deepagents/graph/create_deep_agent) surface without the ones the runtime owns. See [Relationship to Deep Agents](managed-agents-overview.md#relationship-to-deep-agents).
 
 ## Parameters
 
 | Parameter | What it does |
 | - | - |
-| `name=` | Required. Pass a static string that starts with a letter and contains only letters, numbers, underscores, or hyphens, such as `"research-assistant"`.  Managed Deep Agents uses the name as the agent's graph ID and the default LangSmith deployment name, and clients pass it as `assistant_id` when they call the deployment. You can override the deployment name with `mda deploy --name` without changing the agent definition. |
+| `name=` | Required. Pass a static string that starts with a letter and contains only letters, numbers, underscores, or hyphens, such as `"research-assistant"`.  LangSmith Managed Agents uses the name as the agent's graph ID and the default LangSmith deployment name, and clients pass it as `assistant_id` when they call the deployment. You can override the deployment name with `mda deploy --name` without changing the agent definition. |
 | `model=` | Set the chat model the agent uses. The simplest option is a `provider:model` string. Add the provider's API key to `.env` so the model works locally and in the deployment.  Pass a LangChain chat model instance instead when you need to configure model parameters in code. For model options and supported providers, see [Models](../../deepagents/models.md).  To connect to LLM Gateway, see [Use LLM Gateway](#use-llm-gateway). |
-| `tools=` | Adds tools the agent can call. Pass tools in the `tools` list so the agent can call application logic or external services.  Define tools in local modules, import them into the agent entry, and add them to the definition. See [Custom tools](managed-deep-agents-tools.md). To add tools from remote MCP servers without importing them into the agent entry, use [MCP connectors](managed-deep-agents-mcp-connectors.md). |
-| `middleware=` | Adds behavior around model calls, tool calls, and the agent lifecycle. Pass middleware in the `middleware` list. Middleware runs in list order. See [Custom middleware](managed-deep-agents-middleware.md). |
-| `subagents=` | Defines specialized agents for delegated tasks. Pass subagent definitions when the agent should delegate specialized or context-heavy work. Each subagent can have its own prompt, model, and tools. See [Subagents](managed-deep-agents-subagents.md), including how to run a subagent in the background. |
-| `permissions=` | Controls path-level access for filesystem tools. Pass filesystem permission rules to control which paths the agent's built-in filesystem tools can read or write. Cleared when the project declares a [sandbox](managed-deep-agents-sandboxes.md), because a permission rule disables the sandbox `execute` tool. See [Permissions](../../deepagents/permissions.md). |
-| `interrupt_on=` | Pauses before selected tool calls for human approval. Set `interrupt_on` to pause before selected tool calls, so a person can approve, edit, or reject the call before it runs. See [Human-in-the-loop](managed-deep-agents-tools.md#human-in-the-loop). |
+| `tools=` | Adds tools the agent can call. Pass tools in the `tools` list so the agent can call application logic or external services.  Define tools in local modules, import them into the agent entry, and add them to the definition. See [Custom tools](managed-agents-tools.md). To add tools from remote MCP servers without importing them into the agent entry, use [MCP connectors](managed-agents-mcp-connectors.md). |
+| `middleware=` | Adds behavior around model calls, tool calls, and the agent lifecycle. Pass middleware in the `middleware` list. Middleware runs in list order. See [Custom middleware](managed-agents-middleware.md). |
+| `subagents=` | Defines specialized agents for delegated tasks. Pass subagent definitions when the agent should delegate specialized or context-heavy work. Each subagent can have its own prompt, model, and tools. See [Subagents](managed-agents-subagents.md), including how to run a subagent in the background. |
+| `permissions=` | Controls path-level access for filesystem tools. Pass filesystem permission rules to control which paths the agent's built-in filesystem tools can read or write. Cleared when the project declares a [sandbox](managed-agents-sandboxes.md), because a permission rule disables the sandbox `execute` tool. See [Permissions](../../deepagents/permissions.md). |
+| `interrupt_on=` | Pauses before selected tool calls for human approval. Set `interrupt_on` to pause before selected tool calls, so a person can approve, edit, or reject the call before it runs. See [Human-in-the-loop](managed-agents-tools.md#human-in-the-loop). |
 | `response_format=` | Set when the agent must return data that matches a schema instead of an unconstrained text response. See [Structured output](../../langchain/structured-output.md). |
 | `routes=` | Mounts Deep Agents backends at path prefixes. See [Mount your own backends](#mount-your-own-backends). |
 
@@ -128,14 +128,14 @@ agent = define_deep_agent(
 With this route, the agent's file tools read and write `/documents/a.md` as `/a.md` in the store backend.
 
 * Each prefix must be an absolute directory that starts and ends with `/`, such as `"/documents/"`.
-* A prefix cannot overlap the paths Managed Deep Agents mounts itself: `/instructions.md`, `/skills/`, and `/memories/`.
-* Routes apply to the file tools only. Shell commands in a [sandbox](managed-deep-agents-sandboxes.md) do not see them.
+* A prefix cannot overlap the paths LangSmith Managed Agents mounts itself: `/instructions.md`, `/skills/`, and `/memories/`.
+* Routes apply to the file tools only. Shell commands in a [sandbox](managed-agents-sandboxes.md) do not see them.
 
 ## Select configuration per run
 
 To select the agent's configuration for each run, export a function as `agent` instead of a definition. One deployment can then adapt to different users, tasks, or repositories. The function is a graph factory, the same pattern LangGraph uses to [rebuild a graph at runtime](../graph-rebuild.md): it receives the runtime and returns a definition.
 
-This example selects instructions and skills for the repository a run works on. It assumes the project has `skills/python-service/` and `skills/typescript-web/`, each with a [`SKILL.md`](managed-deep-agents-skills.md).
+This example selects instructions and skills for the repository a run works on. It assumes the project has `skills/python-service/` and `skills/typescript-web/`, each with a [`SKILL.md`](managed-agents-skills.md).
 
 **agent.py**
 
@@ -177,7 +177,7 @@ await client.runs.create(
 )
 ```
 
-Run context is application data, not verified identity. Check authorization in [tools](managed-deep-agents-tools.md) against the verified caller on the runtime.
+Run context is application data, not verified identity. Check authorization in [tools](managed-agents-tools.md) against the verified caller on the runtime.
 
 ### Select managed resources
 
@@ -194,11 +194,11 @@ A factory can also select the resources that a static agent reads from project f
 
 > [!NOTE]
 >
-> Browser declarations and per-run selection were added in SDK 0.10. Keep a root `browser.py` even when the factory selects a browser. See [Choose a browser per run](managed-deep-agents-browser-use.md#choose-a-browser-per-run) for scope, overrides, and disabling browser tools.
+> Browser declarations and per-run selection were added in SDK 0.10. Keep a root `browser.py` even when the factory selects a browser. See [Choose a browser per run](managed-agents-browser-use.md#choose-a-browser-per-run) for scope, overrides, and disabling browser tools.
 
 Static definitions cannot set these fields. A skill path must end in `skills/<name>` and point to a skill in the project. A factory can also return generated skill definitions, whose names must not duplicate project skill names.
 
-This example enables the docs MCP server on request and gives one repository a longer sandbox timeout. It imports the declarations from [`tools/mcp`](managed-deep-agents-mcp-connectors.md) and [`sandbox/`](managed-deep-agents-sandboxes.md):
+This example enables the docs MCP server on request and gives one repository a longer sandbox timeout. It imports the declarations from [`tools/mcp`](managed-agents-mcp-connectors.md) and [`sandbox/`](managed-agents-sandboxes.md):
 
 **agent.py**
 
@@ -228,24 +228,24 @@ def agent(runtime: ManagedServerRuntime[AppContext]):
     )
 ```
 
-A memory selection overrides the project's memory declaration for that run. User memory still mounts only for an authenticated person. See [Select layers for each run](managed-deep-agents-memory.md#select-layers-for-each-run).
+A memory selection overrides the project's memory declaration for that run. User memory still mounts only for an authenticated person. See [Select layers for each run](managed-agents-memory.md#select-layers-for-each-run).
 
 ### Keep the factory repeatable
 
-Managed Deep Agents calls the factory at the start of each run, and again when a run resumes or retries. Agent Server also calls it to read schemas and state. Follow these rules:
+LangSmith Managed Agents calls the factory at the start of each run, and again when a run resumes or retries. Agent Server also calls it to read schemas and state. Follow these rules:
 
 * **No side effects**: Return the same definition for the same context. Do not create records, call external APIs, or change shared state in the factory.
 * **Stable interrupts**: Keep middleware that can interrupt a run in every configuration. When a run resumes, the middleware that raised the interrupt must still be present.
 * **Inline name**: Set `name` as an inline string. `mda build` reads it without calling the factory and uses it as the graph ID and default deployment name.
 * **Model dependencies**: Install the integration package for every model the factory can return. The build does not detect them.
 
-To change behavior between model calls within a run, use [custom middleware](managed-deep-agents-middleware.md).
+To change behavior between model calls within a run, use [custom middleware](managed-agents-middleware.md).
 
 ### Cache compiled graphs
 
 `cached_agent` keeps the graph that a factory compiles and reuses it on later runs with the same parameters. Without it, a factory compiles a new graph on every run, and each run waits for that compile.
 
-`keyed_by` returns the parameters the graph depends on, as a JSON-serializable value. Managed Deep Agents compiles one graph for each distinct value. The factory gets only these parameters, so read per-run data, such as credentials, in tools or middleware.
+`keyed_by` returns the parameters the graph depends on, as a JSON-serializable value. Managed Agents compiles one graph for each distinct value. The factory gets only these parameters, so read per-run data, such as credentials, in tools or middleware.
 
 > [!NOTE]
 >
@@ -305,4 +305,4 @@ mda init my-agent --gateway
 
 [Connect these docs](../../use-these-docs.md) to your agent of choice via MCP for real-time answers.
 
-[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/managed-deep-agents-agent-definition.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/managed-agents-agent-definition.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).

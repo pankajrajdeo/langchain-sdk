@@ -255,6 +255,7 @@ paths:
           style: form
           explode: true
           schema:
+            type: array
             items:
               enum:
                 - THREAD_ID
@@ -283,7 +284,6 @@ paths:
                 - ERROR_PREVIEW
                 - TURN_NUMBER
               type: string
-            type: array
             title: Selects
         - description: >-
             `trace_filter` narrows traces by applying a LangSmith filter

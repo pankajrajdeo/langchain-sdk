@@ -194,6 +194,10 @@ To learn why to host LangGraph on Microsoft Foundry, read the [hosting blog post
 >
 > Use `langchain-azure-compute[sandboxes]` to give Deep Agents stateful workspaces on Azure Container Apps.
 
+> [card] [Microsoft Execution Containers (MXC)](../sandboxes/mxc.md)
+>
+> Run Deep Agents shell commands in an OS-enforced sandbox on the local machine.
+
 ### Backends
 
 > [card] [Azure Blob Storage](azure_ai.md#azure-blob-storage-backend)

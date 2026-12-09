@@ -21,23 +21,23 @@ tags: [index, javascript, deepagents]
 - [Async subagents](async-subagents.md) - Launch background subagents that run concurrently while the supervisor continues interacting with the user
 - [Backends](backends.md) - Choose and configure filesystem backends for Deep Agents. You can specify routes to different backends, implement virtual filesystems, and enforce policies.
 - [Browser use](browser-use.md) - Give a deep agent a browser so it can take actions on websites and test web apps end to end.
-- [Comparison with Claude Agent SDK](comparison.md) - Compare LangChain Deep Agents and Managed Deep Agents with the Claude Agent SDK to choose the right tool for your use case.
-- [Build a content builder agent](content-builder.md) - Build a content writing agent with brand voice, skills, subagents, and image generation using Managed Deep Agents or the Deep Agents SDK
+- [Comparison with Claude Agent SDK](comparison.md) - Compare LangChain Deep Agents and LangSmith Managed Agents with the Claude Agent SDK to choose the right tool for your use case.
+- [Build a content builder agent](content-builder.md) - Build a content writing agent with brand voice, skills, subagents, and image generation using LangSmith Managed Agents or the Deep Agents SDK
 - [Context engineering in Deep Agents](context-engineering.md) - Control what context your deep agent has access to and how it is managed across long-running tasks
 - [Customize Deep Agents](customization.md) - Learn how to customize Deep Agents with system prompts, tools, subagents, and more
-- [Build a deep research agent](deep-research.md) - Build a multi-step web research agent with subagent delegation using Managed Deep Agents or the Deep Agents SDK
+- [Build a deep research agent](deep-research.md) - Build a multi-step web research agent with subagent delegation using LangSmith Managed Agents or the Deep Agents SDK
 - [Dynamic subagents](dynamic-subagents.md) - Use interpreters to dispatch and orchestrate Deep Agents subagents from code
 - [Event streaming](event-streaming.md) - Stream subagents, messages, tool calls, and final output from Deep Agents.
 - [Fault tolerance](fault-tolerance.md) - Make your deep agent resilient with rate limiting, retries, fallbacks, and error handling
 - [Going to production](going-to-production.md) - Take your deep agent to production with persistent memory, sandboxes, resilience middleware, and deployment options
-- [Deep Agents overview](harness.md) - Agent harness for planning, subagents, and file-system context, available as Managed Deep Agents or the Deep Agents SDK
+- [Deep Agents overview](harness.md) - Agent harness for planning, subagents, and file-system context, available as LangSmith Managed Agents or the Deep Agents SDK
 - [Human-in-the-loop](human-in-the-loop.md) - Learn how to configure human approval for sensitive tool operations
 - [Interpreters](interpreters.md) - Run lightweight code inside Deep Agents to compose tools, orchestrate subagents, and transform structured data
 - [Model Context Protocol (MCP)](mcp.md) - Connect LangChain agents to MCP servers with MCPAdapter.
 - [Memory](memory.md) - Add persistent memory to agents built with Deep Agents so they learn and improve across conversations
 - [Models](models.md) - Configure model providers and parameters for Deep Agents
 - [Multimodal inputs and outputs](multimodal.md) - Use images, audio, video, and documents with Deep Agents when your model supports multimodal inputs and tool results
-- [Deep Agents overview](overview.md) - Agent harness for planning, subagents, and file-system context, available as Managed Deep Agents or the Deep Agents SDK
+- [Deep Agents overview](overview.md) - Agent harness for planning, subagents, and file-system context, available as LangSmith Managed Agents or the Deep Agents SDK
 - [Permissions](permissions.md) - Control filesystem access with declarative permission rules for Deep Agents
 - [Profiles](profiles.md) - Package per-provider and per-model defaults that Deep Agents applies when a model is selected
 - [Quickstart](quickstart.md) - Build your first deep agent in minutes

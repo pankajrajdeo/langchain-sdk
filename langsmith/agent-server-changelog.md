@@ -24,7 +24,7 @@ Deployments use the newest `stable` version by default and are automatically upd
 
 ## v0.20
 
-Latest version: `0.20.0rc5`
+Latest version: `0.20.0rc6`
 
 This minor line is still a release candidate. The last stable release is `0.19.3`.
 
@@ -70,6 +70,9 @@ This minor line is still a release candidate. The last stable release is `0.19.3
 * Initialize run and sweep failure metrics at zero so Prometheus counts the first event after it has scraped the baseline.
 * Fixes thread values and status after a state update that forks from a past checkpoint or updates a subgraph, which stored the forked-from or subgraph state on the thread.
 * Fixes thread history paging with `before` when `before` is a checkpoint config, which returned the newest checkpoints again on the in-memory runtime and failed with a 500 on the Postgres runtime's Python checkpointer.
+* An image or file that Deep Agents moved out of thread state keeps its `deepagents_blob` digest under the transcript data block's `extras`.
+* Fixes `keep_latest` thread pruning and thread TTL leaving every checkpoint in place on threads with DeltaChannels, such as deep agent threads. Pruning now keeps only the checkpoints needed to read each thread's latest state. Fixes rollback leaving the cancelled run's checkpoints on threads that use DeltaChannel, including runs rolled back while pending.
+* Fixes runs that kept running, calling tools and writing checkpoints after their thread or the run itself was deleted. Deleting a running run now also frees its thread and starts the thread's next queued run. Deprecates the delete run endpoint: cancel a run with `action=rollback` instead. Also fixes deleting a running run, or cancelling it with `action=rollback`, clearing the error its thread had from an earlier run.
 
 #### Security
 
@@ -84,12 +87,27 @@ This minor line is still a release candidate. The last stable release is `0.19.3
 * Updates locked Vite dependencies to patched releases.
 * Updates Go dependencies and the Go toolchain to patched versions to address published security advisories.
 * Stops self-hosted log export from sending exception messages and tracebacks.
+* Requires cryptography 50 or later; Intel macOS builds the dependency from source.
 
 #### General Notes
 
 * Drops support for langgraph versions older than 1.2.6, which fixes nested subgraph checkpoints being saved under the parent's namespace.
 
 > [accordion] v0.20 releases
+>
+> **2026-12-08**
+>
+> ## v0.20.0rc6
+>
+> ### Fixes
+>
+> * An image or file that Deep Agents moved out of thread state keeps its `deepagents_blob` digest under the transcript data block's `extras`.
+> * Fixes `keep_latest` thread pruning and thread TTL leaving every checkpoint in place on threads with DeltaChannels, such as deep agent threads. Pruning now keeps only the checkpoints needed to read each thread's latest state. Fixes rollback leaving the cancelled run's checkpoints on threads that use DeltaChannel, including runs rolled back while pending.
+> * Fixes runs that kept running, calling tools and writing checkpoints after their thread or the run itself was deleted. Deleting a running run now also frees its thread and starts the thread's next queued run. Deprecates the delete run endpoint: cancel a run with `action=rollback` instead. Also fixes deleting a running run, or cancelling it with `action=rollback`, clearing the error its thread had from an earlier run.
+>
+> ### Security
+>
+> * Requires cryptography 50 or later; Intel macOS builds the dependency from source.
 >
 > **2026-12-04**
 >
@@ -400,7 +418,7 @@ Latest version: `0.19.3`
 
 ## v0.18
 
-Latest version: `0.18.7`
+Latest version: `0.18.8`
 
 ### Changes
 
@@ -498,8 +516,19 @@ Latest version: `0.18.7`
 * Upgrades the bundled langgraph to 1.2.14 (GHSA-3fx2-cqw9-xr3c) and langgraph-checkpoint-postgres to 3.1.3 (GHSA-6hmw-9432-67qq). Interrupts in run outputs and in `values` and `updates` stream events now include `response_schema` (`null` when unset).
 * Updates Go dependencies and the Go toolchain to patched versions to address published security advisories.
 * Updates locked Vite versions in the JavaScript runtime to patched releases to address a published security advisory.
+* Update the bundled Datadog init binary to address vulnerable dependencies.
+* Update the bundled PostgreSQL driver to address security advisories.
 
 > [accordion] v0.18 releases
+>
+> **2026-12-07**
+>
+> ## v0.18.8
+>
+> ### Security
+>
+> * Update the bundled Datadog init binary to address vulnerable dependencies.
+> * Update the bundled PostgreSQL driver to address security advisories.
 >
 > **2026-12-03**
 >
@@ -997,7 +1026,7 @@ Latest version: `0.17.10`
 
 ## v0.16
 
-Latest version: `0.16.15`
+Latest version: `0.16.16`
 
 ### Changes
 
@@ -1071,8 +1100,19 @@ Latest version: `0.16.15`
 * Updates Vite in the JavaScript runtime lockfile to patched releases.
 * Updates Go dependencies, the Go toolchain and setuptools to patched versions to address published security advisories.
 * Updates zod in the JavaScript runtime to a patched version to address a published security advisory.
+* Update bundled Datadog and WebSocket dependencies to address security advisories.
+* Update the bundled PostgreSQL driver to address security advisories.
 
 > [accordion] v0.16 releases
+>
+> **2026-12-07**
+>
+> ## v0.16.16
+>
+> ### Security
+>
+> * Update bundled Datadog and WebSocket dependencies to address security advisories.
+> * Update the bundled PostgreSQL driver to address security advisories.
 >
 > **2026-11-24**
 >
@@ -1306,7 +1346,7 @@ Latest version: `0.16.15`
 
 ## v0.15
 
-Latest version: `0.15.17`
+Latest version: `0.15.18`
 
 ### Changes
 
@@ -1352,8 +1392,19 @@ Latest version: `0.15.17`
 * Updates Vite in the JavaScript runtime lockfile to patched releases.
 * Updates Go dependencies, the Go toolchain and setuptools to patched versions to address published security advisories.
 * Updates zod in the JavaScript runtime to a patched version to address a published security advisory.
+* Update bundled Datadog and WebSocket dependencies to address security advisories.
+* Update the bundled PostgreSQL driver to address security advisories.
 
 > [accordion] v0.15 releases
+>
+> **2026-12-08**
+>
+> ## v0.15.18
+>
+> ### Security
+>
+> * Update bundled Datadog and WebSocket dependencies to address security advisories.
+> * Update the bundled PostgreSQL driver to address security advisories.
 >
 > **2026-11-23**
 >

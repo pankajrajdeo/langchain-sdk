@@ -10,7 +10,7 @@ tags: [docs, langsmith, fleet, agent-identity]
 
 > Choose whether your Fleet agent authenticates with its own credentials or with each user's credentials.
 
-Agent identity controls whose [credentials](workspace-admin.md) the agent uses when it interacts with apps and services.
+Agent identity controls whose [credentials](workspace-admin.md) the agent uses when it interacts with apps, services, and [computer access profiles](computer-use.md#whose-credentials-are-used).
 
 > [!WARNING]
 >
@@ -24,7 +24,7 @@ Use fixed credentials when:
 
 * The agent operates as a shared service (for example, a team Slack bot or a daily briefing agent).
 * You want a single set of authenticated accounts for all users.
-* The agent needs to run on [channels](channels.md) or [schedules](schedules.md), which require fixed credentials. Microsoft Teams is the exception: it also runs agents with user credentials. See [Who the agent runs as](teams-app.md#who-the-agent-runs-as).
+* You want a shared [channel](channels.md) or [schedule](schedules.md) to always use one account.
 
 With fixed credentials, all actions the agent takes (sending emails, posting messages, reading calendars) use the account that the agent owner connected during setup.
 
@@ -38,7 +38,7 @@ Use user credentials when:
 * You need per-user access control so the agent only sees what that user is authorized to see.
 * Audit trails need to reflect which user performed each action.
 
-With user credentials, each user authenticates individually the first time they interact with the agent. The agent uses that user's tokens for all subsequent actions in their threads.
+With user credentials, each user authenticates individually the first time they interact with the agent. The agent uses that user's tokens for all subsequent actions in their threads. Triggered and scheduled runs resolve credentials as described in [Whose credentials are used](computer-use.md#whose-credentials-are-used). For Microsoft Teams, see [Who the agent runs as](teams-app.md#who-the-agent-runs-as).
 
 ## Set agent identity
 

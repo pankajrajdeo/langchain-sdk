@@ -1,12 +1,12 @@
 ---
-title: "Managed Deep Agents runtime"
+title: "Managed Agents runtime"
 description: "Read run context, the verified caller, the thread, and the sandbox from the native runtime types that agent factories, tools, and middleware receive."
 source: "https://docs.langchain.com/langsmith/python/managed-deep-agents-runtime"
 category: "docs"
 tags: [docs, langsmith, managed-deep-agents-runtime]
 ---
 
-# Managed Deep Agents runtime
+# Managed Agents runtime
 
 > Read run context, the verified caller, the thread, and the sandbox from the native runtime types that agent factories, tools, and middleware receive.
 
@@ -14,11 +14,11 @@ Agent factories, tools, and middleware hooks each receive a runtime. It is the n
 
 > [!NOTE]
 >
-> Managed Deep Agents is in [beta](../release-stages.md) on [LangSmith Cloud](../cloud.md) and [Bring Your Own Cloud (BYOC)](../byoc.md). Use Managed Deep Agents CLI and SDK v0.10 or later for BYOC.
+> LangSmith Managed Agents is in [beta](../release-stages.md) on [LangSmith Cloud](../cloud.md) and [Bring Your Own Cloud (BYOC)](../byoc.md). Use Managed Agents CLI and SDK v0.10 or later for BYOC.
 
 ## Understand the runtime types
 
-Managed Deep Agents extends one native type for each place your code runs:
+LangSmith Managed Agents extends one native type for each place your code runs:
 
 | Code | Type | Extends |
 | - | - | - |
@@ -28,19 +28,19 @@ Managed Deep Agents extends one native type for each place your code runs:
 
 Type parameters follow the native order, so `ManagedToolRuntime` takes context first, then state. Both parameters are optional. `ManagedDeepAgentRuntime` is an alias for `ManagedToolRuntime`.
 
-Each type keeps every native field and method, such as `context`, `state`, `store`, `stream_writer`, and `tool_call_id`. Managed Deep Agents adds three fields:
+Each type keeps every native field and method, such as `context`, `state`, `store`, `stream_writer`, and `tool_call_id`. Managed Agents adds three fields:
 
 * **`server_info`**: Native server metadata plus the verified caller. Tools and middleware receive it.
 * **`thread`**: The run's thread and the channel conversation it came from. See [Thread](#thread).
-* **`backend`**: The thread's [sandbox](managed-deep-agents-sandboxes.md) filesystem. `None` when the project declares no sandbox.
+* **`backend`**: The thread's [sandbox](managed-agents-sandboxes.md) filesystem. `None` when the project declares no sandbox.
 
 ## Separate context, caller, and delivery
 
 Context, the caller, and the channel delivery come from different sources and have different trust levels. The runtime keeps them in separate fields:
 
 * **Context** comes from the `context` parameter of an API call. LangGraph validates it against your context schema. Use it to select behavior, not to grant access.
-* **Server info** comes from [identity](managed-deep-agents-identity.md), which resolves the caller from a verified token. Managed Deep Agents strips identity keys that a client sends through `configurable`, so use this field for authorization.
-* **Channel** comes from managed [channel](managed-deep-agents-channels.md) ingress, which verifies the delivery before the run starts. A `channel` key in a direct API call's context does not create `runtime.thread.origin`.
+* **Server info** comes from [identity](managed-agents-identity.md), which resolves the caller from a verified token. LangSmith Managed Agents strips identity keys that a client sends through `configurable`, so use this field for authorization.
+* **Channel** comes from managed [channel](managed-agents-channels.md) ingress, which verifies the delivery before the run starts. A `channel` key in a direct API call's context does not create `runtime.thread.origin`.
 
 API callers pass context next to the input:
 
@@ -55,7 +55,7 @@ await client.runs.create(
 
 ### Handle channel runs without context
 
-A channel delivery carries no application context. Managed Deep Agents removes delivery data before LangGraph validates context, so required context fields do not reject channel runs. Direct API runs keep native validation.
+A channel delivery carries no application context. Managed Agents removes delivery data before LangGraph validates context, so required context fields do not reject channel runs. Direct API runs keep native validation.
 
 On channel runs, context is `None` in the agent factory, tools, and middleware.
 
@@ -63,7 +63,7 @@ To tell a channel run from a direct run, check `runtime.thread.origin`.
 
 ## Read the runtime in the agent factory
 
-An agent factory receives a `ManagedServerRuntime`: the native [`ServerRuntime`](../graph-rebuild.md) plus `thread` and `backend`. To write a factory, see [Select configuration per run](managed-deep-agents-agent-definition.md#select-configuration-per-run).
+An agent factory receives a `ManagedServerRuntime`: the native [`ServerRuntime`](../graph-rebuild.md) plus `thread` and `backend`. To write a factory, see [Select configuration per run](managed-agents-agent-definition.md#select-configuration-per-run).
 
 Agent Server also calls the factory to read schemas and state. `access_context` names the operation. [`execution_runtime`](../graph-rebuild.md#access-contexts) is `None` outside `threads.create_run`, so read run context from `execution_runtime.context`. Return the same graph structure and schemas from every call.
 
@@ -71,7 +71,7 @@ Agent Server also calls the factory to read schemas and state. `access_context` 
 
 ## Read the runtime in tools
 
-Annotate the runtime parameter with `ManagedToolRuntime`. Managed Deep Agents injects the managed runtime for that parameter, whatever its name:
+Annotate the runtime parameter with `ManagedToolRuntime`. LangSmith Managed Agents injects the managed runtime for that parameter, whatever its name:
 
 **tools/check_order.py**
 
@@ -98,7 +98,7 @@ async def check_order(order_id: str, runtime: ManagedToolRuntime[AppContext]) ->
     return f"Order {order_id} for {principal.id} ships from {region}."
 ```
 
-`principal` is absent when no caller resolved, because identity is opt-in. `post` sends an additional message, and the agent's final reply still posts automatically. For more on writing tools, see [Custom tools](managed-deep-agents-tools.md).
+`principal` is absent when no caller resolved, because identity is opt-in. `post` sends an additional message, and the agent's final reply still posts automatically. For more on writing tools, see [Custom tools](managed-agents-tools.md).
 
 ## Read the runtime in middleware
 
@@ -127,7 +127,7 @@ def log_caller(state: AgentState, runtime: Runtime[AppContext]) -> None:
     return None
 ```
 
-Tool-call hooks receive a `ManagedToolRuntime`. Declarative subagents receive the same managed fields. Neither requires an identity or sandbox declaration. For more on writing middleware, see [Custom middleware](managed-deep-agents-middleware.md).
+Tool-call hooks receive a `ManagedToolRuntime`. Declarative subagents receive the same managed fields. Neither requires an identity or sandbox declaration. For more on writing middleware, see [Custom middleware](managed-agents-middleware.md).
 
 ## Reference the managed fields
 
@@ -140,7 +140,7 @@ Tool-call hooks receive a `ManagedToolRuntime`. Declarative subagents receive th
 * **`link`**: The account link. `status` currently reports `"not_required"`.
 * **`source`**: Where the run entered. `provider` is a value such as `"http"`, `"schedule"`, `"studio"`, or `"slack"`, with an optional `thread_id`.
 
-Read the caller from `principal`, not from the native `user`. For identity providers and claim mapping, see [Identity](managed-deep-agents-identity.md).
+Read the caller from `principal`, not from the native `user`. For identity providers and claim mapping, see [Identity](managed-agents-identity.md).
 
 ### Thread
 
@@ -161,33 +161,35 @@ Read the caller from `principal`, not from the native `user`. For identity provi
 * **`name`**: The configured channel name.
 * **`provider`**: The provider label, such as `"slack"`.
 * **`event`**: The typed delivery. `None` in a run that no channel event started, such as a Studio resume. See the event types below.
-* **`raw_event`**: The original provider payload, when the channel supplies one. For Slack, this is the inner Slack event without HTTP headers or the Trigger envelope. A resume can omit it.
+* **`raw_event`**: The original provider payload, when the channel supplies one. For Slack, this is the inner Slack event without HTTP headers or the Trigger envelope. A resume or scheduled run can omit it.
+* **`address`**: The typed conversation address for the thread, such as `SlackChannelAddress` with `conversation_id` and optional `thread_ts`. Present on every run of the thread, including scheduled runs. `None` for providers without a typed address, such as `channels.http()`. Requires `managed-deepagents` version 0.11 or later.
 * **`post`**: An async function that sends a message to the conversation that started the run. `None` when the channel cannot send.
 
 `event.type` is one of:
 
 * **`message`**: A new message. `messages` holds the incoming messages.
-* **`user_prompt_response`**: A reply to an interactive prompt. Carries `action`, an optional `value`, and an optional `correlation_id`. See [Agent-owned interrupts](managed-deep-agents-agent-owned-interrupts.md).
+* **`schedule`**: A scheduled run on a channel-originated thread. Carries `new_thread`.
+* **`user_prompt_response`**: A reply to an interactive prompt. Carries `action`, an optional `value`, and an optional `correlation_id`. See [Agent-owned interrupts](managed-agents-agent-owned-interrupts.md).
 * **`interrupt_resume`**: A resume for a pending interrupt. `resume` holds the resume value.
 
-`post` accepts a content message, `{"type": "content", "content": ...}`, or a native message, `{"type": "native", "native": ...}`. The built-in Slack channel sends text content only. The reply target stays private: `post` has no address or destination override, and code cannot read or replace the target.
+`post` accepts a content message, `{"type": "content", "content": ...}`, or a native message, `{"type": "native", "native": ...}`. The built-in Slack channel sends text content only. By default, `post` replies to the conversation that started the run.
 
 ### Backend
 
-`runtime.backend` reads and writes files in the thread's sandbox. See [Read and write sandbox files from code](managed-deep-agents-sandboxes.md#read-and-write-sandbox-files-from-code).
+`runtime.backend` reads and writes files in the thread's sandbox. See [Read and write sandbox files from code](managed-agents-sandboxes.md#read-and-write-sandbox-files-from-code).
 
 ## See also
 
 * [Runtime](../../langchain/runtime.md)
 * [Rebuild graph at runtime](../graph-rebuild.md)
-* [Agent definition](managed-deep-agents-agent-definition.md)
-* [Custom tools](managed-deep-agents-tools.md)
-* [Custom middleware](managed-deep-agents-middleware.md)
-* [Channels](managed-deep-agents-channels.md)
-* [Identity](managed-deep-agents-identity.md)
+* [Agent definition](managed-agents-agent-definition.md)
+* [Custom tools](managed-agents-tools.md)
+* [Custom middleware](managed-agents-middleware.md)
+* [Channels](managed-agents-channels.md)
+* [Identity](managed-agents-identity.md)
 
 ***
 
 [Connect these docs](../../use-these-docs.md) to your agent of choice via MCP for real-time answers.
 
-[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/managed-deep-agents-runtime.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/managed-agents-runtime.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).

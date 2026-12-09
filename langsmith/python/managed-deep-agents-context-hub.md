@@ -1,32 +1,32 @@
 ---
-title: "Manage Context Hub for Managed Deep Agents"
-description: "Understand how Managed Deep Agents stores instructions, skills, and durable memory in LangSmith Context Hub."
+title: "Manage Context Hub for Managed Agents"
+description: "Understand how LangSmith Managed Agents stores instructions, skills, and durable memory in LangSmith Context Hub."
 source: "https://docs.langchain.com/langsmith/python/managed-deep-agents-context-hub"
 category: "docs"
 tags: [docs, langsmith, managed-deep-agents-context-hub]
 ---
 
-# Manage Context Hub for Managed Deep Agents
+# Manage Context Hub for Managed Agents
 
-> Understand how Managed Deep Agents stores instructions, skills, and durable memory in LangSmith Context Hub.
+> Understand how LangSmith Managed Agents stores instructions, skills, and durable memory in LangSmith Context Hub.
 
-Managed Deep Agents stores deploy-owned instructions and skills, and optional durable memory, in [LangSmith Context Hub](../use-the-context-hub.md). That split lets you change agent behavior without rebuilding application code, while the project remains the source of truth for lasting instruction and skill updates.
+LangSmith Managed Agents stores deploy-owned instructions and skills, and optional durable memory, in [LangSmith Context Hub](../use-the-context-hub.md). That split lets you change agent behavior without rebuilding application code, while the project remains the source of truth for lasting instruction and skill updates.
 
 > [!NOTE]
 >
-> Managed Deep Agents is in [beta](../release-stages.md) on [LangSmith Cloud](../cloud.md) and [Bring Your Own Cloud (BYOC)](../byoc.md). Use Managed Deep Agents CLI and SDK v0.10 or later for BYOC.
+> LangSmith Managed Agents is in [beta](../release-stages.md) on [LangSmith Cloud](../cloud.md) and [Bring Your Own Cloud (BYOC)](../byoc.md). Use Managed Agents CLI and SDK v0.10 or later for BYOC.
 
 ## What lives in Context Hub
 
 | Content | Project source | Synced on `mda deploy` | Writable by the agent |
 | - | - | - | - |
-| System prompt | [`instructions.md`](managed-deep-agents-instructions.md) | Yes | No |
-| Skills | [`skills/`](managed-deep-agents-skills.md) | Yes | No |
-| Durable memory | Optional [`memory`](managed-deep-agents-memory.md) declaration | Enables declared layers; does not overwrite existing memory | Yes, under the enabled `/memories/` mounts |
+| System prompt | [`instructions.md`](managed-agents-instructions.md) | Yes | No |
+| Skills | [`skills/`](managed-agents-skills.md) | Yes | No |
+| Durable memory | Optional [`memory`](managed-agents-memory.md) declaration | Enables declared layers; does not overwrite existing memory | Yes, under the enabled `/memories/` mounts |
 
 Tools, middleware, MCP connectors, channels, schedules, sandboxes, and the agent definition ship with the compiled deployment. They are not synced to Context Hub.
 
-For ownership of managed runtime fields, see [Agent definition](managed-deep-agents-agent-definition.md).
+For ownership of managed runtime fields, see [Agent definition](managed-agents-agent-definition.md).
 
 ## Source of truth
 
@@ -41,7 +41,7 @@ The project and Context Hub both hold copies of `instructions.md` and `skills/`.
 `mda deploy` syncs deploy-owned context as part of the deploy pipeline:
 
 * **Instructions and skills**: Each deploy updates the agent's Context Hub repo from the project files. Later deploys sync the project copies again. For skills, deploys also remove deployed skill files that no longer exist locally.
-* **Durable memory**: The runtime mounts enabled layers at `/memories/agent/`, `/memories/assistant/`, or `/memories/user/`, subject to each layer's access rules. See [Memory](managed-deep-agents-memory.md) for configuration and access defaults. Deploys do not overwrite content already stored there.
+* **Durable memory**: The runtime mounts enabled layers at `/memories/agent/`, `/memories/assistant/`, or `/memories/user/`, subject to each layer's access rules. See [Memory](managed-agents-memory.md) for configuration and access defaults. Deploys do not overwrite content already stored there.
 * **Conflicts**: If `instructions.md` or `skills/` changed in Context Hub since the last `mda deploy`, the CLI stops before syncing and asks whether to overwrite the Context Hub copy with the project copy. The default answer keeps the Context Hub version and skips syncing that section. In a non-interactive shell there is no prompt. The deploy exits with an error, and you must re-run with `--context-strategy overwrite` or `--context-strategy keep-hub`. Re-running `mda deploy` on its own reports the same conflict again.
 * **Concurrent edits**: If the repo changes during the sync itself, the deploy fails with a commit conflict. Re-run `mda deploy`.
 
@@ -68,7 +68,7 @@ Non-interactive conflict (CI or redirected output):
 | `overwrite` | Replace the Hub-edited `instructions.md` or `skills/` with the project copy, then continue the deploy. |
 | `keep-hub` | Keep the Context Hub version, skip syncing that section, and continue the deploy. |
 
-For the full deploy step list and flags, see the [CLI reference](managed-deep-agents-cli.md#deploy-projects). For secrets routing and deploy options, see [Deploy an agent](managed-deep-agents-deploy.md).
+For the full deploy step list and flags, see the [CLI reference](managed-agents-cli.md#deploy-projects). For secrets routing and deploy options, see [Deploy an agent](managed-agents-deploy.md).
 
 ## Edit context in LangSmith
 
@@ -80,27 +80,27 @@ After a successful deploy:
 
 For lasting changes, edit the project copies and redeploy. For how deploy resolves Hub edits, see [Source of truth](#source-of-truth).
 
-For browsing commits, promoting environments, and Context Hub concepts outside Managed Deep Agents, see [Use the Context Hub](../use-the-context-hub.md) and [Context engineering concepts](../context-engineering-concepts.md).
+For browsing commits, promoting environments, and Context Hub concepts outside LangSmith Managed Agents, see [Use the Context Hub](../use-the-context-hub.md) and [Context engineering concepts](../context-engineering-concepts.md).
 
 ## Local development
 
 `mda dev` creates a local Context Hub mock for instructions, skills, and memory. Local Studio sessions do not create or update the hosted Context Hub repo for a deployment.
 
-For more information, see [Develop locally with LangSmith Studio](managed-deep-agents-local-development.md).
+For more information, see [Develop locally with LangSmith Studio](managed-agents-local-development.md).
 
 ## Choose where context belongs
 
 | Goal | Use |
 | - | - |
-| Always-on system prompt | [Instructions](managed-deep-agents-instructions.md) |
-| Task-specific procedures | [Skills](managed-deep-agents-skills.md) |
-| Knowledge the agent learns and retains across threads | [Memory](managed-deep-agents-memory.md) |
-| Application logic and external calls | [Tools](managed-deep-agents-tools.md), [MCP connectors](managed-deep-agents-mcp-connectors.md), or [middleware](managed-deep-agents-middleware.md) |
+| Always-on system prompt | [Instructions](managed-agents-instructions.md) |
+| Task-specific procedures | [Skills](managed-agents-skills.md) |
+| Knowledge the agent learns and retains across threads | [Memory](managed-agents-memory.md) |
+| Application logic and external calls | [Tools](managed-agents-tools.md), [MCP connectors](managed-agents-mcp-connectors.md), or [middleware](managed-agents-middleware.md) |
 
 ## See also
 
-* [Project structure](managed-deep-agents-project-structure.md)
-* [Deploy an agent](managed-deep-agents-deploy.md)
+* [Project structure](managed-agents-project-structure.md)
+* [Deploy an agent](managed-agents-deploy.md)
 * [Use the Context Hub](../use-the-context-hub.md)
 * [Manage contexts with the SDK](../manage-contexts-sdk.md)
 
@@ -108,4 +108,4 @@ For more information, see [Develop locally with LangSmith Studio](managed-deep-a
 
 [Connect these docs](../../use-these-docs.md) to your agent of choice via MCP for real-time answers.
 
-[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/managed-deep-agents-context-hub.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/managed-agents-context-hub.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).

@@ -1,6 +1,6 @@
 ---
 title: "Deep Agents overview"
-description: "Agent harness for planning, subagents, and file-system context, available as Managed Deep Agents or the Deep Agents SDK"
+description: "Agent harness for planning, subagents, and file-system context, available as LangSmith Managed Agents or the Deep Agents SDK"
 source: "https://docs.langchain.com/oss/javascript"
 category: "docs"
 tags: [docs, javascript]
@@ -8,11 +8,11 @@ tags: [docs, javascript]
 
 # Deep Agents overview
 
-> Agent harness for planning, subagents, and file-system context, available as Managed Deep Agents or the Deep Agents SDK
+> Agent harness for planning, subagents, and file-system context, available as LangSmith Managed Agents or the Deep Agents SDK
 
 Deep Agents is the [agent harness](concepts/products.md#agent-harnesses-like-the-deep-agents-sdk) for complex, multi-step work. It adds planning, a virtual filesystem for context, subagent spawning, and long-term memory on top of LangChain and LangGraph.
 
-Start with [Managed Deep Agents](../langsmith/javascript/managed-deep-agents-overview.md) to run production agents without having to manage infrastructure. Alternatively, for maximum flexibility while using the same Deep Agents harness, use the [Deep Agents SDK](#self-host-with-the-sdk) and host agents yourself, or run a custom [Agent Server](../langsmith/agent-server.md).
+Start with [LangSmith Managed Agents](../langsmith/javascript/managed-agents-overview.md) to run production agents without having to manage infrastructure. Alternatively, for maximum flexibility while using the same Deep Agents harness, use the [Deep Agents SDK](#self-host-with-the-sdk) and host agents yourself, or run a custom [Agent Server](../langsmith/agent-server.md).
 
 > [!TIP]
 >
@@ -20,7 +20,7 @@ Start with [Managed Deep Agents](../langsmith/javascript/managed-deep-agents-ove
 
 ## Choose how to run Deep Agents
 
-> [card] [Managed Deep Agents](../langsmith/javascript/managed-deep-agents-overview.md)
+> [card] [LangSmith Managed Agents](../langsmith/javascript/managed-agents-overview.md)
 >
 > Build deep agents with managed deployment infrastructure for complex, long-running tasks. LangSmith runs the harness, Agent Server, sandboxes, and schedules.
 
@@ -41,7 +41,7 @@ Optional capabilities such as [task planning](#task-planning) and [skills](#skil
 
 ## Self-host with the SDK
 
-Use the open source SDK when you run the agent in your own process or container, need a custom [backend](deepagents/backends.md), store, or checkpointer, or want an [Agent Server](../langsmith/agent-server.md) you configure yourself. For managed deployment instead, see [Managed Deep Agents](../langsmith/javascript/managed-deep-agents-overview.md).
+Use the open source SDK when you run the agent in your own process or container, need a custom [backend](deepagents/backends.md), store, or checkpointer, or want an [Agent Server](../langsmith/agent-server.md) you configure yourself. For managed deployment instead, see [LangSmith Managed Agents](../langsmith/javascript/managed-agents-overview.md).
 
 ### Try it
 
@@ -408,7 +408,7 @@ For more information, see [Human-in-the-loop](deepagents/human-in-the-loop.md).
 
 ## Get started
 
-> [card] [Managed Deep Agents](../langsmith/javascript/managed-deep-agents-overview.md)
+> [card] [LangSmith Managed Agents](../langsmith/javascript/managed-agents-overview.md)
 >
 > Build deep agents with managed deployment infrastructure
 

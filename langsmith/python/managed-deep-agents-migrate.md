@@ -1,61 +1,61 @@
 ---
-title: "Move from Deep Agents to Managed Deep Agents"
-description: "Convert an agent built with create_deep_agent into a Managed Deep Agents project."
+title: "Move from Deep Agents to Managed Agents"
+description: "Convert an agent built with create_deep_agent into a LangSmith Managed Agents project."
 source: "https://docs.langchain.com/langsmith/python/managed-deep-agents-migrate"
 category: "docs"
 tags: [docs, langsmith, managed-deep-agents-migrate]
 ---
 
-# Move from Deep Agents to Managed Deep Agents
+# Move from Deep Agents to Managed Agents
 
-> Convert an agent built with create_deep_agent into a Managed Deep Agents project.
+> Convert an agent built with create_deep_agent into a LangSmith Managed Agents project.
 
-Managed Deep Agents runs the same [Deep Agents](../../deepagents/overview.md) harness you already build against, so moving an existing agent is a repackaging job rather than a rewrite. Your tools, middleware, and subagents carry over as they are. The agent entry changes, and the system prompt, skills, and memory move into project files.
+LangSmith Managed Agents runs the same [Deep Agents](../../deepagents/overview.md) harness you already build against, so moving an existing agent is a repackaging job rather than a rewrite. Your tools, middleware, and subagents carry over as they are. The agent entry changes, and the system prompt, skills, and memory move into project files.
 
 > [!NOTE]
 >
-> Managed Deep Agents is in [beta](../release-stages.md) on [LangSmith Cloud](../cloud.md) and [Bring Your Own Cloud (BYOC)](../byoc.md). Use Managed Deep Agents CLI and SDK v0.10 or later for BYOC.
+> LangSmith Managed Agents is in [beta](../release-stages.md) on [LangSmith Cloud](../cloud.md) and [Bring Your Own Cloud (BYOC)](../byoc.md). Use Managed Agents CLI and SDK v0.10 or later for BYOC.
 
 ## Decide whether to move
 
-Managed Deep Agents runs the same harness, so the agent itself behaves the same. Tools, middleware, and subagents work as they do today. Moving adds the layer around the agent: Slack and other chat surfaces, OAuth for end users, scheduled runs, a managed sandbox, and durable memory become declarations in a project file rather than services you build and operate.
+LangSmith Managed Agents runs the same harness, so the agent itself behaves the same. Tools, middleware, and subagents work as they do today. Moving adds the layer around the agent: Slack and other chat surfaces, OAuth for end users, scheduled runs, a managed sandbox, and durable memory become declarations in a project file rather than services you build and operate.
 
 Move an agent when you want that layer without running it. Stay on Deep Agents when you need to own it.
 
-| | Deep Agents | Managed Deep Agents |
+| | Deep Agents | Managed Agents |
 | - | - | - |
 | **Hosting** | You run the agent in your own process or container, or deploy it on [LangSmith Agent Server](../agent-server.md). | LangSmith hosts the agent on Agent Server. `mda deploy` is the whole deployment step. |
-| **Filesystem and shell** | Any [backend](../../deepagents/backends.md): agent state, local disk, a store, or a [sandbox](../../deepagents/sandboxes.md) you provision with a provider. | One managed [sandbox](managed-deep-agents-sandboxes.md), declared in a file. LangSmith creates it, snapshots it, and stops it when idle. |
-| **Memory across conversations** | You run the storage and wire it up yourself. | One shared [memory](managed-deep-agents-memory.md) tree, enabled by adding a file. |
-| **Third-party access for end users** | You provision and store credentials for each user. | [Connections](managed-deep-agents-connections.md) hold workspace secrets and run OAuth, so end users authorize services themselves. |
-| **Chat surfaces** | You write the integration. | [Channels](managed-deep-agents-channels.md) connect Slack and other messaging services. |
-| **Scheduled runs** | You run the scheduler. | [Schedules](managed-deep-agents-schedules.md) run managed cron jobs. |
+| **Filesystem and shell** | Any [backend](../../deepagents/backends.md): agent state, local disk, a store, or a [sandbox](../../deepagents/sandboxes.md) you provision with a provider. | One managed [sandbox](managed-agents-sandboxes.md), declared in a file. LangSmith creates it, snapshots it, and stops it when idle. |
+| **Memory across conversations** | You run the storage and wire it up yourself. | One shared [memory](managed-agents-memory.md) tree, enabled by adding a file. |
+| **Third-party access for end users** | You provision and store credentials for each user. | [Connections](managed-agents-connections.md) hold workspace secrets and run OAuth, so end users authorize services themselves. |
+| **Chat surfaces** | You write the integration. | [Channels](managed-agents-channels.md) connect Slack and other messaging services. |
+| **Scheduled runs** | You run the scheduler. | [Schedules](managed-agents-schedules.md) run managed cron jobs. |
 | **Code around the agent** | Yours to write, including custom routes and application code. | The agent only. For custom routes or application code, use [LangSmith Agent Server](../agent-server.md). |
 
-The harness is the same either way. Start with [Managed Deep Agents](managed-deep-agents-overview.md) for new agents when you want to run production agents without having to manage infrastructure. Use this guide when you already have a Deep Agents SDK agent and want the managed runtime. For using the same Deep Agents harness and hosting agents yourself or running a custom [Agent Server](../agent-server.md), see [Going to production](../../deepagents/going-to-production.md).
+The harness is the same either way. Start with [Managed Agents](managed-agents-overview.md) for new agents when you want to run production agents without having to manage infrastructure. Use this guide when you already have a Deep Agents SDK agent and want the managed runtime. For using the same Deep Agents harness and hosting agents yourself or running a custom [Agent Server](../agent-server.md), see [Going to production](../../deepagents/going-to-production.md).
 
 ## Understand what changes
 
-[create\_deep\_agent](https://reference.langchain.com/python/deepagents/graph/create_deep_agent) compiles an agent in your process, so it takes the backend, store, and checkpointer as parameters. `define_deep_agent` returns a definition instead, and the managed runtime compiles it. The definition is configuration rather than a runnable agent: the `mda` CLI consumes it on `mda dev` and `mda deploy`, and the runtime supplies the managed pieces at that point. For the full picture, see [Relationship to Deep Agents](managed-deep-agents-overview.md#relationship-to-deep-agents).
+[create\_deep\_agent](https://reference.langchain.com/python/deepagents/graph/create_deep_agent) compiles an agent in your process, so it takes the backend, store, and checkpointer as parameters. `define_deep_agent` returns a definition instead, and the managed runtime compiles it. The definition is configuration rather than a runnable agent: the `mda` CLI consumes it on `mda dev` and `mda deploy`, and the runtime supplies the managed pieces at that point. For the full picture, see [Relationship to Deep Agents](managed-agents-overview.md#relationship-to-deep-agents).
 
 ## Check what does not carry over
 
 Most agents move without changes beyond the entry file. Four cases need a decision first:
 
-* **Custom backends**: Managed Deep Agents supplies the agent's default backend. This is thread-scoped agent state, or a [managed sandbox](managed-deep-agents-sandboxes.md) when the project declares one. You cannot replace the default backend. To keep your own backend, mount it at a path prefix, such as `/documents/`, with [`routes`](managed-deep-agents-agent-definition.md#mount-your-own-backends). Routes require 0.10.3 or later.
+* **Custom backends**: LangSmith Managed Agents supplies the agent's default backend. This is thread-scoped agent state, or a [managed sandbox](managed-agents-sandboxes.md) when the project declares one. You cannot replace the default backend. To keep your own backend, mount it at a path prefix, such as `/documents/`, with [`routes`](managed-agents-agent-definition.md#mount-your-own-backends). Routes require 0.10.3 or later.
 * **Your own store or checkpointer**: Threads, runs, and persistence come from [Agent Server](../agent-server.md). An agent that depends on a specific store implementation needs that logic moved into a tool or middleware.
-* **Custom application code and routes**: Managed Deep Agents hosts the agent, not an arbitrary web application. For custom routes, advanced authentication, or application code around the agent, use [LangSmith Agent Server](../agent-server.md) instead.
+* **Custom application code and routes**: Managed Agents hosts the agent, not an arbitrary web application. For custom routes, advanced authentication, or application code around the agent, use [LangSmith Agent Server](../agent-server.md) instead.
 * **Custom state schemas in Python**: `define_deep_agent` does not accept `state_schema`, so an agent that extends `DeepAgentState` cannot move as is. The TypeScript `defineDeepAgent` does accept `stateSchema`.
 
 If none of these apply, the agent logic transfers as written.
 
-Convert a Deep Agents project into a Managed Deep Agents project.
+Convert a Deep Agents project into a Managed Agents project.
 
-Convert this codebase from a self-hosted Deep Agents agent into a Managed Deep Agents (MDA) project.
+Convert this codebase from a self-hosted Deep Agents agent into a Managed Agent project.
 
 ## Step 1: Read the guide
 
-Fetch and follow [https://docs.langchain.com/langsmith/python/managed-deep-agents-migrate.md](managed-deep-agents-migrate.md) as the source of truth for the parameter mapping and project layout.
+Fetch and follow [https://docs.langchain.com/langsmith/python/managed-agents-migrate.md](managed-agents-migrate.md) as the source of truth for the parameter mapping and project layout.
 
 ## Step 2: Add the SDK
 
@@ -78,7 +78,7 @@ Find the `create_deep_agent` (or `createDeepAgent`) call site, then:
 
 ## Step 4: Handle gaps explicitly
 
-If the codebase passes `state_schema` in Python, needs a custom backend for every path rather than under a prefix, or wraps the agent in its own server routes or application code, stop and ask the user how to proceed. Managed Deep Agents does not accept these. Do not invent replacements.
+If the codebase passes `state_schema` in Python, needs a custom backend for every path rather than under a prefix, or wraps the agent in its own server routes or application code, stop and ask the user how to proceed. LangSmith Managed Agents does not accept these. Do not invent replacements.
 
 ## Step 5: Verify
 
@@ -88,27 +88,27 @@ Run `mda build`, then `mda dev`, and confirm the agent starts and answers a test
 
 Most of the surface transfers to `define_deep_agent` unchanged, under the same names: `model`, `tools`, `middleware`, `subagents`, `interrupt_on`, `response_format`, `context_schema`, `cache`, and `debug`. Leave the tool and middleware modules where they already live and keep importing them from the agent entry.
 
-`define_deep_agent` adds one required parameter. Pass `name` a static string that starts with a letter and contains only letters, numbers, underscores, or hyphens. Managed Deep Agents uses it as the agent's graph ID and the default deployment name.
+`define_deep_agent` adds one required parameter. Pass `name` a static string that starts with a letter and contains only letters, numbers, underscores, or hyphens. LangSmith Managed Agents uses it as the agent's graph ID and the default deployment name.
 
 The rest move to a project file or become the runtime's job:
 
 | `create_deep_agent` | Where it goes | Notes |
 | - | - | - |
-| `system_prompt` | `instructions.md` | Move the text into the file, then remove the parameter. See [Instructions](managed-deep-agents-instructions.md). |
-| `skills` | `skills/` | One directory per skill, each with a `SKILL.md`. See [Skills](managed-deep-agents-skills.md). |
-| `memory` | `memory.py` | Export `define_memory(scope="agent")`. Omit the file for no durable memory. See [Memory](managed-deep-agents-memory.md). |
-| `backend` | `sandbox/` or `routes` | Declare a managed sandbox for the filesystem and shell. To keep other backends, mount them at path prefixes with `routes`. See [Sandboxes](managed-deep-agents-sandboxes.md) and [Mount your own backends](managed-deep-agents-agent-definition.md#mount-your-own-backends). |
+| `system_prompt` | `instructions.md` | Move the text into the file, then remove the parameter. See [Instructions](managed-agents-instructions.md). |
+| `skills` | `skills/` | One directory per skill, each with a `SKILL.md`. See [Skills](managed-agents-skills.md). |
+| `memory` | `memory.py` | Export `define_memory(scope="agent")`. Omit the file for no durable memory. See [Memory](managed-agents-memory.md). |
+| `backend` | `sandbox/` or `routes` | Declare a managed sandbox for the filesystem and shell. To keep other backends, mount them at path prefixes with `routes`. See [Sandboxes](managed-agents-sandboxes.md) and [Mount your own backends](managed-agents-agent-definition.md#mount-your-own-backends). |
 | `permissions` | Stays a parameter | Accepted, and cleared when the project declares a sandbox. See [Permissions](../../deepagents/permissions.md). |
 | `store`, `checkpointer` | Managed runtime | Remove both. |
 | `state_schema` | No equivalent | `define_deep_agent` does not accept it. |
 
-Deep Agents backends are pluggable, and the managed runtime supplies its own. A project that declares `sandbox/` gets a managed sandbox for the agent filesystem and shell. A project without one gets thread-scoped agent state, alongside read-only [Context Hub](managed-deep-agents-context-hub.md) mounts for instructions, skills, and memory. You cannot replace this default backend. To keep a specific backend, mount it at a path prefix with [`routes`](managed-deep-agents-agent-definition.md#mount-your-own-backends). An agent that needs its own backend for every path stays on Deep Agents.
+Deep Agents backends are pluggable, and the managed runtime supplies its own. A project that declares `sandbox/` gets a managed sandbox for the agent filesystem and shell. A project without one gets thread-scoped agent state, alongside read-only [Context Hub](managed-agents-context-hub.md) mounts for instructions, skills, and memory. You cannot replace this default backend. To keep a specific backend, mount it at a path prefix with [`routes`](managed-agents-agent-definition.md#mount-your-own-backends). An agent that needs its own backend for every path stays on Deep Agents.
 
 ## Move an agent
 
 Convert the project in place. The existing layout, module structure, and dependencies stay as they are: `mda build` merges the dependencies it needs into the project manifest rather than replacing it.
 
-To install the `mda` CLI first, see the [quickstart](managed-deep-agents-quickstart.md).
+To install the `mda` CLI first, see the [quickstart](managed-agents-quickstart.md).
 
 **1. Add the SDK to the project**
 
@@ -183,7 +183,7 @@ from managed_deepagents import define_memory
 memory = define_memory(scope="agent")
 ```
 
-Durable memory is opt-in, and a project without the file mounts none. The scope is the only knob: `"agent"` mounts one tree that every caller of the deployment shares. To control what the agent keeps there, write a memory policy into `instructions.md`. See [Guide what to remember](managed-deep-agents-memory.md#guide-what-to-remember).
+Durable memory is opt-in, and a project without the file mounts none. The scope is the only knob: `"agent"` mounts one tree that every caller of the deployment shares. To control what the agent keeps there, write a memory policy into `instructions.md`. See [Guide what to remember](managed-agents-memory.md#guide-what-to-remember).
 
 > [!WARNING]
 >
@@ -208,7 +208,7 @@ sandbox = define_sandbox(
 >
 > Declaring a sandbox clears `permissions`. A filesystem permission rule disables the sandbox `execute` tool, so the runtime drops the rules rather than the shell. Restrict a sandboxed agent through the tools you give it instead.
 
-To provision a snapshot, add `sandbox/setup.sh`. Skip this step for an agent that had no sandbox backend. See [Sandboxes](managed-deep-agents-sandboxes.md).
+To provision a snapshot, add `sandbox/setup.sh`. Skip this step for an agent that had no sandbox backend. See [Sandboxes](managed-agents-sandboxes.md).
 
 **5. Declare identity**
 
@@ -222,11 +222,11 @@ from managed_deepagents import auth, define_identity
 identity = define_identity(auth=auth.langsmith_api_key())
 ```
 
-Without the file the deployment runs with no managed auth, which `mda dev` reports as `Identity none`. See [Identity](managed-deep-agents-identity.md).
+Without the file the deployment runs with no managed auth, which `mda dev` reports as `Identity none`. See [Identity](managed-agents-identity.md).
 
 **6. Set credentials and ignore the build output**
 
-Put the model and tool API keys in a `.env` file at the project root. A value exported in your shell is not read. For shared workspace secrets and OAuth, use [connections](managed-deep-agents-connections.md) instead.
+Put the model and tool API keys in a `.env` file at the project root. A value exported in your shell is not read. For shared workspace secrets and OAuth, use [connections](managed-agents-connections.md) instead.
 
 Add the build directory to `.gitignore`:
 
@@ -258,7 +258,7 @@ mda dev
 >
 > `mda build` does not inspect the definition call, so it exits 0 even when a managed parameter is still there. A leftover parameter surfaces when the graph loads under `mda dev`.
 
-See [Local development](managed-deep-agents-local-development.md).
+See [Local development](managed-agents-local-development.md).
 
 **8. Deploy**
 
@@ -268,7 +268,7 @@ Upload the project and let LangSmith build and host it:
 mda deploy
 ```
 
-See [Deploy](managed-deep-agents-deploy.md).
+See [Deploy](managed-agents-deploy.md).
 
 > [!TIP]
 >
@@ -278,17 +278,17 @@ See [Deploy](managed-deep-agents-deploy.md).
 > mda init research-assistant
 ```
 >
-> The install channel selects the authoring language: the npm package scaffolds TypeScript, and the PyPI package scaffolds Python. The command creates a new directory and does not run in place, so it suits a greenfield project rather than a migration. See the [quickstart](managed-deep-agents-quickstart.md).
+> The install channel selects the authoring language: the npm package scaffolds TypeScript, and the PyPI package scaffolds Python. The command creates a new directory and does not run in place, so it suits a greenfield project rather than a migration. See the [quickstart](managed-agents-quickstart.md).
 
 ## See also
 
-* [Relationship to Deep Agents](managed-deep-agents-overview.md#relationship-to-deep-agents): why the two entry points differ.
-* [Agent definition](managed-deep-agents-agent-definition.md): the full parameter reference.
-* [Project structure](managed-deep-agents-project-structure.md): where each file goes.
+* [Relationship to Deep Agents](managed-agents-overview.md#relationship-to-deep-agents): why the two entry points differ.
+* [Agent definition](managed-agents-agent-definition.md): the full parameter reference.
+* [Project structure](managed-agents-project-structure.md): where each file goes.
 * [Going to production](../../deepagents/going-to-production.md): deployment options for Deep Agents.
 
 ***
 
 [Connect these docs](../../use-these-docs.md) to your agent of choice via MCP for real-time answers.
 
-[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/managed-deep-agents-migrate.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/managed-agents-migrate.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).

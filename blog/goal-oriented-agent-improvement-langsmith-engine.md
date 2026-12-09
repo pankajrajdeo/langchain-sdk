@@ -12,9 +12,9 @@ tags: [blog, goal-oriented-agent-improvement-langsmith-engine]
 
 Modern agents are increasingly taking on work directly tied to business outcomes, from resolving customer requests to producing and shipping code. Improving the agent’s ability to execute those tasks requires investigating production traces, identifying what’s getting in the way, and determining whether changes to the agent helped.
 
-We built [LangSmith Engine](https://www.langchain.com/langsmith/engine) as a persistent agent to pursue those improvements on your behalf. It investigates production traces, identifies gaps and opportunities, and recommends changes to your agent. Engine works continuously, making suggestions as your agent evolves.
+We built [LangSmith Engine](https://www.langchain.com/langsmith/engine) as [a persistent agent](https://www.langchain.com/blog/building-persistent-agents) to pursue those improvements on your behalf. It investigates production traces, identifies gaps and opportunities, and recommends changes to your agent. Engine works continuously, making suggestions as your agent evolves.
 
-Today we're launching Engine Goals, which enables Engine to work on higher order objectives on your behalf. With Goals, you tell Engine what you want to achieve, such as "resolve more support tickets on the first try" or "get more PRs merged." Engine uses that objective to decide where to investigate and which improvements to pursue.
+Today we're launching Engine Goals, which enables Engine to work on [higher order objectives](https://www.langchain.com/blog/from-tasks-to-goals) on your behalf. With Goals, you tell Engine what you want to achieve, such as "resolve more support tickets on the first try" or "get more PRs merged." Engine uses that objective to decide where to investigate and which improvements to pursue.
 
 Engine helps you define how to measure progress, focuses its investigations on that objective, and tracks progress as your team makes changes. You get recommendations connected to the outcomes you care about, with less time spent sorting through findings to decide what matters.
 

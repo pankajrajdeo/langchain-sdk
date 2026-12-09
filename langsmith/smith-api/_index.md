@@ -7,7 +7,7 @@ tags: [index, langsmith, smith-api]
 
 # langsmith/smith-api
 
-0 pages here, 638 pages including subdirectories.
+0 pages here, 635 pages including subdirectories.
 
 ## Directories
 
@@ -45,7 +45,7 @@ tags: [index, langsmith, smith-api]
 - [likes/](likes/_index.md) - 1 page
 - [mcp/](mcp/_index.md) - 4 pages
 - [mcp_vendors/](mcp_vendors/_index.md) - 9 pages
-- [me/](me/_index.md) - 5 pages
+- [me/](me/_index.md) - 2 pages
 - [model-price-map/](model-price-map/_index.md) - 10 pages
 - [oauth/](oauth/_index.md) - 19 pages
 - [optimization-jobs/](optimization-jobs/_index.md) - 9 pages
