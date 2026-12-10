@@ -34,4 +34,4 @@ BaseToolkit()
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langchain/blob/e11ad78ae947025a0d280b114a5a1736baf09f3b/libs/core/langchain_core/tools/base.py#L1936)
+[View source on GitHub](https://github.com/langchain-ai/langchain/blob/d614981748c4dbdbb4e23eba123f276910fdfc6b/libs/core/langchain_core/tools/base.py#L1936)

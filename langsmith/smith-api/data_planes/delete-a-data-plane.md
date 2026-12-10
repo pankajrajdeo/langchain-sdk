@@ -283,6 +283,12 @@ components:
           $ref: '#/components/schemas/data_planes.DataPlaneProvisioningSettings'
         region:
           type: string
+        sandbox_hosts:
+          description: >-
+            SandboxHosts sizes the pool of hosts that run sandboxes. AWS only;
+            omitted when sandboxes are off.
+          allOf:
+            - $ref: '#/components/schemas/data_planes.DataPlaneSandboxHostSettings'
         status:
           $ref: '#/components/schemas/data_planes.Status'
         status_updated_at:
@@ -489,6 +495,33 @@ components:
             VPCCIDR is the effective AWS VPC, Azure VNet, or GCP VPC network
             CIDR, including for customer-managed VPCs.
           type: string
+    data_planes.DataPlaneSandboxHostSettings:
+      type: object
+      required:
+        - headroom_hosts
+        - max_hosts
+        - max_hosts_limit
+        - min_hosts
+      properties:
+        headroom_hosts:
+          description: >-
+            HeadroomHosts is how many empty hosts are kept ready above current
+            need.
+          type: integer
+        max_hosts:
+          description: MaxHosts is the most sandbox hosts the pool scales up to.
+          type: integer
+        max_hosts_limit:
+          description: >-
+            MaxHostsLimit is the highest max_hosts this data plane accepts.
+            Contact LangChain to raise it.
+          type: integer
+        min_hosts:
+          description: >-
+            MinHosts is the fewest sandbox hosts kept running, even when no
+            sandboxes run. Raise it before a large burst so sandboxes start
+            without waiting for new hosts.
+          type: integer
     data_planes.Status:
       type: string
       enum:

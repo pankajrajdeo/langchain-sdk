@@ -16,7 +16,7 @@ After this quickstart, explore [LangSmith Managed Agents patterns](managed-agent
 
 > [!NOTE]
 >
-> LangSmith Managed Agents is in [beta](../release-stages.md) on [LangSmith Cloud](../cloud.md) and [Bring Your Own Cloud (BYOC)](../byoc.md). Use Managed Agents CLI and SDK v0.10 or later for BYOC.
+> LangSmith Managed Agents is in [beta](../release-stages.md) on [LangSmith Cloud](../cloud.md), [Bring Your Own Cloud (BYOC)](../byoc.md), and [self-hosted LangSmith v0.18 or later](managed-agents-deploy.md#select-a-self-hosted-instance). Use Managed Agents CLI and SDK v0.10 or later for BYOC and v0.11 or later for self-hosted.
 
 ## Prerequisites
 
@@ -67,6 +67,8 @@ Follow the quickstart steps in order: initialize the project with `mda`, configu
 * Stay scoped to the quickstart. Do not add unrelated products or rewrite the generated project layout unless the guide requires it.
 * Prefer the `mda` CLI and the `langchain-managed-deep-agents` skill over inventing a custom deployment path.
 * Ask rather than guess when a secret, plan-tier limit, or UI-only step is unclear.
+
+<a id="deploy-the-agent"></a>
 
 ## Create and deploy an agent
 
@@ -127,6 +129,8 @@ LangSmith Managed Agents runs on LangSmith. Your LangSmith API key authenticates
 To create a LangSmith API key, open [Settings](https://smith.langchain.com/settings), go to **API Keys**, and click **Create API Key**. For more details, see [Create an account and API key](../create-account-api-key.md).
 
 On [BYOC](../byoc.md), sign in to your own data plane and create the key there. Set `LANGSMITH_ENDPOINT` to the data plane's API URL as well. See [Select a BYOC data plane](managed-agents-deploy.md#select-a-byoc-data-plane).
+
+On self-hosted LangSmith, create the key on your instance. Set `LANGSMITH_ENDPOINT` and `LANGSMITH_WORKSPACE_ID` as described in [Select a self-hosted instance](managed-agents-deploy.md#select-a-self-hosted-instance).
 
 Add your LangSmith API key to `.env`:
 
@@ -300,7 +304,7 @@ The agent name is also the default deployment name. For model concepts and provi
 > });
 ```
 >
-> After you deploy in the agent in the next step, create the agent-owned connection. Agent-owned credentials belong to the deployment, so this command comes after the first successful deploy:
+> After you [deploy the agent](#deploy-the-agent), create the agent-owned connection. Agent-owned credentials belong to the deployment, so this command comes after the first successful deploy:
 >
 **npm**
 
@@ -361,7 +365,7 @@ Tracing results in errors until you register the agent. For details, see [Trace 
 
 **7. Deploy the agent**
 
-On [BYOC](../byoc.md), add `--push-to <image-repository>` to every command in this step. A BYOC data plane deploys from an image in a registry you manage.
+On BYOC or self-hosted LangSmith, add `--push-to <image-repository>` to the deploy command. Both environments deploy from images in a registry you manage.
 
 Deploy the project by running:
 

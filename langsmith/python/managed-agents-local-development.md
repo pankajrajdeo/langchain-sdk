@@ -14,7 +14,7 @@ tags: [docs, langsmith, managed-agents-local-development]
 
 > [!NOTE]
 >
-> LangSmith Managed Agents is in [beta](../release-stages.md) on [LangSmith Cloud](../cloud.md) and [Bring Your Own Cloud (BYOC)](../byoc.md). Use Managed Agents CLI and SDK v0.10 or later for BYOC.
+> LangSmith Managed Agents is in [beta](../release-stages.md) on [LangSmith Cloud](../cloud.md), [Bring Your Own Cloud (BYOC)](../byoc.md), and [self-hosted LangSmith v0.18 or later](managed-agents-deploy.md#select-a-self-hosted-instance). Use Managed Agents CLI and SDK v0.10 or later for BYOC and v0.11 or later for self-hosted.
 
 ## Start local Studio
 
@@ -30,13 +30,13 @@ uv run mda dev
 
 The CLI prints the local server and Studio URLs and opens Studio in your browser. Send messages in Studio to inspect model responses, tool calls, state, and interrupts.
 
-After changing project files, stop and rerun `mda dev` to recompile the project.
+`mda dev` watches the project sources. By default, `mda dev` rebuilds and reloads the agent when you edit its source code. Pass --no-reload to disable automatic rebuilds and reloads.
 
 ## What `mda dev` does
 
 `mda dev`:
 
-1. Validates the project and compiles it into `.mda/build`.
+1. Validates the project and compiles it into `.mda/dev`.
 2. Copies the project `.env` into the local build and adds local-only identity configuration when needed.
 3. Creates a local [Context Hub](managed-agents-context-hub.md) mock for instructions, skills, and memory.
 4. Starts the language-specific LangGraph development server.
@@ -60,6 +60,7 @@ Before you rely on local traces, [create the agent](../create-an-agent.md) once 
 | `--hostname HOSTNAME` | Set the hostname on which the server listens. |
 | `--no-browser` | Start the server without opening Studio automatically. |
 | `--no-reload` | Disable the LangGraph development server's hot reload. |
+| `--no-schedules` | Do not create the project's schedules on the local server. |
 
 For all command details, see the [`mda dev` CLI reference](managed-agents-cli.md#develop-locally).
 
@@ -69,7 +70,7 @@ For all command details, see the [`mda dev` CLI reference](managed-agents-cli.md
 
 * If the agent uses identity, Studio provides a local test user automatically.
 * If the configured sandbox is unavailable, the agent uses a temporary local folder instead. The CLI prints the folder path.
-* [Schedules](managed-agents-schedules.md) do not run. `mda dev` lists each schedule at startup but does not provision it, so no scheduled run fires locally.
+* [Schedules](managed-agents-schedules.md) run locally in Python projects. `mda dev` creates a cron job on the local server for each schedule in `schedules/`, so scheduled runs fire as they do on a deployment. Pass `--no-schedules` to stop them while you iterate. The TypeScript dev server does not run schedules: `mda dev` lists each schedule at startup and warns that they are not active locally. See [Test schedules locally](managed-agents-schedules.md#test-schedules-locally).
 
 These defaults differ from a deployed agent. Test identity and sandbox behavior in a development deployment before using the agent in production.
 

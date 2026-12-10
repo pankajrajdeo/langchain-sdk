@@ -94,7 +94,7 @@ StreamPart(event='end', data={'run_id': '1ef4a9b8-d7da-679a-a45a-872054341df2', 
 | `command` | `Command \| None` | No | A command to execute. Cannot be combined with input. (default: `None`) |
 | `stream_mode` | `StreamMode \| Sequence[StreamMode]` | No | The stream mode(s) to use. (default: `'values'`) |
 | `stream_subgraphs` | `bool` | No | Whether to stream output from subgraphs. (default: `False`) |
-| `stream_resumable` | `bool` | No | Whether the stream is considered resumable. If true, the stream can be resumed and replayed in its entirety even after disconnection. (default: `False`) |
+| `stream_resumable` | `bool` | No | Whether to keep the run's stream events so a client can rejoin the stream later from a last event ID. Since Agent Server 0.19, the server keeps every run's events for a limited time (2 minutes by default) regardless of this flag. It only takes effect on the in-memory server used by `langgraph dev`. (default: `False`) |
 | `metadata` | `Mapping[str, Any] \| None` | No | Metadata to assign to the run. (default: `None`) |
 | `config` | `Config \| None` | No | The configuration for the assistant. (default: `None`) |
 | `context` | `Context \| None` | No | Static context to add to the assistant. !!! version-added "Added in version 0.6.0" (default: `None`) |
@@ -125,4 +125,4 @@ Asynchronous iterator of stream results.
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langgraph/blob/5847733bcb186c26b32da5cc822eaf8a89deffeb/libs/sdk-py/langgraph_sdk/_async/runs.py#L203)
+[View source on GitHub](https://github.com/langchain-ai/langgraph/blob/9dc953d76f84bc1428b9ede9f70f5afcc22602c4/libs/sdk-py/langgraph_sdk/_async/runs.py#L203)

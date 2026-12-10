@@ -565,6 +565,9 @@ components:
         - create_resource_grant
         - update_resource_grant
         - delete_resource_grant
+        - create_approval_rule
+        - update_approval_rule
+        - delete_approval_rule
         - create_mcp_server
         - update_mcp_server
         - delete_mcp_server
@@ -608,7 +611,7 @@ components:
         - resolve_agent_auth_agent
         - create_agent_auth_app
         - mint_agent_access_token
-        - read_fleet_agent_with_oversight
+        - access_resource_with_oversight
         - create_channel_subscription
         - delete_channel_subscription
         - create_tool
@@ -938,6 +941,11 @@ components:
         - cancel_taskset_build
         - resolve_taskset_build_flag
         - resolve_taskset_build_blocker
+        - create_simulation
+        - update_simulation
+        - delete_simulation
+        - get_simulation_file_content
+        - download_simulation_bundle
         - create_red_team_target
         - create_red_team_run
         - cancel_red_team_run

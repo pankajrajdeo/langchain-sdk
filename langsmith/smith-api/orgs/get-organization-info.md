@@ -358,6 +358,10 @@ components:
           type: boolean
           title: Can Use Per Resource Grants
           default: false
+        can_use_approvals:
+          type: boolean
+          title: Can Use Approvals
+          default: false
         can_add_seats:
           type: boolean
           title: Can Add Seats

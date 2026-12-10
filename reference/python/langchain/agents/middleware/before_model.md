@@ -1,6 +1,6 @@
 ---
 title: "before_model"
-description: "Process messages before model invocation, potentially triggering summarization."
+description: "Check user messages and tool results for PII before model invocation."
 source: "https://reference.langchain.com/python/langchain/agents/middleware/before_model"
 category: "reference"
 tags: [reference, langchain, agents, middleware, before_model]
@@ -10,9 +10,9 @@ tags: [reference, langchain, agents, middleware, before_model]
 
 > **Method** in `langchain`
 
-📖 [View in docs](https://reference.langchain.com/python/langchain/agents/middleware/summarization/SummarizationMiddleware/before_model)
+📖 [View in docs](https://reference.langchain.com/python/langchain/agents/middleware/pii/PIIMiddleware/before_model)
 
-Process messages before model invocation, potentially triggering summarization.
+Check user messages and tool results for PII before model invocation.
 
 ## Signature
 
@@ -28,15 +28,16 @@ before_model(
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| `state` | `AgentState[Any]` | Yes | The agent state. |
-| `runtime` | `Runtime[ContextT]` | Yes | The runtime environment. |
+| `state` | `AgentState[Any]` | Yes | The current agent state. |
+| `runtime` | `Runtime[ContextT]` | Yes | The langgraph runtime. |
 
 ## Returns
 
 `dict[str, Any] | None`
 
-An updated state with summarized messages if summarization was performed.
+Updated state with PII handled according to strategy, or `None` if no PII
+detected.
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langchain/blob/8e4aab1e6fb2017a801324e97f1ec2fd50be29d2/libs/langchain_v1/langchain/agents/middleware/summarization.py#L478)
+[View source on GitHub](https://github.com/langchain-ai/langchain/blob/8e4aab1e6fb2017a801324e97f1ec2fd50be29d2/libs/langchain_v1/langchain/agents/middleware/pii.py#L719)

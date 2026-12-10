@@ -293,6 +293,12 @@ components:
               format: uuid
             - type: 'null'
           title: Session Id
+        created_by:
+          anyOf:
+            - type: string
+            - type: 'null'
+          title: Created By
+          description: Display name of the dashboard creator, when visible.
         charts:
           items:
             oneOf:

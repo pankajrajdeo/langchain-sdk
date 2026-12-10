@@ -247,6 +247,7 @@ Latest version: `0.19.3`
 * Initialize run and sweep failure metrics at zero so Prometheus counts the first event after it has scraped the baseline.
 * Keeps streaming events to live subscribers when Redis reaches its memory limit, frees expired stream entries so Redis recovers on its own, and tells resuming clients about events that could not be stored.
 * Fixes joins of a run that was cancelled before it started, or that had already ended, returning no outcome: a run stream join now ends with the run's error, and `/join` and `/wait` return it as `__error__`.
+* When a run streams subgraphs (`stream_subgraphs=True`), stores the thread's `status`, `values` and `interrupts`, and a webhook's `values`, from the root graph only, the same as for a run that does not stream subgraphs. Before, a subgraph's last checkpoint could become the thread's stored state. While a subgraph waits at an interrupt, `GET /threads/{thread_id}` no longer returns the values that the subgraph's nodes wrote; read them from the paused task's `state` in `GET /threads/{thread_id}/state?subgraphs=true`. Also keeps an interrupt on the thread when its resumed task fails.
 
 #### Security
 
@@ -411,6 +412,7 @@ Latest version: `0.19.3`
 > * Fixes the per-priority queue metrics to count only runs that can start, and renames them to `lg_api_num_startable_runs` and `lg_api_startable_runs_wait_time_{max,med}`; the `/metrics?format=json` keys under `queue.by_priority` change to match.
 > * Fixes store reads over 4 MiB failing with `RESOURCE_EXHAUSTED`.
 > * Fixes joins of a run that was cancelled before it started, or that had already ended, returning no outcome: a run stream join now ends with the run's error, and `/join` and `/wait` return it as `__error__`.
+> * When a run streams subgraphs (`stream_subgraphs=True`), stores the thread's `status`, `values` and `interrupts`, and a webhook's `values`, from the root graph only, the same as for a run that doesn't stream subgraphs. Before, a subgraph's last checkpoint could become the thread's stored state. While a subgraph waits at an interrupt, `GET /threads/{thread_id}` no longer returns the values that the subgraph's nodes wrote; read them from the paused task's `state` in `GET /threads/{thread_id}/state?subgraphs=true`. Also keeps an interrupt on the thread when its resumed task fails.
 >
 > ### General Notes
 >

@@ -14,7 +14,7 @@ Deploying a Managed Agent compiles a code-first project into a managed LangGraph
 
 > [!NOTE]
 >
-> LangSmith Managed Agents is in [beta](../release-stages.md) on [LangSmith Cloud](../cloud.md) and [Bring Your Own Cloud (BYOC)](../byoc.md). Use Managed Agents CLI and SDK v0.10 or later for BYOC.
+> LangSmith Managed Agents is in [beta](../release-stages.md) on [LangSmith Cloud](../cloud.md), [Bring Your Own Cloud (BYOC)](../byoc.md), and [self-hosted LangSmith v0.18 or later](#select-a-self-hosted-instance). Use Managed Agents CLI and SDK v0.10 or later for BYOC and v0.11 or later for self-hosted.
 
 This page covers secrets routing and deploy options. To test the agent before deploying, see [Develop locally with LangSmith Studio](managed-agents-local-development.md). For command flags, the deploy step list, and troubleshooting, see the [CLI reference](managed-agents-cli.md). To deploy a finished open-source project instead, see the [design agent](managed-agents-design-agent.md) and [persistent agent](https://github.com/langchain-samples/Persistent-Agent) templates.
 
@@ -22,7 +22,7 @@ This page covers secrets routing and deploy options. To test the agent before de
 
 For CLI deployments, make sure you have:
 
-* A LangSmith Cloud workspace or a workspace in a [BYOC data plane](../byoc-onboarding-aws.md).
+* A workspace on LangSmith Cloud, in a [BYOC data plane](../byoc-onboarding-aws.md), or on a [self-hosted instance](#select-a-self-hosted-instance).
 
 * A [LangSmith API key](../create-account-api-key.md) for that workspace, in `.env` or your shell environment. On an interactive terminal, `mda deploy` prompts for a key or signs you in through the browser instead.
 
@@ -71,6 +71,22 @@ Set `LANGSMITH_API_KEY` to a key for a workspace inside that data plane. Set `LA
 The CLI derives the Deployment API URL from the data plane endpoint. Do not append `/api-host` to `LANGSMITH_ENDPOINT`.
 
 BYOC data planes do not support Serverless Agent Servers. Run `mda deploy --push-to <image-repository>` to build and push your agent image. The CLI creates a Dedicated Agent Server by default, so you do not need to pass `--agent-server-type dedicated`.
+
+## Select a self-hosted instance
+
+LangSmith Managed Agents supports LangSmith v0.18 or later with [Agent Server hosting](../enable-self-hosted-agent-server.md) enabled.
+
+> [!NOTE]
+>
+> Use LangSmith Managed Agents CLI and SDK v0.11 or later for self-hosted compatibility fixes.
+
+Set these values in your project's `.env` or shell environment:
+
+* **`LANGSMITH_ENDPOINT`**: Your instance's URL, such as `https://langsmith.example.com`. The `/api/v1` URL that the [LangSmith SDKs use](../self-host-usage.md) also works. Do not end it with `/api` or `/api-host`. The CLI derives the Deployment API URL from it.
+* **`LANGSMITH_API_KEY`**: An API key for a workspace on that instance.
+* **`LANGSMITH_WORKSPACE_ID`**: The target workspace ID. You can also pass `--workspace-id` to `mda deploy`.
+
+Run `mda deploy --push-to <image-repository>` to build and push the agent image to a registry your instance can pull from. The CLI creates a Dedicated Agent Server when you deploy this way. Self-hosted LangSmith does not support Serverless Agent Servers.
 
 ## Deploy to LangSmith
 
@@ -168,6 +184,14 @@ Non-reserved `.env` entries, such as model provider keys, MCP tokens, and custom
 Reserved platform variables, empty values, `.env`, and `.env.*` files are not copied into the compiled build archive.
 
 For authentication key order and reserved variables, see the [CLI reference](managed-agents-cli.md#authentication).
+
+## Deploy a ready-made agent from Studio
+
+LangSmith Studio lists prebuilt Managed Agents templates under **Ready-made agents**. To deploy one without the CLI, select the template and follow the **Start from a template** flow: connect GitHub, add a model key, add a payment card, and deploy.
+
+The model key step accepts an Anthropic or OpenAI API key and stores it as a workspace secret (`ANTHROPIC_API_KEY` or `OPENAI_API_KEY`).
+
+Prebuilt templates are not available on BYOC. To deploy a template's repository yourself, see the [design agent](managed-agents-design-agent.md) and [Persistent Agent](https://github.com/langchain-samples/Persistent-Agent) templates.
 
 ## Deploy from GitHub
 

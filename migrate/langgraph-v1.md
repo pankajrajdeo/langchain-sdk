@@ -10,19 +10,20 @@ tags: [docs, migrate, langgraph-v1]
 
 Migrate a codebase to LangGraph v1.
 
-Migrate this codebase to LangGraph v1 (requires `langgraph>=1.0.0`, `langchain-core>=0.3.0`).
+Migrate this codebase to LangGraph v1 (requires `langgraph>=1.0.0`, `langchain>=1.0.0`, `langchain-core>=1.0.0`).
 
 Key changes:
 
-1. **Upgrade packages**: run `pip install -U langgraph langchain-core` (or `uv add langgraph langchain-core`).
+1. **Upgrade packages**: run `pip install -U langgraph langchain langchain-core` (or `uv add langgraph langchain langchain-core`). Install `langchain` so `from langchain.agents import create_agent` resolves.
 2. **`create_react_agent` → `create_agent`**: replace all `from langgraph.prebuilt import create_react_agent` with `from langchain.agents import create_agent`. Update call sites: `create_agent(model, tools, system_prompt=...)` instead of `create_react_agent(model, tools, prompt=...)`.
-3. **Remove deprecated state types**: replace `AgentState`, `AgentStatePydantic`, `AgentStateWithStructuredResponse`, and `AgentStateWithStructuredResponsePydantic` (all from `langgraph.prebuilt`) with `langchain.agents.AgentState`.
-4. **Human-in-the-loop**: replace `HumanInterruptConfig`, `ActionRequest`, and `HumanInterrupt` (from `langgraph.types` or `langgraph.prebuilt`) with `langchain.agents.middleware.human_in_the_loop.InterruptOnConfig` and `HITLRequest`.
-5. **`ValidationNode`**: remove it. `create_agent` validates tool input automatically.
-6. **`MessageGraph`**: replace with `StateGraph` using a `messages` key, or use `create_agent` directly.
-7. **LangGraph v1 is otherwise backwards compatible**: custom `StateGraph`-based graphs, checkpointers, `interrupt()`, `Command`, `Send`, and `MemorySaver` all continue to work unchanged.
+3. **Supervisors**: if the codebase uses `create_supervisor` from `langgraph-supervisor`, follow [https://docs.langchain.com/oss/python/migrate/langgraph-supervisor.md](langgraph-supervisor.md) after migrating agents. Replacing `create_react_agent` alone does not update supervisor wiring.
+4. **Remove deprecated state types**: replace `AgentState`, `AgentStatePydantic`, `AgentStateWithStructuredResponse`, and `AgentStateWithStructuredResponsePydantic` (all from `langgraph.prebuilt`) with `langchain.agents.AgentState`.
+5. **Human-in-the-loop**: replace `HumanInterruptConfig`, `ActionRequest`, and `HumanInterrupt` (from `langgraph.types` or `langgraph.prebuilt`) with `langchain.agents.middleware.human_in_the_loop.InterruptOnConfig` and `HITLRequest`.
+6. **`ValidationNode`**: remove it. `create_agent` validates tool input automatically.
+7. **`MessageGraph`**: replace with `StateGraph` using a `messages` key, or use `create_agent` directly.
+8. **LangGraph v1 is otherwise backwards compatible**: custom `StateGraph`-based graphs, checkpointers, `interrupt()`, `Command`, `Send`, and `MemorySaver` all continue to work unchanged.
 
-Search the codebase for all imports from `langgraph.prebuilt` (`create_react_agent`, `AgentState`, `AgentStatePydantic`, `AgentStateWithStructuredResponse`, `HumanInterruptConfig`, `ActionRequest`, `HumanInterrupt`, `ValidationNode`, `MessageGraph`) and apply the necessary changes. Flag anything that cannot be migrated automatically.
+Search the codebase for all imports from `langgraph.prebuilt` (`create_react_agent`, `AgentState`, `AgentStatePydantic`, `AgentStateWithStructuredResponse`, `HumanInterruptConfig`, `ActionRequest`, `HumanInterrupt`, `ValidationNode`, `MessageGraph`) and for `create_supervisor` / `langgraph_supervisor`, then apply the necessary changes. Flag anything that cannot be migrated automatically.
 
 This guide outlines changes in LangGraph v1 and how to migrate from previous versions. For a high-level overview of changes, see the [what's new](../releases/langgraph-v1.md) page.
 
@@ -31,14 +32,16 @@ To upgrade:
 **pip**
 
 ```bash
-pip install -U langgraph langchain-core
+pip install -U langgraph langchain langchain-core
 ```
 
 **uv**
 
 ```bash
-uv add langgraph langchain-core
+uv add langgraph langchain langchain-core
 ```
+
+Install `langchain` when migrating to [`create_agent`](https://reference.langchain.com/python/langchain/agents/factory/create_agent). `langgraph` and `langchain-core` alone do not provide that import.
 
 ## Summary of changes
 
@@ -94,11 +97,19 @@ agent = create_react_agent(  # [!code highlight]
 )
 ```
 
+If you also use `create_supervisor` from [`langgraph-supervisor`](https://github.com/langchain-ai/langgraph-supervisor-py), migrate those call sites separately. Replacing `create_react_agent` alone does not update supervisor wiring. See [Migrate from langgraph-supervisor](langgraph-supervisor.md).
+
 ## Breaking changes
 
 ### Dropped Python 3.9 support
 
 LangGraph requires Python 3.10 or later. Python 3.9 reached [end of life](https://devguide.python.org/versions/) in October 2025. For `langchain` 1.5 and `langchain-core` 1.8, the minimum is Python 3.11. See the [LangChain v1 migration guide](langchain-v1.md#raised-minimum-python-version).
+
+## See also
+
+* [Migrate from langgraph-supervisor](langgraph-supervisor.md): Replace `create_supervisor` with the subagents pattern
+* [LangChain v1 migration guide](langchain-v1.md#migrate-to-create_agent): Detailed `create_agent` API changes
+* [Subagents](../langchain/multi-agent/subagents.md): Current multi-agent pattern that replaces supervisors
 
 ***
 

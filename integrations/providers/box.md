@@ -117,6 +117,7 @@ auth = BoxAuth(
 loader = BoxLoader(
     box_auth=auth,
     ...
+)
 ```
 
 **JWT with a specified user**
@@ -134,6 +135,7 @@ auth = BoxAuth(
 loader = BoxLoader(
     box_auth=auth,
     ...
+)
 ```
 
 **CCG with a service account**
@@ -152,6 +154,7 @@ auth = BoxAuth(
 loader = BoxLoader(
     box_auth=auth,
     ...
+)
 ```
 
 **CCG with a specified user**
@@ -170,6 +173,7 @@ auth = BoxAuth(
 loader = BoxLoader(
     box_auth=auth,
     ...
+)
 ```
 
 If you wish to use OAuth2 with the authorization\_code flow, please use `BoxAuthType.TOKEN` with the token you have acquired.

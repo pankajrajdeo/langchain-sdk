@@ -39,7 +39,7 @@ Self-hosted and BYOC are available on the [Enterprise plan](https://docs.langcha
 | **Upgrades and patches** | Automatic | Automatic | Manual |
 | **Scaling** | Automatic | Automatic, managed by LangChain | Manual |
 
-[LangSmith Managed Agents](python/managed-agents-overview.md) is available in [beta](release-stages.md) on Cloud and BYOC. For BYOC, use Managed Agents CLI and SDK v0.10 or later.
+[LangSmith Managed Agents](python/managed-agents-overview.md) is available in [beta](release-stages.md) on Cloud, BYOC, and [self-hosted LangSmith v0.18 or later](python/managed-agents-deploy.md#select-a-self-hosted-instance). Use Managed Agents CLI and SDK v0.10 or later for BYOC and v0.11 or later for self-hosted.
 
 Cloud, BYOC, and Self-hosted support [LangSmith Agent Server](agent-server.md) for agent workloads. Refer to [Deploy agents](deploy-overview.md) to pick a topology (Cloud managed, BYOC, Hybrid, self-hosted with control plane, or standalone).
 

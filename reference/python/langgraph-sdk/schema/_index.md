@@ -1,13 +1,13 @@
 ---
 title: "reference/python/langgraph-sdk/schema"
-description: "Index of 49 pages and 0 subdirectories under reference/python/langgraph-sdk/schema."
+description: "Index of 51 pages and 0 subdirectories under reference/python/langgraph-sdk/schema."
 category: "index"
 tags: [index, reference, python, langgraph-sdk, schema]
 ---
 
 # reference/python/langgraph-sdk/schema
 
-49 pages here.
+51 pages here.
 
 ## Files
 
@@ -27,6 +27,8 @@ tags: [index, reference, python, langgraph-sdk, schema]
 - [CustomStreamPart](CustomStreamPart.md) - Stream part emitted for stream_mode="custom".
 - [DebugPayload](DebugPayload.md) - Type Alias in langgraph_sdk
 - [DebugStreamPart](DebugStreamPart.md) - Stream part emitted for stream_mode="debug".
+- [GapPayload](GapPayload.md) - Payload for the gap control event.
+- [GapStreamPart](GapStreamPart.md) - Control event saying the stream may be missing events.
 - [GraphSchema](GraphSchema.md) - Defines the structure and properties of a graph.
 - [Input](Input.md) - Type Alias in langgraph_sdk
 - [Interrupt](Interrupt.md) - Represents an interruption in the execution flow.

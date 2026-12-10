@@ -12,10 +12,6 @@ LangChain provides open source, model-agnostic harnesses for building agents. La
 
 ## Agent Runtime
 
-> [card] [No-code agents](langsmith/fleet.md)
->
-> Build and run agents without code using LangSmith Fleet.
-
 > [card] [Build](build-overview.md)
 >
 > Build agents with LangSmith Managed Agents, Deep Agents, LangChain, and LangGraph.

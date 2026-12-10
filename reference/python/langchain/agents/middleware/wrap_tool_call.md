@@ -1,6 +1,6 @@
 ---
 title: "wrap_tool_call"
-description: "Intercept tool execution and retry on failure."
+description: "Emulate tool execution using LLM if tool should be emulated."
 source: "https://reference.langchain.com/python/langchain/agents/middleware/wrap_tool_call"
 category: "reference"
 tags: [reference, langchain, agents, middleware, wrap_tool_call]
@@ -10,9 +10,9 @@ tags: [reference, langchain, agents, middleware, wrap_tool_call]
 
 > **Method** in `langchain`
 
-📖 [View in docs](https://reference.langchain.com/python/langchain/agents/middleware/tool_retry/ToolRetryMiddleware/wrap_tool_call)
+📖 [View in docs](https://reference.langchain.com/python/langchain/agents/middleware/tool_emulator/LLMToolEmulator/wrap_tool_call)
 
-Intercept tool execution and retry on failure.
+Emulate tool execution using LLM if tool should be emulated.
 
 ## Signature
 
@@ -28,15 +28,16 @@ wrap_tool_call(
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| `request` | `ToolCallRequest` | Yes | Tool call request with call dict, `BaseTool`, state, and runtime. |
-| `handler` | `Callable[[ToolCallRequest], ToolMessage \| Command[Any]]` | Yes | Callable to execute the tool (can be called multiple times). |
+| `request` | `ToolCallRequest` | Yes | Tool call request to potentially emulate. |
+| `handler` | `Callable[[ToolCallRequest], ToolMessage \| Command[Any]]` | Yes | Callback to execute the tool (can be called multiple times). |
 
 ## Returns
 
 `ToolMessage | Command[Any]`
 
-`ToolMessage` or `Command` (the final result).
+ToolMessage with emulated response if tool should be emulated,
+otherwise calls handler for normal execution.
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langchain/blob/8e4aab1e6fb2017a801324e97f1ec2fd50be29d2/libs/langchain_v1/langchain/agents/middleware/tool_retry.py#L295)
+[View source on GitHub](https://github.com/langchain-ai/langchain/blob/8e4aab1e6fb2017a801324e97f1ec2fd50be29d2/libs/langchain_v1/langchain/agents/middleware/tool_emulator.py#L134)

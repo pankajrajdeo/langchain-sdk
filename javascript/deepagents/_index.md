@@ -1,13 +1,13 @@
 ---
 title: "javascript/deepagents"
-description: "Index of 33 pages and 1 subdirectory under javascript/deepagents."
+description: "Index of 34 pages and 1 subdirectory under javascript/deepagents."
 category: "index"
 tags: [index, javascript, deepagents]
 ---
 
 # javascript/deepagents
 
-33 pages here, 37 pages including subdirectories.
+34 pages here, 38 pages including subdirectories.
 
 ## Directories
 
@@ -20,6 +20,7 @@ tags: [index, javascript, deepagents]
 - [Agent User Interaction Protocol (AG-UI)](ag-ui.md) - Expose deep agents over the Agent User Interaction Protocol (AG-UI) to stream events to any AG-UI client or frontend.
 - [Async subagents](async-subagents.md) - Launch background subagents that run concurrently while the supervisor continues interacting with the user
 - [Backends](backends.md) - Choose and configure filesystem backends for Deep Agents. You can specify routes to different backends, implement virtual filesystems, and enforce policies.
+- [Benchmarks](benchmarks.md) - Compare Deep Agents with Claude Code, Codex, and Pi on coding and professional-work benchmarks, using frontier models from Anthropic and OpenAI and the open-weight Kimi K3.1 Pro.
 - [Browser use](browser-use.md) - Give a deep agent a browser so it can take actions on websites and test web apps end to end.
 - [Comparison with Claude Agent SDK](comparison.md) - Compare LangChain Deep Agents and LangSmith Managed Agents with the Claude Agent SDK to choose the right tool for your use case.
 - [Build a content builder agent](content-builder.md) - Build a content writing agent with brand voice, skills, subagents, and image generation using LangSmith Managed Agents or the Deep Agents SDK

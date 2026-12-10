@@ -195,9 +195,8 @@ The Organization Restricted role grants access to assigned workspaces without or
 **Restrictions**:
 
 * Does not include `organization:read`, so cannot list organization members or service keys.
-* Cannot be assigned through [just-in-time (JIT) provisioning](jit-invite-sso.md). New users created through JIT receive Organization User, and the SSO default role setting applies only to workspace roles.
 
-Assign Organization Restricted the same way as any other organization role: through a member invite, a [SCIM group](user-management.md#group-naming-convention), or an [SSO Groups Sync](user-management.md#sso-groups-sync-alternative) group match.
+Assign Organization Restricted through a member invite, a [SCIM group](user-management.md#group-naming-convention), or an [SSO Groups Sync](user-management.md#sso-groups-sync-alternative) group match. You can also set it as the [default organization role for JIT provisioning](jit-invite-sso.md#configure-default-sso-settings).
 
 Workspace-scoped [service keys](administration-overview.md#service-keys) can also hold this role. When creating or editing a service key scoped to **Specific Workspaces**, choose Organization Viewer (the default) or Organization Restricted. This choice does not change who can create or edit service keys.
 

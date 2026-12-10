@@ -7,13 +7,13 @@ tags: [index, reference, python, langgraph, channels]
 
 # reference/python/langgraph/channels
 
-9 pages here, 144 pages including subdirectories.
+9 pages here, 150 pages including subdirectories.
 
 ## Directories
 
 - [any_value/](any_value/_index.md) - 10 pages
 - [base/](base/_index.md) - 16 pages
-- [binop/](binop/_index.md) - 12 pages
+- [binop/](binop/_index.md) - 18 pages
 - [delta/](delta/_index.md) - 15 pages
 - [ephemeral_value/](ephemeral_value/_index.md) - 11 pages
 - [last_value/](last_value/_index.md) - 23 pages

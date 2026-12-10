@@ -24,6 +24,7 @@ grep(
     glob: str | None = None,
     *,
     max_count: int | None = None,
+    ignore_case: bool = False,
 ) -> GrepResult
 ```
 
@@ -35,6 +36,7 @@ grep(
 | `path` | `str \| None` | No | Directory or file to search in.  Defaults to `"."`. (default: `None`) |
 | `glob` | `str \| None` | No | Optional glob to restrict the search. Patterns without a `/` (e.g. `'*.py'`) match basenames at any depth via `grep --include`; patterns containing a `/` (e.g. `'src/**/*.py'`) match the search-root-relative path via an in-process Python glob. (default: `None`) |
 | `max_count` | `int \| None` | No | Optional total cap on returned matches across all files. `None` returns every match; an int stops the search once the cap is reached and flags the result with `truncated=True`. (default: `None`) |
+| `ignore_case` | `bool` | No | Match case-insensitively (`-i` for ripgrep and GNU grep, `str.casefold` on the path-glob route). (default: `False`) |
 
 ## Returns
 
@@ -44,4 +46,4 @@ grep(
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/1d7190f4b0456cc6205d535acfeb22d2a47e4d48/libs/deepagents/deepagents/backends/sandbox.py#L2062)
+[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/0fb1814ead47ad7323135a9eee05bfb30b89da1a/libs/deepagents/deepagents/backends/sandbox.py#L2068)

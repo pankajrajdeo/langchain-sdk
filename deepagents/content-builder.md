@@ -52,7 +52,7 @@ Start with [LangSmith Managed Agents](../langsmith/python/managed-agents-overvie
 >
 > > [!NOTE]
 > >
-> > LangSmith Managed Agents is in [beta](../langsmith/release-stages.md) on [LangSmith Cloud](../langsmith/cloud.md) and [Bring Your Own Cloud (BYOC)](../langsmith/byoc.md). Use Managed Agents CLI and SDK v0.10 or later for BYOC.
+> > LangSmith Managed Agents is in [beta](../langsmith/release-stages.md) on [LangSmith Cloud](../langsmith/cloud.md), [Bring Your Own Cloud (BYOC)](../langsmith/byoc.md), and [self-hosted LangSmith v0.18 or later](../langsmith/python/managed-agents-deploy.md#select-a-self-hosted-instance). Use Managed Agents CLI and SDK v0.10 or later for BYOC and v0.11 or later for self-hosted.
 >
 > Managed Agents scaffolds a project and hosts the runtime. Brand voice goes in `instructions.md`, skills stay under `skills/`, and you declare tools and the researcher subagent in code. Image tools write under the project directory during `mda dev`.
 >

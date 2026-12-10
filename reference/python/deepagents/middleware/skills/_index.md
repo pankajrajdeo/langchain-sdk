@@ -7,12 +7,12 @@ tags: [index, reference, python, deepagents, middleware, skills]
 
 # reference/python/deepagents/middleware/skills
 
-18 pages here, 44 pages including subdirectories.
+18 pages here, 46 pages including subdirectories.
 
 ## Directories
 
 - [SkillMetadata/](SkillMetadata/_index.md) - 7 pages
-- [SkillsMiddleware/](SkillsMiddleware/_index.md) - 14 pages
+- [SkillsMiddleware/](SkillsMiddleware/_index.md) - 16 pages
 - [SkillsState/](SkillsState/_index.md) - 3 pages
 - [SkillsStateUpdate/](SkillsStateUpdate/_index.md) - 2 pages
 

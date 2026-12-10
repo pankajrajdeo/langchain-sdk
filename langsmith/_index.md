@@ -1,13 +1,13 @@
 ---
 title: "langsmith"
-description: "Index of 573 pages and 6 subdirectories under langsmith."
+description: "Index of 583 pages and 6 subdirectories under langsmith."
 category: "index"
 tags: [index, langsmith]
 ---
 
 # langsmith
 
-573 pages here, 1447 pages including subdirectories.
+583 pages here, 1459 pages including subdirectories.
 
 ## Directories
 
@@ -15,7 +15,7 @@ tags: [index, langsmith]
 - [fleet/](fleet/_index.md) - 25 pages
 - [javascript/](javascript/_index.md) - 40 pages
 - [python/](python/_index.md) - 67 pages
-- [smith-api/](smith-api/_index.md) - 635 pages
+- [smith-api/](smith-api/_index.md) - 637 pages
 - [tool-gateway-api/](tool-gateway-api/_index.md) - 33 pages
 
 ## Files
@@ -78,14 +78,19 @@ tags: [index, langsmith]
 - [AWS data plane cost estimate](byoc-data-plane-cost-aws.md) - Rough AWS cost of a LangSmith BYOC data plane running SmithDB, with a legacy estimate for data planes created with ClickHouse.
 - [Azure data plane cost estimate](byoc-data-plane-cost-azure.md) - Rough Azure infrastructure cost of a LangSmith BYOC data plane running SmithDB, with example node counts, sandboxes excluded, and additional charges.
 - [GCP data plane cost estimate](byoc-data-plane-cost-gcp.md) - Rough Google Cloud cost of a LangSmith BYOC data plane running SmithDB, with the default resource sizes and a separate estimate for sandboxes.
+- [Deploy from GitHub on BYOC](byoc-deploy-from-github.md) - Build and deploy an Agent Server from a GitHub repository on a BYOC data plane.
 - [BYOC FAQ](byoc-faq.md) - Answers to common questions about LangSmith BYOC, covering data residency, access, setup, the data plane model, and ongoing operations.
 - [Migrate to BYOC](byoc-migration.md) - Copy users, datasets, prompts, experiments, Fleet resources, and other data from an existing LangSmith instance into a BYOC data plane.
+- [Monitoring and logs on BYOC](byoc-monitoring-logs.md) - Enable infrastructure metrics and searchable deployment logs for Agent Server deployments on a BYOC data plane.
+- [Kubernetes namespaces and identities on BYOC](byoc-namespaces-identities.md) - Deploy Agent Servers to custom Kubernetes namespaces and add per-deployment service accounts and SecretProviderClasses on a BYOC data plane.
 - [BYOC networking on GCP](byoc-networking-gcp.md) - The network that LangSmith BYOC creates in your GCP project, how to connect your network to it, and the traffic that leaves the data plane.
 - [BYOC onboarding on AWS](byoc-onboarding-aws.md) - Set up a LangSmith BYOC data plane in your AWS account, from enabling BYOC on your organization to creating workspaces and connecting privately.
 - [BYOC onboarding on Azure](byoc-onboarding-azure.md) - Set up a LangSmith BYOC data plane in your Azure subscription, from granting LangSmith access to a resource group to creating, changing, and deleting the data plane.
 - [BYOC onboarding on GCP](byoc-onboarding-gcp.md) - Set up a LangSmith BYOC data plane in your GCP project, from the provisioner service account to creating, changing, and deleting the data plane with the API.
 - [BYOC operations on AWS](byoc-operations-aws.md) - How LangChain operates a LangSmith BYOC data plane, which operations you manage in your own AWS account, and how break-glass access works.
 - [BYOC operations on Azure](byoc-operations-azure.md) - How LangChain scales, upgrades, and maintains a LangSmith BYOC data plane on Azure, including instance sizes, maintenance windows, and auditing.
+- [Optional features for BYOC deployments](byoc-optional-features.md) - Request optional BYOC deployment features from LangChain support and check the Terraform settings each feature needs with BYOIAM.
+- [Serverless and dedicated deployments on BYOC](byoc-serverless-dedicated.md) - Enable serverless deployments that scale to zero and dedicated deployments with their own PostgreSQL instance on a BYOC data plane.
 - [BYOC shared responsibility model](byoc-shared-responsibility.md) - How LangChain and your organization divide responsibility for a LangSmith BYOC deployment across operations, security, support, and compliance.
 - [BYOC usage](byoc-usage.md) - Route tracing and API traffic to a LangSmith BYOC data plane, including tracing to multiple endpoints and the path prefixes for each service.
 - [Why BYOC](byoc-why.md) - Compare LangSmith BYOC with self-hosted LangSmith to decide which deployment model fits your organization.
@@ -164,6 +169,7 @@ tags: [index, langsmith]
 - [Self-host standalone servers](deploy-standalone-server.md) - Deploy standalone Agent Servers using Docker, Docker Compose, or Kubernetes without the LangSmith control plane.
 - [Deploy with SvelteKit](deploy-sveltekit.md) - Deploy a LangChain deep agent in a SvelteKit project on Cloudflare Workers with streaming chat and thread history.
 - [Deploy to an agent environment](deploy-to-agent-environment.md) - How the LangGraph and LangSmith Managed Agents CLIs bind a deployment to an agent and an environment, which values each flag takes, and which CLI versions accept them.
+- [Deploy to BYOC](deploy-to-byoc.md) - Deploy a LangSmith Agent Server to a Bring Your Own Cloud data plane.
 - [Deploy to Cloud](deploy-to-cloud-overview.md) - Deploy LangSmith agents to LangChain-managed Cloud infrastructure on AWS, Azure, and GCP.
 - [Create an Agent Server](deploy-to-cloud.md) - Create an Agent Server on LangSmith Cloud from the LangSmith UI or LangGraph CLI.
 - [Deploy to self-hosted](deploy-to-self-hosted-overview.md) - Host LangSmith Agent Server on your own infrastructure with full control over data, networking, and resources.
@@ -250,7 +256,7 @@ tags: [index, langsmith]
 - [Integrations](integrations.md) - LangSmith provides integrations for a growing set of popular LLM providers and agent frameworks as well as Deep Agents, LangChain, and LangGraph. For setup and usage, refer to the guides listed on...
 - [Interrupt concurrent](interrupt-concurrent.md) - This guide assumes knowledge of what double-texting is, which you can learn about in the double-texting conceptual guide.
 - [Restrict access with an IP allowlist](ip-allowlist.md) - Limit access to your LangSmith Cloud organization to requests from approved IP addresses and CIDR ranges.
-- [Manage user access in SSO organizations](jit-invite-sso.md) - LangSmith provides flexible controls for managing how users join your organization when using Single Sign-On (SSO) authentication. You can independently enable or disable both Just-In-Time (JIT)...
+- [Manage user access in SSO organizations](jit-invite-sso.md) - Control how users join a LangSmith organization that uses SSO with JIT provisioning, invites, and default organization and workspace roles.
 - [Self-host LangSmith on Kubernetes](kubernetes.md) - Install self-hosted LangSmith and its dependencies in a Kubernetes cluster with Helm, including Insights and Chat.
 - [How to evaluate a runnable](langchain-runnable.md) - langchain: Python and JS/TS Runnable: Python and JS/TS
 - [LangSmith CLI](langsmith-cli.md) - Query and manage agent traces, runs, datasets, evaluators, experiments, insights, and threads from the terminal or a coding agent
@@ -306,6 +312,7 @@ tags: [index, langsmith]
 - [Manage prompts](manage-prompts.md) - Manage prompt versions, environments, and access controls in LangSmith.
 - [Manage a trace](manage-trace.md) - Share traces publicly, and view server logs from the Details view in LangSmith.
 - [Manage LangSmith with Terraform](manage-with-terraform.md) - Use the official LangSmith Terraform provider to manage workspaces, access controls, resource tags, evaluators, run rules, and alert rules as code.
+- [Deploy the open-source design agent](managed-agents-design-agent.md) - Deploy Content Studio, an open-source design agent, to Slack as a LangSmith Managed Agents project.
 - [Get started locally](managed-agents-quickstart.md) - Create and deploy your first managed agent with the mda CLI.
 - [Connect a Managed Agent to Slack](managed-deep-agents-channels-slack.md) - Start LangSmith Managed Agents runs from Slack messages and send responses to Slack conversations.
 - [Connect Managed Agents to channels](managed-deep-agents-channels.md) - Connect LangSmith Managed Agents to external messaging services that can start runs and receive responses.
@@ -316,6 +323,7 @@ tags: [index, langsmith]
 - [Configure prompt settings](managing-model-configurations.md) - The Playground enables you to control various settings for your prompts. The Prompt Settings window contains:
 - [Prevent logging of sensitive data in traces](mask-inputs-outputs.md) - When working with LangSmith traces, you may need to prevent sensitive information from being logged to maintain privacy and comply with security requirements. LangSmith provides multiple approaches...
 - [How to return categorical vs numerical metrics](metric-type.md) - LangSmith supports both categorical and numerical metrics, and you can return either when writing a custom evaluator.
+- [Migrate from group naming conventions to user groups](migrate-to-user-groups.md) - Move workspace access from SCIM or SSO Groups Sync groups that follow the naming convention to user groups synced from your identity provider.
 - [Manage model configurations](model-configurations.md) - Manage model configurations and control their availability across LangSmith features.
 - [Monitor an Agent Server](monitor-agent-server.md) - View build logs, server logs, and metrics for an Agent Server on LangSmith Cloud, and send its alerts to Slack.
 - [Monorepo support](monorepo-support.md) - LangSmith supports deploying agents from monorepo setups where your agent code may depend on shared packages located elsewhere in the repository. This guide shows how to structure your monorepo and...
@@ -415,6 +423,7 @@ tags: [index, langsmith]
 - [Authenticate Vertex AI with GKE workload identity](self-host-gke-vertex-ai-workload-identity.md) - Configure keyless Vertex AI authentication for Playground, Chat, Insights, and Fleet on self-hosted LangSmith running on GKE.
 - [Create an Ingress for installations (Kubernetes)](self-host-ingress.md) - By default, LangSmith will provision a LoadBalancer service for the langsmith-frontend. Depending on your cloud provider, this may result in a public IP address being assigned to the service. If you...
 - [Configure Insights and Chat on self-hosted LangSmith](self-host-insights-chat.md) - Configure encryption keys and model access for Insights and Chat on self-hosted LangSmith, disable either feature, or upgrade a legacy configuration.
+- [Built-in observability](self-host-instance-health.md) - Monitor a self-hosted LangSmith installation from the built-in Instance settings page, which is available to instance admins.
 - [Mirror images for your LangSmith installation](self-host-mirroring-images.md) - Mirror LangSmith container images to a private registry and configure your self-hosted Helm installation to pull from it.
 - [Monitor self-hosted LangSmith with Datadog or Grafana](self-host-observability-dashboards.md) - Import tabbed SmithDB and Sandbox dashboards into your own monitoring instance and configure component telemetry collection.
 - [View trace counts across your organization](self-host-organization-charts.md) - This feature is available on Helm chart versions 0.9.5 and later.
@@ -435,7 +444,7 @@ tags: [index, langsmith]
 - [SmithDB feature availability](self-host-smithdb-features.md) - LangSmith features that are unavailable on self-hosted installations that query ClickHouse, and what still works without SmithDB.
 - [Prepare SmithDB supporting infrastructure](self-host-smithdb-infrastructure.md) - Provide a dedicated PostgreSQL metastore, object storage, and cache storage before enabling SmithDB.
 - [Install LangSmith with SmithDB](self-host-smithdb-install.md) - Enable SmithDB on a self-hosted LangSmith Kubernetes installation through staged Helm updates.
-- [Essential SmithDB metrics](self-host-smithdb-metrics.md) - The SmithDB and LangSmith metrics to monitor on self-hosted LangSmith, what they measure, and how to use them.
+- [Essential SmithDB metrics](self-host-smithdb-metrics.md) - The SmithDB, LangSmith, and infrastructure metrics to monitor on self-hosted LangSmith, what they measure, and how to use them.
 - [Migrate ClickHouse history to SmithDB](self-host-smithdb-migrate.md) - Run the historical ClickHouse-to-SmithDB migration for a self-hosted LangSmith installation.
 - [Configure SmithDB observability](self-host-smithdb-observability.md) - Scrape SmithDB application metrics and export logs and traces to your existing observability stack.
 - [Configure SmithDB for scale](self-host-smithdb-scale.md) - Choose tested SmithDB resource tiers and size Kubernetes workloads and the PostgreSQL metastore.
@@ -467,6 +476,7 @@ tags: [index, langsmith]
 - [Customize user management](self-host-user-management.md) - This guide assumes you have read the admin guide and organization setup guide.
 - [Use an existing secret for your installation (Kubernetes)](self-host-using-an-existing-secret.md) - By default, LangSmith will provision several Kubernetes secrets to store sensitive information such as license keys, salts, and other configuration parameters. However, you may want to use an...
 - [Agent Server metrics](self-hosted-agent-server-metrics.md) - Reference for Agent Server OpenTelemetry metrics on self-hosted deployments, including Agent Server UI metrics, internal metrics, and Datadog export.
+- [Customize Agent Server autoscaling](self-hosted-autoscaling-overrides.md) - Enable autoscaling overrides on self-hosted LangSmith. Set CPU targets, CPU limits, and scale-up and scale-down rules for each Agent Server deployment.
 - [Self-hosted LangSmith changelog](self-hosted-changelog.md) - Subscribe: Our changelog includes an RSS feed that can integrate with Slack, email, Discord bots like Readybot or RSS Feeds to Discord Bot, and other subscription tools.
 - [Configure per-deployment identities and SecretProviderClasses](self-hosted-deployment-identities.md) - Create a Kubernetes ServiceAccount and a Secrets Store CSI SecretProviderClass for each self-hosted LangSmith deployment, so each agent gets its own cloud identity and mounted secrets.
 - [Deployment namespaces for self-hosted Agent Server](self-hosted-deployment-namespaces.md) - Configure per-workspace Kubernetes namespaces for self-hosted LangSmith Agent Server deployments using the Helm chart, UI, and control plane API.

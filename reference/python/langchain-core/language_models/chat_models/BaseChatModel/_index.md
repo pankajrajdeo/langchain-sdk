@@ -1,13 +1,13 @@
 ---
 title: "reference/python/langchain-core/language_models/chat_models/BaseChatModel"
-description: "Index of 21 pages and 0 subdirectories under reference/python/langchain-core/language_models/chat_models/BaseChatModel."
+description: "Index of 22 pages and 0 subdirectories under reference/python/langchain-core/language_models/chat_models/BaseChatModel."
 category: "index"
 tags: [index, reference, python, langchain-core, language_models, chat_models, basechatmodel]
 ---
 
 # reference/python/langchain-core/language_models/chat_models/BaseChatModel
 
-21 pages here.
+22 pages here.
 
 ## Files
 
@@ -29,6 +29,7 @@ tags: [index, reference, python, langchain-core, language_models, chat_models, b
 - [output_version](output_version.md) - Version of AIMessage output format to store in message content.
 - [profile](profile.md) - Profile detailing model capabilities.
 - [rate_limiter](rate_limiter.md) - An optional rate limiter to use for limiting the number of requests.
+- [require_finish_signal](require_finish_signal.md) - Whether to raise when a streamed response ends without a finish signal.
 - [stream](stream.md) - View source on GitHub
 - [stream_events](stream_events.md) - Stream events from this chat model.
 - [with_structured_output](with_structured_output.md) - Model wrapper that returns outputs formatted to match the given schema.

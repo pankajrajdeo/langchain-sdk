@@ -44,7 +44,7 @@ uv add "langgraph-cli[inmem]"
 
 ### 2. Prepare your agent
 
-If you already have a LangChain agent, you can use it directly. This example uses a simple email agent:
+If you already have a LangChain agent, you can use it directly. This example creates a simple email agent in `src/agent.py`:
 
 ```python
 from langchain.agents import create_agent
@@ -109,13 +109,15 @@ The [`create_agent`](https://reference.langchain.com/python/langchain/agents/fac
 
 At this point, the project structure will look like this:
 
-```bash
+```plaintext
 my-app/
-├── src
+├── src/
 │   └── agent.py
 ├── .env
 └── langgraph.json
 ```
+
+For multi-module apps, see [Application structure](../langgraph/application-structure.md).
 
 ### 5. Install dependencies
 

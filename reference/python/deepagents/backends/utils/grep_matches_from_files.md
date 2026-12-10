@@ -14,7 +14,8 @@ tags: [reference, deepagents, backends, utils, grep_matches_from_files]
 
 Return structured grep matches from an in-memory files mapping.
 
-Performs literal text search (not regex).
+Performs literal text search (not regex). With `ignore_case`, both sides are
+compared with `str.casefold`.
 
 Returns a `GrepResult` with matches on success. When `max_count` is set, at
 most that many matches are returned; if more exist the scan stops and the
@@ -35,9 +36,10 @@ grep_matches_from_files(
     glob: str | None = None,
     *,
     max_count: int | None = None,
+    ignore_case: bool = False,
 ) -> GrepResult
 ```
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/1d7190f4b0456cc6205d535acfeb22d2a47e4d48/libs/deepagents/deepagents/backends/utils.py#L1109)
+[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/0fb1814ead47ad7323135a9eee05bfb30b89da1a/libs/deepagents/deepagents/backends/utils.py#L1109)

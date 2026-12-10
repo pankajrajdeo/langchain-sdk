@@ -99,6 +99,4 @@ Customers can also restrict which hosts a sandbox can reach with an [egress allo
 
 ## Get started
 
-You can start building in Studio on [LangSmith](https://smith.langchain.com/try/studio/), or follow the [quickstart](../langsmith/python/managed-deep-agents-quickstart.md) to build an agent in code. Use the [Persistent Agent template](https://github.com/langchain-samples/Persistent-Agent) to build a working assistant today.
-
-Through the end of 2026, we’re offering **free access** to LangSmith Plus for all new subscribers. We're excited to see what you will build.
+You can start building in [Studio on LangSmith](https://smith.langchain.com/try/studio/) today. Through the end of 2026, we’re offering **free access** to LangSmith Plus for all new subscribers. We're excited to see what you will build.

@@ -40,4 +40,4 @@ The disclosed skill tools' names, or an empty set if there are none.
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/1d7190f4b0456cc6205d535acfeb22d2a47e4d48/libs/deepagents/deepagents/middleware/skills.py#L1400)
+[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/0fb1814ead47ad7323135a9eee05bfb30b89da1a/libs/deepagents/deepagents/middleware/skills.py#L1435)

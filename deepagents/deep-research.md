@@ -47,7 +47,7 @@ This guide shows how to build this agent with [LangSmith Managed Agents](../lang
 >
 > > [!NOTE]
 > >
-> > LangSmith Managed Agents is in [beta](../langsmith/release-stages.md) on [LangSmith Cloud](../langsmith/cloud.md) and [Bring Your Own Cloud (BYOC)](../langsmith/byoc.md). Use Managed Agents CLI and SDK v0.10 or later for BYOC.
+> > LangSmith Managed Agents is in [beta](../langsmith/release-stages.md) on [LangSmith Cloud](../langsmith/cloud.md), [Bring Your Own Cloud (BYOC)](../langsmith/byoc.md), and [self-hosted LangSmith v0.18 or later](../langsmith/python/managed-agents-deploy.md#select-a-self-hosted-instance). Use Managed Agents CLI and SDK v0.10 or later for BYOC and v0.11 or later for self-hosted.
 >
 > ### Setup
 >

@@ -60,12 +60,15 @@ By default, one SmithDB query pool, `query`, does all query work. For larger dep
 | Disk cache | The cache volume of a SmithDB pod, on a local SSD or a network disk. It holds copies of data only, never the only copy. |
 | Query pool | A group of SmithDB query pods for one type of request. See [Query pools](#query-pools). |
 | Compaction | Background work that merges small segments into larger segments, writes feedback into files, and removes expired and deleted data. |
+| Compaction job | One unit of compaction work, for example a merge of small segments. The compaction scheduler plans jobs, and compaction workers run them. |
 | Slice | A range of the key space that the cluster manager gives to a SmithDB pod. For ingestion, the key is the tenant and the project. For queries, the key is the tenant. |
 
 ## See also
 
 * [How SmithDB handles data](self-host-smithdb-data-paths.md)
 * [Enable SmithDB on self-hosted LangSmith](self-host-smithdb.md)
+* [Recommended SmithDB alerts](self-host-smithdb-alerts.md)
+* [Diagnose common SmithDB issues](self-host-smithdb-common-issues.md)
 * [Essential SmithDB metrics](self-host-smithdb-metrics.md)
 * [Configure SmithDB for scale](self-host-smithdb-scale.md)
 * [Troubleshoot SmithDB](self-host-smithdb-troubleshooting.md)

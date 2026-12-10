@@ -88,7 +88,7 @@ The LangSmith ingestion pipeline sends all runs to SmithDB, and SmithDB problems
 
 | Service | Port | Metrics |
 | - | - | - |
-| Platform backend | `1986` | `langsmith_asynq_ingestion_queue_pending`, `langsmith_asynq_ingestion_queue_retry`, `langsmith_asynq_ingestion_queue_archived`, `langsmith_asynq_queue_latency_seconds` |
+| Platform backend | `1986` | `langsmith_asynq_ingestion_queue_pending`, `langsmith_asynq_ingestion_queue_retry`, `langsmith_asynq_queue_latency_seconds` |
 | Ingest queue | `1989` | `langsmith_ingestion_e2e_latency_seconds`, `langsmith_ingestion_api_to_worker_latency_seconds`, `langsmith_ingestion_worker_to_store_latency_seconds`, `langsmith_ingest_task_failures_total` |
 
 Both services expose these metrics at `/metrics`. For the other LangSmith services, see [Export LangSmith telemetry](export-backend.md).
@@ -113,6 +113,13 @@ smithdb:
 ```
 
 Confirm the collector is reachable from the LangSmith namespace, apply the chart, then confirm telemetry arrives. To set up or tune a collector, see [Configure your collector for LangSmith telemetry](langsmith-collector.md).
+
+## See also
+
+* [Recommended SmithDB alerts](self-host-smithdb-alerts.md)
+* [Essential SmithDB metrics](self-host-smithdb-metrics.md)
+* [Monitor self-hosted LangSmith with Datadog or Grafana](self-host-observability-dashboards.md)
+* [Export LangSmith telemetry to your observability backend](export-backend.md)
 
 ***
 

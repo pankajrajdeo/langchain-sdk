@@ -24,6 +24,7 @@ grep(
     glob: str | None = None,
     *,
     max_count: int | None = None,
+    ignore_case: bool = False,
 ) -> GrepResult
 ```
 
@@ -35,6 +36,7 @@ grep(
 | `path` | `str \| None` | No | Optional directory path to search in.  If `None`, searches in current working directory.  Example: `'/workspace/src'` (default: `None`) |
 | `glob` | `str \| None` | No | Optional glob pattern to filter which FILES to search.  Filters by filename/path, not content.  Supports standard glob wildcards:  - `*` matches any characters in filename - `**` matches any directories recursively - `?` matches single character - `[abc]` matches one character from set (default: `None`) |
 | `max_count` | `int \| None` | No | Optional total cap on the number of matches returned across all files.  `None` (the default) preserves existing backend behavior and returns every match. When set to an int, at most that many matches are returned; if more exist the search stops and the result is flagged with `GrepResult.truncated=True`. Exactly `max_count` matches with none dropped is reported complete (`truncated=False`). Interpreted as a total cap, not a per-file cap. (default: `None`) |
+| `ignore_case` | `bool` | No | Match `pattern` case-insensitively, still as a literal string.  Backends written before this option was added don't accept it. The middleware and `CompositeBackend` search those backends case-sensitively instead. (default: `False`) |
 
 ## Returns
 
@@ -44,4 +46,4 @@ grep(
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/1d7190f4b0456cc6205d535acfeb22d2a47e4d48/libs/deepagents/deepagents/backends/protocol.py#L499)
+[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/0fb1814ead47ad7323135a9eee05bfb30b89da1a/libs/deepagents/deepagents/backends/protocol.py#L499)

@@ -116,7 +116,7 @@ A role that a user group uses in a workspace cannot be deleted. Change the user 
 
 ## Sync user group members from your identity provider
 
-Link a user group to a group in your identity provider (IdP), and LangSmith sets the user group's members from that group. Sync works with [SCIM](user-management.md#set-up-scim-for-your-organization) and [SSO Groups Sync](user-management.md#sso-groups-sync-alternative). Workspace-only members are not synced.
+Link a user group to a group in your identity provider (IdP), and LangSmith sets the user group's members from that group. Sync works with [SCIM](user-management.md#set-up-scim-for-your-organization) and [SSO Groups Sync](user-management.md#sso-groups-sync-alternative). Workspace-only members are not synced. To move existing naming convention groups to user groups, refer to [Migrate to user groups](migrate-to-user-groups.md).
 
 To sync a user group:
 

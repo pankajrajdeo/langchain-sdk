@@ -7,7 +7,7 @@ tags: [index, langsmith, smith-api]
 
 # langsmith/smith-api
 
-0 pages here, 635 pages including subdirectories.
+0 pages here, 637 pages including subdirectories.
 
 ## Directories
 
@@ -64,7 +64,7 @@ tags: [index, langsmith, smith-api]
 - [sandboxes/](sandboxes/_index.md) - 57 pages
 - [scim-tokens/](scim-tokens/_index.md) - 5 pages
 - [service-accounts/](service-accounts/_index.md) - 3 pages
-- [sessions/](sessions/_index.md) - 6 pages
+- [sessions/](sessions/_index.md) - 8 pages
 - [settings/](settings/_index.md) - 2 pages
 - [tag-transitions/](tag-transitions/_index.md) - 1 page
 - [tags/](tags/_index.md) - 5 pages

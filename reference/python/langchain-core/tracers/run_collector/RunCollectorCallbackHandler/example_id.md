@@ -20,4 +20,4 @@ example_id = UUID(example_id) if isinstance(example_id, str) else example_id
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langchain/blob/e11ad78ae947025a0d280b114a5a1736baf09f3b/libs/core/langchain_core/tracers/run_collector.py#L27)
+[View source on GitHub](https://github.com/langchain-ai/langchain/blob/d614981748c4dbdbb4e23eba123f276910fdfc6b/libs/core/langchain_core/tracers/run_collector.py#L27)

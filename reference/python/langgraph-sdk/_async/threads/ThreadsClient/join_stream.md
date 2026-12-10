@@ -34,7 +34,7 @@ join_stream(
 
 ```python
 
-for chunk in client.threads.join_stream(
+async for chunk in await client.threads.join_stream(
     thread_id="my_thread_id",
     last_event_id="my_event_id",
 ):
@@ -58,4 +58,4 @@ An iterator of stream parts.
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langgraph/blob/5847733bcb186c26b32da5cc822eaf8a89deffeb/libs/sdk-py/langgraph_sdk/_async/threads.py#L812)
+[View source on GitHub](https://github.com/langchain-ai/langgraph/blob/9dc953d76f84bc1428b9ede9f70f5afcc22602c4/libs/sdk-py/langgraph_sdk/_async/threads.py#L812)

@@ -281,6 +281,12 @@ components:
           type: string
           format: uuid
           title: Id
+        created_by:
+          anyOf:
+            - type: string
+            - type: 'null'
+          title: Created By
+          description: Display name of the dashboard creator, when visible.
         chart_count:
           anyOf:
             - type: integer

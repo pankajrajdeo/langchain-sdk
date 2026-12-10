@@ -1,17 +1,18 @@
 ---
 title: "reference/python/langgraph/channels/binop"
-description: "Index of 2 pages and 1 subdirectory under reference/python/langgraph/channels/binop."
+description: "Index of 2 pages and 2 subdirectories under reference/python/langgraph/channels/binop."
 category: "index"
 tags: [index, reference, python, langgraph, channels, binop]
 ---
 
 # reference/python/langgraph/channels/binop
 
-2 pages here, 12 pages including subdirectories.
+2 pages here, 18 pages including subdirectories.
 
 ## Directories
 
 - [BinaryOperatorAggregate/](BinaryOperatorAggregate/_index.md) - 10 pages
+- [_IndexedMessageCache/](_IndexedMessageCache/_index.md) - 6 pages
 
 ## Files
 

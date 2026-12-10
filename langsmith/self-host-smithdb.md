@@ -42,6 +42,14 @@ Some LangSmith features, such as the Trajectory view, trajectory evaluators, and
 >
 > Backfill ClickHouse history into SmithDB before query cutover.
 
+> [card] [Recommended alerts](self-host-smithdb-alerts.md)
+>
+> Create alerts that detect lost runs, failed writes, slow queries, and late compaction.
+
+> [card] [Diagnose common issues](self-host-smithdb-common-issues.md)
+>
+> Find the cause of a problem and what to change.
+
 > [card] [Essential SmithDB metrics](self-host-smithdb-metrics.md)
 >
 > Metrics to watch on each SmithDB component and how to read them.
@@ -71,7 +79,7 @@ Enabling SmithDB in the default cluster mode adds the following workloads to you
 | Ingestion | Service | Yes | Horizontal |
 | Query | Service | Yes | Horizontal |
 | Compaction worker | Service | Yes | Horizontal |
-| Compaction | Service | No | Single instance |
+| Compaction scheduler | Service | No | Single instance |
 | Cluster manager | Service | No | Single instance |
 | Metastore migration | Job | No | Runs once |
 | Migration | Job, only if you [migrate historical data](self-host-smithdb-migrate.md) | No | Parallelism |

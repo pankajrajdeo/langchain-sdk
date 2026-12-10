@@ -103,7 +103,7 @@ Each endpoint path is prefixed with a version (e.g. `v1`, `v2`).
 The `resource_spec` object sets CPU, memory, and replica counts for a deployment's API servers, queue workers, Redis, and PostgreSQL. The field descriptions in the [Deployments (v2)](../api-reference/deployments-v2.md) reference list each field. The following behaviors apply across fields:
 
 * **`PATCH` replaces the whole object**: A `PATCH` that includes `resource_spec` replaces the stored `resource_spec` and does not merge with it. Fields you leave out fall back to the defaults for the deployment type, not to their previous values. Send the full `resource_spec` on every `PATCH`.
-* **Limits default to 2x the request**: If you set a CPU or memory request and omit its limit, the limit defaults to 2x the request. The Redis memory limit is the exception: `redis_memory_limit_mb` defaults to `redis_memory_mb`. On self-hosted data planes, the CPU limit also sets the [autoscaling target](data-plane.md#autoscaling).
+* **Limits default to 2x the request**: If you set a CPU or memory request and omit its limit, the limit defaults to 2x the request. The Redis memory limit is the exception: `redis_memory_limit_mb` defaults to `redis_memory_mb`. For self-hosted [autoscaling overrides](self-hosted-autoscaling-overrides.md), setting `cpu_limit_enabled` or `queue_cpu_limit_enabled` to `false` omits the matching CPU limit instead. On self-hosted data planes, the CPU limit also sets the [autoscaling target](data-plane.md#autoscaling); without a CPU limit, the target uses the CPU request.
 * **CPU values are rounded to 1 decimal place**: Rounding uses floating-point arithmetic, so some values round down. For example, `0.25` is stored as `0.2`.
 * **Redis memory has its own range**: `redis_memory_mb` and `redis_memory_limit_mb` accept 512 to 16384, in multiples of 128. The API enforces this range in a validator, so it does not appear in the OpenAPI schema.
 
@@ -111,7 +111,7 @@ For self-hosted deployments, the listener in the data plane validates the `resou
 
 To mount persistent storage, such as Amazon EFS, into a self-hosted deployment's pods, set `volumes` and `volume_mounts` in `resource_spec`. For more information, see [Volumes](self-hosted-platform-features.md#volumes).
 
-For full self-hosted installations with the bundled operator, use `extra_manifests` to define per-deployment `ServiceAccount` and `SecretProviderClass` resources. See [Per-deployment identities](self-hosted-deployment-identities.md) for requirements and setup.
+For full self-hosted installations with the bundled operator, use `extra_manifests` to define per-deployment `ServiceAccount` and `SecretProviderClass` resources. See [Per-deployment identities](self-hosted-deployment-identities.md) for requirements and setup. This field is also available on supported BYOC data planes. See [Add per-deployment identities and SecretProviderClasses](byoc-namespaces-identities.md#add-per-deployment-identities-and-secretproviderclasses).
 
 On self-hosted installations and BYOC data planes with allowed namespaces configured, call `GET /v2/deployments/namespaces` to list them. Set `source_config.k8s_namespace` when creating a deployment. Remote listeners and scale-to-zero deployments do not support this setting. For version requirements and setup, see [Deployment namespaces](self-hosted-deployment-namespaces.md).
 

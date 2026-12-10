@@ -61,6 +61,7 @@ tags: [reference, langchain-core]
 - [`ModelTimeoutError`](https://reference.langchain.com/python/langchain-core/exceptions/ModelTimeoutError)
 - [`ContextOverflowError`](https://reference.langchain.com/python/langchain-core/exceptions/ContextOverflowError)
 - [`ModelRefusalError`](https://reference.langchain.com/python/langchain-core/exceptions/ModelRefusalError)
+- [`IncompleteStreamError`](https://reference.langchain.com/python/langchain-core/exceptions/IncompleteStreamError)
 - [`ErrorCode`](https://reference.langchain.com/python/langchain-core/exceptions/ErrorCode)
 - [`LangSmithRetrieverParams`](https://reference.langchain.com/python/langchain-core/retrievers/LangSmithRetrieverParams)
 - [`BaseRetriever`](https://reference.langchain.com/python/langchain-core/retrievers/BaseRetriever)

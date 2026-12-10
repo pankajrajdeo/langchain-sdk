@@ -27,6 +27,7 @@ grep(
     *,
     max_count: int | None = None,
     context_lines: int = 0,
+    ignore_case: bool = False,
 ) -> GrepResult
 ```
 
@@ -39,6 +40,7 @@ grep(
 | `glob` | `str \| None` | No | Optional glob pattern to filter which files to search. (default: `None`) |
 | `max_count` | `int \| None` | No | Optional total cap on returned matches across all files. `None` returns every match; an int stops the search once the cap is reached and flags the result with `truncated=True`. (default: `None`) |
 | `context_lines` | `int` | No | Number of lines to include before and after each match.  This is a backend-level API. It is deliberately not exposed through the agent-facing `grep` tool (`GrepSchema`), so matches returned via that tool never carry context. (default: `0`) |
+| `ignore_case` | `bool` | No | Match the literal pattern case-insensitively.  ripgrep uses simple case folding while the Python fallback uses `str.casefold`, so the two engines can disagree on characters whose full folding expands, such as `ß` and `ss`. (default: `False`) |
 
 ## Returns
 
@@ -48,4 +50,4 @@ grep(
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/1d7190f4b0456cc6205d535acfeb22d2a47e4d48/libs/deepagents/deepagents/backends/filesystem.py#L638)
+[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/0fb1814ead47ad7323135a9eee05bfb30b89da1a/libs/deepagents/deepagents/backends/filesystem.py#L638)

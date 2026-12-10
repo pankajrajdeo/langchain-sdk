@@ -241,6 +241,12 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/agent.ErrorResponse'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/agent.ErrorResponse'
         '500':
           description: Internal Server Error
           content:
@@ -257,6 +263,11 @@ components:
       type: object
       properties:
         content:
+          type: string
+        parent_commit:
+          description: >-
+            Commit the content was based on. When set and no longer the latest,
+            the save fails with 409.
           type: string
     agent.SaveOverviewResponse:
       type: object

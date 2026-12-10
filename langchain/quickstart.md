@@ -292,7 +292,9 @@ To load a `.env` file, use [`python-dotenv`](https://pypi.org/project/python-dot
 
 ## Build a basic agent
 
-Start by creating a simple agent that can answer questions and call tools. The agent in this example uses the chosen language model, a basic weather function as a tool, and a simple prompt to guide its behavior:
+Start by creating a simple agent that can answer questions and call tools. The agent in this example uses the chosen language model, a basic weather function as a tool, and a simple prompt to guide its behavior.
+
+Create `agent.py` in your project directory (or `src/agent.py` if you plan to use [Studio](studio.md)).
 
 **OpenAI**
 
@@ -531,6 +533,8 @@ Along the way you will explore the following concepts:
 5. **Deep Agents** for built-in features
 6. **Testing** your agent
 
+Put the snippets in this section into `src/research_agent.py` (or a single `research_agent.py` at the project root).
+
 **1. Define the system prompt**
 
 The system prompt defines your agent’s role and behavior. Keep it specific and actionable:
@@ -582,7 +586,7 @@ def fetch_text_from_url(url: str) -> str:
 
 **3. Configure your model**
 
-Set up your [language model](models.md) with the right parameters for your use case. For example:
+Choose one of the following [language model](models.md) configurations for the full script:
 
 **OpenAI**
 
@@ -816,7 +820,7 @@ print("\ncreate_deep_agent:")
 print(deep_agent_result["messages"][-1].content_blocks)
 ```
 
-The following expander has everything together in a runnable script:
+If you prefer a single paste instead of assembling the steps, use the complete script below:
 
 **Full example code**
 
@@ -997,6 +1001,7 @@ Continue with:
 
 * **LangChain agents**: [Add and manage memory](../langgraph/add-memory.md#manage-short-term-memory), [deploy to production](../langgraph/deploy.md)
 * **Deep Agents**: [Customization options](../deepagents/customization.md), [persistent memory](../deepagents/memory.md), [deploy to production](../langgraph/deploy.md)
+* **Studio layout**: [LangSmith Studio](studio.md) for the `src/agent` + `langgraph.json` layout
 
 ***
 

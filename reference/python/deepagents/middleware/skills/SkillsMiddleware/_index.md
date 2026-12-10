@@ -1,13 +1,13 @@
 ---
 title: "reference/python/deepagents/middleware/skills/SkillsMiddleware"
-description: "Index of 14 pages and 0 subdirectories under reference/python/deepagents/middleware/skills/SkillsMiddleware."
+description: "Index of 16 pages and 0 subdirectories under reference/python/deepagents/middleware/skills/SkillsMiddleware."
 category: "index"
 tags: [index, reference, python, deepagents, middleware, skills, skillsmiddleware]
 ---
 
 # reference/python/deepagents/middleware/skills/SkillsMiddleware
 
-14 pages here.
+16 pages here.
 
 ## Files
 
@@ -17,6 +17,8 @@ tags: [index, reference, python, deepagents, middleware, skills, skillsmiddlewar
 - [awrap_tool_call](awrap_tool_call.md) - Run a disclosed skill tool; calls to any other unregistered tool fail as invalid (async version).
 - [before_agent](before_agent.md) - Load skills metadata before agent execution (synchronous).
 - [before_model](before_model.md) - Pin the skills named in pinned_skills before the model call (synchronous).
+- [format_skills_list](format_skills_list.md) - Render the {skills_list} slot of the system prompt.
+- [format_skills_locations](format_skills_locations.md) - Render the {skills_locations} slot of the system prompt.
 - [modify_request](modify_request.md) - Inject skills documentation into a model request's system message.
 - [source_labels](source_labels.md) - View source on GitHub
 - [sources](sources.md) - View source on GitHub

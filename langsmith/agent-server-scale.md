@@ -20,6 +20,8 @@ This page covers the Agent Server, which runs your deployed agents. To scale the
 
 For [Cloud](cloud-platform-features.md#scaling), the platform autoscales automatically and the Helm configurations below do not apply.
 
+For self-hosted deployments managed by the control plane, see [Customize Agent Server autoscaling](self-hosted-autoscaling-overrides.md) to set CPU targets, CPU limits, and scale-up and scale-down behavior through `resource_spec`. That path is separate from the standalone chart examples below.
+
 ## Request vs. run concurrency
 
 Two independent kinds of concurrency determine how the Agent Server scales, and they are controlled separately:

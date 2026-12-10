@@ -21,6 +21,7 @@ Each feature has its own setup guide. Follow only the guides for the features yo
 * **[Fleet](enable-self-hosted-fleet.md)**: Create and manage no-code agents. Its guide covers Fleet services and optional tools and triggers.
 * **[LLM Gateway](llm-gateway-self-hosted.md)**: Route model calls and apply policies. It requires Helm chart version 0.17.1 or later. Its guide covers service connectivity, provider configuration, and your first gateway call.
 * **[Agent Server hosting](enable-self-hosted-agent-server.md)**: Deploy and manage Agent Servers through the LangSmith UI. Its guide covers KEDA, ingress, the control plane, and the data plane.
+* **[LangSmith Managed Agents](python/managed-agents-deploy.md#select-a-self-hosted-instance)**: Deploy agents to your own LangSmith instance. Requires LangSmith v0.18 or later and Agent Server hosting.
 
 ***
 

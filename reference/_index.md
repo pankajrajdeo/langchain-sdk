@@ -7,11 +7,11 @@ tags: [index, reference]
 
 # reference
 
-1 page here, 6296 pages including subdirectories.
+1 page here, 6313 pages including subdirectories.
 
 ## Directories
 
-- [python/](python/_index.md) - 6295 pages
+- [python/](python/_index.md) - 6312 pages
 
 ## Files
 

@@ -28,6 +28,7 @@ grep(
     glob: str | None = None,
     *,
     max_count: int | None = None,
+    ignore_case: bool = False,
 ) -> GrepResult
 ```
 
@@ -39,6 +40,7 @@ grep(
 | `path` | `str \| None` | No | Directory to search. None searches all backends. (default: `None`) |
 | `glob` | `str \| None` | No | Glob pattern to filter files (e.g., `"*.py"`, `"**/*.txt"`).  Filters by filename, not content. (default: `None`) |
 | `max_count` | `int \| None` | No | Optional total cap on returned matches across all routed backends. `None` returns every match; an int enforces the cap globally (not per backend), short-circuits remaining routes once the cap is reached, and flags the result `truncated=True`.  Unlike a single backend, composite does not guarantee the "exactly `max_count` matches means complete" boundary: when an earlier route fills the budget exactly, the remaining routes are short-circuited and the result is flagged `truncated=True` even if those routes would have contributed nothing. The flag is thus conservative — it may over-report truncation, never under-report. (default: `None`) |
+| `ignore_case` | `bool` | No | Match `pattern` case-insensitively on every routed backend. A backend that doesn't support it is searched case-sensitively. (default: `False`) |
 
 ## Returns
 
@@ -48,4 +50,4 @@ grep(
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/1d7190f4b0456cc6205d535acfeb22d2a47e4d48/libs/deepagents/deepagents/backends/composite.py#L459)
+[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/0fb1814ead47ad7323135a9eee05bfb30b89da1a/libs/deepagents/deepagents/backends/composite.py#L459)

@@ -102,6 +102,13 @@ this middleware. If that tool is deferred
 (`extras={"defer_loading": True}`), reading or pinning the skill
 discloses it automatically.
 
+## Customizing the skills listing
+
+Subclass and override `format_skills_locations` or `format_skills_list`
+to change the `{skills_locations}` or `{skills_list}` text that fills the
+`system_prompt` template. Pass a matching `system_prompt` if the new
+listing changes how the model should find a skill's `SKILL.md`.
+
 ## Placement
 
 `create_deep_agent` places this middleware for you. When composing
@@ -170,6 +177,8 @@ __init__(
 
 ## Methods
 
+- [`format_skills_locations()`](https://reference.langchain.com/python/deepagents/middleware/skills/SkillsMiddleware/format_skills_locations)
+- [`format_skills_list()`](https://reference.langchain.com/python/deepagents/middleware/skills/SkillsMiddleware/format_skills_list)
 - [`modify_request()`](https://reference.langchain.com/python/deepagents/middleware/skills/SkillsMiddleware/modify_request)
 - [`before_agent()`](https://reference.langchain.com/python/deepagents/middleware/skills/SkillsMiddleware/before_agent)
 - [`abefore_agent()`](https://reference.langchain.com/python/deepagents/middleware/skills/SkillsMiddleware/abefore_agent)
@@ -182,4 +191,4 @@ __init__(
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/1d7190f4b0456cc6205d535acfeb22d2a47e4d48/libs/deepagents/deepagents/middleware/skills.py#L906)
+[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/0fb1814ead47ad7323135a9eee05bfb30b89da1a/libs/deepagents/deepagents/middleware/skills.py#L906)

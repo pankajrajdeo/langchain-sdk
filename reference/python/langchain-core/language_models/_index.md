@@ -7,7 +7,7 @@ tags: [index, reference, python, langchain-core, language_models]
 
 # reference/python/langchain-core/language_models
 
-10 pages here, 242 pages including subdirectories.
+10 pages here, 243 pages including subdirectories.
 
 ## Directories
 
@@ -15,7 +15,7 @@ tags: [index, reference, python, langchain-core, language_models]
 - [_utils/](_utils/_index.md) - 6 pages
 - [base/](base/_index.md) - 32 pages
 - [chat_model_stream/](chat_model_stream/_index.md) - 43 pages
-- [chat_models/](chat_models/_index.md) - 46 pages
+- [chat_models/](chat_models/_index.md) - 47 pages
 - [fake/](fake/_index.md) - 9 pages
 - [fake_chat_models/](fake_chat_models/_index.md) - 16 pages
 - [llms/](llms/_index.md) - 31 pages

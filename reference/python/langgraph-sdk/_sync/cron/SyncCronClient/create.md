@@ -86,7 +86,7 @@ cron_run = client.crons.create(
 | `timezone` | `str \| tzinfo \| None` | No | IANA timezone for the cron schedule. Accepts a string (e.g. 'America/New_York') or a ``datetime.tzinfo`` instance (e.g. ``ZoneInfo("America/New_York")``). (default: `None`) |
 | `stream_mode` | `StreamMode \| Sequence[StreamMode] \| None` | No | The stream mode(s) to use. (default: `None`) |
 | `stream_subgraphs` | `bool \| None` | No | Whether to stream output from subgraphs. (default: `None`) |
-| `stream_resumable` | `bool \| None` | No | Whether to persist the stream chunks in order to resume the stream later. (default: `None`) |
+| `stream_resumable` | `bool \| None` | No | Whether to keep the run's stream events so a client can rejoin the stream later from a last event ID. Since Agent Server 0.19, the server keeps every run's events for a limited time (2 minutes by default) regardless of this flag. It only takes effect on the in-memory server used by `langgraph dev`. (default: `None`) |
 | `durability` | `Durability \| None` | No | Durability level for the run. Must be one of 'sync', 'async', or 'exit'. "async" means checkpoints are persisted async while next graph step executes, replaces checkpoint_during=True "sync" means checkpoints are persisted sync after graph step executes, replaces checkpoint_during=False "exit" means checkpoints are only persisted when the run exits, does not save intermediate steps (default: `None`) |
 | `headers` | `Mapping[str, str] \| None` | No | Optional custom headers to include with the request. (default: `None`) |
 
@@ -98,4 +98,4 @@ The cron `Run`.
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langgraph/blob/5847733bcb186c26b32da5cc822eaf8a89deffeb/libs/sdk-py/langgraph_sdk/_sync/cron.py#L169)
+[View source on GitHub](https://github.com/langchain-ai/langgraph/blob/9dc953d76f84bc1428b9ede9f70f5afcc22602c4/libs/sdk-py/langgraph_sdk/_sync/cron.py#L173)

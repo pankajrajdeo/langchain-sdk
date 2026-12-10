@@ -34,7 +34,7 @@ npx @langchain/langgraph-cli
 
 ### 2. Prepare your agent
 
-If you already have a LangChain agent, you can use it directly. This example uses a simple email agent:
+If you already have a LangChain agent, you can use it directly. This example creates a simple email agent in `src/agent.ts`:
 
 ```typescript
 import { createAgent } from "langchain";
@@ -50,7 +50,7 @@ function sendEmail(to: string, subject: string, body: string): string {
   return `Email sent to ${to}`;
 }
 
-const agent = createAgent({
+export const agent = createAgent({
   model: "gpt-6.1-sol",
   tools: [sendEmail],
   systemPrompt: "You are an email assistant. Always use the send_email tool.",
@@ -99,13 +99,15 @@ The [`createAgent`](https://reference.langchain.com/javascript/langchain/index/c
 
 At this point, the project structure will look like this:
 
-```bash
+```plaintext
 my-app/
-├── src
+├── src/
 │   └── agent.ts
 ├── .env
 └── langgraph.json
 ```
+
+For multi-module apps, see [Application structure](../langgraph/application-structure.md).
 
 ### 5. Install dependencies
 

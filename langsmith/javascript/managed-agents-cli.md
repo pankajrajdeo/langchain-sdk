@@ -16,7 +16,7 @@ It is included with the `managed-deepagents` npm package.
 
 > [!NOTE]
 >
-> LangSmith Managed Agents is in [beta](../release-stages.md) on [LangSmith Cloud](../cloud.md) and [Bring Your Own Cloud (BYOC)](../byoc.md). Use Managed Agents CLI and SDK v0.10 or later for BYOC.
+> LangSmith Managed Agents is in [beta](../release-stages.md) on [LangSmith Cloud](../cloud.md), [Bring Your Own Cloud (BYOC)](../byoc.md), and [self-hosted LangSmith v0.18 or later](managed-agents-deploy.md#select-a-self-hosted-instance). Use Managed Agents CLI and SDK v0.10 or later for BYOC and v0.11 or later for self-hosted.
 
 For the fastest end-to-end path, see the [quickstart](managed-agents-quickstart.md). For workflow guidance, see [Identity](managed-agents-identity.md), [Memory](managed-agents-memory.md), [Evals](managed-agents-evals.md), [Custom tools](managed-agents-tools.md), [Connections](managed-agents-connections.md), [Custom middleware](managed-agents-middleware.md), [Sandboxes](managed-agents-sandboxes.md), [Channels](managed-agents-channels.md), [Schedules](managed-agents-schedules.md), and [Deploy an agent](managed-agents-deploy.md).
 
@@ -169,6 +169,7 @@ The scaffold creates:
 | `instructions.md` | Managed system prompt. |
 | `package.json` | Minimal language-specific manifest. |
 | `README.md` | Local project instructions. |
+| `AGENTS.md` | Instructions for coding agents working in the project: the project's commands, and not to run `mda deploy` unless the user asks. Build and deploy leave it out. |
 | `.env` | Deploy auth and runtime secrets. Do not commit real secrets. |
 | `.gitignore` | Ignores `.env`, `.env.*`, `.mda/`, and dependency caches. |
 
@@ -444,6 +445,7 @@ bunx mda deploy
 | `--agent-server-type serverless\|dedicated` | Agent Server type when creating an Agent Server. Defaults to `serverless`. |
 | `--workspace-id WORKSPACE_ID` | Workspace ID to deploy into. Overrides `LANGSMITH_WORKSPACE_ID`. |
 | `--context-strategy overwrite\|keep-hub` | Resolve Context Hub conflicts when `instructions.md` or `skills/` changed in Hub since the last sync. Required in non-interactive shells. See [Context Hub](managed-agents-context-hub.md#source-of-truth). |
+| `--push-to IMAGE_REPOSITORY` | Build the agent image and push it to this image repository. Use on [BYOC](managed-agents-deploy.md#select-a-byoc-data-plane) and [self-hosted](managed-agents-deploy.md#select-a-self-hosted-instance) LangSmith, which deploy from images in a registry you manage. Creates a Dedicated Agent Server. |
 | `--no-wait` | Trigger the remote build and exit without polling for deployment completion. |
 
 The Python and JavaScript packages use the same `mda` CLI. It accepts `--deployment-type` as a hidden compatibility alias for `--agent-server-type`. Older versions may require the legacy spelling. Check `mda deploy --help` for the flags your installed version supports.

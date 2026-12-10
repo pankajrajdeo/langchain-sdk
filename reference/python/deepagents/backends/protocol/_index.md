@@ -1,13 +1,13 @@
 ---
 title: "reference/python/deepagents/backends/protocol"
-description: "Index of 30 pages and 19 subdirectories under reference/python/deepagents/backends/protocol."
+description: "Index of 30 pages and 20 subdirectories under reference/python/deepagents/backends/protocol."
 category: "index"
 tags: [index, reference, python, deepagents, backends, protocol]
 ---
 
 # reference/python/deepagents/backends/protocol
 
-30 pages here, 104 pages including subdirectories.
+30 pages here, 106 pages including subdirectories.
 
 ## Directories
 
@@ -30,6 +30,7 @@ tags: [index, reference, python, deepagents, backends, protocol]
 - [ReadResult/](ReadResult/_index.md) - 7 pages
 - [SandboxBackendProtocol/](SandboxBackendProtocol/_index.md) - 3 pages
 - [WriteResult/](WriteResult/_index.md) - 2 pages
+- [_GrepKwargs/](_GrepKwargs/_index.md) - 2 pages
 
 ## Files
 

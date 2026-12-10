@@ -72,6 +72,8 @@ The old segments stay in object storage for at least one hour, so that queries t
 ## See also
 
 * [SmithDB architecture](self-host-smithdb-architecture.md)
+* [Recommended SmithDB alerts](self-host-smithdb-alerts.md)
+* [Diagnose common SmithDB issues](self-host-smithdb-common-issues.md)
 * [Essential SmithDB metrics](self-host-smithdb-metrics.md)
 
 ***

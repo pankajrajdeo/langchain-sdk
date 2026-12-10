@@ -209,11 +209,11 @@ paths:
           name: context_type
           in: query
           schema:
-            type: string
             enum:
               - none
               - annotation_queue
               - thread
+            type: string
             title: Context Type
         - description: >-
             Only apps tagged with every one of these tag value IDs in this
@@ -223,16 +223,16 @@ paths:
           style: form
           explode: true
           schema:
-            type: array
             items:
               type: string
+            type: array
             title: Tag Value Id
         - description: Include apps that have never been deployed
           name: include_undeployed
           in: query
           schema:
-            type: boolean
             default: false
+            type: boolean
             title: Include Undeployed
       responses:
         '200':

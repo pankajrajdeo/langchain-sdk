@@ -7,11 +7,11 @@ tags: [index, reference, python, langchain-core, language_models, chat_models]
 
 # reference/python/langchain-core/language_models/chat_models
 
-25 pages here, 46 pages including subdirectories.
+25 pages here, 47 pages including subdirectories.
 
 ## Directories
 
-- [BaseChatModel/](BaseChatModel/_index.md) - 21 pages
+- [BaseChatModel/](BaseChatModel/_index.md) - 22 pages
 
 ## Files
 

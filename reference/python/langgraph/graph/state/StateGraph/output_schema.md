@@ -20,4 +20,4 @@ output_schema: type[OutputT] = cast(type[OutputT], output_schema or state_schema
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langgraph/blob/07eb85e580a8cb5611dd9a87672a84a9bb6cb39d/libs/langgraph/langgraph/graph/state.py#L267)
+[View source on GitHub](https://github.com/langchain-ai/langgraph/blob/65bed23467d94dfb9e20b023582f33731acae022/libs/langgraph/langgraph/graph/state.py#L267)

@@ -14,12 +14,14 @@ tags: [reference, langchain-core, language_models, base, languagemodelinput]
 
 Input to a language model.
 
+A single `BaseMessage` is treated as a one-message conversation.
+
 ## Signature
 
 ```python
-LanguageModelInput = PromptValue | str | Sequence[MessageLikeRepresentation]
+LanguageModelInput = PromptValue | str | BaseMessage | Sequence[MessageLikeRepresentation]
 ```
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langchain/blob/e11ad78ae947025a0d280b114a5a1736baf09f3b/libs/core/langchain_core/language_models/base.py#L140)
+[View source on GitHub](https://github.com/langchain-ai/langchain/blob/d614981748c4dbdbb4e23eba123f276910fdfc6b/libs/core/langchain_core/language_models/base.py#L140)

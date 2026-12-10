@@ -1,13 +1,13 @@
 ---
 title: "reference/python/deepagents/middleware/filesystem"
-description: "Index of 51 pages and 12 subdirectories under reference/python/deepagents/middleware/filesystem."
+description: "Index of 51 pages and 13 subdirectories under reference/python/deepagents/middleware/filesystem."
 category: "index"
 tags: [index, reference, python, deepagents, middleware, filesystem]
 ---
 
 # reference/python/deepagents/middleware/filesystem
 
-51 pages here, 85 pages including subdirectories.
+51 pages here, 86 pages including subdirectories.
 
 ## Directories
 
@@ -18,11 +18,12 @@ tags: [index, reference, python, deepagents, middleware, filesystem]
 - [FilesystemPermission/](FilesystemPermission/_index.md) - 3 pages
 - [FilesystemState/](FilesystemState/_index.md) - 1 page
 - [GlobSchema/](GlobSchema/_index.md) - 2 pages
-- [GrepSchema/](GrepSchema/_index.md) - 5 pages
+- [GrepSchema/](GrepSchema/_index.md) - 1 page
 - [LsSchema/](LsSchema/_index.md) - 1 page
 - [ReadFileSchema/](ReadFileSchema/_index.md) - 3 pages
 - [ReadVideoFileSchema/](ReadVideoFileSchema/_index.md) - 2 pages
 - [WriteFileSchema/](WriteFileSchema/_index.md) - 2 pages
+- [_CaseSensitiveGrepSchema/](_CaseSensitiveGrepSchema/_index.md) - 5 pages
 
 ## Files
 

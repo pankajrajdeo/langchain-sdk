@@ -27,6 +27,7 @@ Self-hosted LangSmith runs the LangSmith platform in your own infrastructure so 
 | [Fleet](enable-self-hosted-fleet.md) | Optional | Fleet services in your cluster. Does not require Agent Server hosting. |
 | [LLM Gateway](llm-gateway-self-hosted.md) | Optional (beta) | Helm chart version 0.17.1 or later. The `agent-gateway` service needs access to PostgreSQL, Redis, and other LangSmith pods. |
 | [Agent Server hosting](enable-self-hosted-agent-server.md) | Optional | KEDA, an ingress, and a control plane and data plane. To run Agent Servers without a control plane, see [standalone servers](deploy-standalone-server.md). |
+| [LangSmith Managed Agents](python/managed-agents-deploy.md#select-a-self-hosted-instance) | Optional in LangSmith v0.18 or later | Agent Server hosting and a container registry for agent images. Connections, sandboxes, schedules, and Slack apps also need their services enabled. Use LangSmith Managed Agents CLI and SDK v0.11 or later. |
 
 ## Architecture
 

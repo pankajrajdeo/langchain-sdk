@@ -15,9 +15,9 @@ tags: [reference, langchain-core, version]
 ## Signature
 
 ```python
-VERSION = '1.9.2'
+VERSION = '1.9.3'
 ```
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langchain/blob/e11ad78ae947025a0d280b114a5a1736baf09f3b/libs/core/langchain_core/version.py#L3)
+[View source on GitHub](https://github.com/langchain-ai/langchain/blob/d614981748c4dbdbb4e23eba123f276910fdfc6b/libs/core/langchain_core/version.py#L3)

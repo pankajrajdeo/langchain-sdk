@@ -1419,7 +1419,10 @@ components:
             (`cpu_target_percent`, `cpu_scaling_enabled`, `cpu_limit_enabled`,
             `autoscaling_behavior`, and their `queue_` counterparts) must be set
             all together or not at all. Requires the
-            `ENABLE_LGP_SCALING_OVERRIDES` setting.
+            `ENABLE_LGP_SCALING_OVERRIDES` setting. Not supported on Serverless.
+            On BYOC, only Dedicated deployments are supported. For Dedicated
+            deployments, omit all scaling fields to preserve stored overrides or
+            send all of them as null to clear them.
         cpu_scaling_enabled:
           anyOf:
             - type: boolean
@@ -1432,7 +1435,10 @@ components:
             scaling override fields (`cpu_target_percent`,
             `cpu_scaling_enabled`, `cpu_limit_enabled`, `autoscaling_behavior`,
             and their `queue_` counterparts) must be set all together or not at
-            all. Requires the `ENABLE_LGP_SCALING_OVERRIDES` setting.
+            all. Requires the `ENABLE_LGP_SCALING_OVERRIDES` setting. Not
+            supported on Serverless. On BYOC, only Dedicated deployments are
+            supported. For Dedicated deployments, omit all scaling fields to
+            preserve stored overrides or send all of them as null to clear them.
         cpu_limit_enabled:
           anyOf:
             - type: boolean
@@ -1444,7 +1450,10 @@ components:
             (`cpu_target_percent`, `cpu_scaling_enabled`, `cpu_limit_enabled`,
             `autoscaling_behavior`, and their `queue_` counterparts) must be set
             all together or not at all. Requires the
-            `ENABLE_LGP_SCALING_OVERRIDES` setting.
+            `ENABLE_LGP_SCALING_OVERRIDES` setting. Not supported on Serverless.
+            On BYOC, only Dedicated deployments are supported. For Dedicated
+            deployments, omit all scaling fields to preserve stored overrides or
+            send all of them as null to clear them.
         autoscaling_behavior:
           anyOf:
             - $ref: '#/components/schemas/HPAScalingBehavior-Input'
@@ -1457,7 +1466,10 @@ components:
             policy. The scaling override fields (`cpu_target_percent`,
             `cpu_scaling_enabled`, `cpu_limit_enabled`, `autoscaling_behavior`,
             and their `queue_` counterparts) must be set all together or not at
-            all. Requires the `ENABLE_LGP_SCALING_OVERRIDES` setting.
+            all. Requires the `ENABLE_LGP_SCALING_OVERRIDES` setting. Not
+            supported on Serverless. On BYOC, only Dedicated deployments are
+            supported. For Dedicated deployments, omit all scaling fields to
+            preserve stored overrides or send all of them as null to clear them.
         queue_cpu_target_percent:
           anyOf:
             - type: integer
@@ -1473,7 +1485,10 @@ components:
             The scaling override fields (`cpu_target_percent`,
             `cpu_scaling_enabled`, `cpu_limit_enabled`, `autoscaling_behavior`,
             and their `queue_` counterparts) must be set all together or not at
-            all. Requires the `ENABLE_LGP_SCALING_OVERRIDES` setting.
+            all. Requires the `ENABLE_LGP_SCALING_OVERRIDES` setting. Not
+            supported on Serverless. On BYOC, only Dedicated deployments are
+            supported. For Dedicated deployments, omit all scaling fields to
+            preserve stored overrides or send all of them as null to clear them.
         queue_cpu_scaling_enabled:
           anyOf:
             - type: boolean
@@ -1485,7 +1500,10 @@ components:
             scaling override fields (`cpu_target_percent`,
             `cpu_scaling_enabled`, `cpu_limit_enabled`, `autoscaling_behavior`,
             and their `queue_` counterparts) must be set all together or not at
-            all. Requires the `ENABLE_LGP_SCALING_OVERRIDES` setting.
+            all. Requires the `ENABLE_LGP_SCALING_OVERRIDES` setting. Not
+            supported on Serverless. On BYOC, only Dedicated deployments are
+            supported. For Dedicated deployments, omit all scaling fields to
+            preserve stored overrides or send all of them as null to clear them.
         queue_cpu_limit_enabled:
           anyOf:
             - type: boolean
@@ -1497,7 +1515,10 @@ components:
             (`cpu_target_percent`, `cpu_scaling_enabled`, `cpu_limit_enabled`,
             `autoscaling_behavior`, and their `queue_` counterparts) must be set
             all together or not at all. Requires the
-            `ENABLE_LGP_SCALING_OVERRIDES` setting.
+            `ENABLE_LGP_SCALING_OVERRIDES` setting. Not supported on Serverless.
+            On BYOC, only Dedicated deployments are supported. For Dedicated
+            deployments, omit all scaling fields to preserve stored overrides or
+            send all of them as null to clear them.
         queue_autoscaling_behavior:
           anyOf:
             - $ref: '#/components/schemas/HPAScalingBehavior-Input'
@@ -1510,7 +1531,10 @@ components:
             policy. The scaling override fields (`cpu_target_percent`,
             `cpu_scaling_enabled`, `cpu_limit_enabled`, `autoscaling_behavior`,
             and their `queue_` counterparts) must be set all together or not at
-            all. Requires the `ENABLE_LGP_SCALING_OVERRIDES` setting.
+            all. Requires the `ENABLE_LGP_SCALING_OVERRIDES` setting. Not
+            supported on Serverless. On BYOC, only Dedicated deployments are
+            supported. For Dedicated deployments, omit all scaling fields to
+            preserve stored overrides or send all of them as null to clear them.
       type: object
       title: ResourceSpec
       description: >-
@@ -1904,7 +1928,10 @@ components:
             (`cpu_target_percent`, `cpu_scaling_enabled`, `cpu_limit_enabled`,
             `autoscaling_behavior`, and their `queue_` counterparts) must be set
             all together or not at all. Requires the
-            `ENABLE_LGP_SCALING_OVERRIDES` setting.
+            `ENABLE_LGP_SCALING_OVERRIDES` setting. Not supported on Serverless.
+            On BYOC, only Dedicated deployments are supported. For Dedicated
+            deployments, omit all scaling fields to preserve stored overrides or
+            send all of them as null to clear them.
         cpu_scaling_enabled:
           anyOf:
             - type: boolean
@@ -1917,7 +1944,10 @@ components:
             scaling override fields (`cpu_target_percent`,
             `cpu_scaling_enabled`, `cpu_limit_enabled`, `autoscaling_behavior`,
             and their `queue_` counterparts) must be set all together or not at
-            all. Requires the `ENABLE_LGP_SCALING_OVERRIDES` setting.
+            all. Requires the `ENABLE_LGP_SCALING_OVERRIDES` setting. Not
+            supported on Serverless. On BYOC, only Dedicated deployments are
+            supported. For Dedicated deployments, omit all scaling fields to
+            preserve stored overrides or send all of them as null to clear them.
         cpu_limit_enabled:
           anyOf:
             - type: boolean
@@ -1929,7 +1959,10 @@ components:
             (`cpu_target_percent`, `cpu_scaling_enabled`, `cpu_limit_enabled`,
             `autoscaling_behavior`, and their `queue_` counterparts) must be set
             all together or not at all. Requires the
-            `ENABLE_LGP_SCALING_OVERRIDES` setting.
+            `ENABLE_LGP_SCALING_OVERRIDES` setting. Not supported on Serverless.
+            On BYOC, only Dedicated deployments are supported. For Dedicated
+            deployments, omit all scaling fields to preserve stored overrides or
+            send all of them as null to clear them.
         autoscaling_behavior:
           anyOf:
             - $ref: '#/components/schemas/HPAScalingBehavior-Output'
@@ -1942,7 +1975,10 @@ components:
             policy. The scaling override fields (`cpu_target_percent`,
             `cpu_scaling_enabled`, `cpu_limit_enabled`, `autoscaling_behavior`,
             and their `queue_` counterparts) must be set all together or not at
-            all. Requires the `ENABLE_LGP_SCALING_OVERRIDES` setting.
+            all. Requires the `ENABLE_LGP_SCALING_OVERRIDES` setting. Not
+            supported on Serverless. On BYOC, only Dedicated deployments are
+            supported. For Dedicated deployments, omit all scaling fields to
+            preserve stored overrides or send all of them as null to clear them.
         queue_cpu_target_percent:
           anyOf:
             - type: integer
@@ -1958,7 +1994,10 @@ components:
             The scaling override fields (`cpu_target_percent`,
             `cpu_scaling_enabled`, `cpu_limit_enabled`, `autoscaling_behavior`,
             and their `queue_` counterparts) must be set all together or not at
-            all. Requires the `ENABLE_LGP_SCALING_OVERRIDES` setting.
+            all. Requires the `ENABLE_LGP_SCALING_OVERRIDES` setting. Not
+            supported on Serverless. On BYOC, only Dedicated deployments are
+            supported. For Dedicated deployments, omit all scaling fields to
+            preserve stored overrides or send all of them as null to clear them.
         queue_cpu_scaling_enabled:
           anyOf:
             - type: boolean
@@ -1970,7 +2009,10 @@ components:
             scaling override fields (`cpu_target_percent`,
             `cpu_scaling_enabled`, `cpu_limit_enabled`, `autoscaling_behavior`,
             and their `queue_` counterparts) must be set all together or not at
-            all. Requires the `ENABLE_LGP_SCALING_OVERRIDES` setting.
+            all. Requires the `ENABLE_LGP_SCALING_OVERRIDES` setting. Not
+            supported on Serverless. On BYOC, only Dedicated deployments are
+            supported. For Dedicated deployments, omit all scaling fields to
+            preserve stored overrides or send all of them as null to clear them.
         queue_cpu_limit_enabled:
           anyOf:
             - type: boolean
@@ -1982,7 +2024,10 @@ components:
             (`cpu_target_percent`, `cpu_scaling_enabled`, `cpu_limit_enabled`,
             `autoscaling_behavior`, and their `queue_` counterparts) must be set
             all together or not at all. Requires the
-            `ENABLE_LGP_SCALING_OVERRIDES` setting.
+            `ENABLE_LGP_SCALING_OVERRIDES` setting. Not supported on Serverless.
+            On BYOC, only Dedicated deployments are supported. For Dedicated
+            deployments, omit all scaling fields to preserve stored overrides or
+            send all of them as null to clear them.
         queue_autoscaling_behavior:
           anyOf:
             - $ref: '#/components/schemas/HPAScalingBehavior-Output'
@@ -1995,7 +2040,10 @@ components:
             policy. The scaling override fields (`cpu_target_percent`,
             `cpu_scaling_enabled`, `cpu_limit_enabled`, `autoscaling_behavior`,
             and their `queue_` counterparts) must be set all together or not at
-            all. Requires the `ENABLE_LGP_SCALING_OVERRIDES` setting.
+            all. Requires the `ENABLE_LGP_SCALING_OVERRIDES` setting. Not
+            supported on Serverless. On BYOC, only Dedicated deployments are
+            supported. For Dedicated deployments, omit all scaling fields to
+            preserve stored overrides or send all of them as null to clear them.
       type: object
       title: ResourceSpec
       description: >-
