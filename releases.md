@@ -6,11 +6,31 @@ category: "docs"
 tags: [docs, releases]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Changelog
 
 > Log of updates and improvements to our Python packages
 
 **Subscribe**: Our changelog includes an [RSS feed](https://docs.langchain.com/oss/python/releases/changelog/rss.xml) that can integrate with [Slack](https://slack.com/help/articles/218688467-Add-RSS-feeds-to-Slack), [email](https://zapier.com/apps/email/integrations/rss/1441/send-new-rss-feed-entries-via-email), Discord bots like [Readybot](https://readybot.io/) or [RSS Feeds to Discord Bot](https://rss.app/en/bots/rssfeeds-discord-bot), and other subscription tools.
+
+**Dec 10, 2026**
+
+## `langchain` v1.6.0
+
+* **[Tool search (beta)](langchain/middleware/built-in.md#tool-search)**: `ToolSearchMiddleware` lets agents discover tools on demand instead of sending every tool schema up front. Use keyword or embedding search on the client, or native search on supported Anthropic and OpenAI models.
+* **[Selective model fallback](langchain/middleware/built-in.md#model-fallback)**: Set `fallback_on` in `ModelFallbackMiddleware` to exception types or a predicate. Exceptions that do not match propagate without trying another model.
+* **[MCP timeouts and recovery](langchain/mcp/tools.md#errors)**: Clients created by `MCPAdapter` use a five-minute timeout per request. Tool-call timeouts and dropped connections reach the model as error `ToolMessage`s instead of ending the run.
 
 **Nov 11, 2026**
 

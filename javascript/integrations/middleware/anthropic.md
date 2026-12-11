@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, javascript, integrations, middleware, anthropic]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Anthropic integration
 
 > Integrate with the Anthropic middleware using LangChain JavaScript.
@@ -18,7 +30,7 @@ Middleware specifically designed for Anthropic's Claude models. Learn more about
 
 ## Prompt caching
 
-Reduce costs and latency by caching static or repetitive prompt content (like system prompts, tool definitions, and conversation history) on Anthropic's servers. This middleware implements a **conversational caching strategy** that places explicit cache breakpoints on the system message, tool definitions, and the most recent user message, allowing the entire conversation history to be cached and reused in subsequent API calls.
+Reduce costs and latency by caching static or repetitive prompt content (like system prompts, tool definitions, and conversation history) on Anthropic's servers. The middleware enables automatic prompt caching. Anthropic places the cache breakpoint on the last cacheable block in the request.
 
 Prompt caching is useful for the following:
 
@@ -29,17 +41,17 @@ Prompt caching is useful for the following:
 
 > [!TIP]
 >
-> For simpler use cases, you can also use [prompt caching](../chat/anthropic.md#prompt-caching) on the chat model by passing `cache_control` at invocation time without middleware. The middleware is recommended when you need explicit control over cache breakpoints on system prompts and tool definitions.
+> For simpler use cases, you can also use [prompt caching](../chat/anthropic.md#prompt-caching) on the chat model by passing `cache_control` at invocation time without middleware. Use the middleware to enable caching for agent model calls once they reach a message threshold.
 
 > [!NOTE]
 >
-> Learn more about [Anthropic prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#cache-limitations) strategies and limitations.
+> Anthropic only caches prefixes that meet the [minimum token count for the model](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#cache-limitations).
 
 ```typescript
-import { createAgent, anthropicPromptCachingMiddleware } from "langchain";
+import { anthropicPromptCachingMiddleware, createAgent } from "langchain";
 
 const agent = createAgent({
-  model: "claude-sonnet-4-6",
+  model: "anthropic:claude-sonnet-4-6",
   systemPrompt: "<Your long system prompt here>",
   middleware: [anthropicPromptCachingMiddleware({ ttl: "5m" })],
 });
@@ -50,41 +62,38 @@ const agent = createAgent({
 > **ttl** `string` (default: 5m)
 >
 > Time to live for cached content. Valid values: `'5m'` or `'1h'`
+>
+> **minMessagesToCache** `number` (default: 3)
+>
+> Minimum number of messages before the middleware enables caching. The system prompt counts as one message.
 
 > [accordion] Full example
 >
-> The middleware caches content up to and including the latest message in each request. On subsequent requests within the TTL window (5 minutes or 1 hour), previously seen content is retrieved from cache rather than reprocessed, significantly reducing costs and latency.
+> Set `minMessagesToCache: 1` to enable caching on the first request. Replace the placeholder with a system prompt long enough to meet the model's minimum token count.
 >
-> **How it works:**
->
-> 1. First request: System prompt, tools, and the user message *"Hi, my name is Bob"* are sent to the API and cached
-> 2. Second request: The cached content (system prompt, tools, and first message) is retrieved from cache. Only the new message *"What's my name?"* needs to be processed, plus the model's response from the first request
-> 3. This pattern continues for each turn, with each request reusing the cached conversation history
+> Pass the first invocation's messages to the second invocation to preserve the prompt prefix. Within the cache TTL, Anthropic can reuse the matching prefix instead of processing it again.
 >
 ```typescript
-> import { createAgent, HumanMessage, anthropicPromptCachingMiddleware } from "langchain";
->
-> const LONG_PROMPT = `
-> Please be a helpful assistant.
->
-> <Lots more context ...>
-> `;
+> import {
+>   anthropicPromptCachingMiddleware,
+>   createAgent,
+>   HumanMessage,
+> } from "langchain";
 >
 > const agent = createAgent({
->   model: "claude-sonnet-4-6",
->   systemPrompt: LONG_PROMPT,
->   middleware: [anthropicPromptCachingMiddleware({ ttl: "5m" })],
+>   model: "anthropic:claude-sonnet-4-6",
+>   systemPrompt: "<Your long system prompt here>",
+>   middleware: [
+>     anthropicPromptCachingMiddleware({ minMessagesToCache: 1, ttl: "5m" }),
+>   ],
 > });
 >
-> // First invocation: Creates cache with system prompt, tools, and "Hi, my name is Bob"
-> await agent.invoke({
->   messages: [new HumanMessage("Hi, my name is Bob")]
+> const first = await agent.invoke({
+>   messages: [new HumanMessage("Hi, my name is Bob")],
 > });
 >
-> // Second invocation: Reuses cached system prompt, tools, and previous messages
-> // Only processes the new message "What's my name?" and the previous AI response
-> const result = await agent.invoke({
->   messages: [new HumanMessage("What's my name?")]
+> const second = await agent.invoke({
+>   messages: [...first.messages, new HumanMessage("What's my name?")],
 > });
 ```
 

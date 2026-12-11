@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, langsmith, tool-gateway-api, connecting-tools, start-entering-the-callers-credential-for-a-secret-mcp-server]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Start entering the caller's credential for a secret MCP server
 
 > Returns a link where you enter the values a workspace or built-in secret MCP server needs, to connect without calling the server first. Requires mcp-servers:invoke for the server. Choose who you call as the same way as for MCP calls. The link is single-use, expires in 10 minutes, and its token is returned only once; stored values stay in use until you submit. Other servers return 409. With credential_owner_type, you as an admin get a link to connect that agent; this requires workspaces:credentials:manage and projects:update on the agent's tracing project. For a workspace server on a client_credentials OAuth connection, credential_owner_type=workspace connects the app's token for every caller in the workspace and returns a completed session; this requires workspaces:credentials:manage.

@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, javascript, langchain, sql-agent]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Build a SQL agent
 
 ## Overview
@@ -1638,7 +1650,7 @@ agent = createAgent({
 
 > [!NOTE]
 >
-> We've added a [checkpointer](short-term-memory.md) to our agent to allow execution to be paused and resumed. See the [human-in-the-loop guide](human-in-the-loop.md) for detalis on this as well as available middleware configurations.
+> We've added a [checkpointer](short-term-memory.md) to our agent to allow execution to be paused and resumed. See the [human-in-the-loop guide](human-in-the-loop.md) for details on this as well as available middleware configurations.
 
 On running the agent, it will now pause for review before executing the `execute_sql` tool:
 

@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, langsmith, javascript, managed-agents-cli]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Managed Agents CLI reference
 
 > Reference for mda commands, project files, and deploy behavior.
@@ -124,9 +136,8 @@ bunx managed-deepagents init my-agent
 | `name` | Required project directory name. The command fails if the destination already exists. |
 | `--instructions TEXT` | System prompt to write into `instructions.md`. |
 | `--instructions-file PATH` | Read the system prompt for `instructions.md` from a file, or from stdin when set to `-`. |
-| `--identity` | Add managed authentication with user-owned threads. |
 | `--memory agent\|none` | Optionally write a root memory declaration. If omitted, no memory file is created and durable memory is off. |
-| `--model SPEC` | Model the agent runs on, as `provider:model`. |
+| `--model SPEC` | Model the agent runs on, as `provider:model`. For [LLM Gateway](managed-agents-agent-definition.md#use-llm-gateway), pass a `langsmith:provider/model` ID. |
 | `--no-sandbox` | Leave out the managed sandbox declaration. |
 | `--channel slack` | Initialize the agent with a Slack channel declaration. Repeatable; `--channels` is an alias. |
 | `--from AGENT_ID` | Export a saved Fleet agent into the new project. Cannot combine with scaffold customization flags. |
@@ -167,6 +178,8 @@ The scaffold creates:
 | - | - |
 | `agent.ts` | Named `agent` export from `defineDeepAgent(...)`. |
 | `instructions.md` | Managed system prompt. |
+| `identity.ts` | [Identity](managed-agents-identity.md) declaration that requires callers to present a LangSmith API key. |
+| `sandbox/index.ts` | Managed [sandbox](managed-agents-sandboxes.md) declaration. Leave it out with `--no-sandbox`. |
 | `package.json` | Minimal language-specific manifest. |
 | `README.md` | Local project instructions. |
 | `AGENTS.md` | Instructions for coding agents working in the project: the project's commands, and not to run `mda deploy` unless the user asks. Build and deploy leave it out. |

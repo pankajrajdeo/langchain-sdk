@@ -14,8 +14,7 @@ tags: [reference, langchain-core, load]
 
 Revive a LangChain class from a JSON object.
 
-Use this if you already have a parsed JSON object, eg. from `json.load` or
-`orjson.loads`.
+Use this if you already have a parsed JSON object, e.g. from `json.loads`.
 
 Only classes in the allowlist can be instantiated. The default allowlist
 includes core LangChain types (messages, prompts, documents, etc.). See
@@ -96,4 +95,4 @@ Revived LangChain objects.
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langchain/blob/d614981748c4dbdbb4e23eba123f276910fdfc6b/libs/core/langchain_core/load/load.py#L686)
+[View source on GitHub](https://github.com/langchain-ai/langchain/blob/4ff349f6f030ec4b6aefb0813f65077980d0b283/libs/core/langchain_core/load/load.py#L686)

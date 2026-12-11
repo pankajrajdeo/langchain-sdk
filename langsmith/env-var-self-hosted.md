@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, langsmith, env-var-self-hosted]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Self-hosted Agent Server environment variables
 
 > Environment variables supported by the LangSmith Agent Server when deployed on self-hosted infrastructure.
@@ -404,6 +416,28 @@ To send traces to a self-hosted LangSmith instance, set `LANGSMITH_ENDPOINT` to 
 Set `LS_APM_DATADOG_USE_EXTERNAL_AGENT` to `true` to send Datadog traces to a Datadog Agent that you already run, such as a sidecar or host agent, instead of the agent embedded in the Agent Server image. Requires `langgraph-api` 0.17.9 or later on the 0.17 release line, 0.19.2 or later on the 0.19 release line, or 0.20.0rc2 or later. The 0.18 release line does not include it.
 
 Traces go to `DD_AGENT_HOST` and `DD_TRACE_AGENT_PORT`, or `DD_TRACE_AGENT_URL`, and default to `localhost:8126`. `DD_API_KEY` is not required, and if it is set, the embedded agent still does not start. Configure `DD_SITE` and log collection on your Datadog Agent.
+
+<a id="ls_gin_cleanup_enabled"></a>
+
+## `LS_GIN_CLEANUP_ENABLED`
+
+Set `LS_GIN_CLEANUP_ENABLED` to `true` to run a background job that flushes the pending lists of the `thread_values_idx` and `thread_metadata_idx` GIN indexes with PostgreSQL's `gin_clean_pending_list` function.&#x20;
+
+Without this job, PostgreSQL merges a full pending list inside the `UPDATE` that fills it, which holds the thread row lock for that time. On databases with a large `thread_values_idx`, a run created on the same thread can then fail with a lock timeout (PostgreSQL error `55P03`). Enable the job if run creation fails intermittently with this error after the previous run on the thread finishes.
+
+> [!NOTE]
+>
+> Only supported with PostgreSQL. The database user must own both indexes or be a superuser. Otherwise, the server logs `GIN pending-list cleaner lacks privileges on the thread indexes, stopping` and the job stops until the server restarts.
+
+When several replicas share a database, one replica runs each pass and the others skip it. The first flush on a large index can take several seconds and add I/O load.
+
+Defaults to `false`.
+
+## `LS_GIN_CLEANUP_INTERVAL_MS`
+
+How often the GIN cleanup job runs, in milliseconds. Only applies when [`LS_GIN_CLEANUP_ENABLED`](#ls_gin_cleanup_enabled) is `true`.
+
+Defaults to `15000` (15 seconds). Values of `0` or less use the default.
 
 ## `MOUNT_PREFIX`
 

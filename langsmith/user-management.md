@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, langsmith, user-management]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # User management
 
 > Configure role-based access control, SAML or OIDC SSO, and SCIM user provisioning for your LangSmith organization.
@@ -130,7 +142,7 @@ For instructions on using SCIM along with SAML for user provisioning and deprovi
 
    > [!NOTE]
    >
-   > The following URLs depend on your LangSmith organization's region, not on the cloud your IdP runs on. To find your region, match the address where you open LangSmith to the [Regions table](cloud.md#regions). For example, an organization that uses Entra ID and opens LangSmith at `smith.langchain.com` uses the GCP US URLs.
+   > The following URLs depend on your LangSmith organization's region, not on the cloud your IdP runs on. To find your region, match the address where you open LangSmith to the [Region URLs table](cloud-regions.md#region-urls). For example, an organization that uses Entra ID and opens LangSmith at `smith.langchain.com` uses the GCP US URLs.
 
    1. Single sign-on URL (or ACS URL):
 

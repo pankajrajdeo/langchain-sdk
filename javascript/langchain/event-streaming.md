@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, javascript, langchain, event-streaming]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Event streaming
 
 > Stream real-time updates from LangChain agent runs
@@ -54,7 +66,7 @@ const finalState = await stream.output;
 | `stream.messages` | Model message streams, one per LLM call. |
 | `message.text` | Text deltas and final text for a message. |
 | `message.reasoning` | Reasoning deltas for models that expose reasoning content. |
-| `message.toolCalls` | Tool-call argument chunks and finalized tool calls. |
+| `message.toolCalls` | Completed tool calls from a model message. |
 | `message.output` | Final message object after the model call completes. |
 | `message.usage` | Token usage metadata when the provider returns it. |
 | `stream.values` | Agent state snapshots. |
@@ -114,8 +126,8 @@ See the [reasoning guide](models.md#reasoning) and your provider's integration p
 
 There are two useful tool-call projections:
 
-* `message.tool_calls` streams tool-call argument chunks while the model is producing the tool call.
-* `stream.tool_calls` streams the lifecycle of tool execution after the tool call starts.
+* `message.toolCalls` yields each completed tool call from a model message. To stream argument deltas while the model is generating them, iterate the message's events, or use the `messages` stream mode on [`stream()`](streaming.md#stream-structured-output).
+* `stream.toolCalls` streams the lifecycle of tool execution after the tool call starts.
 
 ```ts
 const stream = await agent.streamEvents(input, { version: "v3" });
@@ -123,8 +135,8 @@ const stream = await agent.streamEvents(input, { version: "v3" });
 await Promise.all([
   (async () => {
     for await (const message of stream.messages) {
-      for await (const chunk of message.toolCalls) {
-        console.log("tool call chunk", chunk);
+      for await (const call of message.toolCalls) {
+        console.log("tool call", call);
       }
     }
   })(),

@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, integrations, chat, anthropic]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # ChatAnthropic integration
 
 > Integrate with the ChatAnthropic chat model using LangChain Python.
@@ -158,9 +170,8 @@ Support by model:
 > [accordion] Stream
 >
 ```python
-> stream = model.stream_events(messages, version="v3")
-> for token in stream.text:
->     print(token, end="", flush=True)
+> for chunk in model.stream(messages):
+>     print(chunk.text, end="")
 ```
 >
 ```text
@@ -170,12 +181,14 @@ Support by model:
 > To aggregate the full message from the stream:
 >
 ```python
-> stream = model.stream_events(messages, version="v3")
-> full_message = stream.output
+> full = None
+> for chunk in model.stream(messages):
+>     full = chunk if full is None else full + chunk
+> full
 ```
 >
 ```python
-> AIMessage(content="J'aime la programmation.", id="run-b34faef0-882f-4869-a19c-ed2b856e6361")
+> AIMessageChunk(content="J'aime la programmation.", id="run-b34faef0-882f-4869-a19c-ed2b856e6361")
 ```
 
 > [accordion] Async
@@ -184,9 +197,8 @@ Support by model:
 > ai_msg = await model.ainvoke(messages)
 >
 > # stream
-> stream = await model.astream_events(messages, version="v3")
-> async for token in stream.text:
->     print(token, end="", flush=True)
+> async for chunk in model.astream(messages):
+>     print(chunk.text, end="")
 >
 > # batch
 > await model.abatch([messages])
@@ -1083,13 +1095,12 @@ def retrieval_tool(query: str) -> list[dict]:
 >     "role": "user",
 >     "content": "How do I request vacation days?",
 > }
-> stream = await agent.astream_events(
+> async for step in agent.astream(
 >     {"messages": [input_message]},
 >     config,
->     version="v3",
-> )
-> async for snapshot in stream.values:
->     snapshot["messages"][-1].pretty_print()
+>     stream_mode="values",
+> ):
+>     step["messages"][-1].pretty_print()
 ```
 
 ### Using with text splitters
@@ -3137,9 +3148,10 @@ Message chunks containing token usage will be included during streaming by
 default:
 
 ```python
-stream = model.stream_events(messages, version="v3")
-full_message = stream.output
-full_message.usage_metadata
+full = None
+for chunk in model.stream(messages):
+    full = chunk if full is None else full + chunk
+full.usage_metadata
 ```
 
 ```python

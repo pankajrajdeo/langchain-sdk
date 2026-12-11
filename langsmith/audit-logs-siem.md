@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, langsmith, audit-logs-siem]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Forward audit logs to a SIEM
 
 > Pull LangSmith audit log events on a schedule and send them to a SIEM, with a worked example for Splunk.
@@ -149,7 +161,7 @@ export SPLUNK_HEC_TOKEN=<hec-token>
 python3 splunk_forwarder.py --minutes 5
 ```
 
-`LANGSMITH_API_URL` defaults to the GCP US API URL. For another region, set it to that region's API URL from [Regions](cloud.md#regions). On a self-hosted instance, set it to your instance's base URL, without `/api/v1`.
+`LANGSMITH_API_URL` defaults to the GCP US API URL. For another region, set it to that region's API URL from [Region URLs](cloud-regions.md#region-urls). On a self-hosted instance, set it to your instance's base URL, without `/api/v1`.
 
 To run the script every 5 minutes, add a cron entry:
 

@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, langsmith, self-host-egress]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Egress for billing and operational telemetry
 
 > Learn what billing, operational, and usage telemetry a self-hosted LangSmith instance sends to LangChain, and how to disable the optional telemetry.
@@ -25,7 +37,7 @@ Self-hosted LangSmith stores platform data in your environment. Unless you are r
 
 > [!WARNING]
 >
-> **Egress to `https://beacon.langchain.com` is required.** Refer to the [allowlisting IP section](cloud-ip-allowlist.md#allowlisting-ip-addresses) for static IP addresses, if needed.
+> **Egress to `https://beacon.langchain.com` is required.** For its static IP addresses, see [Ingress into LangChain SaaS](cloud-ip-allowlist.md#ingress-into-langchain-saas).
 
 > [!NOTE]
 >

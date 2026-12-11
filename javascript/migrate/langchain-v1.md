@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, javascript, migrate, langchain-v1]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # LangChain v1 migration guide
 
 Migrate a codebase to LangChain v1.
@@ -19,10 +31,11 @@ Key changes:
 3. **Structured output**: keep `responseFormat`, but use `toolStrategy` / `providerStrategy`. Prompted output is removed.
 4. **Streaming node name**: when filtering or matching streamed events by node name, rename `"agent"` to `"model"`.
 5. **Runtime context**: pass static context via the `context` property instead of only `config.configurable`.
-6. **Package namespace**: legacy chains, indexing, and community re-exports moved to `@langchain/classic`. Install `@langchain/classic` and update those imports.
+6. **Package namespace**: legacy chains, indexing, and community re-exports moved to `@langchain/classic`. Install `@langchain/classic` and update those imports. Import `OutputFixingParser` from `@langchain/classic/output_parsers` instead of `langchain/output_parsers`.
 7. **Standard content blocks**: prefer `message.contentBlocks` for provider-agnostic content. Existing `message.content` remains valid.
+8. **Custom state**: keep `stateSchema` on `createAgent` for agent-specific fields, or move it to `createMiddleware` for fields that belong to reusable middleware. Prefer `StateSchema` for new definitions.
 
-Search the codebase for `createReactAgent`, `@langchain/langgraph/prebuilts`, `preModelHook`, `postModelHook`, and legacy imports that should move to `@langchain/classic`, and apply the necessary changes. Flag anything that cannot be migrated automatically.
+Search the codebase for `createReactAgent`, `@langchain/langgraph/prebuilts`, `preModelHook`, `postModelHook`, `stateSchema`, and legacy imports that should move to `@langchain/classic`, and apply the necessary changes. Flag anything that cannot be migrated automatically.
 
 This migration guide outlines the major changes in LangChain v1. To learn more about the new features of v1, see the [introductory post](../releases/langchain-v1.md).
 
@@ -62,7 +75,7 @@ In v1, the react agent prebuilt is now in the langchain package. The table below
 | [Prompts](#prompts) | Parameter renamed to `systemPrompt`, dynamic prompts use middleware |
 | [Pre-model hook](#pre-model-hook) | Replaced by middleware with `beforeModel` method |
 | [Post-model hook](#post-model-hook) | Replaced by middleware with `afterModel` method |
-| [Custom state](#custom-state) | Defined in middleware, zod objects only |
+| [Custom state](#custom-state) | Set `stateSchema` on the agent or on reusable middleware |
 | [Model](#model) | Dynamic selection via middleware, pre-bound models not supported |
 | [Tools](#tools) | Tool error handling moved to middleware with `wrapToolCall` |
 | [Structured output](#structured-output) | prompted output removed, use `toolStrategy`/`providerStrategy` |
@@ -315,7 +328,9 @@ const agent = createReactAgent({
 
 ### Custom state
 
-Custom state is now defined in middleware using the `stateSchema` property. Use Zod to declare additional state fields that are carried through the agent run.
+Custom state adds fields to the state the agent carries through a run. If those fields belong to reusable middleware, set `stateSchema` on `createMiddleware`, as shown below. For fields specific to one agent, pass `stateSchema` directly to `createAgent`.
+
+Prefer LangGraph's [`StateSchema`](../langgraph/graph-api.md#state) for new definitions. It accepts Zod fields and supports custom reducers. Plain Zod objects also work. Convert existing `Annotation.Root` schemas to `StateSchema` or Zod.
 
 **v1 (new)**
 
@@ -380,7 +395,6 @@ const greet = tool(
   },
 );
 
-// Custom state was provided via agent-level state schema or accessed ad hoc in hooks
 const agent = createReactAgent({
   model: "claude-sonnet-4-6",
   tools: [greet],
@@ -779,6 +793,8 @@ import { ... } from "@langchain/classic/chains";
 import { ... } from "langchain";
 import { ... } from "langchain/chains";
 ```
+
+To keep using `OutputFixingParser`, import it from `@langchain/classic/output_parsers` instead of `langchain/output_parsers`. See [Handle parsing errors in chains](../langchain/structured-output.md#handle-parsing-errors-in-chains) for examples and alternatives.
 
 ***
 

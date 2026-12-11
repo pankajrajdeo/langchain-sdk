@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, langsmith, smith-api, sandboxes, load-a-browsers-extensions-beta]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Load a browser's extensions (Beta)
 
 > Beta: bring the browser's Chrome in line with the unpacked extensions in its /var/lib/browserd/extensions (one per directory). Of several with the same manifest name, only the highest manifest version is loaded, so a newer version installed beside an older one replaces it. Extensions placed there that Chrome does not have yet are loaded while it runs, so windows, tabs and connections are left as they are. When an extension Chrome has was removed or replaced, Chrome cannot unload it while running, so it is relaunched instead with the directory's extensions: logins stay, open tabs close and connections drop, and the call returns once every window is back.

@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, langsmith, abac]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Attribute-based access control
 
 > Grant or restrict access to LangSmith resources based on resource tags and root run metadata, using access policies that build on role-based access control.
@@ -30,7 +42,7 @@ You must have:
 * **ABAC enabled for your organization**: On LangSmith Cloud, ABAC is part of the Enterprise plan. On a self-hosted deployment, [enable ABAC](#enable-abac-on-a-self-hosted-deployment) first.
 * **Permission to manage policies**: Creating, editing, or deleting a policy requires `organization:access-control:manage`, which [Organization Admins](rbac.md#organization-admin) and [Organization Operators](rbac.md#organization-operator) hold.
 * **Resource tags**: For tag-based conditions, [set up resource tags](set-up-resource-tags.md) in your workspace. Policies that use only root run metadata do not require resource tags.
-* **API credentials**: To manage policies with the API, use a personal access token (PAT) from a user with `organization:access-control:manage`, or an organization-scoped service key with Organization Admin permissions. Send requests to your API URL. For LangSmith Cloud, find the API URL for your region in [Regional storage](cloud.md#regional-storage). For a self-hosted deployment, use `https://<your-langsmith-domain>/api`.
+* **API credentials**: To manage policies with the API, use a personal access token (PAT) from a user with `organization:access-control:manage`, or an organization-scoped service key with Organization Admin permissions. Send requests to your API URL. For LangSmith Cloud, find the API URL for your region in [Region URLs](cloud-regions.md#region-urls). For a self-hosted deployment, use `https://<your-langsmith-domain>/api`.
 
 ## Enable ABAC on a self-hosted deployment
 

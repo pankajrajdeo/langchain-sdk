@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, integrations, document_transformers, cross_encoder_reranker]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Cross encoder reranker integration
 
 > Rerank retrieved documents with open-source cross-encoder models using LangChain Python.

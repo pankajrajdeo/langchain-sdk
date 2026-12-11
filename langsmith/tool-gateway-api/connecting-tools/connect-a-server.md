@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, langsmith, tool-gateway-api, connecting-tools, connect-a-server]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Connect a server
 
 > Connects you to a secret MCP server by storing or replacing your header credentials. Requires mcp-servers:invoke. Call as yourself. Values are never returned. With credential_owner_type, stores that owner's credentials: an agent requires workspaces:credentials:manage and projects:update on the agent's tracing project. The workspace (credential_owner_id = workspace ID) requires workspaces:credentials:manage and works only on a workspace secret server, else 409; storing it permanently deletes every other credential on the server and blocks new ones.

@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, integrations, sandboxes]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Sandbox integrations
 
 > Integrate with sandbox providers using LangChain Python.
@@ -50,6 +62,8 @@ Arrows show a typical retrieval flow. The highlighted component is the one this 
 | [`ComputeSDKSandbox`](https://docs.computesdk.com/agent-frameworks/deep-agents) | [  ![Downloads per month](https://static.pepy.tech/badge/computesdk/month)](https://pypi.org/project/computesdk/) |
 | [`WBXSandbox`](https://github.com/WBX-Sandbox/langchain-wbxsandbox#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-wbxsandbox/month)](https://pypi.org/project/langchain-wbxsandbox/) |
 | [`HeavenSandbox`](https://heaven.dev/docs/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-heaven/month)](https://pypi.org/project/langchain-heaven/) |
+| [`AmberSandbox`](https://pypi.org/project/langchain-amber/) | N/A |
+| [`ReduSandbox`](https://pypi.org/project/langchain-redu/) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-redu/month)](https://pypi.org/project/langchain-redu/) |
 | [`BoxdSandbox`](https://github.com/boxd-sh/boxd-langchain#readme) | N/A |
 | [`FlooSandbox`](https://github.com/getfloo/floo-cli/tree/main/python/langchain-floo-sandbox#readme) | N/A |
 | [`InstaboxSandbox`](https://github.com/InsForge/instabox-integrations/tree/main/langchain#readme) | N/A |

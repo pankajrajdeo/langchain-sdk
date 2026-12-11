@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, langsmith, security-overview]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # LangSmith security overview
 
 > Review LangSmith compliance certifications, deployment models, and the security controls for identity, access, API keys, auditing, data protection, and agent governance.
@@ -35,7 +47,7 @@ Your deployment model determines who operates each layer of LangSmith, and so wh
 
 | Model | Control plane | Data plane | Where data lives |
 | - | - | - | - |
-| [Cloud](cloud.md) | LangChain | LangChain | The [region](cloud.md#regions) you choose at sign-up: GCP US, EU, or APAC, AWS US, or Azure US. |
+| [Cloud](cloud.md) | LangChain | LangChain | The [region](cloud-regions.md) you choose at sign-up: GCP US, EU, or APAC, AWS US, or Azure US. |
 | [BYOC](byoc.md) | LangChain | LangChain, in your cloud account | Your cloud account, in the region you choose. |
 | [Self-hosted](self-hosted.md) | You | You | Your environment, in any region you run. |
 
@@ -43,7 +55,7 @@ Your deployment model determines who operates each layer of LangSmith, and so wh
 
 BYOC is generally available (GA) on AWS, and in beta on GCP and Azure. Self-hosted LangSmith and BYOC require an [Enterprise plan](https://docs.langchain.com/langsmith/pricing-plans.md).
 
-Cloud stores your organization's data in the region where you signed up. You cannot move an organization to another region. For the data stored outside your region, such as authentication and billing data, see [Regional storage](cloud.md#regional-storage) and the [Regions FAQ](regions-faq.md).
+Cloud stores your organization's data in the region where you signed up. You cannot move an organization to another region. For the data stored outside your region, such as authentication and billing data, see [Regional storage](cloud-regions.md#regional-storage) and the [Regions FAQ](regions-faq.md).
 
 ## Identity and access
 

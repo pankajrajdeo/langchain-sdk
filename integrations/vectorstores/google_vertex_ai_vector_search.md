@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, integrations, vectorstores, google_vertex_ai_vector_search]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Vector Search on Gemini Enterprise Agent Platform integration
 
 > Integrate with the Vector Search on Gemini Enterprise Agent Platform vector store using LangChain Python.
@@ -715,7 +727,7 @@ vector_store.similarity_search(
 ### Use vector store as retriever
 
 ```python
-# Initialize the vectore_store as retriever
+# Initialize the vector_store as retriever
 retriever = vector_store.as_retriever()
 ```
 

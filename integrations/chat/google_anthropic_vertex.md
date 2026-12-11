@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, integrations, chat, google_anthropic_vertex]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # ChatAnthropicVertex integration
 
 > Integrate with the ChatAnthropicVertex chat model using LangChain Python.
@@ -109,9 +121,8 @@ Let me know if you'd like any other suggestions or have a particular style of mo
 
 ```python
 # Use streaming responses
-stream = model.stream_events([context, message], version="v3", model_name="claude-haiku-4-5@20251001")
-for token in stream.text:
-    print(token, end="", flush=True)
+for chunk in model.stream([context, message], model_name="claude-haiku-4-5@20251001"):
+    print(chunk.text, end="", flush=True)
 ```
 
 ***

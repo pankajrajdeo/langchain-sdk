@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, javascript, integrations, tools, tavily_extract]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Tavily extract integration
 
 > Integrate with the Tavily extract tool using LangChain JavaScript.
@@ -160,13 +172,13 @@ const agent = createAgent({
 
 const userInput = "Summarize https://en.wikipedia.org/wiki/Albert_Einstein and https://en.wikipedia.org/wiki/Theoretical_physics.";
 
-const stream = await agent.streamEvents(
+const events = await agent.stream(
   { messages: [["human", userInput]] },
-  { version: "v3" },
+  { streamMode: "values" },
 );
 
-for await (const snapshot of stream.values) {
-  const lastMsg = snapshot.messages[snapshot.messages.length - 1];
+for await (const event of events) {
+  const lastMsg = event.messages[event.messages.length - 1];
   if (lastMsg.tool_calls?.length) {
     console.dir(lastMsg.tool_calls, { depth: null });
   } else if (lastMsg.content) {

@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, langsmith, tool-gateway-api, adding-tools, list-mcp-servers]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # List MCP servers
 
 > Lists the workspace's MCP servers, your personal servers, and the built-ins available to the workspace, with your connection status. Requires mcp-servers:read. credential_source says whose credential calls use; a workspace credential shows as connected for everyone. With credential_owner_type, shows status for that owner: an agent requires workspaces:credentials:read-metadata and projects:read on the agent's tracing project; the workspace (credential_owner_id = workspace ID) requires workspaces:credentials:read-metadata.

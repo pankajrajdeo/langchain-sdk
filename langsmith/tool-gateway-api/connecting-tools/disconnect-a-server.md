@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, langsmith, tool-gateway-api, connecting-tools, disconnect-a-server]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Disconnect a server
 
 > Disconnects you from an MCP server by deleting your credential; the server and other users' credentials are kept. A shared OAuth credential is removed from every integration that uses its connection. Returns 204 if you're already disconnected. With credential_owner_type, disconnects that owner and revokes managed OAuth tokens: an agent requires workspaces:credentials:manage and projects:update on the agent's tracing project; the workspace (credential_owner_id = workspace ID) requires workspaces:credentials:manage and works only on a workspace secret server, else 409.

@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, langsmith, prompt-template-format]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Prompt template format guide
 
 This page describes the [prompt template](prompt-engineering-concepts.md#prompts-vs-prompt-templates) formats supported in the [Playground](prompt-engineering-concepts.md#playground), [prompt hub](manage-prompts.md#public-prompt-hub), and [evaluators](evaluation-concepts.md#evaluators). Prompt templates allow you to create reusable prompts with dynamic placeholders that get filled in at runtime.

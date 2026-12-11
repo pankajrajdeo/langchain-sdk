@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, langsmith, workload-isolation]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Workload isolation
 
 LangSmith uses a hierarchical structure to organize your work: organizations, workspaces, agents, and resources. This structure lets you balance collaboration with access control, allowing you to choose the right level of isolation for your organization's needs.

@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, langsmith, usage-and-billing]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Usage and billing
 
 > Understand LangSmith trace data retention tiers, pricing, rate limits, and usage limits.
@@ -112,6 +124,8 @@ A trace created at extended retention records both metrics with the same timesta
 ## Rate limits
 
 LangSmith has rate limits which are designed to ensure the stability of the service for all users.
+
+This section covers plan-level limits, usage limits, and the limits on a few heavily used endpoints. For the full list of per-endpoint limits on the LangSmith Cloud API, see [API rate limits](cloud-rate-limits.md).
 
 LangSmith responds with HTTP status code 429 when a rate limit or usage limit is exceeded, in the following circumstances:
 
@@ -306,6 +320,7 @@ A user usage limit counts only traces attributed to that workspace member. Trace
 ## Related content
 
 * Tutorial on how to [enforce spend limits](billing.md#enforce-spend-limits)
+* Per-endpoint [API rate limits](cloud-rate-limits.md) for LangSmith Cloud
 
 ***
 

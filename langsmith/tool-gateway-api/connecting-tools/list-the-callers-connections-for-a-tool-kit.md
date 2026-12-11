@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, langsmith, tool-gateway-api, connecting-tools, list-the-callers-connections-for-a-tool-kit]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # List the caller's connections for a tool kit
 
 > Lists the MCP servers a tool kit uses that you can call, with whether you're connected and which kit tools use each server. For the me kit, lists every server you can use. Requires mcp-servers:invoke. This only checks status; to connect, call POST /v1/managed-tools/kits/{kit_id}/connections/{server_id}.

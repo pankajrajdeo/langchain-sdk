@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, langsmith, resource-auth]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Make conversations private
 
 In this tutorial, you will extend [the chatbot created in the last tutorial](set-up-custom-auth.md) to give each user their own private conversations. You'll add [resource-level access control](auth.md#single-owner-resources) so users can only see their own threads.
@@ -273,8 +285,9 @@ Notice that instead of one global handler, you now have specific handlers for:
 1. Creating threads
 2. Reading threads
 3. Accessing assistants
+4. Accessing the store
 
-The first three of these match specific **actions** on each resource (see [resource actions](auth.md#resource-specific-handlers)), while the last two (`@auth.on.assistants` and `@auth.on.store`) matche *any* action on the `assistants` and `store` resources. For each request, LangGraph will run the most specific handler that matches the resource and action being accessed. This means that the four handlers above will run rather than the broadly scoped "`@auth.on`" handler.
+The first two of these match specific **actions** on each resource (see [resource actions](auth.md#resource-specific-handlers)), while the last two (`@auth.on.assistants` and `@auth.on.store`) match *any* action on the `assistants` and `store` resources. For each request, LangGraph runs the most specific handler that matches the resource and action being accessed. This means that the four handlers above run rather than the broadly scoped "`@auth.on`" handler.
 
 Store authorization works differently from threads and assistants. For store isolation patterns and tradeoffs, see [Isolate store per user](store-auth.md).
 

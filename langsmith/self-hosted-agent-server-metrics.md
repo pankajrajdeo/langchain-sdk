@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, langsmith, self-hosted-agent-server-metrics]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Agent Server metrics
 
 > Reference for Agent Server OpenTelemetry metrics on self-hosted deployments, including Agent Server UI metrics, internal metrics, and Datadog export.

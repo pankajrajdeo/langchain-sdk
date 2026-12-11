@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, langsmith, hybrid-legacy]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Setup guide (legacy)
 
 > Legacy hybrid deployment model with a LangChain-managed control plane and a self-managed data plane.
@@ -66,7 +78,7 @@ In order to enable this egress, you may need to update internal firewall rules o
 
 > [!WARNING]
 >
-> AWS/Azure PrivateLink or GCP Private Service Connect is currently not supported. This traffic will go over the internet.
+> AWS PrivateLink, Azure Private Link, and GCP Private Service Connect are currently not supported. This traffic will go over the internet.
 
 ## Kubernetes setup
 

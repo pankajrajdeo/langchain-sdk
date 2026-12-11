@@ -20,4 +20,4 @@ CONFIG_KEY_REPLAY_STATE = sys.intern('__pregel_replay_state')
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langgraph/blob/65bed23467d94dfb9e20b023582f33731acae022/libs/langgraph/langgraph/_internal/_constants.py#L54)
+[View source on GitHub](https://github.com/langchain-ai/langgraph/blob/7c7d5cb3ea9da0a83685cc9be6e73799470afe1c/libs/langgraph/langgraph/_internal/_constants.py#L54)

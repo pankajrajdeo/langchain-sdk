@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, integrations, chat, bedrock]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # ChatBedrock integration
 
 > Integrate with the ChatBedrock chat model using LangChain Python.
@@ -125,16 +137,32 @@ J'adore la programmation.
 
 ### Streaming
 
-Use `stream_events` to stream tokens directly:
+`ChatBedrockConverse` emits content blocks while streaming:
 
 ```python
-stream = llm.stream_events(messages, version="v3")
-for token in stream.text:
-    print(token, end="|")
+for chunk in llm.stream(messages):
+    print(chunk)
 ```
 
 ```text
-J|'adore la| programmation.|
+content=[] additional_kwargs={} response_metadata={} id='run-d0e0836e-7146-4c3d-97c7-ad23dac6febd'
+content=[{'type': 'text', 'text': 'J', 'index': 0}] additional_kwargs={} response_metadata={} id='run-d0e0836e-7146-4c3d-97c7-ad23dac6febd'
+content=[{'type': 'text', 'text': "'adore la", 'index': 0}] additional_kwargs={} response_metadata={} id='run-d0e0836e-7146-4c3d-97c7-ad23dac6febd'
+content=[{'type': 'text', 'text': ' programmation.', 'index': 0}] additional_kwargs={} response_metadata={} id='run-d0e0836e-7146-4c3d-97c7-ad23dac6febd'
+content=[{'index': 0}] additional_kwargs={} response_metadata={} id='run-d0e0836e-7146-4c3d-97c7-ad23dac6febd'
+content=[] additional_kwargs={} response_metadata={'stopReason': 'end_turn'} id='run-d0e0836e-7146-4c3d-97c7-ad23dac6febd'
+content=[] additional_kwargs={} response_metadata={'metrics': {'latencyMs': 600}, 'model_name': 'us.anthropic.claude-sonnet-4-6'} id='run-d0e0836e-7146-4c3d-97c7-ad23dac6febd' usage_metadata={'input_tokens': 29, 'output_tokens': 11, 'total_tokens': 40, 'input_token_details': {'cache_creation': 0, 'cache_read': 0}}
+```
+
+You can filter to text using the [`text`](https://reference.langchain.com/python/langchain-core/messages/ai/AIMessage) property on the output:
+
+```python
+for chunk in llm.stream(messages):
+    print(chunk.text, end="|")
+```
+
+```text
+|J|'adore la| programmation.||||
 ```
 
 ### Streaming tool calls and structured output

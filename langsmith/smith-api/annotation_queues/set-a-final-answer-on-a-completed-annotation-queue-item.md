@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, langsmith, smith-api, annotation_queues, set-a-final-answer-on-a-completed-annotation-queue-item]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Set a final answer on a completed annotation queue item
 
 > Set the answer downstream uses for one rubric key when the item's reviewers disagreed. A key that already has a final can be changed even after reviewers come to agree. Multi-select keys take a list of category labels in values. final_set_by is empty for API key callers. The final is also saved as feedback with the key {key}.final, on the item's run or its thread's latest run.

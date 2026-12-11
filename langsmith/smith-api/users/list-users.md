@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, langsmith, smith-api, users, list-users]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # List users
 
 > Returns one page of the users of your application in a tracing project, most recently updated first. `page_size` sets the number of users per page. To get the next page, pass the response's `next_cursor` as `cursor` with the same other parameters; `next_cursor` is null on the last page. `user_id_prefix` returns only users whose `user_id` starts with it, matched literally and case-sensitively.
@@ -219,8 +231,8 @@ paths:
           name: user_id_prefix
           in: query
           schema:
-            maxLength: 512
             type: string
+            maxLength: 512
             title: User Id Prefix
       responses:
         '200':

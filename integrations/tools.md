@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, integrations, tools]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Tool integrations
 
 > Integrate with tools using LangChain Python.
@@ -257,6 +269,7 @@ The following table shows tools that generate video, image, or audio assets:
 | [`StripeAgentToolkit`](tools/stripe.md) | [  ![Downloads per month](https://static.pepy.tech/badge/stripe-agent-toolkit/month)](https://pypi.org/project/stripe-agent-toolkit/) |
 | [`MemgraphToolkit`](https://github.com/memgraph/langchain-memgraph) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-memgraph/month)](https://pypi.org/project/langchain-memgraph/) |
 | [`StripeAgentToolkit`](tools/stripe.md) | [  ![Downloads per month](https://static.pepy.tech/badge/stripe-agent-toolkit/month)](https://pypi.org/project/stripe-agent-toolkit/) |
+| [`SocialTapToolkit`](https://socialtap.dev/docs/sdks/python/?ref=oss-langchain#tools-for-ai-agents) | [  ![Downloads per month](https://static.pepy.tech/badge/socialtap/month)](https://pypi.org/project/socialtap/) |
 | [`FoliantPaymentTool`](https://github.com/gazoy/langchain-foliant#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-foliant/month)](https://pypi.org/project/langchain-foliant/) |
 | [`Google drive`](tools/google_drive.md) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-googledrive/month)](https://pypi.org/project/langchain-googledrive/) |
 | [`BowmarkToolkit`](https://bowmark.ai/docs/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-bowmark/month)](https://pypi.org/project/langchain-bowmark/) |
@@ -569,6 +582,7 @@ The following table shows tools that generate video, image, or audio assets:
 | [`ScrapelessDeepSerpGoogleSearchTool`](https://docs.scrapeless.com/en/integrations/langchain/) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-scrapeless/month)](https://pypi.org/project/langchain-scrapeless/) |
 | [`ScrapelessUniversalScrapingTool`](https://docs.scrapeless.com/en/integrations/langchain/) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-scrapeless/month)](https://pypi.org/project/langchain-scrapeless/) |
 | [`NextmailToolkit`](https://nextmail.sh/docs/python/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-nextmail/month)](https://pypi.org/project/langchain-nextmail/) |
+| [`SafeToCallCheckTool`](https://github.com/AvrahamAdvisory/safetocall-integrations/tree/main/langchain-safetocall#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-safetocall/month)](https://pypi.org/project/langchain-safetocall/) |
 | [`EU Nordic Open Data tools`](https://github.com/itulo/eu-nordic-open-data-mcp/tree/main/packages/langchain-eu-nordic-open-data) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-eu-nordic-open-data/month)](https://pypi.org/project/langchain-eu-nordic-open-data/) |
 | [`SurgemeshToolkit`](https://pypi.org/project/langchain-surgemesh/) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-surgemesh/month)](https://pypi.org/project/langchain-surgemesh/) |
 | [`HelmSwap`](https://github.com/gambrelcolby63/langchain-helmswap#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-helmswap/month)](https://pypi.org/project/langchain-helmswap/) |
@@ -676,6 +690,7 @@ The following table shows tools that generate video, image, or audio assets:
 | [`FindcheapToolkit`](https://github.com/llmbender/findcheap-sdks/tree/main/langchain#readme) | N/A |
 | [`FokalsToolkit`](https://github.com/fokals/langchain-fokals#readme) | N/A |
 | [`FrameScanTool`](https://github.com/Sandeep85Das/langchain-frame) | N/A |
+| [`GainflowToolkit`](https://docs.gainflow.ai/sdks/langchain) | N/A |
 | [`HuangtingFlux`](https://huangtingflux.com/integrations/langchain) | N/A |
 | [`KaerSearch`](https://api.kaer.ai/docs/langchain) | N/A |
 | [`KnowAPIToolkit`](https://pypi.org/project/knowapi-langchain/?utm_source=chatgpt.com) | N/A |

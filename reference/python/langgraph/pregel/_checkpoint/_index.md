@@ -1,13 +1,13 @@
 ---
 title: "reference/python/langgraph/pregel/_checkpoint"
-description: "Index of 20 pages and 0 subdirectories under reference/python/langgraph/pregel/_checkpoint."
+description: "Index of 21 pages and 0 subdirectories under reference/python/langgraph/pregel/_checkpoint."
 category: "index"
 tags: [index, reference, python, langgraph, pregel, checkpoint]
 ---
 
 # reference/python/langgraph/pregel/_checkpoint
 
-20 pages here.
+21 pages here.
 
 ## Files
 
@@ -29,5 +29,6 @@ tags: [index, reference, python, langgraph, pregel, checkpoint]
 - [exit_delta_task_id](exit_delta_task_id.md) - Synthetic task id for exit-mode DeltaChannel writes.
 - [get_delta_channels_from_all_channels](get_delta_channels_from_all_channels.md) - DeltaChannels to snapshot on the first update_state of a fresh thread: the ones it wrote, as the rest have no version and nothing to store.
 - [get_updated_channels_from_tasks](get_updated_channels_from_tasks.md) - Channel names written by an update_state superstep (excluding PUSH).
+- [mark_transcripts_put](mark_transcripts_put.md) - Tell the channels that wrote a transcript into checkpoint that it was handed to the saver's put.
 - [put_writes_accepts_task_path](put_writes_accepts_task_path.md) - Whether a saver's put_writes or aput_writes takes task_path.
 - [versions_seen_without_bumps](versions_seen_without_bumps.md) - versions_seen as the nodes read it: an entry a bump advanced goes back to the version the node really read, or away if it never read one.

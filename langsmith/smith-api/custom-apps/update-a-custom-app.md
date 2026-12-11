@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, langsmith, smith-api, custom-apps, update-a-custom-app]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Update a custom app
 
 > Renames an app, changes its entrypoint, or publishes a new bundle. Sending files replaces the whole bundle: the new version goes live for every viewer at once, and the previous version is not kept. A request without files, such as a rename, does not publish. Files, when sent, must include the entrypoint. Without files, a changed entrypoint must name a file in the current bundle. A new name already used by another app in the same workspace, or by another organization-scoped app for an app shared with the organization, is refused with 409, as is an update that races another update of the same app. On a plan limited to one app, publishing files to an app that has never been deployed is refused with 403 and code custom_app_limit_reached when the organization already has a deployed app.

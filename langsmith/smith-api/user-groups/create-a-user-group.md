@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, langsmith, smith-api, user-groups, create-a-user-group]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Create a user group
 
 > Creates an organization-wide user group. Needs organization:user-groups:manage. Workspace scoped
@@ -255,12 +267,17 @@ components:
         - name
       properties:
         description:
+          description: Description of the user group. Defaults to empty.
           type: string
         name:
+          description: >-
+            Name of the user group. It must be unique among the organization's
+            organization-wide user groups.
           type: string
           maxLength: 255
           minLength: 1
         parent_user_group_id:
+          description: Rejected with 400 for the same reason as workspace_id.
           type: string
           format: uuid
         workspace_id:

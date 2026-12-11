@@ -7,11 +7,11 @@ tags: [index, reference, python, langchain]
 
 # reference/python/langchain
 
-11 pages here, 628 pages including subdirectories.
+11 pages here, 663 pages including subdirectories.
 
 ## Directories
 
-- [agents/](agents/_index.md) - 564 pages
+- [agents/](agents/_index.md) - 599 pages
 - [chat_models/](chat_models/_index.md) - 4 pages
 - [embeddings/](embeddings/_index.md) - 2 pages
 - [mcp/](mcp/_index.md) - 46 pages

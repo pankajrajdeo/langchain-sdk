@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, langsmith, tool-gateway-api, adding-tools, add-an-mcp-server]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Add an MCP server
 
 > Registers an HTTPS MCP server that is public or uses OAuth or per-user header credentials. Requires mcp-servers:create for a workspace server (the default, visible to the workspace), or mcp-servers:create-personal or mcp-servers:create for a personal server (visible only to you). Call as yourself. Selecting a shared OAuth connection also requires workspaces:integrations:manage, and a client credentials connection also requires workspaces:credentials:manage. A server on a shared OAuth connection can declare connection.scopes from its provider's allowed_scopes. A workspace secret server can include a workspace credential, which every caller then uses and which blocks other credentials; this requires workspaces:credentials:manage. Credential values are never returned. With openapi or openapi_url instead of an MCP URL, registers a server whose tools call operations of an OpenAPI 3.0 or 3.1 document; connection secret fields may then use injection type query. Requires OpenAPI servers enabled for the organization.

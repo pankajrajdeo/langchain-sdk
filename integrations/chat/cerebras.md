@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, integrations, chat, cerebras]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # ChatCerebras integration
 
 > Integrate with the ChatCerebras chat model using LangChain Python.
@@ -32,7 +44,7 @@ For more information about Cerebras Cloud, visit [cloud.cerebras.ai](https://clo
 
 | Class | Package | Serializable | [JS support](../../javascript/integrations/chat/cerebras.md) | Downloads | Version |
 | :- | :- | :-: | :-: | :-: | :-: |
-| [`ChatCerebras`](https://reference.langchain.com/python/langchain-cerebras/chat_models/ChatCerebras) | [`langchain-cerebras`](https://reference.langchain.com/python/langchain-cerebras) | beta | ❌ | ![PyPI - Downloads](https://img.shields.io/pypi/dm/langchain-cerebras?style=flat-square\&label=%20) | ![PyPI - Version](https://img.shields.io/pypi/v/langchain-cerebras?style=flat-square\&label=%20) |
+| [`ChatCerebras`](https://reference.langchain.com/python/langchain-cerebras/chat_models/ChatCerebras) | [`langchain-cerebras`](https://reference.langchain.com/python/langchain-cerebras) | beta | ✅ | ![PyPI - Downloads](https://img.shields.io/pypi/dm/langchain-cerebras?style=flat-square\&label=%20) | ![PyPI - Version](https://img.shields.io/pypi/v/langchain-cerebras?style=flat-square\&label=%20) |
 
 ### Model features
 
@@ -83,7 +95,7 @@ pip install -qU langchain-cerebras
 
 ## Instantiation
 
-Now we can instantiate our model object and generate chat completions:
+Instantiate `ChatCerebras` directly. The Python [`init_chat_model`](https://reference.langchain.com/python/langchain/chat_models/base/init_chat_model) factory does not accept `cerebras` as a provider key. You can pass the resulting model to an [agent](../../langchain/agents.md#model) or use it in an existing chain.
 
 ```python
 from langchain_cerebras import ChatCerebras

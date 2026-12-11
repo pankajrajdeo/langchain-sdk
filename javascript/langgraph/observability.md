@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, javascript, langgraph, observability]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # LangSmith Observability
 
 Traces are a series of steps that your agent takes to go from input to output. Each of these individual steps is represented by a run. You can use [LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-langgraph-observability) to visualize these execution steps. To use it, [enable tracing for your agent](../../langsmith/trace-with-langgraph.md). This enables you to do the following:
@@ -42,7 +54,7 @@ For more information, see [Trace with LangGraph](../../langsmith/trace-with-lang
 
 ## Trace selectively
 
-You may opt to trace specific invocations or parts of your agent using LangSmith's `tracing_context` context manager:
+To trace a specific invocation, pass a `LangChainTracer` in the `callbacks` option:
 
 ```ts
 import { LangChainTracer } from "@langchain/core/tracers/tracer_langchain";
@@ -82,7 +94,8 @@ await agent.invoke(
   {
     messages: [{role: "user", content: "Send a test email to alice@example.com"}]
   },
-  config: {
+  {
+    callbacks: [tracer],
     tags: ["production", "email-assistant", "v1.0"],
     metadata: {
       userId: "user123",

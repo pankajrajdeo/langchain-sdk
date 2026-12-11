@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, langsmith, profile-configuration]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Profile configuration
 
 > Configure LangSmith SDK credentials and endpoints with a local profile file.
@@ -14,7 +26,7 @@ LangSmith SDK profiles let you keep [API keys](create-account-api-key.md), endpo
 
 Use profiles when:
 
-* You switch between [LangSmith Cloud regions](cloud.md#regions), self-hosted instances, or [workspaces](administration-overview.md#workspaces) often.
+* You switch between [LangSmith Cloud regions](cloud-regions.md), self-hosted instances, or [workspaces](administration-overview.md#workspaces) often.
 * You want a remote runtime to load the same SDK configuration from a mounted file.
 
 > [!WARNING]

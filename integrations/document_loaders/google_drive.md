@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, integrations, document_loaders, google_drive]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Google drive integration
 
 > Integrate with the Google drive document loader using LangChain Python.
@@ -215,14 +227,14 @@ from langchain_google_community import GoogleDriveLoader
 
 loader = GoogleDriveLoader(
     folder_id=folder_id,
-    load_extended_matadata=True,
+    load_extended_metadata=True,
     # Optional: configure whether to load extended metadata for each Document.
 )
 
 doc = loader.load()
 ```
 
-You can pass load\_extended\_matadata=True, to add Google Drive document extended details to metadata.
+You can pass load\_extended\_metadata=True, to add Google Drive document extended details to metadata.
 
 ```python
 doc[0].metadata
@@ -235,7 +247,7 @@ API can be set.
 
 To specify the new pattern of the Google request, you can use a `PromptTemplate()`.
 The variables for the prompt can be set with `kwargs` in the constructor.
-Some pre-formated request are proposed (use `{query}`, `{folder_id}` and/or `{mime_type}`):
+Some pre-formatted requests are proposed (use `{query}`, `{folder_id}` and/or `{mime_type}`):
 
 You can customize the criteria to select the files. A set of predefined filter are proposed:
 

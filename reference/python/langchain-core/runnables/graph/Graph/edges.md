@@ -20,4 +20,4 @@ edges: list[Edge] = field(default_factory=list)
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langchain/blob/d614981748c4dbdbb4e23eba123f276910fdfc6b/libs/core/langchain_core/runnables/graph.py#L267)
+[View source on GitHub](https://github.com/langchain-ai/langchain/blob/4ff349f6f030ec4b6aefb0813f65077980d0b283/libs/core/langchain_core/runnables/graph.py#L267)

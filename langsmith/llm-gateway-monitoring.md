@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, langsmith, llm-gateway-monitoring]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Monitor LLM Gateway activity
 
 > Track LLM Gateway spend and visualize gateway traffic, latency, errors, cost, and tokens.
@@ -14,12 +26,18 @@ tags: [docs, langsmith, llm-gateway-monitoring]
 >
 > The LLM Gateway is in [beta](release-stages.md).
 
-The LLM Gateway records every request it routes, so you can monitor what your agents spend and how the gateway's traffic behaves over time. In the LLM Gateway, two tabs cover this:
+The LLM Gateway records every request it routes, so you can monitor what your agents spend and how the gateway's traffic behaves over time. In the LLM Gateway, three tabs cover this:
 
 * **Usage**: See how much LLM cost a [workspace](administration-overview.md#workspaces) has accrued through the gateway, and drill down into the users, keys, models, and other dimensions behind it.
 * **Monitoring**: View and edit a dashboard of charts on gateway metrics like request volume, latency, error rate, cost, and tokens.
+* **Alerts**: Get notified when gateway traffic crosses a threshold you set, such as an error spike or a cost increase.
 
-Both tabs require the `runs:read-stats` and `projects:read` [permissions](rbac.md) in the workspace, and a Plus or Enterprise [plan](https://docs.langchain.com/langsmith/pricing-plans.md). The **Monitoring** tab also requires `charts:read`.
+All three tabs require:
+
+* The `runs:read-stats` and `projects:read` [permissions](rbac.md) in the workspace
+* A Plus or Enterprise [plan](https://docs.langchain.com/langsmith/pricing-plans.md).
+
+In addition, the **Monitoring** tab requires `charts:read`. The **Alerts** tab requires `runs:read` on the `gateway` project.
 
 ## Track LLM spend
 
@@ -105,6 +123,20 @@ To add a chart, which requires the `charts:create` permission:
 4. Click **Create**.
 
 To add notes between charts, click or drag **+ Text** instead. To reorder charts or set the dashboard's time range, see [Arrange your dashboard](dashboards.md#arrange-your-dashboard).
+
+## Alert on gateway traffic
+
+The **Alerts** tab in the LLM Gateway holds [alerts](alerts.md) on the workspace's `gateway` tracing project, so you can hear about error spikes, slow responses, or rising cost across all gateway traffic. If you lack `runs:read` on the `gateway` project, the tab shows **Gateway alerts are unavailable**.
+
+The gateway project exists only after the gateway traces its first request. Until then, the tab shows **No Gateway traffic yet**.
+
+To create a gateway alert:
+
+1. In the LLM Gateway, select the **Alerts** tab.
+2. Click **+ Alert**. The alert builder opens already targeting the `gateway` project.
+3. Choose a metric: **Run Count**, **Cost**, **Errors**, or **Latency**. **Feedback Score** is not available because gateway runs do not receive feedback. A request that fails counts as an errored run.
+4. Define the condition and notification channel. These work the same as for any other alert. For each option, see [Step 3: Define alert conditions](alerts.md#step-3-define-alert-conditions) and [Step 4: Configure notification channel](alerts.md#step-4-configure-notification-channel).
+5. Click **Create Alert**.
 
 ## See also
 

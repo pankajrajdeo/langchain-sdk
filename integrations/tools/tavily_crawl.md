@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, integrations, tools, tavily_crawl]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Tavily crawl integration
 
 > Integrate with the Tavily crawl tool using LangChain Python.
@@ -453,9 +465,11 @@ agent = create_agent(model, [tavily_crawl_tool])
 
 user_input = "Crawl https://docs.tavily.com and find the API reference for the search endpoint."
 
-stream = agent.stream_events({"messages": user_input}, version="v3")
-for snapshot in stream.values:
-    snapshot["messages"][-1].pretty_print()
+for step in agent.stream(
+    {"messages": user_input},
+    stream_mode="values",
+):
+    step["messages"][-1].pretty_print()
 ```
 
 ***

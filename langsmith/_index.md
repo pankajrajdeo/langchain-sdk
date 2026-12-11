@@ -1,13 +1,13 @@
 ---
 title: "langsmith"
-description: "Index of 583 pages and 6 subdirectories under langsmith."
+description: "Index of 585 pages and 6 subdirectories under langsmith."
 category: "index"
 tags: [index, langsmith]
 ---
 
 # langsmith
 
-583 pages here, 1459 pages including subdirectories.
+585 pages here, 1461 pages including subdirectories.
 
 ## Directories
 
@@ -43,7 +43,7 @@ tags: [index, langsmith]
 - [Agent Server revisions](agent-server-revisions.md) - Create and manage revisions for an Agent Server on LangSmith Cloud.
 - [Configure Agent Server for scale](agent-server-scale.md) - Tune the Agent Server for self-hosted deployments—write load, read load, and example Helm configurations for different load patterns.
 - [LangSmith Agent Server](agent-server.md) - Learn how the LangSmith Agent Server runtime works, from assistants, threads, and runs to persistence, the task queue, auth, and server customization.
-- [Alerts in LangSmith](alerts.md) - Self-hosted version requirement: Access to alerts requires Helm chart version 0.10.3 or later.
+- [Alerts in LangSmith](alerts.md) - Get notified when run count, errors, cost, latency, or feedback scores in LangSmith cross a threshold you set.
 - [Analyze an experiment](analyze-an-experiment.md) - This page describes some of the essential tasks for working with experiments in LangSmith:
 - [Custom instrumentation](annotate-code.md) - Instrument your code directly to control which functions are traced and how they appear in LangSmith.
 - [Annotate traces and runs inline](annotate-traces-inline.md) - LangSmith allows you to manually annotate traces with feedback within the application. This can be useful for adding context to a trace, such as a user's comment or a note about a specific issue. You...
@@ -101,11 +101,13 @@ tags: [index, langsmith]
 - [LangSmith Chat](chat.md) - Use Chat in LangSmith to analyze traces, threads, prompts, and evaluations.
 - [Implement a CI/CD pipeline using LangSmith Agent Server and Evaluation](cicd-pipeline-example.md) - This guide demonstrates how to implement a comprehensive CI/CD pipeline for AI agent applications deployed in LangSmith Agent Server. In this example, you'll use the LangGraph open source framework...
 - [LangGraph CLI](cli.md) - LangGraph CLI is a command-line tool for building and running the Agent Server locally. The resulting server exposes all API endpoints for runs, threads, assistants, etc., and includes supporting...
-- [IP allowlisting](cloud-ip-allowlist.md) - Static egress and ingress IP addresses for LangSmith Cloud, and instructions for allowlisting them in your firewall or VPC configuration.
+- [LangSmith Cloud architecture](cloud-architecture-and-scalability.md) - The components every LangSmith Cloud region runs, and the GCP, AWS, and Azure services that host them.
+- [LangSmith Cloud IP addresses](cloud-ip-allowlist.md) - Static egress and ingress IP addresses for LangSmith Cloud, and instructions for allowlisting them in your firewall or VPC configuration.
 - [Cloud platform features](cloud-platform-features.md) - Cloud-only platform features for LangSmith Agent Server, including data regions, static IP addresses, payload limits, and deployment types.
 - [Private connectivity](cloud-private-connectivity.md) - Connect to LangSmith Cloud without exposing traffic to the public internet using AWS PrivateLink, GCP Private Service Connect, or Azure Private Link.
 - [API rate limits](cloud-rate-limits.md) - Rate limits enforced on LangSmith Cloud API endpoints, expressed as request counts per interval, with per-region and per-identity breakdowns.
-- [Cloud (SaaS)](cloud.md) - Learn how LangChain hosts and operates LangSmith Cloud, including its regions, data storage locations, and regional architecture.
+- [LangSmith Cloud regions](cloud-regions.md) - LangSmith Cloud regions, their UI and API URLs, and where each region stores trace, authentication, and billing data.
+- [Cloud (SaaS)](cloud.md) - Get started with LangSmith Cloud, the fully managed hosting option where LangChain runs all LangSmith infrastructure and services.
 - [How to define a code evaluator](code-evaluator-sdk.md) - Code evaluators are functions that take a dataset example and the resulting application output, and return one or more metrics. These functions can be passed directly into the evaluate() or...
 - [How to define a code evaluator](code-evaluator-ui.md) - Code evaluators in the LangSmith UI allow you to write custom evaluation logic using Python or TypeScript code directly in the interface. Unlike LLM-as-a-judge evaluators that use a model to evaluate...
 - [Coding agent metadata contract](coding-agent-metadata-contract.md) - The metadata schema that standardizes what trace metadata coding agents must emit when sending runs to LangSmith.
@@ -140,7 +142,7 @@ tags: [index, langsmith]
 - [Configure custom encryption at rest](custom-encryption.md) - Custom encryption lets Agent Server use your encryption handlers for per-tenant keys and external key management systems. Use built-in AES encryption unless you need these capabilities.
 - [Connect to a custom model](custom-endpoint.md) - The Playground allows you to use your own custom models. You can deploy a model server that exposes your model's API via LangServe, an open source library for serving LangChain applications. Behind...
 - [How to add custom lifespan events](custom-lifespan.md) - When deploying agents to LangSmith, you often need to initialize resources like database connections when your server starts up, and ensure they're properly closed when it shuts down. Lifespan events...
-- [How to add custom middleware](custom-middleware.md) - When deploying agents to LangSmith, you can add custom middleware to your server to handle concerns like logging request metrics, injecting or checking headers, and enforcing security policies...
+- [How to add custom server middleware](custom-middleware.md) - Add custom HTTP server middleware to your LangSmith Agent Server deployment using Starlette or FastAPI.
 - [Connect to an OpenAI compliant model provider/proxy](custom-openai-compliant-model.md) - The Playground allows you to use any model that is compliant with the OpenAI API. You can utilize your model by setting the Proxy Provider for in the Playground.
 - [Custom output rendering](custom-output-rendering.md) - Custom output rendering allows you to visualize run outputs and dataset reference outputs using your own custom HTML pages. This is particularly useful for:
 - [How to add custom routes](custom-routes.md) - When deploying agents to LangSmith Agent Server, your server automatically exposes routes for creating runs and threads, interacting with the long-term memory store, managing configurable assistants...
@@ -369,7 +371,7 @@ tags: [index, langsmith]
 - [How to read experiment results locally](read-local-experiment-results.md) - When running evaluations, you may want to process results programmatically in your script rather than viewing them in the LangSmith UI. This is useful for scenarios like:
 - [Redact secrets from traces](redact-secrets.md) - Prevent API keys, tokens, and other secrets from appearing in LangSmith traces using marked secrets and the SDK anonymizer.
 - [LangSmith reference](reference.md) - The following sections provide API references and SDK documentation for LangSmith:
-- [Regions FAQ](regions-faq.md) - See the cloud architecture reference for additional details.
+- [Regions FAQ](regions-faq.md) - For each region's URLs and where it stores your data, see Cloud regions. For the cloud services that run in each region, see Cloud architecture.
 - [Reject Concurrent](reject-concurrent.md) - This guide assumes knowledge of what double-texting is, which you can learn about in the double-texting conceptual guide.
 - [Relays](relays.md) - Send a sandbox's outbound connections to hosts you choose through a connector in your network, so they reach private services and leave from your network's IP address.
 - [Release stages](release-stages.md) - How LangSmith labels features as alpha, beta, or generally available, and what each stage means for stability, support, and availability
@@ -399,7 +401,7 @@ tags: [index, langsmith]
 - [Sandbox snapshots](sandbox-warm-pools.md) - Build and capture reusable filesystem images for sandboxes.
 - [LangSmith Sandboxes](sandboxes.md) - Use LangSmith managed sandboxes to safely execute code and interact with the filesystem in isolated environments.
 - [Scalability & resilience](scalability-and-resilience.md) - LangSmith is designed to scale horizontally with your workload. Each instance of the service is stateless, and keeps no resources in memory. The service is designed to gracefully handle new instances...
-- [Delete workspaces](script-delete-a-workspace.md) - Deleting a workspace is supported nativley in LangSmith Self-Hosted v0.10. View instructions for deleting a workspace.
+- [Delete workspaces](script-delete-a-workspace.md) - Deleting a workspace is supported natively in LangSmith Self-Hosted v0.10. View instructions for deleting a workspace.
 - [Delete organizations](script-delete-an-organization.md) - Delete an organization and all of its data from a self-hosted LangSmith instance with the LangSmith API.
 - [Delete traces](script-delete-traces.md) - The LangSmith UI does not currently support the deletion of an individual trace. This, however, can be accomplished by directly removing the trace from all materialized views in ClickHouse (except...
 - [Generate ClickHouse stats](script-generate-clickhouse-stats.md) - As part of troubleshooting your self-hosted instance of LangSmith, the LangChain team may ask you to generate Clickhouse statistics that will help us understand memory and CPU consumption and...

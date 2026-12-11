@@ -1,16 +1,28 @@
 ---
 title: "Regions FAQ"
-description: "See the cloud architecture reference for additional details."
+description: "For each region's URLs and where it stores your data, see Cloud regions. For the cloud services that run in each region, see Cloud architecture."
 source: "https://docs.langchain.com/langsmith/regions-faq"
 category: "docs"
 tags: [docs, langsmith, regions-faq]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Regions FAQ
 
 > [!NOTE]
 >
-> See the [cloud architecture reference](cloud.md#cloud-architecture-and-scalability) for additional details.
+> For each region's URLs and where it stores your data, see [Cloud regions](cloud-regions.md). For the cloud services that run in each region, see [Cloud architecture](cloud-architecture-and-scalability.md).
 
 ## Legal and compliance
 
@@ -52,7 +64,7 @@ LangSmith does not support this at the moment, but if you are interested, please
 
 #### *What data will be stored in my selected region?*
 
-See the [cloud architecture reference](cloud.md#cloud-architecture-and-scalability) for details.
+See [Regional storage](cloud-regions.md#regional-storage).
 
 #### *How can I see my organization's region?*
 

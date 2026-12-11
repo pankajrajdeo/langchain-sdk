@@ -1,23 +1,40 @@
 ---
-title: "How to add custom middleware"
-description: "When deploying agents to LangSmith, you can add custom middleware to your server to handle concerns like logging request metrics, injecting or checking headers, and enforcing security policies..."
+title: "How to add custom server middleware"
+description: "Add custom HTTP server middleware to your LangSmith Agent Server deployment using Starlette or FastAPI."
 source: "https://docs.langchain.com/langsmith/custom-middleware"
 category: "docs"
 tags: [docs, langsmith, custom-middleware]
 ---
 
-# How to add custom middleware
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
 
-When deploying agents to LangSmith, you can add custom middleware to your server to handle concerns like logging request metrics, injecting or checking headers, and enforcing security policies without modifying core server logic. This works the same way as [adding custom routes](custom-routes.md). You just need to provide your own [`Starlette`](https://starlette.dev/applications/) app (including [`FastAPI`](https://fastapi.tiangolo.com/), [`FastHTML`](https://fastht.ml/) and other compatible apps).
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
 
-Adding middleware lets you intercept and modify requests and responses globally across your deployment, whether they're hitting your custom endpoints or the built-in LangSmith APIs.
+# How to add custom server middleware
+
+> Add custom HTTP server middleware to your LangSmith Agent Server deployment using Starlette or FastAPI.
+
+> [!NOTE]
+>
+> This page covers **HTTP server middleware** (Starlette/FastAPI ASGI middleware) for intercepting HTTP requests and responses across your LangSmith deployment. To customize model calls, tool execution, or other behavior inside the agent loop, see [LangChain agent middleware](../langchain/middleware/overview.md).
+
+When deploying agents to LangSmith, you can add custom HTTP middleware to your server to handle concerns like logging request metrics, injecting or checking headers, and enforcing security policies without modifying core server logic. This works the same way as [adding custom routes](custom-routes.md). Provide your own [`Starlette`](https://starlette.dev/applications/) app (including [`FastAPI`](https://fastapi.tiangolo.com/), [`FastHTML`](https://fastht.ml/) and other compatible apps).
+
+Adding server middleware lets you intercept and modify requests and responses globally across your deployment, whether they're hitting your custom endpoints or the built-in LangSmith APIs.
 
 Below is an example using FastAPI.
 
 > [!NOTE]
 >
-> "Python only"
-> We currently only support custom middleware in Python deployments with `langgraph-api>=0.0.26`.
+> Custom server middleware is available only in Python deployments and requires `langgraph-api>=0.0.26`.
 
 ## Create app
 
@@ -66,7 +83,7 @@ Add the following to your `langgraph.json` configuration file. Make sure the pat
 
 ### Customize middleware ordering
 
-By default, custom middleware runs before authentication logic. To run custom middleware *after* authentication, set `middleware_order` to `auth_first` in your `http` configuration. (This customization is supported starting with API server v0.4.35 and later.)
+By default, custom middleware runs before authentication logic. To run custom middleware *after* authentication, set `middleware_order` to `auth_first` in your `http` configuration. This setting requires Agent Server v0.4.35 or later.
 
 ```json
 {
@@ -93,15 +110,15 @@ Test the server out locally:
 langgraph dev --no-browser
 ```
 
-Now any request to your server will include the custom header `X-Custom-Header` in its response.
+Now every response from your server includes the custom header `X-Custom-Header`.
 
-## Deploying
+## Deploy
 
 You can deploy this app as-is to cloud or to your self-hosted platform.
 
 ## Next steps
 
-Now that you've added custom middleware to your deployment, you can use similar techniques to add [custom routes](custom-routes.md) or define [custom lifespan events](custom-lifespan.md) to further customize your server's behavior.
+Now that you have added custom server middleware to your deployment, you can use similar techniques to add [custom routes](custom-routes.md) or define [custom lifespan events](custom-lifespan.md) to further customize your server's behavior.
 
 ***
 

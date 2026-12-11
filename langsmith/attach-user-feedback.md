@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, langsmith, attach-user-feedback]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Log user feedback using the SDK
 
 LangSmith makes it easy to attach [feedback](observability-concepts.md#feedback) to [traces](observability-concepts.md#traces). This feedback can come from users, annotators, automated evaluators, and so on, which is crucial for monitoring and evaluating agents.

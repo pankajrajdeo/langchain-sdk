@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, integrations, providers, cockroachdb]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # CockroachDB integrations
 
 > Integrate with CockroachDB using LangChain Python.
@@ -195,21 +207,19 @@ Both sync (`CockroachDBSaver`) and async (`AsyncCockroachDBSaver`) implementatio
 >
 >     config = {"configurable": {"thread_id": "1"}}
 >
->     stream = graph.stream_events(
+>     for chunk in graph.stream(
 >         {"messages": [{"role": "user", "content": "hi! I'm bob"}]},
 >         config,
->         version="v3",
->     )
->     for snapshot in stream.values:
->         snapshot["messages"][-1].pretty_print()
+>         stream_mode="values",
+>     ):
+>         chunk["messages"][-1].pretty_print()
 >
->     stream = graph.stream_events(
+>     for chunk in graph.stream(
 >         {"messages": [{"role": "user", "content": "what's my name?"}]},
 >         config,
->         version="v3",
->     )
->     for snapshot in stream.values:
->         snapshot["messages"][-1].pretty_print()
+>         stream_mode="values",
+>     ):
+>         chunk["messages"][-1].pretty_print()
 ```
 
 > [tab] Async
@@ -239,21 +249,19 @@ Both sync (`CockroachDBSaver`) and async (`AsyncCockroachDBSaver`) implementatio
 >
 >     config = {"configurable": {"thread_id": "1"}}
 >
->     stream = await graph.astream_events(
+>     async for chunk in graph.astream(
 >         {"messages": [{"role": "user", "content": "hi! I'm bob"}]},
 >         config,
->         version="v3",
->     )
->     async for snapshot in stream.values:
->         snapshot["messages"][-1].pretty_print()
+>         stream_mode="values",
+>     ):
+>         chunk["messages"][-1].pretty_print()
 >
->     stream = await graph.astream_events(
+>     async for chunk in graph.astream(
 >         {"messages": [{"role": "user", "content": "what's my name?"}]},
 >         config,
->         version="v3",
->     )
->     async for snapshot in stream.values:
->         snapshot["messages"][-1].pretty_print()
+>         stream_mode="values",
+>     ):
+>         chunk["messages"][-1].pretty_print()
 ```
 
 > [!NOTE]
@@ -513,6 +521,24 @@ engine = CockroachDBEngine.from_connection_string(
 ```
 
 The vector store and chat history inherit the engine's policy. The checkpointers accept `retry_policy` too; give them a `psycopg_pool` connection pool so dropped connections are replaced. Since v0.4.1, a pooled checkpointer also retries whenever `psycopg` reports its connection broken, which covers TLS connections that drop on CockroachDB Cloud.
+
+### Tracing
+
+[LangSmith](../../langsmith/observability.md) traces an agent that keeps its vectors and its conversation memory in CockroachDB, with no change to the integration. Set up tracing as in [Trace LangGraph agents](../../langsmith/trace-with-langgraph.md), and each turn of the agent becomes one trace:
+
+* A search made through a retriever shows up as a retriever run, with the documents it read from CockroachDB. Give the retriever a name, so the run says where the search ran.
+* The checkpointer has no run of its own. What it loads from CockroachDB shows up as the earlier messages in the model call's input.
+* LangGraph copies the `thread_id` from the config into the metadata of every run, and LangSmith groups traces into [threads](../../langsmith/threads.md) by that key. The turns that share memory in CockroachDB are the turns LangSmith shows as one thread, with no extra code.
+
+```python
+# The name is what the retriever run is called in a trace.
+retriever = vectorstore.as_retriever(name="CockroachDB retriever", search_kwargs={"k": 2})
+
+# The checkpointer's thread is also the LangSmith thread.
+config = {"configurable": {"thread_id": "1"}}
+```
+
+A direct call such as `asimilarity_search_with_score()` is not traced by itself. To add it to the trace, wrap the function that makes the call in `@traceable` with `run_type="retriever"`, as in [Log retriever traces](../../langsmith/log-retriever-trace.md).
 
 ## Why CockroachDB for AI applications?
 

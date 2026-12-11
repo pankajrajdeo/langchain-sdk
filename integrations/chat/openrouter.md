@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, integrations, chat, openrouter]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # ChatOpenRouter integration
 
 > Integrate with the ChatOpenRouter chat model using LangChain Python.
@@ -113,17 +125,15 @@ ai_msg.content
 ## Streaming
 
 ```python
-stream = model.stream_events("Write a short poem about the sea.", version="v3")
-for token in stream.text:
-    print(token, end="", flush=True)
+for chunk in model.stream("Write a short poem about the sea."):
+    print(chunk.text, end="", flush=True)
 ```
 
 Async streaming is also supported:
 
 ```python
-stream = await model.astream_events("Write a short poem about the sea.", version="v3")
-async for token in stream.text:
-    print(token, end="", flush=True)
+async for chunk in model.astream("Write a short poem about the sea."):
+    print(chunk.text, end="", flush=True)
 ```
 
 ***
@@ -576,11 +586,12 @@ ai_msg.usage_metadata
 >
 > Without `cache_control` on message content blocks, the provider will not cache the prompt and these fields will not appear.
 
-When streaming, access token usage from the full output:
+When streaming, add the chunks together and read token usage from the combined message:
 
 ```python
-stream = model.stream_events("Tell me a joke.", version="v3")
-full = stream.output
+full = None
+for chunk in model.stream("Tell me a joke."):
+    full = chunk if full is None else full + chunk
 full.usage_metadata
 ```
 

@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, langchain, structured-output]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Structured output
 
 Structured output allows agents to return data in a specific, predictable format. Instead of parsing natural language responses, you get structured data in the form of JSON objects, [Pydantic models](https://docs.pydantic.dev/latest/concepts/models/#basic-model-usage), or dataclasses that your application can use directly.
@@ -61,6 +73,8 @@ When a schema type is provided directly, LangChain automatically chooses:
 > If tools are specified, the model must support simultaneous use of tools and structured output.
 
 The structured response is returned in the `structured_response` key of the agent's final state.
+
+To read the validated response from a streaming run, see [Stream structured output](streaming.md#stream-structured-output).
 
 ## Provider strategy
 

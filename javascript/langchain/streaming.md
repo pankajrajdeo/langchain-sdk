@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, javascript, langchain, streaming]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Streaming
 
 > Stream real-time updates from agent runs
@@ -643,6 +655,336 @@ The weather in San Francisco is: It's always sunny in San Francisco!
 This works the same way regardless of the model provider—LangChain normalizes provider-specific formats (Anthropic `thinking` blocks, OpenAI `reasoning` summaries, etc.) into a standard `"reasoning"` content block type via the [`content_blocks`](messages.md#standard-content-blocks) property.
 
 To stream reasoning tokens directly from a chat model (without an agent), see [streaming with chat models](models.md#reasoning).
+
+### Stream structured output
+
+Use the final agent state to read the validated [structured output](structured-output.md). With the [tool calling strategy](structured-output.md#tool-calling-strategy), you can also stream tool-call argument chunks as the model generates them. A chunk may contain only a JSON fragment, not a standalone JSON object. The message stream can include other tool calls, so do not use it to identify the final response.
+
+The following examples use an agent configured with the tool calling strategy. They log argument chunks from the `messages` stream mode, then read the structured response from the `values` stream mode. `values` streams full state snapshots; see [LangGraph streaming](../langgraph/streaming.md) for details.
+
+**Google**
+
+```ts
+import { createAgent, toolStrategy } from "langchain";
+import * as z from "zod";
+
+const ContactInfo = z.object({
+  name: z.string().describe("The person's name"),
+  email: z.string().describe("The person's email"),
+});
+
+const agent = createAgent({
+  model: "google:gemini-4-hydrogen",
+  tools: [],
+  responseFormat: toolStrategy(ContactInfo),
+});
+
+let structuredResponse:
+  | z.infer<typeof ContactInfo>
+  | null
+  | undefined = null;
+
+for await (const [streamMode, chunk] of await agent.stream(
+  {
+    messages: [
+      {
+        role: "user",
+        content: "Extract contact info: Alice Smith, alice@example.com",
+      },
+    ],
+  },
+  { streamMode: ["messages", "values"] },
+)) {
+  if (streamMode === "messages") {
+    const [token] = chunk;
+    for (const toolChunk of token.tool_call_chunks ?? []) {
+      console.log(toolChunk.args ?? "");
+    }
+  } else if (streamMode === "values") {
+    structuredResponse = chunk.structuredResponse;
+  }
+}
+
+console.log(structuredResponse);
+```
+
+**OpenAI**
+
+```ts
+import { createAgent, toolStrategy } from "langchain";
+import * as z from "zod";
+
+const ContactInfo = z.object({
+  name: z.string().describe("The person's name"),
+  email: z.string().describe("The person's email"),
+});
+
+const agent = createAgent({
+  model: "openai:gpt-6.1-sol",
+  tools: [],
+  responseFormat: toolStrategy(ContactInfo),
+});
+
+let structuredResponse:
+  | z.infer<typeof ContactInfo>
+  | null
+  | undefined = null;
+
+for await (const [streamMode, chunk] of await agent.stream(
+  {
+    messages: [
+      {
+        role: "user",
+        content: "Extract contact info: Alice Smith, alice@example.com",
+      },
+    ],
+  },
+  { streamMode: ["messages", "values"] },
+)) {
+  if (streamMode === "messages") {
+    const [token] = chunk;
+    for (const toolChunk of token.tool_call_chunks ?? []) {
+      console.log(toolChunk.args ?? "");
+    }
+  } else if (streamMode === "values") {
+    structuredResponse = chunk.structuredResponse;
+  }
+}
+
+console.log(structuredResponse);
+```
+
+**Anthropic**
+
+```ts
+import { createAgent, toolStrategy } from "langchain";
+import * as z from "zod";
+
+const ContactInfo = z.object({
+  name: z.string().describe("The person's name"),
+  email: z.string().describe("The person's email"),
+});
+
+const agent = createAgent({
+  model: "anthropic:claude-sonnet-5",
+  tools: [],
+  responseFormat: toolStrategy(ContactInfo),
+});
+
+let structuredResponse:
+  | z.infer<typeof ContactInfo>
+  | null
+  | undefined = null;
+
+for await (const [streamMode, chunk] of await agent.stream(
+  {
+    messages: [
+      {
+        role: "user",
+        content: "Extract contact info: Alice Smith, alice@example.com",
+      },
+    ],
+  },
+  { streamMode: ["messages", "values"] },
+)) {
+  if (streamMode === "messages") {
+    const [token] = chunk;
+    for (const toolChunk of token.tool_call_chunks ?? []) {
+      console.log(toolChunk.args ?? "");
+    }
+  } else if (streamMode === "values") {
+    structuredResponse = chunk.structuredResponse;
+  }
+}
+
+console.log(structuredResponse);
+```
+
+**OpenRouter**
+
+```ts
+import { createAgent, toolStrategy } from "langchain";
+import * as z from "zod";
+
+const ContactInfo = z.object({
+  name: z.string().describe("The person's name"),
+  email: z.string().describe("The person's email"),
+});
+
+const agent = createAgent({
+  model: "openrouter:z-ai/glm-5.2",
+  tools: [],
+  responseFormat: toolStrategy(ContactInfo),
+});
+
+let structuredResponse:
+  | z.infer<typeof ContactInfo>
+  | null
+  | undefined = null;
+
+for await (const [streamMode, chunk] of await agent.stream(
+  {
+    messages: [
+      {
+        role: "user",
+        content: "Extract contact info: Alice Smith, alice@example.com",
+      },
+    ],
+  },
+  { streamMode: ["messages", "values"] },
+)) {
+  if (streamMode === "messages") {
+    const [token] = chunk;
+    for (const toolChunk of token.tool_call_chunks ?? []) {
+      console.log(toolChunk.args ?? "");
+    }
+  } else if (streamMode === "values") {
+    structuredResponse = chunk.structuredResponse;
+  }
+}
+
+console.log(structuredResponse);
+```
+
+**Fireworks**
+
+```ts
+import { createAgent, toolStrategy } from "langchain";
+import * as z from "zod";
+
+const ContactInfo = z.object({
+  name: z.string().describe("The person's name"),
+  email: z.string().describe("The person's email"),
+});
+
+const agent = createAgent({
+  model: "fireworks:accounts/fireworks/models/glm-5p2",
+  tools: [],
+  responseFormat: toolStrategy(ContactInfo),
+});
+
+let structuredResponse:
+  | z.infer<typeof ContactInfo>
+  | null
+  | undefined = null;
+
+for await (const [streamMode, chunk] of await agent.stream(
+  {
+    messages: [
+      {
+        role: "user",
+        content: "Extract contact info: Alice Smith, alice@example.com",
+      },
+    ],
+  },
+  { streamMode: ["messages", "values"] },
+)) {
+  if (streamMode === "messages") {
+    const [token] = chunk;
+    for (const toolChunk of token.tool_call_chunks ?? []) {
+      console.log(toolChunk.args ?? "");
+    }
+  } else if (streamMode === "values") {
+    structuredResponse = chunk.structuredResponse;
+  }
+}
+
+console.log(structuredResponse);
+```
+
+**Baseten**
+
+```ts
+import { createAgent, toolStrategy } from "langchain";
+import * as z from "zod";
+
+const ContactInfo = z.object({
+  name: z.string().describe("The person's name"),
+  email: z.string().describe("The person's email"),
+});
+
+const agent = createAgent({
+  model: "baseten:zai-org/GLM-5.2",
+  tools: [],
+  responseFormat: toolStrategy(ContactInfo),
+});
+
+let structuredResponse:
+  | z.infer<typeof ContactInfo>
+  | null
+  | undefined = null;
+
+for await (const [streamMode, chunk] of await agent.stream(
+  {
+    messages: [
+      {
+        role: "user",
+        content: "Extract contact info: Alice Smith, alice@example.com",
+      },
+    ],
+  },
+  { streamMode: ["messages", "values"] },
+)) {
+  if (streamMode === "messages") {
+    const [token] = chunk;
+    for (const toolChunk of token.tool_call_chunks ?? []) {
+      console.log(toolChunk.args ?? "");
+    }
+  } else if (streamMode === "values") {
+    structuredResponse = chunk.structuredResponse;
+  }
+}
+
+console.log(structuredResponse);
+```
+
+**Ollama**
+
+```ts
+import { createAgent, toolStrategy } from "langchain";
+import * as z from "zod";
+
+const ContactInfo = z.object({
+  name: z.string().describe("The person's name"),
+  email: z.string().describe("The person's email"),
+});
+
+const agent = createAgent({
+  model: "ollama:north-mini-code-1.0",
+  tools: [],
+  responseFormat: toolStrategy(ContactInfo),
+});
+
+let structuredResponse:
+  | z.infer<typeof ContactInfo>
+  | null
+  | undefined = null;
+
+for await (const [streamMode, chunk] of await agent.stream(
+  {
+    messages: [
+      {
+        role: "user",
+        content: "Extract contact info: Alice Smith, alice@example.com",
+      },
+    ],
+  },
+  { streamMode: ["messages", "values"] },
+)) {
+  if (streamMode === "messages") {
+    const [token] = chunk;
+    for (const toolChunk of token.tool_call_chunks ?? []) {
+      console.log(toolChunk.args ?? "");
+    }
+  } else if (streamMode === "values") {
+    structuredResponse = chunk.structuredResponse;
+  }
+}
+
+console.log(structuredResponse);
+```
+
+With the [provider strategy](structured-output.md#provider-strategy), read the same field from the final state. This strategy does not use a tool call to return the structured response.
 
 ## Disable streaming
 

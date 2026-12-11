@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, langsmith, trace-with-langchain]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Trace LangChain agents (Python and JS/TS)
 
 LangSmith integrates seamlessly with LangChain (Python and JavaScript), the popular open-source framework for building agents.
@@ -628,11 +640,11 @@ chain = prompt | model | output_parser
     tags=["openai", "chat"],
     metadata={"foo": "bar"}
 )
-def invoke_runnnable(question, context):
+def invoke_runnable(question, context):
     result = chain.invoke({"question": question, "context": context})
     return "The response is: " + result
 
-invoke_runnnable("Can you summarize this morning's meetings?", "During this morning's meeting, we solved all world conflict.")
+invoke_runnable("Can you summarize this morning's meetings?", "During this morning's meeting, we solved all world conflict.")
 ```
 
 This will produce the following trace tree: ![Trace tree python interop](https://mintcdn.com/langchain-5e9cc07a/ImHGLQW1HnQYwnJV/langsmith/images/trace-tree-python-interop.png?fit=max\&auto=format\&n=ImHGLQW1HnQYwnJV\&q=85\&s=52c64fd784522c4b2d75886ae76f8c18)

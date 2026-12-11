@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, javascript, integrations, providers, all_providers]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # All LangChain JavaScript integration providers
 
 Browse the complete collection of integrations available for JavaScript/TypeScript. LangChain.js offers hundreds of integrations across providers, tools, vector stores, document loaders, and more.
@@ -131,6 +143,10 @@ Connect LangGraph agents to front ends and observability platforms.
 > [card] [Groq](../chat/groq.md)
 >
 > Ultra-fast inference with Groq's specialized hardware.
+
+> [card] [Helmcode](https://helmcode.com/docs/langchain?utm_source=langchain)
+>
+> OpenAI-compatible API (`https://api.helmcode.com/v1`) for GLM 5.3 Flash, DeepSeek V4.1 Flash, Qwen and Gemma, served in the EU with zero logs, via `ChatOpenAI`.
 
 > [card] [Inference.net](https://inference.net/docs/integrations/langchain/)
 >
@@ -533,6 +549,10 @@ Connect LangGraph agents to front ends and observability platforms.
 > [card] [Fizzl](https://fizzl.eu/agents/langchain-js/)
 >
 > Fizzl checks transactions, signatures, tokens, wallet approvals, and x402 paid endpoints before AI agents sign or pay.
+
+> [card] [GainflowToolkit](https://docs.gainflow.ai/sdks/langchain)
+>
+> Gainflow provides tools to read web pages and PDFs as Markdown or JSON.
 
 > [card] [GetYouTubeTranscript](https://github.com/tubeagentkit/langchain-getyoutubetranscript#document-loader)
 >

@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, langsmith, custom-routes]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # How to add custom routes
 
 When deploying agents to LangSmith Agent Server, your server automatically exposes routes for creating runs and threads, interacting with the long-term memory store, managing configurable assistants, and other core functionality ([see all default API endpoints](server-api-ref.md)).
@@ -128,7 +140,7 @@ You can deploy this app as-is to LangSmith or to your self-hosted platform.
 
 ## Next steps
 
-Now that you've added a custom route to your deployment, you can use this same technique to further customize how your server behaves, such as defining [custom middleware](custom-middleware.md) and [custom lifespan events](custom-lifespan.md).
+Now that you have added a custom route to your deployment, you can use this same technique to further customize how your server behaves, such as defining [custom server middleware](custom-middleware.md) and [custom lifespan events](custom-lifespan.md).
 
 ***
 

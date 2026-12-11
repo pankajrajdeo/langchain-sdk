@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, integrations, tools, ibm_watsonx_sql]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # IBM watsonx.ai SQL integration
 
 > Integrate with the IBM watsonx.ai SQL tool using LangChain Python.
@@ -86,7 +98,7 @@ from ibm_watsonx_ai import APIClient
 
 api_client = APIClient(...)
 
-wx_sql_database = WatsonxSQLDatabse(
+wx_sql_database = WatsonxSQLDatabase(
     watsonx_client=api_client,
     connection_id=postgres_sql_connection_id,
     schema="public"
@@ -164,12 +176,12 @@ agent_executor = create_agent(llm, wx_sql_toolkit.get_tools(), system_prompt=sys
 ```python
 example_query = "What city has the highest population?"
 
-stream = agent.stream_events(
+events = agent_executor.stream(
     {"messages": [("user", example_query)]},
-    version="v3",
+    stream_mode="values",
 )
-for snapshot in stream.values:
-    snapshot["messages"][-1].pretty_print()
+for event in events:
+    event["messages"][-1].pretty_print()
 ```
 
 ```text

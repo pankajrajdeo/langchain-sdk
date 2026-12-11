@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, langchain, multi-agent, handoffs]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Handoffs
 
 In the **handoffs** architecture, behavior changes dynamically based on state. The core mechanism: [tools](../tools.md) update a state variable (e.g., `current_step` or `active_agent`) that persists across turns, and the system reads this variable to adjust behavior—either applying different configuration (system prompt, tools) or routing to a different [agent](../agents.md). This pattern supports both handoffs between distinct agents and dynamic configuration changes within a single agent.
@@ -303,13 +315,13 @@ def transfer_to_sales(
 >
 >
 > # 4. Create agent nodes that invoke the agents
-> def call_sales_agent(state: MultiAgentState) -> Command:
+> def call_sales_agent(state: MultiAgentState):
 >     """Node that calls the sales agent."""
 >     response = sales_agent.invoke(state)
 >     return response
 >
 >
-> def call_support_agent(state: MultiAgentState) -> Command:
+> def call_support_agent(state: MultiAgentState):
 >     """Node that calls the support agent."""
 >     response = support_agent.invoke(state)
 >     return response
@@ -407,7 +419,7 @@ def transfer_to_sales(runtime: ToolRuntime) -> Command:
         goto="sales_agent",
         update={
             "active_agent": "sales_agent",
-            # Pass only these two messages, not the full subagent history
+            # Merge only the handoff pair into parent messages; skip intermediate subagent messages
             "messages": [last_ai_message, transfer_message],
         },
         graph=Command.PARENT,
@@ -416,7 +428,9 @@ def transfer_to_sales(runtime: ToolRuntime) -> Command:
 
 > [!NOTE]
 >
-> **Why not pass all subagent messages?** While you could include the full subagent conversation in the handoff, this often creates problems. The receiving agent may become confused by irrelevant internal reasoning, and token costs increase unnecessarily. By passing only the handoff pair, you keep the parent graph's context focused on high-level coordination. If the receiving agent needs additional context, consider summarizing the subagent's work in the ToolMessage content instead of passing raw message history.
+> **A handoff updates shared history.** The parent graph's [message reducer](../../langgraph/graph-api.md#working-with-messages-in-graph-state) merges the `AIMessage` and `ToolMessage` into the existing `messages` list. It does not replace the list. The handoff skips intermediate messages from the current subagent run, not messages already stored in the parent graph. In the sales and support example, both agent nodes pass parent state to their agents, so support still sees earlier sales turns and the user's messages.
+>
+> To give the receiving agent less context without changing the shared transcript, filter `messages` before invoking the agent or [filter the model input with middleware](../context-engineering.md#messages). Keep a matching response for every tool call you retain. If the receiving agent needs details from the handoff, summarize the subagent's work in the `ToolMessage` instead of copying its full history. To change the shared transcript itself, [delete messages from graph state](../short-term-memory.md#delete-messages).
 
 **Returning control to the user**
 

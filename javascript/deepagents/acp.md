@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, javascript, deepagents, acp]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Agent Client Protocol (ACP)
 
 > Expose Deep Agents over the Agent Client Protocol (ACP) to integrate with code editors and IDEs.

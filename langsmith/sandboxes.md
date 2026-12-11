@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, langsmith, sandboxes]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # LangSmith Sandboxes
 
 > Use LangSmith managed sandboxes to safely execute code and interact with the filesystem in isolated environments.
@@ -18,7 +30,7 @@ From the [LangSmith homepage](https://smith.langchain.com?utm_source=docs\&utm_m
 
 ## Availability
 
-Sandboxes are generally available in all [LangSmith Cloud regions](cloud.md#regional-storage), on [BYOC](byoc.md), and on [self-hosted](enable-self-hosted-sandboxes.md) deployments. On BYOC, use an API key that belongs to a BYOC workspace.
+Sandboxes are generally available in all [LangSmith Cloud regions](cloud-regions.md), on [BYOC](byoc.md), and on [self-hosted](enable-self-hosted-sandboxes.md) deployments. On BYOC, use an API key that belongs to a BYOC workspace.
 
 For the self-hosted infrastructure model, scaling, and upgrades, see [Self-hosted Sandbox architecture](self-host-sandbox-architecture.md).
 

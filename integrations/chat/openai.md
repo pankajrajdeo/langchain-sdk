@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, integrations, chat, openai]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # ChatOpenAI integration
 
 > Integrate with the ChatOpenAI chat model using LangChain Python.
@@ -73,6 +85,10 @@ If you're routing requests through a proxy or service emulator, you can set the 
 1. Explicit `base_url` (or `openai_api_base`) kwarg.
 2. `OPENAI_API_BASE` — read by LangChain at init.
 3. `OPENAI_BASE_URL` — read by the underlying `openai` SDK client. LangChain also inspects this to decide whether to default-enable `stream_usage`; when set, the default is left off because many non-OpenAI endpoints don't support streaming token usage.
+
+> [!NOTE]
+>
+> `ChatOpenAI` forwards multi-part [`SystemMessage`](https://reference.langchain.com/python/langchain-core/messages/system/SystemMessage) content blocks as an array of `{"type": "text", "text": "..."}` objects, which the [OpenAI Chat Completions API](https://platform.openai.com/docs/api-reference/chat/create#chat_create-messages) supports. If a third-party proxy only accepts a plain string for `system` message `content`, flatten the message before sending the request. See [OpenAI-compatible endpoints](../../deepagents/models.md#openai-compatible-endpoints) for an example `ChatOpenAI` subclass.
 
 If you want to get automated tracing of your model calls you can also set your [LangSmith](../../langsmith/observability.md) API key:
 
@@ -386,12 +402,11 @@ llm = ChatOpenAI(model="gpt-6.1-sol", use_responses_api=True)
 agent = create_agent(llm, [execute_code])
 
 input_message = {"role": "user", "content": "Use the tool to calculate 3^3."}
-stream = agent.stream_events(
+for step in agent.stream(
     {"messages": [input_message]},
-    version="v3",
-)
-for snapshot in stream.values:
-    snapshot["messages"][-1].pretty_print()
+    stream_mode="values",
+):
+    step["messages"][-1].pretty_print()
 ```
 
 ```text
@@ -451,12 +466,11 @@ Name: execute_code
 > agent = create_agent(llm, [do_math])
 >
 > input_message = {"role": "user", "content": "Use the tool to calculate 3^3."}
-> stream = agent.stream_events(
+> for step in agent.stream(
 >     {"messages": [input_message]},
->     version="v3",
-> )
-> for snapshot in stream.values:
->     snapshot["messages"][-1].pretty_print()
+>     stream_mode="values",
+> ):
+>     step["messages"][-1].pretty_print()
 ```
 >
 ```text
@@ -652,9 +666,8 @@ response.content_blocks
 > **You can recover just the text content of the response as a string by using `response.text`. For example, to stream response text:**
 >
 ```python
-> stream = llm_with_tools.stream_events("...", version="v3")
-> for token in stream.text:
->     print(token, end="|")
+> for token in llm_with_tools.stream("..."):
+>     print(token.text, end="|")
 ```
 >
 > See the [streaming guide](../../langchain/streaming.md) for more detail.

@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, langsmith, evaluate-complex-agent]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Evaluate a complex agent
 
 In this tutorial, we'll build a customer support bot that helps users navigate a digital music store. Then, we'll go through the three most effective types of evaluations to run on chat bots:
@@ -357,7 +369,7 @@ router_llm = init_chat_model("gpt-5.4-mini").with_structured_output(
 # Instructions for routing.
 route_instructions = """You are managing an online music store that sells song tracks. \
 You can help customers in two types of ways: (1) answering general questions about \
-tracks sold at your store, (2) helping them get a refund on a purhcase they made at your store.
+tracks sold at your store, (2) helping them get a refund on a purchase they made at your store.
 
 Based on the following conversation, determine if the user is currently seeking general \
 information about song tracks or if they are trying to refund a specific purchase.
@@ -1286,7 +1298,7 @@ Here's a consolidated script with all the above code:
 > # Instructions for routing.
 > route_instructions = """You are managing an online music store that sells song tracks. \
 > You can help customers in two types of ways: (1) answering general questions about \
-> tracks sold at your store, (2) helping them get a refund on a purhcase they made at your store.
+> tracks sold at your store, (2) helping them get a refund on a purchase they made at your store.
 >
 > Based on the following conversation, determine if the user is currently seeking general \
 > information about song tracks or if they are trying to refund a specific purchase.
@@ -1544,7 +1556,7 @@ Here's a consolidated script with all the above code:
 >                     "content": "i bought some tracks recently and i dont like them",
 >                 }
 >             ],
->         }
+>         },
 >         "outputs": {"route": "refund_agent"},
 >     },
 >     {

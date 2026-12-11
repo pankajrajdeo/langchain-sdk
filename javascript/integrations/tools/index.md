@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, javascript, integrations, tools]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Tool integrations
 
 > Integrate with tools using LangChain JavaScript.
@@ -141,6 +153,7 @@ The following table shows tools that generate video, image, or audio assets:
 | [`Browserless`](https://browserless.io) | N/A |
 | [`Cite42`](https://www.cite42.dev/docs/guides/langchain) | N/A |
 | [`Crossly`](https://github.com/crossly-dev/langchain-crossly-js) | N/A |
+| [`GainflowToolkit`](https://docs.gainflow.ai/sdks/langchain) | N/A |
 | [`GloryCloud`](https://github.com/GoProxyTeam/langchain-glorycloud#readme) | N/A |
 | [`Gnani Speech`](https://github.com/ANAMASGARD/gnani-langchain#readme) | N/A |
 | [`JSON agent toolkit`](json.md) | N/A |

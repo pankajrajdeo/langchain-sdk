@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, langchain, streaming]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Streaming
 
 > Stream real-time updates from agent runs
@@ -571,6 +583,322 @@ The weather in San Francisco is: It's always sunny in San Francisco!
 This works the same way regardless of the model provider—LangChain normalizes provider-specific formats (Anthropic `thinking` blocks, OpenAI `reasoning` summaries, etc.) into a standard `"reasoning"` content block type via the [`content_blocks`](messages.md#standard-content-blocks) property.
 
 To stream reasoning tokens directly from a chat model (without an agent), see [streaming with chat models](models.md#reasoning).
+
+### Stream structured output
+
+Use the final agent state to read the validated [structured output](structured-output.md). With the [tool calling strategy](structured-output.md#tool-calling-strategy), you can also stream tool-call argument chunks as the model generates them. A chunk may contain only a JSON fragment, not a standalone JSON object. The message stream can include other tool calls, so do not use it to identify the final response.
+
+The following examples use an agent configured with the tool calling strategy. They log argument chunks from the `messages` stream mode, then read the structured response from the `values` stream mode. `values` streams full state snapshots; see [LangGraph streaming](../langgraph/streaming.md) for details.
+
+**Google**
+
+```python
+from langchain.agents import create_agent
+from langchain.agents.structured_output import ToolStrategy
+from langchain.messages import AIMessageChunk
+from pydantic import BaseModel, Field
+
+class ContactInfo(BaseModel):
+    """Contact information for a person."""
+
+    name: str = Field(description="The person's name")
+    email: str = Field(description="The person's email")
+
+agent = create_agent(
+    model="google_genai:gemini-4-hydrogen",
+    tools=[],
+    response_format=ToolStrategy(ContactInfo),
+)
+
+structured_response = None
+for chunk in agent.stream(
+    {
+        "messages": [
+            {
+                "role": "user",
+                "content": "Extract contact info: Alice Smith, alice@example.com",
+            }
+        ]
+    },
+    stream_mode=["messages", "values"],
+    version="v2",
+):
+    if chunk["type"] == "messages":
+        token, _metadata = chunk["data"]
+        if isinstance(token, AIMessageChunk):
+            for tool_chunk in token.tool_call_chunks or []:
+                print(tool_chunk.get("args") or "")
+    elif chunk["type"] == "values":
+        structured_response = chunk["data"].get("structured_response")
+
+print(structured_response)
+```
+
+**OpenAI**
+
+```python
+from langchain.agents import create_agent
+from langchain.agents.structured_output import ToolStrategy
+from langchain.messages import AIMessageChunk
+from pydantic import BaseModel, Field
+
+class ContactInfo(BaseModel):
+    """Contact information for a person."""
+
+    name: str = Field(description="The person's name")
+    email: str = Field(description="The person's email")
+
+agent = create_agent(
+    model="openai:gpt-6.1-sol",
+    tools=[],
+    response_format=ToolStrategy(ContactInfo),
+)
+
+structured_response = None
+for chunk in agent.stream(
+    {
+        "messages": [
+            {
+                "role": "user",
+                "content": "Extract contact info: Alice Smith, alice@example.com",
+            }
+        ]
+    },
+    stream_mode=["messages", "values"],
+    version="v2",
+):
+    if chunk["type"] == "messages":
+        token, _metadata = chunk["data"]
+        if isinstance(token, AIMessageChunk):
+            for tool_chunk in token.tool_call_chunks or []:
+                print(tool_chunk.get("args") or "")
+    elif chunk["type"] == "values":
+        structured_response = chunk["data"].get("structured_response")
+
+print(structured_response)
+```
+
+**Anthropic**
+
+```python
+from langchain.agents import create_agent
+from langchain.agents.structured_output import ToolStrategy
+from langchain.messages import AIMessageChunk
+from pydantic import BaseModel, Field
+
+class ContactInfo(BaseModel):
+    """Contact information for a person."""
+
+    name: str = Field(description="The person's name")
+    email: str = Field(description="The person's email")
+
+agent = create_agent(
+    model="anthropic:claude-sonnet-5",
+    tools=[],
+    response_format=ToolStrategy(ContactInfo),
+)
+
+structured_response = None
+for chunk in agent.stream(
+    {
+        "messages": [
+            {
+                "role": "user",
+                "content": "Extract contact info: Alice Smith, alice@example.com",
+            }
+        ]
+    },
+    stream_mode=["messages", "values"],
+    version="v2",
+):
+    if chunk["type"] == "messages":
+        token, _metadata = chunk["data"]
+        if isinstance(token, AIMessageChunk):
+            for tool_chunk in token.tool_call_chunks or []:
+                print(tool_chunk.get("args") or "")
+    elif chunk["type"] == "values":
+        structured_response = chunk["data"].get("structured_response")
+
+print(structured_response)
+```
+
+**OpenRouter**
+
+```python
+from langchain.agents import create_agent
+from langchain.agents.structured_output import ToolStrategy
+from langchain.messages import AIMessageChunk
+from pydantic import BaseModel, Field
+
+class ContactInfo(BaseModel):
+    """Contact information for a person."""
+
+    name: str = Field(description="The person's name")
+    email: str = Field(description="The person's email")
+
+agent = create_agent(
+    model="openrouter:z-ai/glm-5.2",
+    tools=[],
+    response_format=ToolStrategy(ContactInfo),
+)
+
+structured_response = None
+for chunk in agent.stream(
+    {
+        "messages": [
+            {
+                "role": "user",
+                "content": "Extract contact info: Alice Smith, alice@example.com",
+            }
+        ]
+    },
+    stream_mode=["messages", "values"],
+    version="v2",
+):
+    if chunk["type"] == "messages":
+        token, _metadata = chunk["data"]
+        if isinstance(token, AIMessageChunk):
+            for tool_chunk in token.tool_call_chunks or []:
+                print(tool_chunk.get("args") or "")
+    elif chunk["type"] == "values":
+        structured_response = chunk["data"].get("structured_response")
+
+print(structured_response)
+```
+
+**Fireworks**
+
+```python
+from langchain.agents import create_agent
+from langchain.agents.structured_output import ToolStrategy
+from langchain.messages import AIMessageChunk
+from pydantic import BaseModel, Field
+
+class ContactInfo(BaseModel):
+    """Contact information for a person."""
+
+    name: str = Field(description="The person's name")
+    email: str = Field(description="The person's email")
+
+agent = create_agent(
+    model="fireworks:accounts/fireworks/models/glm-5p2",
+    tools=[],
+    response_format=ToolStrategy(ContactInfo),
+)
+
+structured_response = None
+for chunk in agent.stream(
+    {
+        "messages": [
+            {
+                "role": "user",
+                "content": "Extract contact info: Alice Smith, alice@example.com",
+            }
+        ]
+    },
+    stream_mode=["messages", "values"],
+    version="v2",
+):
+    if chunk["type"] == "messages":
+        token, _metadata = chunk["data"]
+        if isinstance(token, AIMessageChunk):
+            for tool_chunk in token.tool_call_chunks or []:
+                print(tool_chunk.get("args") or "")
+    elif chunk["type"] == "values":
+        structured_response = chunk["data"].get("structured_response")
+
+print(structured_response)
+```
+
+**Baseten**
+
+```python
+from langchain.agents import create_agent
+from langchain.agents.structured_output import ToolStrategy
+from langchain.messages import AIMessageChunk
+from pydantic import BaseModel, Field
+
+class ContactInfo(BaseModel):
+    """Contact information for a person."""
+
+    name: str = Field(description="The person's name")
+    email: str = Field(description="The person's email")
+
+agent = create_agent(
+    model="baseten:zai-org/GLM-5.2",
+    tools=[],
+    response_format=ToolStrategy(ContactInfo),
+)
+
+structured_response = None
+for chunk in agent.stream(
+    {
+        "messages": [
+            {
+                "role": "user",
+                "content": "Extract contact info: Alice Smith, alice@example.com",
+            }
+        ]
+    },
+    stream_mode=["messages", "values"],
+    version="v2",
+):
+    if chunk["type"] == "messages":
+        token, _metadata = chunk["data"]
+        if isinstance(token, AIMessageChunk):
+            for tool_chunk in token.tool_call_chunks or []:
+                print(tool_chunk.get("args") or "")
+    elif chunk["type"] == "values":
+        structured_response = chunk["data"].get("structured_response")
+
+print(structured_response)
+```
+
+**Ollama**
+
+```python
+from langchain.agents import create_agent
+from langchain.agents.structured_output import ToolStrategy
+from langchain.messages import AIMessageChunk
+from pydantic import BaseModel, Field
+
+class ContactInfo(BaseModel):
+    """Contact information for a person."""
+
+    name: str = Field(description="The person's name")
+    email: str = Field(description="The person's email")
+
+agent = create_agent(
+    model="ollama:north-mini-code-1.0",
+    tools=[],
+    response_format=ToolStrategy(ContactInfo),
+)
+
+structured_response = None
+for chunk in agent.stream(
+    {
+        "messages": [
+            {
+                "role": "user",
+                "content": "Extract contact info: Alice Smith, alice@example.com",
+            }
+        ]
+    },
+    stream_mode=["messages", "values"],
+    version="v2",
+):
+    if chunk["type"] == "messages":
+        token, _metadata = chunk["data"]
+        if isinstance(token, AIMessageChunk):
+            for tool_chunk in token.tool_call_chunks or []:
+                print(tool_chunk.get("args") or "")
+    elif chunk["type"] == "values":
+        structured_response = chunk["data"].get("structured_response")
+
+print(structured_response)
+```
+
+With the [provider strategy](structured-output.md#provider-strategy), read the same field from the final state. This strategy does not use a tool call to return the structured response.
 
 ### Streaming tool calls
 

@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, concepts, providers-and-models]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Providers and models
 
 > Understand how LangChain uses providers to give you a single API for any model from any provider
@@ -97,7 +109,9 @@ from langchain_openai import ChatOpenAI
 model = ChatOpenAI(model="gpt-6.1-sol")
 ```
 
-When using [`init_chat_model`](https://reference.langchain.com/python/langchain/chat_models/base/init_chat_model) with the `provider:model` format, LangChain automatically resolves the provider and loads the correct integration package. You can also omit the provider prefix if the model name is unambiguous (e.g., `"gpt-6.1-sol"` resolves to OpenAI).
+The `provider:model` format works only with provider keys listed in the [`init_chat_model`](https://reference.langchain.com/python/langchain/chat_models/base/init_chat_model) reference. Installing an integration package does not register a new provider key. For some model names, `init_chat_model` infers the provider from the name, such as OpenAI for `gpt-6.1-sol`.
+
+If `init_chat_model` does not support your provider, instantiate the chat model class from its integration package. The instance uses the same [BaseChatModel](https://reference.langchain.com/python/langchain-core/language_models/chat_models/BaseChatModel) interface. You can pass it to [`create_agent`](https://reference.langchain.com/python/langchain/agents/factory/create_agent) or use it in an existing chain without changing how you call the model.
 
 To find available model names for a provider, refer to the provider's own documentation. Here are some popular providers:
 

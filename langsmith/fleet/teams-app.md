@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, langsmith, fleet, teams-app]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Integrate Microsoft Teams with an agent
 
 > Add a LangSmith Fleet agent to Microsoft Teams as its own bot, created for you in one click or connected from your own Azure Bot.
@@ -76,6 +88,8 @@ How the bot reaches Teams depends on who signed in:
 
 * **A Teams admin**: Fleet publishes the bot's Teams app to your organization. In Teams, open **Apps**, then **Built for your org**, and add the bot.
 * **Anyone else**: Fleet submits the Teams app for approval. A Teams admin approves it under **Pending approval** in the [Teams admin center](https://admin.teams.microsoft.com/policies/manage-apps). People can then add the bot from **Apps** > **Built for your org**.
+
+Teams can take a few hours to turn on a newly published bot, so the bot may not answer messages right away.
 
 Until someone adds the bot in Teams for the first time, the agent's **Channels** row shows **Waiting for Teams admin**. If no one has added it after 2 days, Fleet suggests asking your Teams admin whether they approved it. If a Teams admin rejects the app, Fleet shows that it was rejected.
 

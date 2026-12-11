@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, javascript, concepts, providers-and-models]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Providers and models
 
 > Understand how LangChain uses providers to give you a single API for any model from any provider
@@ -98,7 +110,7 @@ import { ChatOpenAI } from "@langchain/openai";
 const model = new ChatOpenAI({ model: "gpt-6.1-sol" });
 ```
 
-When using [`init_chat_model`](https://reference.langchain.com/javascript/langchain/chat_models/universal/initChatModel) with the `provider:model` format, LangChain automatically resolves the provider and loads the correct integration package. You can also omit the provider prefix if the model name is unambiguous (e.g., `"gpt-6.1-sol"` resolves to OpenAI).
+In `provider:model`, use a provider key from the [`initChatModel`](https://reference.langchain.com/javascript/langchain/chat_models/universal/initChatModel) reference. The key tells `initChatModel` which installed integration package to load. If you omit the provider, `initChatModel` tries to infer it from the model name. For example, it maps names starting with `gpt-5` to `openai`.
 
 To find available model names for a provider, refer to the provider's own documentation. Here are some popular providers:
 

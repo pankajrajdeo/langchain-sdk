@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, langsmith, tool-gateway-api, connecting-tools, start-connecting-a-server-for-a-profile]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Start connecting a server for a profile
 
 > Returns a link where you, as an admin, connect a profile to an MCP server through OAuth or secret values. Requires workspaces:credentials:manage and mcp-servers:invoke for the server. Call as yourself. The link is single-use and expires in 10 minutes; any stored credential stays in use until you finish. An OAuth server that uses client credentials connects right away and returns status completed with no link. Public servers return 409.

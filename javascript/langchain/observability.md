@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, javascript, langchain, observability]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # LangSmith Observability
 
 As you build and run agents with LangChain, you need visibility into how they behave: which [tools](tools.md) they call, what prompts they generate, and how they make decisions. LangChain agents built with [`createAgent`](https://reference.langchain.com/javascript/langchain/index/createAgent) automatically support tracing through [LangSmith](../../langsmith/observability.md), a platform for capturing, debugging, evaluating, and monitoring agent behavior.
@@ -69,7 +81,7 @@ Traces appear in the destination configured during setup.
 
 ## Trace selectively
 
-You may opt to trace specific invocations or parts of your agent using LangSmith's `tracing_context` context manager:
+To trace a specific invocation, pass a `LangChainTracer` in the `callbacks` option:
 
 ```ts
 import { LangChainTracer } from "@langchain/core/tracers/tracer_langchain";

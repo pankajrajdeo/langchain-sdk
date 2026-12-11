@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, langsmith, tool-gateway-api, adding-tools, preview-an-openapi-document-as-tools]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Preview an OpenAPI document as tools
 
 > Reads an OpenAPI 3.0 or 3.1 document, pasted or from an HTTPS URL, and lists its operations, servers, and auth options so you can pick operations. Nothing is saved; register the server with POST /v1/managed-tools/servers. Requires mcp-servers:create or mcp-servers:create-personal, and OpenAPI servers enabled for the organization.

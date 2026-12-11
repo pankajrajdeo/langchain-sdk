@@ -6,9 +6,23 @@ category: "docs"
 tags: [docs, langsmith, smith-api, runs, list-runs-in-a-trace]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # List runs in a trace
 
 > Returns runs for a trace ID within min/max start time. Optional `filter`; repeatable `selects` to select fields to return.
+
+Without `page_size` or `cursor`, every run in the trace is returned in one response. Set `page_size` to get pages of runs, then pass each response's `next_cursor` as `cursor` until it is null.
 
 Self-hosted deployments require LangSmith `v0.16` or later.
 
@@ -191,6 +205,10 @@ paths:
         Returns runs for a trace ID within min/max start time. Optional
         `filter`; repeatable `selects` to select fields to return.
 
+        Without `page_size` or `cursor`, every run in the trace is returned in
+        one response. Set `page_size` to get pages of runs, then pass each
+        response's `next_cursor` as `cursor` until it is null.
+
         Self-hosted deployments require LangSmith `v0.16` or later.
       parameters:
         - description: application/json
@@ -205,6 +223,15 @@ paths:
           schema:
             type: string
             format: uuid
+        - description: >-
+            `cursor` is the opaque string returned in a previous response's
+            `next_cursor`. Send it with the same trace, `project_id`, time
+            window, `filter`, and `selects`.
+          name: cursor
+          in: query
+          schema:
+            type: string
+            title: Cursor
         - description: >-
             `filter` narrows which runs within this trace are returned, using a
             LangSmith filter expression evaluated against each run. For example:
@@ -239,6 +266,19 @@ paths:
             format: date-time
             type: string
             title: Min Start Time
+        - example: 20
+          description: >-
+            `page_size` is the maximum number of runs to return per page,
+            between 1 and 100. Setting it (or `cursor`) turns on pagination;
+            without either, every run in the trace is returned in one response.
+            Defaults to 20 when only `cursor` is set.
+          name: page_size
+          in: query
+          schema:
+            maximum: 100
+            type: integer
+            minimum: 1
+            title: Page Size
         - description: '`project_id` is the UUID of the tracing project that owns the trace.'
           name: project_id
           in: query
@@ -380,14 +420,26 @@ components:
   schemas:
     query.QueryTraceResponseBody:
       type: object
+      required:
+        - next_cursor
       properties:
         items:
           description: >-
-            `items` lists runs in the trace for the requested time window, in
-            `start_time` order.
+            `items` lists runs in the trace for the requested time window. Their
+            order is unspecified; build the tree from `parent_run_id` and
+            `dotted_order`.
           type: array
           items:
             $ref: '#/components/schemas/query.RunResponse'
+        next_cursor:
+          description: >-
+            `next_cursor` is the opaque cursor for the next page, or null when
+            no runs remain. A page can hold fewer than `page_size` runs while
+            `next_cursor` is set, so stop only when `next_cursor` is null. An
+            empty page always has a null `next_cursor`.
+          anyOf:
+            - type: string
+            - type: 'null'
     shared.ProblemDetails:
       description: RFC 7807 problem details returned on V2 API errors.
       type: object

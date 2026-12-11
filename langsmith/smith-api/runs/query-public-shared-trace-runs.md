@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, langsmith, smith-api, runs, query-public-shared-trace-runs]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Query public shared trace runs
 
 > GET with body payload — no resources created. Returns all runs within the trace identified by the share token. The share token supplies the tenant, project, and trace scope.
@@ -321,14 +333,26 @@ components:
             - METADATA
     query.QueryTraceResponseBody:
       type: object
+      required:
+        - next_cursor
       properties:
         items:
           description: >-
-            `items` lists runs in the trace for the requested time window, in
-            `start_time` order.
+            `items` lists runs in the trace for the requested time window. Their
+            order is unspecified; build the tree from `parent_run_id` and
+            `dotted_order`.
           type: array
           items:
             $ref: '#/components/schemas/query.RunResponse'
+        next_cursor:
+          description: >-
+            `next_cursor` is the opaque cursor for the next page, or null when
+            no runs remain. A page can hold fewer than `page_size` runs while
+            `next_cursor` is set, so stop only when `next_cursor` is null. An
+            empty page always has a null `next_cursor`.
+          anyOf:
+            - type: string
+            - type: 'null'
     shared.ProblemDetails:
       description: RFC 7807 problem details returned on V2 API errors.
       type: object

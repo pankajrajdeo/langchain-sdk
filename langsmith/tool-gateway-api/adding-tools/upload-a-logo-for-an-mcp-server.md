@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, langsmith, tool-gateway-api, adding-tools, upload-a-logo-for-an-mcp-server]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Upload a logo for an MCP server
 
 > Sets the logo shown for a registered server in place of the icon the server advertises. Upload a PNG or JPEG of at most 1 MiB and 2048 by 2048 pixels as the multipart field file; it is stored as a PNG of at most 128 by 128 pixels. Requires the same access as deleting the server: mcp-servers:delete for a workspace server, or owning a personal server.

@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, javascript, deepagents, models]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Models
 
 > Configure model providers and parameters for Deep Agents
@@ -110,6 +122,69 @@ See [Profiles](profiles.md) for the full field list, merge semantics, and plugin
 `ChatOpenAI` uses the [Responses API](../integrations/chat/openai.md#responses-api) when you set `useResponsesApi: true`, when a call uses Responses-only features such as built-in tools, or when the model requires it. Otherwise, it uses Chat Completions.
 
 To choose the API or set storage options, configure a `ChatOpenAI` instance or call `initChatModel`. Pass the resulting model instance to `createDeepAgent({ model })` so those settings are preserved.
+
+### OpenAI-compatible endpoints
+
+Deep Agents middleware appends instructions to the system prompt as structured `contentBlocks` (`[{ type: "text", text: "..." }]`). OpenAI's [Chat Completions API](https://platform.openai.com/docs/api-reference/chat/create#chat_create-messages) accepts an array of text content parts for `system` messages, and [`ChatOpenAI`](https://reference.langchain.com/javascript/langchain-openai/ChatOpenAI) forwards them as-is.
+
+Some OpenAI-compatible proxies and inference servers only accept a plain string for `system` message `content`. Against those endpoints, array-formatted system messages fail validation or drop the system prompt silently.
+
+To flatten system message content to a single string before each request, subclass `ChatOpenAI` and override `_generate`, `_streamResponseChunks`, and `_streamChatModelEvents` with `useResponsesApi: false`:
+
+```typescript
+import {
+  type BaseMessage,
+  SystemMessage,
+} from "@langchain/core/messages";
+import { ChatOpenAI } from "@langchain/openai";
+import { createDeepAgent } from "deepagents";
+
+function flattenSystemMessages(messages: BaseMessage[]): BaseMessage[] {
+  return messages.map((message) =>
+    SystemMessage.isInstance(message) && Array.isArray(message.content)
+      ? new SystemMessage(message.text)
+      : message
+  );
+}
+
+class FlatSystemChatOpenAI extends ChatOpenAI {
+  async _generate(messages, options, runManager) {
+    return super._generate(
+      flattenSystemMessages(messages),
+      options,
+      runManager
+    );
+  }
+
+  async *_streamResponseChunks(messages, options, runManager) {
+    yield* super._streamResponseChunks(
+      flattenSystemMessages(messages),
+      options,
+      runManager
+    );
+  }
+
+  async *_streamChatModelEvents(messages, options, runManager) {
+    yield* super._streamChatModelEvents(
+      flattenSystemMessages(messages),
+      options,
+      runManager
+    );
+  }
+}
+
+const model = new FlatSystemChatOpenAI({
+  model: "my-model",
+  apiKey: "your-api-key",
+  configuration: {
+    baseURL: "https://your-proxy.example.com/v1",
+  },
+  useResponsesApi: false,
+});
+const agent = createDeepAgent({ model });
+```
+
+Flattening in these model methods covers sections appended by [`SkillsMiddleware`](https://reference.langchain.com/javascript/deepagents/middleware/createSkillsMiddleware) and [`MemoryMiddleware`](https://reference.langchain.com/javascript/deepagents/middleware/createMemoryMiddleware). Those middleware layers run after user-supplied `middleware` in the [Deep Agents stack](customization.md#deep-agents-stack). A `wrapModelCall` [middleware](../langchain/middleware/custom.md#wrap-style-hooks) hook that passes `new SystemMessage(request.systemMessage.text)` into `handler` therefore misses those sections. For general proxy setup, see [OpenAI-compatible endpoints](../concepts/providers-and-models.md#openai-compatible-endpoints).
 
 ## Select a model at runtime
 

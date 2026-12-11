@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, integrations, providers, langfuse]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Langfuse integrations
 
 > Integrate with Langfuse using LangChain Python.
@@ -167,13 +179,11 @@ from langfuse.langchain import CallbackHandler
 # Initialize Langfuse CallbackHandler for LangChain (tracing)
 langfuse_handler = CallbackHandler()
 
-stream = graph.stream_events(
+for s in graph.stream(
     {"messages": [HumanMessage(content="What is Langfuse?")]},
     config={"callbacks": [langfuse_handler]},
-    version="v3",
-)
-for snapshot in stream.values:
-    print(snapshot)
+):
+    print(s)
 ```
 
 ```

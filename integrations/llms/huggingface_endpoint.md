@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, integrations, llms, huggingface_endpoint]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Huggingface endpoints integration
 
 > Integrate with the Huggingface endpoints LLM using LangChain Python.
@@ -15,7 +27,7 @@ tags: [docs, integrations, llms, huggingface_endpoint]
 The `Hugging Face Hub` also offers various endpoints to build ML applications.
 This example showcases how to connect to the different Endpoints types.
 
-In particular, text generation inference is powered by [Text Generation Inference](https://github.com/huggingface/text-generation-inference): a custom-built Rust, Python and gRPC server for blazing-faset text generation inference.
+In particular, text generation inference is powered by [Text Generation Inference](https://github.com/huggingface/text-generation-inference): a custom-built Rust, Python and gRPC server for blazing-fast text generation inference.
 
 ```python
 from langchain_huggingface import HuggingFaceEndpoint
@@ -25,8 +37,8 @@ from langchain_huggingface import HuggingFaceEndpoint
 
 To use, you should have the `huggingface_hub` python [package installed](https://huggingface.co/docs/huggingface_hub/installation).
 
-```python
-pip install -qU huggingface_hub
+```bash
+pip install -qU langchain-huggingface huggingface_hub
 ```
 
 ```python
@@ -50,7 +62,6 @@ from langchain_huggingface import HuggingFaceEndpoint
 ```
 
 ```python
-from langchain_classic.chains import LLMChain
 from langchain_core.prompts import PromptTemplate
 ```
 
@@ -73,7 +84,7 @@ repo_id = "deepseek-ai/DeepSeek-R1-0528"
 
 llm = HuggingFaceEndpoint(
     repo_id=repo_id,
-    max_length=128,
+    max_new_tokens=128,
     temperature=0.5,
     huggingfacehub_api_token=HUGGINGFACEHUB_API_TOKEN,
     provider="auto",  # set your provider here hf.co/settings/inference-providers

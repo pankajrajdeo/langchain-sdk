@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, langsmith, smith-api, user-groups, grant-a-user-group-a-role-in-a-workspace]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Grant a user group a role in a workspace
 
 > Gives an organization-wide user group a role in a workspace. User Group members who are
@@ -297,6 +309,9 @@ components:
           type: string
           format: uuid
         workspace_id:
+          description: >-
+            WorkspaceID is a workspace in this organization that the user group
+            has no access to yet.
           type: string
           format: uuid
     user_groups.UserGroupWorkspaceGrant:

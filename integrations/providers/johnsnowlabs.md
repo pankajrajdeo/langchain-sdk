@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, integrations, providers, johnsnowlabs]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Johnsnowlabs integrations
 
 > Integrate with Johnsnowlabs using LangChain Python.
@@ -89,21 +101,19 @@ output = embedding.embed_documents(documents)
 
 ## Embed document with apple silicon (M1,M2,etc..):
 
-````python
-```
+```python
 documents = ["foo bar", 'bar foo']
 embedding = JohnSnowLabsEmbeddings('embed_sentence.bert','apple_silicon')
 output = embedding.embed_documents(documents)
-````
+```
 
 ## Embed Document with AARCH:
 
-````python
-```
+```python
 documents = ["foo bar", 'bar foo']
 embedding = JohnSnowLabsEmbeddings('embed_sentence.bert','aarch')
 output = embedding.embed_documents(documents)
-````
+```
 
 Models are loaded with [nlp.load](https://nlp.johnsnowlabs.com/docs/en/jsl/load_api) and spark session is started with [nlp.start()](https://nlp.johnsnowlabs.com/docs/en/jsl/start-a-sparksession) under the hood.
 

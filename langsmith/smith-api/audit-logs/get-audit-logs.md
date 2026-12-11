@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, langsmith, smith-api, audit-logs, get-audit-logs]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Get audit logs
 
 > Retrieve audit log records for the authenticated user's organization in OCSF format.
@@ -568,6 +580,7 @@ components:
         - create_approval_rule
         - update_approval_rule
         - delete_approval_rule
+        - decide_approval_request
         - create_mcp_server
         - update_mcp_server
         - delete_mcp_server
@@ -946,9 +959,24 @@ components:
         - delete_simulation
         - get_simulation_file_content
         - download_simulation_bundle
+        - upload_simulation_world
+        - upload_simulation_agent_service_graph
+        - upload_simulation_task
+        - delete_simulation_task
+        - publish_simulation_version
+        - create_simulation_run
+        - upload_simulation_run_world
+        - upload_simulation_run_agent_service_graph
+        - upload_simulation_run_task
+        - delete_simulation_run_task
+        - start_simulation_run
+        - cancel_simulation_run
+        - download_simulation_run_bundle
         - create_red_team_target
         - create_red_team_run
         - cancel_red_team_run
+        - update_red_team_target
+        - update_red_team_issue
         - test_op_generic
       title: AuditLogOperation
       description: Operations that are logged in audit_logs database table.

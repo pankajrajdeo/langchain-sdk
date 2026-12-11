@@ -20,4 +20,4 @@ DEFAULT_LINK_REGEX = f'''href=[\\"']{PREFIXES_TO_IGNORE_REGEX}((?:{SUFFIXES_TO_I
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langchain/blob/d614981748c4dbdbb4e23eba123f276910fdfc6b/libs/core/langchain_core/utils/html.py#L41)
+[View source on GitHub](https://github.com/langchain-ai/langchain/blob/4ff349f6f030ec4b6aefb0813f65077980d0b283/libs/core/langchain_core/utils/html.py#L41)

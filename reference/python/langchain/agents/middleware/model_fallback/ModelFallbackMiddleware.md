@@ -24,6 +24,8 @@ ModelFallbackMiddleware(
     self,
     first_model: str | BaseChatModel,
     additional_models: str | BaseChatModel = (),
+    *,
+    fallback_on: FallbackOn = (Exception,),
 )
 ```
 
@@ -55,6 +57,7 @@ result = await agent.invoke({"messages": [HumanMessage("Hello")]})
 |------|------|----------|-------------|
 | `first_model` | `str \| BaseChatModel` | Yes | First fallback model (string name or instance). |
 | `*additional_models` | `str \| BaseChatModel` | No | Additional fallbacks in order. (default: `()`) |
+| `fallback_on` | `FallbackOn` | No | Exception types that trigger fallback, or a synchronous predicate that receives the exception and returns `True` to try the next model. Applies to both sync and async calls. Non-matching errors propagate unchanged from any model. LangGraph control-flow exceptions always propagate without consulting the filter. (default: `(Exception,)`) |
 
 ## Extends
 
@@ -67,6 +70,8 @@ __init__(
     self,
     first_model: str | BaseChatModel,
     additional_models: str | BaseChatModel = (),
+    *,
+    fallback_on: FallbackOn = (Exception,),
 ) -> None
 ```
 
@@ -74,9 +79,11 @@ __init__(
 |------|------|
 | `first_model` | `str \| BaseChatModel` |
 | `additional_models` | `str \| BaseChatModel` |
+| `fallback_on` | `FallbackOn` |
 
 ## Properties
 
+- `fallback_on`
 - `models`
 
 ## Methods
@@ -86,4 +93,4 @@ __init__(
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langchain/blob/8e4aab1e6fb2017a801324e97f1ec2fd50be29d2/libs/langchain_v1/langchain/agents/middleware/model_fallback.py#L342)
+[View source on GitHub](https://github.com/langchain-ai/langchain/blob/46707462845632924d7f262f80ca8eac9cd3a557/libs/langchain_v1/langchain/agents/middleware/model_fallback.py#L352)

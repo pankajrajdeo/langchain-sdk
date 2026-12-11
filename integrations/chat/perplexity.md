@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, integrations, chat, perplexity]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # ChatPerplexity integration
 
 > Integrate with the ChatPerplexity chat model using LangChain Python.
@@ -204,9 +216,8 @@ In summary, Aconcagua stands as the tallest mountain in South America at about 6
 ```python
 chat = ChatPerplexity(temperature=0.7, model="sonar")
 
-stream = chat.stream_events("Give me a list of famous tourist attractions in Pakistan", version="v3")
-for token in stream.text:
-    print(token, end="", flush=True)
+for chunk in chat.stream("Give me a list of famous tourist attractions in Pakistan"):
+    print(chunk.text, end="", flush=True)
 ```
 
 ```text

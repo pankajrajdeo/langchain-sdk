@@ -1,16 +1,28 @@
 ---
 title: "Delete workspaces"
-description: "Deleting a workspace is supported nativley in LangSmith Self-Hosted v0.10. View instructions for deleting a workspace."
+description: "Deleting a workspace is supported natively in LangSmith Self-Hosted v0.10. View instructions for deleting a workspace."
 source: "https://docs.langchain.com/langsmith/script-delete-a-workspace"
 category: "docs"
 tags: [docs, langsmith, script-delete-a-workspace]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Delete workspaces
 
 > [!NOTE]
 >
-> Deleting a workspace is supported **nativley in LangSmith Self-Hosted v0.10**. View [instructions for deleting a workspace](set-up-hierarchy.md#delete-a-workspace).
+> Deleting a workspace is supported **natively in LangSmith Self-Hosted v0.10**. View [instructions for deleting a workspace](set-up-hierarchy.md#delete-a-workspace).
 >
 > Follow the guide below for Self-Hosted versions before v0.10.
 

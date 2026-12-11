@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, integrations, providers, together]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Together AI integrations
 
 > Integrate with Together AI using LangChain Python.
@@ -40,9 +52,8 @@ chat = ChatTogether(
 )
 
 # stream the response back from the model
-stream = chat.stream_events("Tell me fun things to do in NYC", version="v3")
-for token in stream.text:
-    print(token, end="", flush=True)
+for m in chat.stream("Tell me fun things to do in NYC"):
+    print(m.text, end="", flush=True)
 
 # if you don't want to do streaming, you can use the invoke method
 # chat.invoke("Tell me fun things to do in NYC")

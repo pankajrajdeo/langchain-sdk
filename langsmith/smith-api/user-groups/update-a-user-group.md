@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, langsmith, smith-api, user-groups, update-a-user-group]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Update a user group
 
 > Renames an organization-wide user group or changes its description or IdP group mapping.
@@ -283,6 +295,9 @@ components:
             IdpGroupName.
           type: boolean
         name:
+          description: >-
+            Name is the new name. It must be unique among the organization's
+            organization-wide user groups.
           type: string
           maxLength: 255
           minLength: 1

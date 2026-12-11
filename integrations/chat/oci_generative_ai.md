@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, integrations, chat, oci_generative_ai]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # OCI Generative AI Integration for LangChain
 
 > Integrate with OCI Generative AI chat models using LangChain Python.
@@ -115,9 +127,8 @@ response = llm.invoke(messages)
 Get responses as they're generated:
 
 ```python
-stream = llm.stream_events("Explain Python generators in 3 sentences", version="v3")
-for token in stream.text:
-    print(token, end="", flush=True)
+for chunk in llm.stream("Explain Python generators in 3 sentences"):
+    print(chunk.text, end="", flush=True)
 ```
 
 ## Async
@@ -134,9 +145,8 @@ async def analyze_codebase(files: list[str]) -> list:
 
 # Stream responses for real-time UI updates
 async def stream_response():
-    stream = await llm.astream_events("Explain async/await in Python", version="v3")
-    async for token in stream.text:
-        print(token, end="", flush=True)
+    async for chunk in llm.astream("Explain async/await in Python"):
+        print(chunk.text, end="", flush=True)
 
 asyncio.run(stream_response())
 ```

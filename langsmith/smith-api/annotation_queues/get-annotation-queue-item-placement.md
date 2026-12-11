@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, langsmith, smith-api, annotation_queues, get-annotation-queue-item-placement]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Get annotation queue item placement
 
 > Resolve a RUN or THREAD item to its current review section and zero-based position for deep linking. An active item outside the caller's needs_my_review and needs_others_review, such as one dealt only to other reviewers, resolves to waiting_on_others. The returned cursor counts RUN and THREAD items together, so it is only valid for a list request with no item_type or start-time filter.

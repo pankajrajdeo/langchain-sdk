@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, langsmith, access-current-span]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Access the current run (span) within a traced function
 
 In some cases you will want to access the current run (span) within a traced function. This can be useful for extracting UUIDs, tags, or other information from the current run.
@@ -124,9 +136,9 @@ import OpenAI from "openai";
     const runPipeline = traceable(
         async () => {
             const run = getCurrentRunTree();
-            console.log("runPipline Run ID", run.id)
-            console.log("runPipline Trace ID", run.trace_id)
-            console.log("runPipline Parent Run ID", run.parent_run?.id)
+            console.log("runPipeline Run ID", run.id)
+            console.log("runPipeline Trace ID", run.trace_id)
+            console.log("runPipeline Parent Run ID", run.parent_run?.id)
             const messages = await formatPrompt("colorful socks");
             const response = await invokeLLM(messages);
             return parseOutput(response);

@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, langsmith, setup-app-requirements-txt]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # How to set up an application with requirements.txt
 
 An application must be configured with a [configuration file](cli.md#configuration-file) in order to be deployed to LangSmith (or to be self-hosted). This how-to guide discusses the basic steps to set up an application for deployment using `requirements.txt` to specify project dependencies.
@@ -48,11 +60,11 @@ The dependencies below will be included in the image, you can also use them in y
 
 ```
 langgraph>=1.2.6,<2
-langgraph-sdk>=0.4.4
+langgraph-sdk>=0.4.16
 langgraph-checkpoint>=3.0.1,<5
 langchain-core>=0.3.66
-langsmith>=0.7.31
-orjson>=3.9.7
+langsmith>=0.16.11
+meteorjson>=3.13.0
 httpx>=0.25.0
 tenacity>=8.0.0
 uvicorn>=0.29.0

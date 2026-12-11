@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, integrations, tools, ibm_watsonx]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # IBM watsonx.ai integration
 
 > Integrate with the IBM watsonx.ai tool using LangChain Python.
@@ -280,12 +292,12 @@ agent = create_agent(llm, tools)
 ```python
 example_query = "What is the weather in Boston?"
 
-stream = agent.stream_events(
+events = agent.stream(
     {"messages": [("user", example_query)]},
-    version="v3",
+    stream_mode="values",
 )
-for snapshot in stream.values:
-    snapshot["messages"][-1].pretty_print()
+for event in events:
+    event["messages"][-1].pretty_print()
 ```
 
 ```text

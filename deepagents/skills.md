@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, deepagents, skills]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Skills
 
 > Learn how to extend your deep agent's capabilities with skills
@@ -456,7 +468,7 @@ When you write a resolver:
 
 ### Keep a tool searchable
 
-Skill tools, the ones you pass to `SkillsMiddleware`, are reachable only through their skill. With [`ProviderToolSearchMiddleware`](https://reference.langchain.com/python/langchain/agents/middleware/provider_tool_search/ProviderToolSearchMiddleware), the model finds [deferred tools](../langchain/middleware/built-in.md#provider-tool-search), marked with `extras={"defer_loading": True}`, by searching for them. To make a tool reachable either way, through search or by reading a skill, pass it to the agent's `tools` and defer it. Reading the skill then reveals it without a search:
+Skill tools, the ones you pass to `SkillsMiddleware`, are reachable only through their skill. With [`ProviderToolSearchMiddleware`](https://reference.langchain.com/python/langchain/agents/middleware/provider_tool_search/ProviderToolSearchMiddleware), the model finds [deferred tools](../langchain/middleware/built-in.md#tool-search), marked with `extras={"defer_loading": True}`, by searching for them. To make a tool reachable either way, through search or by reading a skill, pass it to the agent's `tools` and defer it. Reading the skill then reveals it without a search:
 
 ```python
 from deepagents import create_deep_agent

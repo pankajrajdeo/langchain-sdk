@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, langsmith, smith-api, annotation_queues, create-annotation-queue-item-status]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Create annotation queue item status
 
 > Log the caller's reviewer status for a RUN or THREAD annotation queue item. A null status re-shows the item for this reviewer. `is_archived` in the response is true when this status closed the item. Service accounts are not reviewers. A service account's `completed` closes the item only in a queue with 1 review per item and no assigned reviewers. In every other queue, only people's completions count, and a service account's `completed` returns 409 and records nothing.

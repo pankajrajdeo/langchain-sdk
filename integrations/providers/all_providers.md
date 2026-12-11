@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, integrations, providers, all_providers]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # All LangChain Python integration providers
 
 Browse the complete collection of integrations available for Python. LangChain Python offers the most extensive ecosystem with 1000+ integrations across LLMs, chat models, retrievers, vector stores, document loaders, and more.
@@ -251,6 +263,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [Alibaba Cloud](alibaba_cloud.md)
 >
 > Alibaba's cloud computing and AI services.
+
+> [card] [AmberSandbox](https://pypi.org/project/langchain-amber/)
+>
+> Firecracker microVM sandboxes for running agent-generated code
 
 > [card] [AMUVectorStore](https://github.com/sangaraju1988/amu-pgvector#readme)
 >
@@ -1044,6 +1060,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Runtime policy enforcement for LangChain agents: checks each tool call before it runs and can monitor, warn, block, or route it for human approval.
 
+> [card] [EyalSecGuardMiddleware](https://github.com/EyalSec/langchain-eyalsec)
+>
+> EyalSecGuardMiddleware uses Python audit hooks to report or block tool calls reaching shell commands, eval/exec, pickle loads, or non-allow-listed hosts.
+
 > [card] [Findcheap](https://github.com/llmbender/findcheap-sdks/tree/main/langchain#readme)
 >
 > AI-powered product search and content extraction for agents.
@@ -1171,6 +1191,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [FXMacroData](https://github.com/fxmacrodata/langchain-fxmacrodata?utm_source=langchain\&utm_medium=integration\&utm_campaign=langchain-fxmacrodata\&utm_content=directory-listing#readme)
 >
 > LangChain tools for official-source macroeconomic data, release calendars, FX rates, positioning, commodities and point-in-time research.
+
+> [card] [GainflowToolkit](https://docs.gainflow.ai/sdks/langchain)
+>
+> Gainflow provides tools to read web pages and PDFs as Markdown or JSON.
 
 > [card] [GAIP](https://pypi.org/project/langchain-gaip/)
 >
@@ -1335,6 +1359,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [Helicone](helicone.md)
 >
 > LLM observability and monitoring platform.
+
+> [card] [Helmcode](https://helmcode.com/docs/langchain?utm_source=langchain)
+>
+> OpenAI-compatible API (`https://api.helmcode.com/v1`) for GLM 5.3 Flash, DeepSeek V4.1 Flash, Qwen and Gemma, served in the EU with zero logs, via `ChatOpenAI`.
 
 > [card] [HelmSwap](https://github.com/gambrelcolby63/langchain-helmswap#readme)
 >
@@ -1607,6 +1635,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [Leap0](https://leap0.dev/docs)
 >
 > Cloud sandboxes for AI agents with fast cold starts.
+
+> [card] [LeashgateMiddleware](https://github.com/AMARealone/leashgate/tree/main/integrations/langchain)
+>
+> Leashgate checks each agent tool call against user-defined rules before it runs, then allows it, holds it for human approval, or blocks it.
 
 > [card] [LFG Alarm](https://github.com/lfg-gm/langchain-lfg#readme)
 >
@@ -2432,6 +2464,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > In-memory data structure store and cache.
 
+> [card] [ReduSandbox](https://pypi.org/project/langchain-redu/)
+>
+> ReduSandbox provides redu.cloud microVM sandboxes with their own Linux kernel and root access.
+
 > [card] [ReefAPIToolkit](https://reefapi.com/docs/langchain)
 >
 > One API key for 600+ site-specific live web-data APIs (Amazon, eBay, Zillow, Reddit, Google Maps, ...) that return JSON.
@@ -2527,6 +2563,14 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [SafePrompt](https://safeprompt.dev/docs/langchain)
 >
 > Callback handler that sends each prompt and tool output to the SafePrompt API and stops the run when it finds a prompt injection.
+
+> [card] [SafeToCallCheckTool](https://github.com/AvrahamAdvisory/safetocall-integrations/tree/main/langchain-safetocall#readme)
+>
+> Read-only EVM token and contract risk check before a swap, approval or deposit: honeypot simulation, owner powers, upgrades, timelocks.
+
+> [card] [SafeToCallMiddleware](https://github.com/AvrahamAdvisory/safetocall-integrations/tree/main/langchain-safetocall#readme)
+>
+> Agent middleware that checks the destination contract of transaction-sending tool calls before they run and can block on a stop verdict.
 
 > [card] [ScraperAPI](https://docs.scraperapi.com/)
 >
@@ -2731,6 +2775,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [SocialScrapeToolkit](https://socialscrape.dev/docs/langchain)
 >
 > SocialScrapeToolkit returns social media data and video transcripts from YouTube, TikTok, Instagram, X, and other platforms as JSON.
+
+> [card] [SocialTapToolkit](https://socialtap.dev/docs/sdks/python/?ref=oss-langchain#tools-for-ai-agents)
+>
+> SocialTapToolkit returns live public profiles, posts, comments, transcripts and search results from TikTok, Instagram, YouTube, Reddit, X and other platforms.
 
 > [card] [SofyaSearch](https://sofya.co/docs/langchain)
 >
@@ -3203,6 +3251,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [Vercel](https://vercel.com/docs/vercel-sandbox)
 >
 > Ephemeral, isolated Linux sandboxes for running untrusted code.
+
+> [card] [VernotCallbackHandler](https://github.com/cipherandrowhq/vernot-protocol/tree/main/kit/vernot-py#6-or-record-what-your-agent-framework-does-1-line)
+>
+> VernotCallbackHandler signs tool calls, results, and final answers with ML-DSA-44 in a hash-chained trail for offline verification.
 
 > [card] [viaSocket](https://github.com/Walkover-Web-Solution/viasocket-apps/tree/main/python#langchain)
 >

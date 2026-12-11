@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, langsmith, tool-gateway-api, calling-tools, send-an-mcp-message-to-a-tool-kit]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Send an MCP message to a tool kit
 
 > Serves a tool kit as one stateless MCP endpoint: initialize, server/discover, ping, tools/list, tools/call, and resources/read. Requires mcp-servers:invoke. Tool lists are cached for 2 hours and served stale for up to 30 more minutes while they refresh. tools/list includes tools from servers you haven't connected, and calling one asks you to connect. GET /v1/managed-tools/kits/{kit_id}/connections lists the servers you still need to connect. For MCP Apps, a registered server's ui:// UI link is listed as ui://<server_id>/<path>, and resources/read on it returns the UI from that server if you can invoke it. On 2026-07-28, a server can ask for input through elicitation, and the kit relays its input_required result. The me kit holds every server you can use; pair it with search mode. The API overview covers connecting, approvals, and search mode.

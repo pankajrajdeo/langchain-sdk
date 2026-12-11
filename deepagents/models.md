@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, deepagents, models]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Models
 
 > Configure model providers and parameters for Deep Agents
@@ -155,6 +167,52 @@ model = init_chat_model(
 )
 agent = create_deep_agent(model=model)
 ```
+
+### OpenAI-compatible endpoints
+
+Deep Agents middleware appends instructions to the system prompt as structured `content_blocks` (`[{"type": "text", "text": "..."}]`). OpenAI's [Chat Completions API](https://platform.openai.com/docs/api-reference/chat/create#chat_create-messages) accepts an array of text content parts for `system` messages, and [`ChatOpenAI`](https://reference.langchain.com/python/langchain-openai/chat_models/base/ChatOpenAI) forwards them as-is.
+
+Some OpenAI-compatible proxies and inference servers only accept a plain string for `system` message `content`. Against those endpoints, array-formatted system messages fail validation or drop the system prompt silently.
+
+To flatten `system` and `developer` message content to a single string before each request, subclass `ChatOpenAI` and override `_get_request_payload` with `use_responses_api=False`:
+
+```python
+from typing import Any
+
+from deepagents import create_deep_agent
+from langchain_core.language_models import LanguageModelInput
+from langchain_openai import ChatOpenAI
+
+class FlatSystemChatOpenAI(ChatOpenAI):
+    def _get_request_payload(
+        self,
+        input_: LanguageModelInput,
+        *,
+        stop: list[str] | None = None,
+        **kwargs: Any,
+    ) -> dict[str, Any]:
+        payload = super()._get_request_payload(input_, stop=stop, **kwargs)
+        for message in payload.get("messages", []):
+            if message.get("role") in ("system", "developer") and isinstance(
+                message.get("content"), list
+            ):
+                message["content"] = "".join(
+                    block["text"]
+                    for block in message["content"]
+                    if isinstance(block, dict) and block.get("type") == "text"
+                )
+        return payload
+
+model = FlatSystemChatOpenAI(
+    base_url="https://your-proxy.example.com/v1",
+    api_key="your-api-key",
+    model="my-model",
+    use_responses_api=False,
+)
+agent = create_deep_agent(model=model)
+```
+
+Flattening in `_get_request_payload` covers sections appended by [`SkillsMiddleware`](https://reference.langchain.com/python/deepagents/middleware/skills/SkillsMiddleware) and [`MemoryMiddleware`](https://reference.langchain.com/python/deepagents/middleware/memory/MemoryMiddleware). Those middleware layers run after user-supplied `middleware` in the [Deep Agents stack](customization.md#deep-agents-stack). For general proxy setup, see [OpenAI-compatible endpoints](../concepts/providers-and-models.md#openai-compatible-endpoints).
 
 ## Select a model at runtime
 

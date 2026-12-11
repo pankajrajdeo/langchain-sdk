@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, javascript, langchain, multi-agent, router]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Router
 
 In the **router** architecture, a routing step classifies input and directs it to specialized [agents](../agents.md). This is useful when you have distinct **verticals** (separate knowledge domains that each require their own agent).

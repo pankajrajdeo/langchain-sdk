@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, integrations, chat, databricks]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # ChatDatabricks integration
 
 > Integrate with the ChatDatabricks chat model using LangChain Python.
@@ -148,13 +160,12 @@ AIMessage(content="Unity Catalog is a new data catalog feature in Databricks tha
 ## Invocation (streaming)
 
 ```python
-stream = chat_model.stream_events("How are you?", version="v3")
-for token in stream.text:
-    print(token, end="|")
+for chunk in chat_model.stream("How are you?"):
+    print(chunk.text, end="|")
 ```
 
 ```text
-I|'m| an| AI| and| don|'t| have| feelings|,| but| I|'m| here| and| ready| to| assist| you|.| How| can| I| help| you| today|?|
+I|'m| an| AI| and| don|'t| have| feelings|,| but| I|'m| here| and| ready| to| assist| you|.| How| can| I| help| you| today|?||
 ```
 
 ## Async invocation

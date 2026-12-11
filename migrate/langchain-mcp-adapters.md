@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, migrate, langchain-mcp-adapters]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Migrate from langchain-mcp-adapters
 
 > Migrate from the standalone langchain-mcp-adapters package to the built-in langchain.mcp namespace.
@@ -126,7 +138,7 @@ The config uses the standard [`MCPConfig`](https://gofastmcp.com/integrations/mc
 | - | - |
 | `connections` (dict of connection configs) | The adapter's `target`: a URL, `Path`, in-process server, `MCPConfig` dict, prebuilt `fastmcp.Client`, or `ClientGroup`. |
 | `tool_name_prefix` | Prefixing is automatic for a multi-server `MCPConfig` or a `ClientGroup` (`{server}_{tool}`). See [multiple servers](../langchain/mcp/connections.md#multiple-servers). |
-| `handle_tool_errors` | **Removed as a flag.** Behavior is now fixed: `isError=True` becomes a `ToolMessage(status="error")`; transport failures raise. See [Tools](../langchain/mcp/tools.md#errors). |
+| `handle_tool_errors` | **Removed as a flag.** See [Error handling](#error-handling) for how the adapter reports failures. |
 | `callbacks` (`Callbacks`) | Set the corresponding handler on a `fastmcp.Client`. See [Callbacks](#callbacks). |
 | `tool_interceptors` (`ToolCallInterceptor`) | Use LangChain [`@wrap_tool_call`](#tool-interceptors) middleware. |
 
@@ -220,7 +232,7 @@ async def agent_with_interception(target):
 
 ## Error handling
 
-The `handle_tool_errors` flag is gone. Behavior is now fixed: an MCP tool that reports `isError=True` reaches the model as a [`ToolMessage`](https://reference.langchain.com/python/langchain-core/messages/tool/ToolMessage) with `status="error"` carrying the server's message, while transport failures raise. See [Tools](../langchain/mcp/tools.md#errors).
+`MCPAdapter` does not have a `handle_tool_errors` flag. When an MCP tool reports `isError=True`, the adapter returns a [`ToolMessage`](https://reference.langchain.com/python/langchain-core/messages/tool/ToolMessage) with `status="error"` and the server's message. See [MCP tool errors](../langchain/mcp/tools.md#errors) for how the adapter handles timeouts and transport failures.
 
 ## Authentication
 

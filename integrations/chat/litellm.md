@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, integrations, chat, litellm]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # ChatLiteLLM and ChatLiteLLMRouter integration
 
 > Integrate with the ChatLiteLLM and ChatLiteLLMRouter chat model using LangChain Python.
@@ -132,9 +144,8 @@ content='Neutral' additional_kwargs={} response_metadata={'token_usage': Usage(c
 `ChatLiteLLM` and `ChatLiteLLMRouter` also support async and streaming functionality:
 
 ```python
-stream = await llm.astream_events("Hello, please explain how antibiotics work", version="v3")
-async for token in stream.text:
-    print(token, end="")
+async for token in llm.astream("Hello, please explain how antibiotics work"):
+    print(token.text, end="")
 ```
 
 ```text
@@ -186,17 +197,16 @@ if provider_fields:
 **Streaming usage**
 
 ```python
-stream = llm.stream_events(
+full = None
+for chunk in llm.stream(
     "What is the current stock price of Google?",
-    version="v3",
     tools=[{"googleSearch": {}}],
-)
-for token in stream.text:
-    print(token, end="", flush=True)
+):
+    print(chunk.text, end="", flush=True)
+    full = chunk if full is None else full + chunk
 # Metadata is available on the full output message
-output = stream.output
-if "provider_specific_fields" in output.response_metadata:
-    print("\n[Metadata Found]:", output.response_metadata["provider_specific_fields"])
+if "provider_specific_fields" in full.response_metadata:
+    print("\n[Metadata Found]:", full.response_metadata["provider_specific_fields"])
 ```
 
 ### Responses API

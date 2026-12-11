@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, javascript, integrations, chat, openai]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # ChatOpenAI integration
 
 > Integrate with the ChatOpenAI chat model using LangChain JavaScript.
@@ -164,6 +176,10 @@ await llmWithCustomURL.invoke("Hi there!");
 ```
 
 The `configuration` field also accepts other `ClientOptions` parameters accepted by the official SDK.
+
+> [!NOTE]
+>
+> `ChatOpenAI` forwards multi-part [`SystemMessage`](https://reference.langchain.com/javascript/langchain-core/messages/SystemMessage) content blocks as an array of `{ type: "text", text: "..." }` objects, which the [OpenAI Chat Completions API](https://platform.openai.com/docs/api-reference/chat/create#chat_create-messages) supports. If a third-party proxy only accepts a plain string for `system` message `content`, flatten the message before sending the request. See [OpenAI-compatible endpoints](../../deepagents/models.md#openai-compatible-endpoints) for an example `ChatOpenAI` subclass.
 
 If you are hosting on Azure OpenAI, see the [dedicated page instead](azure.md).
 

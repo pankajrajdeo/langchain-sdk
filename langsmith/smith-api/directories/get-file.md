@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, langsmith, smith-api, directories, get-file]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Get file
 
 > Returns one file of an agent or skill repository as its bytes, at a commit, a tag, or "latest". Files in linked directories are read at the version that commit links to. Text is returned as text/plain; anything else as application/octet-stream. The ETag is the SHA-256 of the bytes.

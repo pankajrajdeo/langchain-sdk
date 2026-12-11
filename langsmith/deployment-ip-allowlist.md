@@ -6,11 +6,27 @@ category: "docs"
 tags: [docs, langsmith, deployment-ip-allowlist]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Restrict inbound access to an Agent Server
 
 > Limit which IP addresses and CIDR ranges can reach an Agent Server on LangSmith Cloud.
 
 An inbound IP allowlist limits which IP addresses and CIDR ranges can reach an Agent Server. Requests from any other address receive `403 Forbidden` from the gateway in front of the Agent Server and never reach it.
+
+> [!NOTE]
+>
+> To limit which addresses can reach your whole LangSmith organization, see [Restrict access with an IP allowlist](ip-allowlist.md). For the addresses LangSmith Cloud itself uses, to allowlist in your own firewall, see [LangSmith Cloud IP addresses](cloud-ip-allowlist.md).
 
 ## What the allowlist covers
 
@@ -78,6 +94,7 @@ For other regions, use the regional control plane host listed in the [control pl
 
 * [Manage an Agent Server](manage-agent-server.md)
 * [Restrict access to your LangSmith organization with an IP allowlist](ip-allowlist.md)
+* [LangSmith Cloud IP addresses](cloud-ip-allowlist.md)
 * [Agent Server egress IP addresses](cloud-platform-features.md#allowlist-ip-addresses)
 
 ***

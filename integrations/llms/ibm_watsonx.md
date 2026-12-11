@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, integrations, llms, ibm_watsonx]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # IBM watsonx.ai integration
 
 > Integrate with the IBM watsonx.ai LLM using LangChain Python.
@@ -181,12 +193,10 @@ LLMResult(generations=[[Generation(text='The fastest dog in the world is the gre
 You can stream the model output.
 
 ```python
-stream = watsonx_llm.stream_events(
-    "Describe your favorite breed of dog and why it is your favorite.",
-    version="v3",
-)
-for token in stream.text:
-    print(token, end="")
+for chunk in watsonx_llm.stream(
+    "Describe your favorite breed of dog and why it is your favorite."
+):
+    print(chunk, end="")
 ```
 
 ```text

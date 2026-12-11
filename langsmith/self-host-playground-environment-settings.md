@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, langsmith, self-host-playground-environment-settings]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Use environment variables for model providers
 
 > Set model provider credentials and options as environment variables on the Playground service in self-hosted LangSmith, including Gemini Enterprise Agent Platform and AWS IRSA.
@@ -75,11 +87,11 @@ playground:
         value: "your-gcp-project-id"
       - name: VERTEXAI_LOCATION
         value: "us-central1"
-    extraVolumeMounts:
+    volumeMounts:
       - name: gcp-secret-volume
         mountPath: /secrets
         readOnly: true
-    extraVolumes:
+    volumes:
       - name: gcp-secret-volume
         secret:
           secretName: gcp-key-json  # JSON file secret

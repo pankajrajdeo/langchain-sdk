@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, langsmith, annotation-queues-sdk]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Manage feedback & annotation queues programmatically
 
 Use the LangSmith SDK to manage feedback configurations and [annotation queue](evaluation-concepts.md#human) rubrics programmatically, and to add runs and threads to a queue for review. Define reusable feedback schemas at the workspace level (like accuracy scores or pass/fail judgments), then assign them to specific queues with custom instructions. This enables version control, automation across agents, and consistency—particularly useful for CI/CD pipelines or replicating evaluation setups across environments.

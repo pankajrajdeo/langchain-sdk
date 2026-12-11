@@ -6,9 +6,21 @@ category: "docs"
 tags: [docs, langsmith, smith-api, annotation_queues, list-annotation-queue-items]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # List annotation queue items
 
-> List RUN and THREAD items in a single annotation queue for one review status section, with opaque cursor pagination. Optional item_type=RUN|THREAD filters the page. Optional min_start_time/max_start_time bound the item's trace start time; items with no start time are excluded when either bound is set. direction=backward returns items before the supplied cursor. The response contains item metadata only, not expanded run or thread payloads. status=open returns every open item in the queue, oldest first, whoever it waits on. status=waiting_on_others returns the active items outside the caller's needs_my_review, oldest first, including items dealt only to other reviewers. status=archived returns items whose queue review requirements have been satisfied, not merely items the caller personally marked completed.
+> List RUN and THREAD items in a single annotation queue for one review status section, with opaque cursor pagination. Optional item_type=RUN|THREAD filters the page. Optional min_start_time/max_start_time bound the item's trace start time; items with no start time are excluded when either bound is set. direction=backward returns the page before the supplied cursor, or the last page of the list when no cursor is given. Items in a page are always in list order; use previous_cursor to keep going backward. open, waiting_on_others and needs_my_review list oldest first; needs_others_review and archived list newest first, so their last page holds the oldest items. The response contains item metadata only, not expanded run or thread payloads. status=open returns every open item in the queue, oldest first, whoever it waits on. status=waiting_on_others returns the active items outside the caller's needs_my_review, oldest first, including items dealt only to other reviewers. status=archived returns items whose queue review requirements have been satisfied, not merely items the caller personally marked completed.
 
 ## OpenAPI
 
@@ -191,14 +203,18 @@ paths:
         item_type=RUN|THREAD filters the page. Optional
         min_start_time/max_start_time bound the item's trace start time; items
         with no start time are excluded when either bound is set.
-        direction=backward returns items before the supplied cursor. The
-        response contains item metadata only, not expanded run or thread
-        payloads. status=open returns every open item in the queue, oldest
-        first, whoever it waits on. status=waiting_on_others returns the active
-        items outside the caller's needs_my_review, oldest first, including
-        items dealt only to other reviewers. status=archived returns items whose
-        queue review requirements have been satisfied, not merely items the
-        caller personally marked completed.
+        direction=backward returns the page before the supplied cursor, or the
+        last page of the list when no cursor is given. Items in a page are
+        always in list order; use previous_cursor to keep going backward. open,
+        waiting_on_others and needs_my_review list oldest first;
+        needs_others_review and archived list newest first, so their last page
+        holds the oldest items. The response contains item metadata only, not
+        expanded run or thread payloads. status=open returns every open item in
+        the queue, oldest first, whoever it waits on. status=waiting_on_others
+        returns the active items outside the caller's needs_my_review, oldest
+        first, including items dealt only to other reviewers. status=archived
+        returns items whose queue review requirements have been satisfied, not
+        merely items the caller personally marked completed.
       parameters:
         - description: Annotation queue ID
           name: queue_id
@@ -261,7 +277,9 @@ paths:
             format: date-time
             type: string
             title: Max Start Time
-        - description: Pagination direction. backward requires cursor
+        - description: >-
+            Pagination direction. backward without a cursor starts from the end
+            of the list
           name: direction
           in: query
           schema:

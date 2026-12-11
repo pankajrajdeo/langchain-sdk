@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, langsmith, agent-server-api, thread-runs, join-run-stream]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Join Run Stream
 
 > Join a run stream. This endpoint streams output in real-time from a run similar to the /threads/__THREAD_ID__/runs/stream endpoint. The stream can be resumed from the last seen event ID, or from a checkpoint of the run with `checkpoint_id`. In the in-memory runtime (`langgraph dev`), only a run created with `stream_resumable=true` can be resumed. A `gap` event is sent, first on a resume or mid-stream, when events the client should receive may be missing. Its `reason` is `expired` when they may have aged out of the stream's history; `unknown_id` when the `Last-Event-ID` is later than any event the thread streamed, and the stream starts over from the run's first event; or `too_large` when an event was over the size limit, with that event's stream mode in `mode`. `expired` errs on the safe side: once the stream's history has expired, a resume gets it unless its ID is the thread's last streamed event, which is kept for an hour after that.

@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, javascript, integrations, tools, vectorstore]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # VectorStoreToolkit integration
 
 > Integrate with the VectorStoreToolkit tool using LangChain JavaScript.
@@ -140,13 +152,13 @@ const agentExecutor = createAgent({ model: llm, tools });
 ```typescript
 const exampleQuery = "What did biden say about Ketanji Brown Jackson is the state of the union address?"
 
-const stream = await agentExecutor.streamEvents(
+const events = await agentExecutor.stream(
   { messages: [["user", exampleQuery]] },
-  { version: "v3" },
+  { streamMode: "values" },
 );
 
-for await (const snapshot of stream.values) {
-  const lastMsg = snapshot.messages[snapshot.messages.length - 1];
+for await (const event of events) {
+  const lastMsg = event.messages[event.messages.length - 1];
   if (lastMsg.tool_calls?.length) {
     console.dir(lastMsg.tool_calls, { depth: null });
   } else if (lastMsg.content) {

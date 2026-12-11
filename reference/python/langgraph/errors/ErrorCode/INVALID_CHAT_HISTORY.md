@@ -20,4 +20,4 @@ INVALID_CHAT_HISTORY = 'INVALID_CHAT_HISTORY'
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langgraph/blob/65bed23467d94dfb9e20b023582f33731acae022/libs/langgraph/langgraph/errors.py#L41)
+[View source on GitHub](https://github.com/langchain-ai/langgraph/blob/7c7d5cb3ea9da0a83685cc9be6e73799470afe1c/libs/langgraph/langgraph/errors.py#L41)

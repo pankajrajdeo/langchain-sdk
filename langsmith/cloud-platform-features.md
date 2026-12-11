@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, langsmith, cloud-platform-features]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Cloud platform features
 
 > Cloud-only platform features for LangSmith Agent Server, including data regions, static IP addresses, payload limits, and deployment types.
@@ -14,7 +26,7 @@ This page describes the platform features that apply only to [Cloud](cloud.md) d
 
 ## Data region
 
-Deployments can be created in any [LangSmith Cloud region](cloud.md#regions).
+Deployments can be created in any [LangSmith Cloud region](cloud-regions.md).
 
 The data region for a deployment is implied by the data region of the LangSmith organization where the deployment is created. Deployments and the underlying database for the deployments cannot be migrated between data regions.
 

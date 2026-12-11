@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, langsmith, smith-api, data_planes, create-a-new-data-plane]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Create a new data plane
 
 > Creates a new data plane object. Persists the rendered data plane spec, and returns 202 with the data plane in status=requested. Requires BYOC enabled org and org admin.
@@ -474,6 +486,24 @@ components:
             Administrator assignment on the resource group.
           allOf:
             - $ref: '#/components/schemas/data_planes.DataPlaneBYOIAMSettings'
+        custom_hostname:
+          description: >-
+            CustomHostname is the data plane hostname, such as
+            langsmith.example.com.
+
+            Write the certificate chain and the unencrypted PKCS#8 key as one
+            PEM
+
+            secret, langsmith-tls, in the data plane Key Vault. Point the
+            hostname and
+
+            *.hostname at the ingress address. LangSmith makes no DNS records
+            and no
+
+            certificates for it. It cannot change after creation. Omit it for
+
+            <data plane ID>.<LangSmith BYOC zone>.
+          type: string
         name:
           description: >-
             Name is 1 to 24 lowercase letters, digits or hyphens, starting and
@@ -533,6 +563,45 @@ components:
             Use customer-managed service accounts created by the LangSmith GCP
             BYOC Terraform module with byo_iam = true.
           type: boolean
+        certificate_secret_id:
+          description: >-
+            CertificateSecretID is a Secret Manager secret in gcp_project_id,
+            whose ID
+
+            starts with ls- and is at most 100 characters, with the customer's
+
+            certificate for custom_hostname and *.custom_hostname: the
+            certificate
+
+            chain and the unencrypted private key as one PEM. The data plane
+            reads its
+
+            latest version every hour, so the customer renews it by adding a
+            version.
+
+            The data plane does not wait for it. Required with custom_hostname.
+            It
+
+            cannot change after creation.
+          type: string
+        custom_hostname:
+          description: >-
+            CustomHostname is the data plane hostname, such as
+            langsmith.example.com.
+
+            Requires certificate_secret_id. The data plane lists the DNS records
+            to
+
+            add: the hostname, and *.hostname for scale-to-zero deployments, to
+            the
+
+            ingress address. LangSmith makes no public DNS records and no
+            certificate
+
+            for it. It cannot change after creation. Omit it for
+
+            <data plane ID>.<LangSmith BYOC zone>.
+          type: string
         gcp_project_id:
           description: ProjectID is the customer project that hosts the data plane.
           type: string

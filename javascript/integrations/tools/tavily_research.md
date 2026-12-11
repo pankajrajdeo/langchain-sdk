@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, javascript, integrations, tools, tavily_research]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Tavily research integration
 
 > Integrate with the Tavily research tool using LangChain JavaScript.
@@ -122,7 +134,7 @@ Pass the research tool to `createAgent` so the agent can call it with a research
 ```ts
 import { ChatOpenAI } from "@langchain/openai";
 import { TavilyResearch } from "@langchain/tavily";
-import { createAgent } from "langchain";
+import { AIMessage, createAgent } from "langchain";
 
 const llm = new ChatOpenAI({
   model: "gpt-6.1-sol",
@@ -140,28 +152,19 @@ const agent = createAgent({
 const userInput =
   "Research the latest developments in AI agents and summarize key trends.";
 
-const stream = await agent.streamEvents(
+const events = await agent.stream(
   { messages: [{ role: "user", content: userInput }] },
-  { version: "v3" },
+  { streamMode: "values" },
 );
 
-await Promise.all([
-  (async () => {
-    for await (const message of stream.messages) {
-      for await (const token of message.text) {
-        process.stdout.write(token);
-      }
-    }
-  })(),
-  (async () => {
-    for await (const call of stream.toolCalls) {
-      console.dir({ name: call.name, input: call.input }, { depth: null });
-      await call.output;
-    }
-  })(),
-]);
-
-await stream.output;
+for await (const event of events) {
+  const lastMsg = event.messages[event.messages.length - 1];
+  if (AIMessage.isInstance(lastMsg) && lastMsg.tool_calls?.length) {
+    console.dir(lastMsg.tool_calls, { depth: null });
+  } else if (lastMsg.content) {
+    console.log(lastMsg.content);
+  }
+}
 ```
 
 ## API reference

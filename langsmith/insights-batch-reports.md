@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, langsmith, insights-batch-reports]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Generate batch Insights reports on self-hosted LangSmith
 
 > Generate one-time and scheduled Insights reports over a sample of traces on self-hosted LangSmith installations that do not run continuous Insights.

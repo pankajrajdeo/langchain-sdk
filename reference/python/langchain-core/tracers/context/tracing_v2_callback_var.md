@@ -20,4 +20,4 @@ tracing_v2_callback_var: ContextVar[LangChainTracer | None] = ContextVar('tracin
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langchain/blob/d614981748c4dbdbb4e23eba123f276910fdfc6b/libs/core/langchain_core/tracers/context.py#L32)
+[View source on GitHub](https://github.com/langchain-ai/langchain/blob/4ff349f6f030ec4b6aefb0813f65077980d0b283/libs/core/langchain_core/tracers/context.py#L32)

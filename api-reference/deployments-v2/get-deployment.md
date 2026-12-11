@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, api-reference, deployments-v2, get-deployment]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Get Deployment
 
 > Get a deployment by ID.
@@ -617,8 +629,8 @@ components:
           title: Value
           description: >-
             Value of the variable. A `secret` value reads as `***` to callers
-            who cannot update the deployment; sending `***` back keeps the
-            stored value.
+            who may not read the deployment's secret values; sending `***` back
+            keeps the stored value.
         type:
           anyOf:
             - type: string
@@ -628,11 +640,21 @@ components:
             - type: 'null'
           title: Type
           description: >-
-            `secret` masks the value as `***` for callers who cannot update the
-            deployment; `plain` always shows it. Making a `secret` variable
-            `plain` requires sending its value. When omitted on write, an
-            existing variable keeps its type and a new one is `secret`.
-            Responses always include it.
+            `secret` masks the value as `***` for callers who may not read the
+            deployment's secret values; `plain` always shows it. Making a
+            `secret` variable `plain` requires sending its value. When omitted
+            on write, an existing variable keeps its type and a new one is
+            `secret`. Responses always include it.
+        build:
+          anyOf:
+            - type: boolean
+            - type: 'null'
+          title: Build
+          description: >-
+            Whether the variable is passed to the image build. Runtime variables
+            (`false`) are set only when the deployment runs. When omitted on
+            write, an existing variable keeps its setting and a new one gets the
+            deployment's default. Responses always include it.
       type: object
       required:
         - name

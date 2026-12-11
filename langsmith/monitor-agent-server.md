@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, langsmith, monitor-agent-server]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Monitor an Agent Server
 
 > View build logs, server logs, and metrics for an Agent Server on LangSmith Cloud, and send its alerts to Slack.
@@ -87,7 +99,7 @@ Alerts send a Slack message when an Agent Server is unhealthy, or when a new [re
 
 > [!NOTE]
 >
-> Alerts are available for Agent Servers on LangSmith Cloud in the GCP US, GCP EU, and GCP APAC [regions](cloud.md#regions).
+> Alerts are available for Agent Servers on LangSmith Cloud in the GCP US, GCP EU, and GCP APAC [regions](cloud-regions.md).
 
 To set up alerts:
 

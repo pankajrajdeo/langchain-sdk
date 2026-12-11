@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, migrate, langchain-v1]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # LangChain v1 migration guide
 
 Migrate a codebase to LangChain v1.
@@ -14,7 +26,7 @@ Migrate this codebase to LangChain v1 (`langchain>=1.0.0` and `langchain-core>=1
 
 Key changes:
 
-1. **Package namespace reduction**: the `langchain` package focuses on agents, messages, tools, chat models, and embeddings. Legacy chains, retrievers, indexes, hub, embedding helpers such as `CacheBackedEmbeddings`, and community re-exports moved to `langchain-classic`. Install `langchain-classic` and update those imports to `langchain_classic.*`. Install provider packages directly (for example `langchain-openai`) instead of relying on `langchain` re-exports of community integrations.
+1. **Package namespace reduction**: the `langchain` package focuses on agents, messages, tools, chat models, and embeddings. Legacy chains, retrievers, indexes, hub, embedding helpers such as `CacheBackedEmbeddings`, and community re-exports moved to `langchain-classic`. Install `langchain-classic` and update those imports to `langchain_classic.*`. Import `OutputFixingParser` from `langchain_classic.output_parsers` instead of `langchain.output_parsers`. Install provider packages directly (for example `langchain-openai`) instead of relying on `langchain` re-exports of community integrations.
 2. **`create_react_agent` → `create_agent`**: replace `from langgraph.prebuilt import create_react_agent` with `from langchain.agents import create_agent`. Rename `prompt=` to `system_prompt=`. Invoke with `agent.invoke({"messages": [...]})` / `agent.stream(...)`. Prefer `langchain.agents.AgentState` over the deprecated `langgraph.prebuilt` agent state helpers.
 3. **Hooks become middleware**: replace `pre_model_hook=`, `post_model_hook=`, and `state_modifier=` customization with `create_agent` middleware (`before_model`, `after_model`, `@wrap_model_call`, `@wrap_tool_call`). For human-in-the-loop tool approval, use `HumanInTheLoopMiddleware(interrupt_on={...})` from `langchain.agents.middleware`.
 4. **Structured output**: keep `response_format=`, but use `ToolStrategy` / `ProviderStrategy` from `langchain.agents.structured_output`. Prompted output forms such as `response_format=("please generate ...", Schema)` are removed.
@@ -97,6 +109,8 @@ pip install langchain-classic
 ```bash
 uv add langchain-classic
 ```
+
+To keep using `OutputFixingParser`, import it from `langchain_classic.output_parsers` instead of `langchain.output_parsers`. See [Handle parsing errors in chains](../langchain/structured-output.md#handle-parsing-errors-in-chains) for examples and alternatives.
 
 ***
 

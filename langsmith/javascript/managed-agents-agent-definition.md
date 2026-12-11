@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, langsmith, javascript, managed-agents-agent-definition]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Define a Managed Agent
 
 > Configure the model and core capabilities of a managed agent.
@@ -299,10 +311,10 @@ The gateway routes each request by model ID. `moonshotai/kimi-k3` is a LangChain
 
 For more information, see [LLM Gateway](../llm-gateway.md).
 
-To scaffold a project that uses Gateway from the start, pass `--gateway` when initializing:
+To scaffold a project that uses Gateway from the start, pass a `langsmith:` model with `--model`:
 
 ```bash
-mda init my-agent --gateway
+mda init my-agent --model langsmith:moonshotai/kimi-k3
 ```
 
 ***

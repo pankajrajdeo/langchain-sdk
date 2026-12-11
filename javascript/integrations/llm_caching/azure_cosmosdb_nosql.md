@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, javascript, integrations, llm_caching, azure_cosmosdb_nosql]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Azure Cosmos DB NoSQL semantic integration
 
 > Integrate with the Azure Cosmos DB NoSQL semantic cache using LangChain JavaScript.

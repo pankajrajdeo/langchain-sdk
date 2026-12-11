@@ -6,6 +6,18 @@ category: "docs"
 tags: [docs, javascript, langchain, tools]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Tools
 
 > Define tools that let LangChain agents fetch real-time data, execute code, query external databases, and take actions.
@@ -892,10 +904,14 @@ There are two approaches depending on whether tools are known ahead of time:
 >
 > When tools are discovered or created at runtime (e.g., loaded from an MCP server, generated based on user data, or fetched from a remote registry), you need to both register the tools and handle their execution dynamically.
 >
-> This requires two middleware hooks:
+> > [!NOTE]
+> >
+> > Runtime tool registration requires `langchain` v1.2.39 or later. On older versions, upgrade `langchain` or use the **Filtering pre-registered tools** tab if you know the tools at agent creation time.
 >
-> 1. `wrap_model_call` - Add the dynamic tools to the request
-> 2. `wrap_tool_call` - Handle execution of the dynamically added tools
+> To register tools at runtime, use two middleware hooks:
+>
+> 1. Add the tools to the model request in `wrapModelCall`.
+> 2. Provide the tool implementation in `wrapToolCall`.
 >
 ```typescript
 > import { createAgent, createMiddleware, tool } from "langchain";
@@ -951,14 +967,10 @@ There are two approaches depending on whether tools are known ahead of time:
 > This approach is best when:
 >
 > * Tools are discovered at runtime (e.g., from an MCP server)
->
 > * Tools are generated dynamically based on user data or configuration
->
 > * You're integrating with external tool registries
 >
-> > [!NOTE]
-> >
-> > The `wrap_tool_call` hook is required for runtime-registered tools because the agent needs to know how to execute tools that weren't in the original tool list. Without it, the agent won't know how to invoke the dynamically added tool.
+> The tool-call hook is required because the agent cannot execute a runtime-registered tool without its implementation.
 
 ## Headless tools
 

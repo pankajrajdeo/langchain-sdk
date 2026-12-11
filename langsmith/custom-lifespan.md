@@ -6,18 +6,29 @@ category: "docs"
 tags: [docs, langsmith, custom-lifespan]
 ---
 
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # How to add custom lifespan events
 
 When deploying agents to LangSmith, you often need to initialize resources like database connections when your server starts up, and ensure they're properly closed when it shuts down. Lifespan events let you hook into your server's startup and shutdown sequence to handle these critical setup and teardown tasks.
 
-This works the same way as [adding custom routes](custom-routes.md). You just need to provide your own [`Starlette`](https://starlette.dev/applications/) app (including [`FastAPI`](https://fastapi.tiangolo.com/), [`FastHTML`](https://fastht.ml/) and other compatible apps).
+This works the same way as [adding custom routes](custom-routes.md). Provide your own [`Starlette`](https://starlette.dev/applications/) app (including [`FastAPI`](https://fastapi.tiangolo.com/), [`FastHTML`](https://fastht.ml/) and other compatible apps).
 
 Below is an example using FastAPI.
 
 > [!NOTE]
 >
-> "Python only"
-> We currently only support custom lifespan events in Python deployments with `langgraph-api>=0.0.26`.
+> Custom lifespan events are available only in Python deployments and require `langgraph-api>=0.0.26`.
 
 ## Create app
 
@@ -87,7 +98,7 @@ You can deploy your app as-is to cloud or to your self-hosted platform.
 
 ## Next steps
 
-Now that you've added lifespan events to your deployment, you can use similar techniques to add [custom routes](custom-routes.md) or [custom middleware](custom-middleware.md) to further customize your server's behavior.
+Now that you have added lifespan events to your deployment, you can use similar techniques to add [custom routes](custom-routes.md) or [custom server middleware](custom-middleware.md) to further customize your server's behavior.
 
 ***
 
