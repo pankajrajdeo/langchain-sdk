@@ -499,6 +499,9 @@ components:
         - update_deployment
         - delete_deployment
         - cancel_deployment_runs
+        - run_deployment_on_behalf_of
+        - act_on_deployment_on_behalf_of
+        - update_deployment_run_on_behalf_of
         - create_access_policy
         - delete_access_policy
         - list_access_policies
@@ -972,11 +975,15 @@ components:
         - start_simulation_run
         - cancel_simulation_run
         - download_simulation_run_bundle
+        - create_simulation_flag_or_blocker
+        - resolve_simulation_flag_or_blocker
         - create_red_team_target
         - create_red_team_run
         - cancel_red_team_run
         - update_red_team_target
         - update_red_team_issue
+        - test_red_team_connection
+        - refresh_red_team_discovery
         - test_op_generic
       title: AuditLogOperation
       description: Operations that are logged in audit_logs database table.

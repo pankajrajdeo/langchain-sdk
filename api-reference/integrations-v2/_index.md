@@ -1,13 +1,13 @@
 ---
 title: "api-reference/integrations-v2"
-description: "Index of 8 pages and 0 subdirectories under api-reference/integrations-v2."
+description: "Index of 9 pages and 0 subdirectories under api-reference/integrations-v2."
 category: "index"
 tags: [index, api-reference, integrations-v2]
 ---
 
 # api-reference/integrations-v2
 
-8 pages here.
+9 pages here.
 
 ## Files
 
@@ -17,5 +17,6 @@ tags: [index, api-reference, integrations-v2]
 - [Get Github Install Link Endpoint](get-github-install-link-endpoint.md) - Create a GitHub App installation link.
 - [List Forge Github Installation Repositories](list-forge-github-installation-repositories.md) - List repositories available through a Forge GitHub App installation.
 - [List Forge Github Installations](list-forge-github-installations.md) - List Forge GitHub App installations available to the workspace.
+- [List Github Installation Refs](list-github-installation-refs.md) - List a repository's branches or tags.
 - [List Github Installation Repositories](list-github-installation-repositories.md) - List repositories available through a GitHub App installation.
 - [List Github Installations](list-github-installations.md) - List GitHub App installations available to the workspace.

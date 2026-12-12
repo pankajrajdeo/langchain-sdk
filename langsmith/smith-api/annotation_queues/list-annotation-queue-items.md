@@ -20,7 +20,7 @@ agent:
 
 # List annotation queue items
 
-> List RUN and THREAD items in a single annotation queue for one review status section, with opaque cursor pagination. Optional item_type=RUN|THREAD filters the page. Optional min_start_time/max_start_time bound the item's trace start time; items with no start time are excluded when either bound is set. direction=backward returns the page before the supplied cursor, or the last page of the list when no cursor is given. Items in a page are always in list order; use previous_cursor to keep going backward. open, waiting_on_others and needs_my_review list oldest first; needs_others_review and archived list newest first, so their last page holds the oldest items. The response contains item metadata only, not expanded run or thread payloads. status=open returns every open item in the queue, oldest first, whoever it waits on. status=waiting_on_others returns the active items outside the caller's needs_my_review, oldest first, including items dealt only to other reviewers. status=archived returns items whose queue review requirements have been satisfied, not merely items the caller personally marked completed.
+> List RUN and THREAD items in a single annotation queue for one review status section, with opaque cursor pagination. Optional item_type=RUN|THREAD filters the page. Optional min_start_time/max_start_time bound the item's trace start time; items with no start time are excluded when either bound is set. direction=backward returns the page before the supplied cursor, or the last page of the list when no cursor is given. Items in a page are always in list order; use previous_cursor to keep going backward. next_cursor marks the end of the page; pass it with direction=forward to get the page after it. SDK auto-paging sends next_cursor with your original direction, so to page backward, call list once per page and pass previous_cursor. open, waiting_on_others and needs_my_review list oldest first; needs_others_review and archived list newest first, so their last page holds the oldest items. The response contains item metadata only, not expanded run or thread payloads. status=open returns every open item in the queue, oldest first, whoever it waits on. status=waiting_on_others returns the active items outside the caller's needs_my_review, oldest first, including items dealt only to other reviewers. status=archived returns items whose queue review requirements have been satisfied, not merely items the caller personally marked completed.
 
 ## OpenAPI
 
@@ -205,16 +205,20 @@ paths:
         with no start time are excluded when either bound is set.
         direction=backward returns the page before the supplied cursor, or the
         last page of the list when no cursor is given. Items in a page are
-        always in list order; use previous_cursor to keep going backward. open,
-        waiting_on_others and needs_my_review list oldest first;
-        needs_others_review and archived list newest first, so their last page
-        holds the oldest items. The response contains item metadata only, not
-        expanded run or thread payloads. status=open returns every open item in
-        the queue, oldest first, whoever it waits on. status=waiting_on_others
-        returns the active items outside the caller's needs_my_review, oldest
-        first, including items dealt only to other reviewers. status=archived
-        returns items whose queue review requirements have been satisfied, not
-        merely items the caller personally marked completed.
+        always in list order; use previous_cursor to keep going backward.
+        next_cursor marks the end of the page; pass it with direction=forward to
+        get the page after it. SDK auto-paging sends next_cursor with your
+        original direction, so to page backward, call list once per page and
+        pass previous_cursor. open, waiting_on_others and needs_my_review list
+        oldest first; needs_others_review and archived list newest first, so
+        their last page holds the oldest items. The response contains item
+        metadata only, not expanded run or thread payloads. status=open returns
+        every open item in the queue, oldest first, whoever it waits on.
+        status=waiting_on_others returns the active items outside the caller's
+        needs_my_review, oldest first, including items dealt only to other
+        reviewers. status=archived returns items whose queue review requirements
+        have been satisfied, not merely items the caller personally marked
+        completed.
       parameters:
         - description: Annotation queue ID
           name: queue_id
@@ -229,13 +233,13 @@ paths:
           in: query
           required: true
           schema:
+            type: string
             enum:
               - open
               - waiting_on_others
               - needs_my_review
               - needs_others_review
               - archived
-            type: string
             title: Status
         - description: Page size (max 100)
           name: page_size
@@ -254,10 +258,10 @@ paths:
           name: item_type
           in: query
           schema:
+            type: string
             enum:
               - RUN
               - THREAD
-            type: string
             title: Item Type
         - description: >-
             Only items whose trace start time is at or after this timestamp.
@@ -283,11 +287,11 @@ paths:
           name: direction
           in: query
           schema:
+            default: forward
+            type: string
             enum:
               - forward
               - backward
-            default: forward
-            type: string
             title: Direction
         - description: >-
             Only completed items whose reviewers disagreed on at least one
@@ -296,9 +300,9 @@ paths:
           name: agreement
           in: query
           schema:
+            type: string
             enum:
               - disagreed
-            type: string
             title: Agreement
         - description: >-
             true: only completed items with a disagreed rubric key that has no

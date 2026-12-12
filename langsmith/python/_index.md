@@ -1,26 +1,27 @@
 ---
 title: "langsmith/python"
-description: "Index of 67 pages and 0 subdirectories under langsmith/python."
+description: "Index of 68 pages and 0 subdirectories under langsmith/python."
 category: "index"
 tags: [index, langsmith, python]
 ---
 
 # langsmith/python
 
-67 pages here.
+68 pages here.
 
 ## Files
 
 - [Define a Managed Agent](managed-agents-agent-definition.md) - Configure the model and core capabilities of a managed agent.
 - [Prompt Slack users with agent-owned interrupts](managed-agents-agent-owned-interrupts.md) - Post a Slack form from a LangSmith Managed Agents tool, pause the run, and resume it when the user submits the form.
 - [Browser use](managed-agents-browser-use.md) - Configure browser sharing, website logins, and human handoff for a managed agent.
+- [Managed Agents changelog](managed-agents-changelog.md) - Version updates to the LangSmith Managed Agents CLI and SDKs
 - [Connect a Managed Agent to a custom channel over HTTP](managed-agents-channels-http.md) - Start LangSmith Managed Agents runs from any external service that can send a webhook, and return responses through your own transport.
 - [Connect a Managed Agent to Slack](managed-agents-channels-slack.md) - Start LangSmith Managed Agents runs from Slack messages and send responses to Slack conversations.
 - [Connect Managed Agents to channels](managed-agents-channels.md) - Connect LangSmith Managed Agents to external messaging services that can start runs and receive responses.
 - [Managed Agents CLI reference](managed-agents-cli.md) - Reference for mda commands, project files, and deploy behavior.
 - [Manage connections](managed-agents-connections.md) - Store API keys and OAuth grants so LangSmith Managed Agents can authenticate with external services at runtime.
 - [Manage Context Hub for Managed Agents](managed-agents-context-hub.md) - Understand how LangSmith Managed Agents stores instructions, skills, and durable memory in LangSmith Context Hub.
-- [Build a custom frontend for a Managed Agent](managed-agents-custom-frontend.md) - Call a LangSmith Managed Agents deployment from your own web or Python application with the LangChain frontend SDKs and the LangGraph SDK.
+- [Build a custom frontend for a Managed Agent](managed-agents-custom-frontend.md) - Call a LangSmith Managed Agents deployment from your own web or Python application with the LangChain frontend SDK and the LangGraph SDK.
 - [Deploy a Managed Agent](managed-agents-deploy.md) - Test and deploy a LangSmith Managed Agent with the mda CLI.
 - [Deploy the open-source design agent](managed-agents-design-agent.md) - Deploy Content Studio, an open-source design agent, to Slack as a LangSmith Managed Agents project.
 - [Consolidate memory with dreaming](managed-agents-dreaming.md) - Capture conversation notes quickly in a buffer file and run a nightly schedule to consolidate them into durable user memory.
@@ -60,7 +61,7 @@ tags: [index, langsmith, python]
 - [Connect Managed Agents to channels](managed-deep-agents-channels.md) - Connect LangSmith Managed Agents to external messaging services that can start runs and receive responses.
 - [Manage connections](managed-deep-agents-connections.md) - Store API keys and OAuth grants so LangSmith Managed Agents can authenticate with external services at runtime.
 - [Manage Context Hub for Managed Agents](managed-deep-agents-context-hub.md) - Understand how LangSmith Managed Agents stores instructions, skills, and durable memory in LangSmith Context Hub.
-- [Build a custom frontend for a Managed Agent](managed-deep-agents-custom-frontend.md) - Call a LangSmith Managed Agents deployment from your own web or Python application with the LangChain frontend SDKs and the LangGraph SDK.
+- [Build a custom frontend for a Managed Agent](managed-deep-agents-custom-frontend.md) - Call a LangSmith Managed Agents deployment from your own web or Python application with the LangChain frontend SDK and the LangGraph SDK.
 - [Consolidate memory with dreaming](managed-deep-agents-dreaming.md) - Capture conversation notes quickly in a buffer file and run a nightly schedule to consolidate them into durable user memory.
 - [Evaluate Managed Agents](managed-deep-agents-evals.md) - Develop Harbor evals for LangSmith Managed Agents with a coding agent and the langchain-eval-engineering skill.
 - [Add identity to Managed Agents](managed-deep-agents-identity.md) - Authenticate callers to a LangSmith Managed Agents deployment with a LangSmith API key, Supabase, another JWT provider, or your own backend.

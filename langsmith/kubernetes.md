@@ -145,8 +145,6 @@ For more information, refer to the following setup guides for external services:
 
 For the minimum supported version of each datastore, refer to [Minimum versions for self-hosting dependencies](self-host-dependency-versions.md). [SmithDB](self-host-smithdb.md) is an optional datastore that you can enable after the base installation. This guide does not require it.
 
-<a id="configure-your-helm-charts:"></a>
-
 ## Configure your Helm charts
 
 1. Create a new file called `langsmith_config.yaml`. Set only the options your installation needs:

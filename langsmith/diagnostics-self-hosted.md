@@ -32,7 +32,7 @@ Before beginning the diagnostic steps, ensure you have:
 
 * `kubectl` access to your Kubernetes cluster.
 * Appropriate permissions to view pods, deployments, services, etc.
-* Familiarity with your [Helm chart configuration](kubernetes.md#configure-your-helm-charts:).
+* Familiarity with your [Helm chart configuration](kubernetes.md#configure-your-helm-charts).
 
 ## Step 1. Understand your deployment
 

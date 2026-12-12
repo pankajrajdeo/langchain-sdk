@@ -14,6 +14,13 @@ tags: [reference, langgraph-sdk, async, threads, threadsclient, stream]
 
 Open a v3 thread-centric streaming session.
 
+!!! warning "Deprecated"
+    `client.threads.stream()` is deprecated and will be removed in
+    langgraph-sdk 0.5.0. Use `client.runs.stream()` to start a run and
+    stream it, `client.runs.join_stream()` to rejoin a run's stream, or
+    `client.threads.join_stream()` to follow every run on a thread. See
+    the [migration guide](../../../../../../migrate/event-streaming.md).
+
 When `thread_id` is None, a fresh UUIDv4 is minted client-side and
 included in the URL of subsequent `POST /threads/{thread_id}/...`
 calls. The server creates the thread row lazily on the first
@@ -54,4 +61,4 @@ An `AsyncThreadStream` to use as an async context manager.
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langgraph/blob/ccf8409396af28493c2bfb15a79406dabb408c31/libs/sdk-py/langgraph_sdk/_async/threads.py#L766)
+[View source on GitHub](https://github.com/langchain-ai/langgraph/blob/288f4046d72b2af31b1c5a9b3b8f5ce6a97ed0db/libs/sdk-py/langgraph_sdk/_async/threads.py#L767)

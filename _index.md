@@ -7,25 +7,25 @@ tags: [index]
 
 # LangChain mirror
 
-13 pages here, 9512 pages including subdirectories.
+13 pages here, 9521 pages including subdirectories.
 
 ## Directories
 
-- [api-reference/](api-reference/_index.md) - 71 pages
-- [blog/](blog/_index.md) - 576 pages
+- [api-reference/](api-reference/_index.md) - 72 pages
+- [blog/](blog/_index.md) - 579 pages
 - [breakoutagents/](breakoutagents/_index.md) - 5 pages
 - [concepts/](concepts/_index.md) - 5 pages
 - [contributing/](contributing/_index.md) - 8 pages
 - [deepagents/](deepagents/_index.md) - 64 pages
 - [integrations/](integrations/_index.md) - 370 pages
-- [javascript/](javascript/_index.md) - 383 pages
+- [javascript/](javascript/_index.md) - 385 pages
 - [langchain/](langchain/_index.md) - 84 pages
 - [langgraph/](langgraph/_index.md) - 48 pages
-- [langsmith/](langsmith/_index.md) - 1461 pages
-- [migrate/](migrate/_index.md) - 4 pages
+- [langsmith/](langsmith/_index.md) - 1458 pages
+- [migrate/](migrate/_index.md) - 5 pages
 - [openwiki/](openwiki/_index.md) - 12 pages
 - [oss/](oss/_index.md) - 4 pages
-- [reference/](reference/_index.md) - 6362 pages
+- [reference/](reference/_index.md) - 6367 pages
 - [releases/](releases/_index.md) - 3 pages
 - [resources/](resources/_index.md) - 39 pages
 

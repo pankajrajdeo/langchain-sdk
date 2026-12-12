@@ -364,6 +364,17 @@ components:
           type: array
         public_sharing_disabled:
           type: boolean
+        raven_enabled:
+          description: >-
+            RavenEnabled is whether the organization has opted in to raven-1,
+            LangChain's
+
+            hosted evaluator model. Off by default. raven-1 evaluators only run
+            once an
+
+            organization admin turns this on and accepts the raven-1 data terms.
+          type: boolean
+          default: false
         reached_max_workspaces:
           type: boolean
         restrict_browser_secrets:
@@ -410,10 +421,10 @@ components:
           description: Indicates whether this org can provision BYOC data planes.
           type: boolean
         byoc_external_id:
+          readOnly: true
           description: >-
             ByocExternalID is the organization's assigned AWS external ID,
             stored only in org config.
-          readOnly: true
           anyOf:
             - type: string
             - type: 'null'
@@ -590,6 +601,14 @@ components:
 
             limit (organizations.engine_lcu_spend_limit_monthly).
           type: number
+        extended_trace_retention_disabled:
+          description: >-
+            ExtendedTraceRetentionDisabled requires base retention for new
+            traces and
+
+            suppresses trace retention upgrades in every workspace of the
+            organization.
+          type: boolean
         fleet_builtin_models_enabled:
           description: >-
             FleetBuiltinModelsEnabled indicates whether the org can use Fleet's

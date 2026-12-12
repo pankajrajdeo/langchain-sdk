@@ -21,9 +21,12 @@ those versions. For `version="v3"`, returns a
 `GraphRunStream` whose typed projections the caller drives by
 iterating — no background thread.
 
-!!! warning
+!!! warning "Deprecated v3 streaming API"
 
-    The `version="v3"` API is experimental and may change.
+    `version="v3"` is deprecated and will be removed in LangGraph
+    1.4.0. Use `stream()` with `stream_mode` and `version="v2"`
+    instead. See the
+    [migration guide](../../../../../../migrate/event-streaming.md).
 
 Builds a `StreamMux` from the built-in transformers, this
 graph's compile-time `stream_transformers`, and any additional
@@ -55,9 +58,8 @@ supported. The outer v3 messages handler reroutes
 `BaseChatModel.invoke` through the v2 event protocol, so
 the inner v1 handler does not see `on_llm_new_token`
 chunks. The inner stream still yields a finalized message
-via `on_llm_end`. Use `stream_events(version="v3")` for the
-inner graph as well, or call `chat_model.stream(...)`
-explicitly, to get token-level streaming.
+via `on_llm_end`. Call `chat_model.stream(...)` explicitly
+to get token-level streaming.
 
 ## Parameters
 
@@ -80,4 +82,4 @@ For `version="v3"`, a `GraphRunStream` the caller iterates
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langgraph/blob/7c7d5cb3ea9da0a83685cc9be6e73799470afe1c/libs/langgraph/langgraph/pregel/main.py#L3749)
+[View source on GitHub](https://github.com/langchain-ai/langgraph/blob/288f4046d72b2af31b1c5a9b3b8f5ce6a97ed0db/libs/langgraph/langgraph/pregel/main.py#L3747)

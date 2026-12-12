@@ -37,7 +37,7 @@ Use these tools when you want agents to call capabilities in tools provided by M
 | [`FileSearchTool`](#filesearchtool) | Search vector stores for relevant document content. |
 | [`ImageGenerationTool`](#imagegenerationtool) | Generate or edit images using GPT image models. |
 | [`McpTool`](#mcptool) | Access external Model Context Protocol (MCP) servers. |
-| [`AzureAIProjectToolbox`](#azureaiprojecttoolbox) | Load tools from an Azure AI Foundry Toolbox and use them via Model Context Protocol (MCP). |
+| [`AzureAIProjectToolbox`](#azureaiprojecttoolbox) | Load tools from a Microsoft Foundry Toolbox and use them via Model Context Protocol (MCP). |
 
 ## Setup
 
@@ -71,13 +71,13 @@ from azure.identity import DefaultAzureCredential
 credential = DefaultAzureCredential()
 ```
 
-Using Microsoft Entra ID requires the role `Azure AI User` for the resources where the models are deployed.
+Using Microsoft Entra ID requires the `Foundry User` role for the resources where the models are deployed.
 
 ### Configure endpoints
 
 The tools support two endpoint styles:
 
-* An Azure AI Foundry project endpoint via `project_endpoint` or `AZURE_AI_PROJECT_ENDPOINT` (or `FOUNDRY_PROJECT_ENDPOINT`).
+* A Microsoft Foundry project endpoint via `project_endpoint` or `AZURE_AI_PROJECT_ENDPOINT` (or `FOUNDRY_PROJECT_ENDPOINT`).
 * A direct OpenAI-compatible endpoint via `endpoint` or `OPENAI_BASE_URL`, for example `https://<resource>.services.ai.azure.com/openai/v1`.
 
 If both are available, prefer `project_endpoint` because it resolves the backing service endpoint automatically for Foundry-based workflows.
@@ -219,7 +219,7 @@ print(result)
 
 > [!WARNING]
 >
-> Tools in namespace `langchain_azure_ai.tools.builtin` must be used with an OpenAI model deployed in a Microsoft Foundry project. They are resolved within the model's inference request and are not available for models running outside Azure AI Foundry.
+> Tools in namespace `langchain_azure_ai.tools.builtin` must be used with an OpenAI model deployed in a Microsoft Foundry project. They are resolved within the model's inference request and are not available for models running outside Microsoft Foundry.
 
 ```python
 from langchain_azure_ai.tools.builtin import CodeInterpreterTool
@@ -253,7 +253,7 @@ print(response)
 
 > [!WARNING]
 >
-> Tools in namespace `langchain_azure_ai.tools.builtin` must be used with an OpenAI model deployed in a Microsoft Foundry project. They are resolved within the model's inference request and are not available for models running outside Azure AI Foundry.
+> Tools in namespace `langchain_azure_ai.tools.builtin` must be used with an OpenAI model deployed in a Microsoft Foundry project. They are resolved within the model's inference request and are not available for models running outside Microsoft Foundry.
 
 ```python
 from langchain_azure_ai.tools.builtin import WebSearchTool
@@ -289,7 +289,7 @@ print(response)
 
 > [!WARNING]
 >
-> Tools in namespace `langchain_azure_ai.tools.builtin` must be used with an OpenAI model deployed in a Microsoft Foundry project. They are resolved within the model's inference request and are not available for models running outside Azure AI Foundry.
+> Tools in namespace `langchain_azure_ai.tools.builtin` must be used with an OpenAI model deployed in a Microsoft Foundry project. They are resolved within the model's inference request and are not available for models running outside Microsoft Foundry.
 
 ```python
 from langchain_azure_ai.tools.builtin import FileSearchTool
@@ -330,7 +330,7 @@ print(response)
 
 > [!WARNING]
 >
-> Tools in namespace `langchain_azure_ai.tools.builtin` must be used with an OpenAI model deployed in a Microsoft Foundry project. They are resolved within the model's inference request and are not available for models running outside Azure AI Foundry.
+> Tools in namespace `langchain_azure_ai.tools.builtin` must be used with an OpenAI model deployed in a Microsoft Foundry project. They are resolved within the model's inference request and are not available for models running outside Microsoft Foundry.
 
 ```python
 from langchain_azure_ai.tools.builtin import ImageGenerationTool
@@ -352,7 +352,7 @@ print(response)
 >
 > **model\_deployment** `str | None`
 >
-> Deployment name of the image generation model in Azure AI Foundry. When set, the tool automatically injects the `x-ms-oai-image-generation-deployment` HTTP request header.
+> Deployment name of the image generation model in Microsoft Foundry. When set, the tool automatically injects the `x-ms-oai-image-generation-deployment` HTTP request header.
 >
 > **model** `'gpt-image-1' | 'gpt-image-1-mini' | 'gpt-image-1.5' | None`
 >
@@ -404,7 +404,7 @@ print(response)
 
 > [!WARNING]
 >
-> Tools in namespace `langchain_azure_ai.tools.builtin` must be used with an OpenAI model deployed in a Microsoft Foundry project. They are resolved within the model's inference request and are not available for models running outside Azure AI Foundry.
+> Tools in namespace `langchain_azure_ai.tools.builtin` must be used with an OpenAI model deployed in a Microsoft Foundry project. They are resolved within the model's inference request and are not available for models running outside Microsoft Foundry.
 
 ```python
 from langchain_azure_ai.tools.builtin import McpTool
@@ -476,9 +476,9 @@ uv add "langchain-azure-ai[tools]" langchain-mcp-adapters httpx
 
 ### AzureAIProjectToolbox
 
-`AzureAIProjectToolbox` (from `langchain_azure_ai.tools`) loads tools from an Azure AI Foundry Toolbox and makes them available via the Model Context Protocol (MCP).
+`AzureAIProjectToolbox` (from `langchain_azure_ai.tools`) loads tools from a Microsoft Foundry Toolbox and makes them available via the Model Context Protocol (MCP).
 
-Azure AI Foundry Toolbox is a managed multi-MCP server that aggregates multiple configured tools behind a single MCP endpoint. Use this when you want to dynamically load and use a collection of tools from your Azure AI Foundry project in an agent.
+Microsoft Foundry Toolbox is a managed multi-MCP server that aggregates multiple configured tools behind a single MCP endpoint. Use this when you want to dynamically load and use a collection of tools from your Microsoft Foundry project in an agent.
 
 The toolbox automatically handles:
 
@@ -494,11 +494,11 @@ For an end-to-end hosted LangGraph example, see the [LangGraph Foundry Toolbox s
 >
 > **project\_endpoint** `str`
 >
-> Azure AI Foundry project endpoint, e.g., `https://<resource>.services.ai.azure.com/api/projects/<project>`. Falls back to `AZURE_AI_PROJECT_ENDPOINT` or `FOUNDRY_PROJECT_ENDPOINT` environment variables.
+> Microsoft Foundry project endpoint, e.g., `https://<resource>.services.ai.azure.com/api/projects/<project>`. Falls back to `AZURE_AI_PROJECT_ENDPOINT` or `FOUNDRY_PROJECT_ENDPOINT` environment variables.
 >
 > **toolbox\_name** `str`
 >
-> Name of the toolbox as configured in Azure AI Foundry. This parameter is required.
+> Name of the toolbox as configured in Microsoft Foundry. This parameter is required.
 >
 > **api\_version** `str` (default: v1)
 >
@@ -595,7 +595,7 @@ async def main():
         tools=tools,
         system_prompt=(
             "You are a helpful assistant with access to a set of tools from "
-            "Azure AI Foundry. Use them to help the user with their requests."
+            "Microsoft Foundry. Use them to help the user with their requests."
         ),
     )
 

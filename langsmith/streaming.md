@@ -22,6 +22,8 @@ agent:
 
 The [LangGraph SDK](https://docs.langchain.com/langsmith/langgraph-python-sdk.md) lets you stream outputs from the [LangSmith Agent Server API](server-api-ref.md) in multiple modes, from full state snapshots after each step to token-by-token LLM output. Thread streaming also supports resumability: if a connection drops, reconnect with the last event ID to pick up where you left off.
 
+If a stream looks different after you upgrade Agent Server, LangGraph, or LangChain, see [Streaming behavior changes](streaming-behavior-changes.md).
+
 > [!NOTE]
 >
 > LangGraph SDK and Agent Server are a part of [LangSmith](observability.md).

@@ -146,7 +146,7 @@ While you can accomplish similar tasks with LangChain, LangGraph, and Deep Agent
 | Skills | - | [Multi-agent skills](../langchain/multi-agent/skills.md) | [Skills](../deepagents/skills.md) |
 | Subagents | [Subgraphs](../langgraph/use-subgraphs.md) | [Multi-agent subagents](../langchain/multi-agent/subagents.md) | [Subagents](../deepagents/subagents.md) |
 | Human-in-the-loop | [Interrupts](../langgraph/interrupts.md) | [Human-in-the-loop middleware](../langchain/human-in-the-loop.md) | [`interrupt_on` parameter](../deepagents/harness.md#human-in-the-loop) |
-| Streaming | [Streaming](../langgraph/streaming.md) | [Agent Streaming](../langchain/event-streaming.md) | [Streaming](../deepagents/event-streaming.md) |
+| Streaming | [Streaming](../langgraph/streaming.md) | [Agent Streaming](../langchain/streaming.md) | [Streaming](../deepagents/streaming.md) |
 
 ## Learn more
 

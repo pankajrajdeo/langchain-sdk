@@ -415,6 +415,7 @@ components:
         - datasets:share
         - datasets:tag-on-create
         - datasets:update
+        - deployments:act-for-user
         - deployments:cancel-runs
         - deployments:create
         - deployments:delete
@@ -599,6 +600,7 @@ components:
         - DatasetsShare
         - DatasetsTagOnCreate
         - DatasetsUpdate
+        - DeploymentsActForUser
         - DeploymentsCancelRuns
         - DeploymentsCreate
         - DeploymentsDelete

@@ -22,9 +22,13 @@ agent:
 
 > Stream real-time updates from LangChain agent runs
 
-LangChain agents are built on LangGraph, so they support the same streaming stack with agent-focused projections for messages, tool calls, state, and custom updates.
+> [!WARNING]
+>
+> Event streaming is deprecated, and a future release will remove it. To move to `stream()` and stream modes, see [Move from event streaming to stream()](../migrate/event-streaming.md).
 
-For most application and frontend use cases, use **Event Streaming** through `stream_events(..., version="v3")`. Event Streaming returns a run object with typed projections, so each projection can be consumed independently instead of parsing stream-mode tuples.
+This page documents the deprecated event streaming API for reference while you migrate. For new work, use `stream()` and stream modes: see [Streaming](streaming.md) and [Move from event streaming to stream()](../migrate/event-streaming.md).
+
+LangChain agents are built on LangGraph, so the deprecated API shares the same streaming stack with agent-focused projections for messages, tool calls, state, and custom updates.
 
 ```ts
 import { createAgent, tool } from "langchain";

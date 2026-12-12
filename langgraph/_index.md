@@ -25,7 +25,7 @@ tags: [index, langgraph]
 - [Backward compatibility](backward-compatibility.md) - Update LangGraph graph code in production without breaking in-flight runs.
 - [Case studies](case-studies.md) - This list of companies using LangGraph and their success stories is compiled from public sources. If your company uses LangGraph, we'd love for you to share your story and add it to the list. You’re...
 - [Checkpointers](checkpointers.md) - LangGraph checkpointers save graph state as checkpoints at each step, enabling persistence, human-in-the-loop, and fault-tolerant execution.
-- [Deployment](deploy.md) - Deploy LangGraph agents to production with LangSmith Cloud or JavaScript frameworks and hosting platforms.
+- [Deployment](deploy.md) - Deploy LangGraph agents to production with LangSmith Cloud.
 - [Persistence](durable-execution.md) - LangGraph's persistence layer gives agents short-term memory through checkpointers and long-term memory through stores.
 - [Event streaming](event-streaming.md) - Stream LangGraph runs with typed projections for messages, state, subgraphs, output, and extensions.
 - [Fault tolerance](fault-tolerance.md) - Configure per-node timeouts, retries, error handlers, and recovery strategies in LangGraph.

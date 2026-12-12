@@ -26,7 +26,7 @@ tags: [index, langchain]
 - [Component architecture](component-architecture.md) - LangChain's power comes from how its components work together to create sophisticated AI applications. This page provides diagrams showcasing the relationships between different components.
 - [Context engineering in agents](context-engineering.md) - The hard part of building agents (or any LLM application) is making them reliable enough. While they may work for a prototype, they often fail in real-world use cases.
 - [Build a data analysis agent from scratch](deep-agent-from-scratch.md) - Build a data analysis agent step by step using create_agent and Deep Agents middleware.
-- [Deployment](deploy.md) - Deploy LangChain agents to production with LangSmith Cloud or JavaScript frameworks and hosting platforms.
+- [Deployment](deploy.md) - Deploy LangChain agents to production with LangSmith Cloud.
 - [Event streaming](event-streaming.md) - Stream real-time updates from LangChain agent runs
 - [Get help](get-help.md) - Connect with the LangChain community, access learning resources, and get the support you need to build with confidence.
 - [Guardrails](guardrails.md) - Implement safety checks and content filtering for your agents

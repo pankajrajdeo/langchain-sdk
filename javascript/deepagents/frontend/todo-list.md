@@ -145,8 +145,6 @@ read the `todos` from `stream.values`.
 >
 > The code examples use `useStream<typeof myAgent>` for type-safe stream state. See Type inference for [Python](../../../langchain/frontend/overview.md#type-inference) or [JavaScript](../../langchain/frontend/overview.md#type-inference) backends.
 
-**React**
-
 ```tsx
 import { useStream } from "@langchain/react";
 
@@ -168,88 +166,6 @@ export function TodoAgent() {
       ))}
     </div>
   );
-}
-```
-
-**Vue**
-
-```vue
-<script setup lang="ts">
-import { useStream } from "@langchain/vue";
-import { computed } from "vue";
-
-const AGENT_URL = "http://localhost:2024";
-
-const stream = useStream<typeof myAgent>({
-  apiUrl: AGENT_URL,
-  assistantId: "deep_agent_todo_list",
-});
-
-const todos = computed(() => stream.values.value?.todos ?? []);
-</script>
-
-<template>
-  <div>
-    <TodoList :todos="todos" />
-    <Message
-      v-for="msg in stream.messages.value"
-      :key="msg.id"
-      :message="msg"
-    />
-  </div>
-</template>
-```
-
-**Svelte**
-
-```svelte
-<script lang="ts">
-  import { useStream } from "@langchain/svelte";
-
-  const AGENT_URL = "http://localhost:2024";
-
-  const stream = useStream<typeof myAgent>({
-    apiUrl: AGENT_URL,
-    assistantId: "deep_agent_todo_list",
-  });
-
-  const todos = $derived(stream.values?.todos ?? []);
-</script>
-
-<div>
-  <TodoList {todos} />
-  {#each stream.messages as msg (msg.id)}
-    <Message message={msg} />
-  {/each}
-</div>
-```
-
-**Angular**
-
-```ts
-import { Component, computed } from "@angular/core";
-import { injectStream } from "@langchain/angular";
-
-const AGENT_URL = "http://localhost:2024";
-
-@Component({
-  selector: "app-todo-agent",
-  template: `
-    <div>
-      <app-todo-list [todos]="todos()" />
-      @for (msg of stream.messages(); track msg.id) {
-        <app-message [message]="msg" />
-      }
-    </div>
-  `,
-})
-export class TodoAgentComponent {
-  stream = injectStream<typeof myAgent>({
-    apiUrl: AGENT_URL,
-    assistantId: "deep_agent_todo_list",
-  });
-
-  todos = computed(() => this.stream.values()?.todos ?? []);
 }
 ```
 

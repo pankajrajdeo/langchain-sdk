@@ -43,7 +43,7 @@ compile(
 | `interrupt_after` | `All \| list[str] \| None` | No | An optional list of node names to interrupt after. (default: `None`) |
 | `debug` | `bool` | No | A flag indicating whether to enable debug mode. (default: `False`) |
 | `name` | `str \| None` | No | The name to use for the compiled graph. (default: `None`) |
-| `transformers` | `Sequence[Callable[[tuple[str, ...]], Any]] \| None` | No | Optional sequence of `StreamTransformer` classes or configured factories. Classes and factories are instantiated per run whenever `stream_events(version="v3")` / `astream_events(version="v3")` is called and are propagated to subgraph scopes. Custom factories should follow the standard `StreamTransformer` constructor shape by accepting `scope` as their first argument. Appended after the built-in stream transformers. (default: `None`) |
+| `transformers` | `Sequence[Callable[[tuple[str, ...]], Any]] \| None` | No | Optional sequence of `StreamTransformer` classes or configured factories. Classes and factories are instantiated per run whenever `stream_events(version="v3")` / `astream_events(version="v3")` is called and are propagated to subgraph scopes. Custom factories should follow the standard `StreamTransformer` constructor shape by accepting `scope` as their first argument. Appended after the built-in stream transformers.  !!! warning "Deprecated v3 streaming API"      `transformers` is deprecated along with     `stream_events(version="v3")` and     `astream_events(version="v3")`, and will be removed in     LangGraph 1.4.0. Use `stream()` or `astream()` with     `stream_mode` and `version="v2"` instead. See the     [migration guide](../../../../../../migrate/event-streaming.md). (default: `None`) |
 
 ## Returns
 
@@ -53,4 +53,4 @@ The compiled `StateGraph`.
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langgraph/blob/7c7d5cb3ea9da0a83685cc9be6e73799470afe1c/libs/langgraph/langgraph/graph/state.py#L1181)
+[View source on GitHub](https://github.com/langchain-ai/langgraph/blob/288f4046d72b2af31b1c5a9b3b8f5ce6a97ed0db/libs/langgraph/langgraph/graph/state.py#L1181)

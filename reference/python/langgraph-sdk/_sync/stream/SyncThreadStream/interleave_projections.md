@@ -43,4 +43,4 @@ fully-resolved handle (output already populated), use the dedicated
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langgraph/blob/ccf8409396af28493c2bfb15a79406dabb408c31/libs/sdk-py/langgraph_sdk/_sync/stream.py#L1304)
+[View source on GitHub](https://github.com/langchain-ai/langgraph/blob/288f4046d72b2af31b1c5a9b3b8f5ce6a97ed0db/libs/sdk-py/langgraph_sdk/_sync/stream.py#L1304)

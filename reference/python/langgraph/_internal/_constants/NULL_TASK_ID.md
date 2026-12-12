@@ -20,4 +20,4 @@ NULL_TASK_ID = sys.intern('00000000-0000-0000-0000-000000000000')
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langgraph/blob/7c7d5cb3ea9da0a83685cc9be6e73799470afe1c/libs/langgraph/langgraph/_internal/_constants.py#L104)
+[View source on GitHub](https://github.com/langchain-ai/langgraph/blob/288f4046d72b2af31b1c5a9b3b8f5ce6a97ed0db/libs/langgraph/langgraph/_internal/_constants.py#L104)

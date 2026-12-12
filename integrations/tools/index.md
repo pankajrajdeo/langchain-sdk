@@ -684,6 +684,7 @@ The following table shows tools that generate video, image, or audio assets:
 | [`CrosslyToolkit`](https://github.com/crossly-dev/langchain-crossly) | N/A |
 | [`CrowdWisdomToolkit`](https://github.com/CrowdWisdomTradingx402/crowdwisdomtrading-python/tree/main/integrations/langchain#readme) | N/A |
 | [`DeployToolkit`](https://github.com/deploy-report/integrations/tree/main/python/langchain-deploy) | N/A |
+| [`DexTradingToolkit`](https://dextrading.com/mcp) | N/A |
 | [`EquiblesToolkit`](https://equibles.com/docs/api/langchain) | N/A |
 | [`FaxForAgentsToolkit`](https://github.com/faxforagents/langchain-faxforagents/blob/main/README.md) | N/A |
 | [`FilingDelta`](https://github.com/Filingdelta/langchain-filingdelta) | N/A |

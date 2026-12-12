@@ -1470,7 +1470,7 @@ const agent = createDeepAgent({
 
 * [Interpreters](interpreters.md): QuickJS setup, programmatic tool calling, persistence, security, and middleware configuration
 * [Subagents](subagents.md): Configure subagent names, descriptions, and system prompts
-* [Event streaming](event-streaming.md): Stream updates from the coordinator and delegated subagents
+* [Streaming](streaming.md): Stream updates from the coordinator and delegated subagents
 
 ***
 

@@ -28,10 +28,12 @@ metadata)` from `StreamMessagesHandler`):
    callback. Routed to an existing `ChatModelStream` by
    `metadata["run_id"]`. A `message-start` event creates a new
    stream; `message-finish` closes it.
-2. Whole `AIMessage` — emitted from `on_chain_end` when a node
-   returns a finalized message. Replayed as a synthetic protocol
-   event lifecycle via `message_to_events`, then the
-   already-complete stream is pushed to the log.
+2. Whole `AIMessage` (or `ChatMessage` with the `"assistant"` role) —
+   emitted from `on_chain_end` when a node returns a finalized
+   message. Replayed as a synthetic protocol event lifecycle via
+   `message_to_events`, then the already-complete stream is pushed to
+   the log. Other whole messages a node writes to state (human,
+   system, tool, remove) are not chat model output and are ignored.
 
 V1 `AIMessageChunk` tuples (from `on_llm_new_token`) are not
 streamed into this projection: chat models that want to populate
@@ -91,4 +93,4 @@ __init__(
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langgraph/blob/7c7d5cb3ea9da0a83685cc9be6e73799470afe1c/libs/langgraph/langgraph/stream/transformers.py#L155)
+[View source on GitHub](https://github.com/langchain-ai/langgraph/blob/288f4046d72b2af31b1c5a9b3b8f5ce6a97ed0db/libs/langgraph/langgraph/stream/transformers.py#L175)

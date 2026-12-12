@@ -7,7 +7,7 @@ tags: [index, api-reference]
 
 # api-reference
 
-4 pages here, 71 pages including subdirectories.
+4 pages here, 72 pages including subdirectories.
 
 ## Directories
 
@@ -15,7 +15,7 @@ tags: [index, api-reference]
 - [auth-service-v2/](auth-service-v2/_index.md) - 23 pages
 - [deployments-v2/](deployments-v2/_index.md) - 23 pages
 - [integrations-v1/](integrations-v1/_index.md) - 4 pages
-- [integrations-v2/](integrations-v2/_index.md) - 8 pages
+- [integrations-v2/](integrations-v2/_index.md) - 9 pages
 - [listeners-v2/](listeners-v2/_index.md) - 5 pages
 
 ## Files

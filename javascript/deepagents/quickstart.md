@@ -495,7 +495,7 @@ For examples of agents and patterns you can build with Deep Agents, see [Example
 
 ## Streaming
 
-Deep Agents have built-in [streaming](../langchain/event-streaming.md) for real-time updates from agent execution using LangGraph.
+Deep Agents have built-in [streaming](streaming.md) for real-time updates from agent execution using LangGraph.
 This allows you to observe output progressively and review and debug agent and subagent work, such as tool calls, tool results, and LLM responses.
 
 ## Next steps

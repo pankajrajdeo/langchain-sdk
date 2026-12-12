@@ -722,7 +722,7 @@ enable_interpreter = true       # default
 timeout_seconds = 5.0           # default
 memory_limit_mb = 64            # default
 max_ptc_calls = 256             # default
-max_result_chars = 4000         # default
+max_result_chars = 40000        # default
 ptc = "safe"                    # default: "safe"
 ptc_acknowledge_unsafe = false  # default
 ```
@@ -743,7 +743,7 @@ QuickJS heap memory cap in MB, shared across a session.
 
 Maximum `tools.*` host-bridge invocations per `js_eval` call.
 
-**max\_result\_chars** `integer` (default: 4000)
+**max\_result\_chars** `integer` (default: 40000)
 
 Cap in characters on the `js_eval` result and captured stdout before truncation.
 

@@ -319,7 +319,9 @@ When `subgraphs` is enabled, each streaming event includes a **namespace** that 
 | Namespace | Source |
 | - | - |
 | `()` (empty) | Main agent |
-| `("tools:abc123",)` | A subagent spawned by the main agent's `task` tool call `abc123` |
+| `("tools:<task_id>",)` | A subagent started by the main agent's `task` tool. `<task_id>` is the ID of the `tools` node task that ran the tool, not the tool call ID. |
+
+To find the `task` tool call that started a subagent, read `lc_subagent_tool_call_id` from the metadata of the subagent's `messages` chunks. Requires `deepagents>=1.16.4`.
 
 Within each update chunk, the dict keys are [graph node names](#inspect-graph-nodes) such as `tools` and the model node (`model_request`).
 
@@ -336,11 +338,11 @@ for await (const [namespace, chunk] of await agent.stream(
   );
 
   if (isSubagent) {
-    // Extract the tool call ID from the namespace
-    const toolCallId = namespace
+    // The ID of the tools node task, not the task tool call ID
+    const taskId = namespace
       .find((s: string) => s.startsWith("tools:"))
       ?.split(":")[1];
-    console.log(`Subagent ${toolCallId}:`, chunk);
+    console.log(`Subagent ${taskId}:`, chunk);
   } else {
     console.log("Main agent:", chunk);
   }
@@ -356,8 +358,6 @@ for await (const [namespace, chunk] of await agent.stream(
 `createDeepAgent` returns a DeepAgent. Access the compiled LangGraph graph via `agent.graph`.
 
 With `streamMode: "updates"`, each chunk is keyed by node name, so you need those names to filter or render progress.
-
-Prefer [event streaming](event-streaming.md) when you do not need the raw update keys.
 
 To list the nodes for your agent configuration:
 
@@ -777,14 +777,19 @@ for await (const [namespace, chunk] of await agent.stream(
 > Open a public LangSmith run for this example.
 
 ```shell
+[main agent] step: FilesystemMiddleware.before_agent
+[main agent] step: patchToolCallsMiddleware.before_agent
 [main agent] step: model_request
-  [tools:call_abc123] step: model_request
-  [tools:call_abc123] step: tools
-  [tools:call_abc123] step: model_request
+  [tools:<task_id>] step: FilesystemMiddleware.before_agent
+  [tools:<task_id>] step: patchToolCallsMiddleware.before_agent
+  [tools:<task_id>] step: model_request
+  [tools:<task_id>] step: tools
+  [tools:<task_id>] step: model_request
 
 Subagent complete: task
   Result: ## AI Safety Report...
 [main agent] step: model_request
+[main agent] step: parentNotifierMiddleware.after_agent
 ```
 
 ## LLM tokens
@@ -792,6 +797,8 @@ Subagent complete: task
 Use `stream_mode="messages"` to stream individual tokens from both the main agent and subagents. Each message event includes metadata that identifies the source agent.
 
 ```ts
+import { AIMessage } from "langchain";
+
 let currentSource = "";
 
 for await (const [namespace, chunk] of await agent.stream(
@@ -817,7 +824,7 @@ for await (const [namespace, chunk] of await agent.stream(
       process.stdout.write(`\n\n--- [subagent: ${subagentNs}] ---\n`);
       currentSource = subagentNs;
     }
-    if (message.text) {
+    if (AIMessage.isInstance(message) && message.text) {
       process.stdout.write(message.text);
     }
   } else {
@@ -826,7 +833,7 @@ for await (const [namespace, chunk] of await agent.stream(
       process.stdout.write(`\n\n--- [main agent] ---\n`);
       currentSource = "main";
     }
-    if (message.text) {
+    if (AIMessage.isInstance(message) && message.text) {
       process.stdout.write(message.text);
     }
   }
@@ -1443,9 +1450,13 @@ for await (const [namespace, chunk] of await agent.stream(
 > Open a public LangSmith run for this example.
 
 ```shell
-[tools:call_abc123] { status: 'fetching', progress: 0 }
-[tools:call_abc123] { status: 'analyzing', progress: 50 }
-[tools:call_abc123] { status: 'complete', progress: 100 }
+[tools:<task_id>] {
+  status: 'starting',
+  topic: 'customer satisfaction trends',
+  progress: 0
+}
+[tools:<task_id>] { status: 'analyzing', progress: 50 }
+[tools:<task_id>] { status: 'complete', progress: 100 }
 ```
 
 ## Stream multiple modes
@@ -1698,10 +1709,10 @@ for await (const [namespace, mode, data] of await agent.stream(
 
 ## Related
 
-* [Human-in-the-loop](human-in-the-loop.md)—Configure approval workflows for sensitive tool operations
-* [Subagents](subagents.md)—Configure and use subagents with Deep Agents
-* [Frontend streaming](frontend/overview.md)—Build React UIs with [`useStream`](https://reference.langchain.com/javascript/langchain-react/index/useStream) for Deep Agents
-* [LangChain Event Streaming](../langchain/event-streaming.md)—General streaming concepts with LangChain agents
+* [Human-in-the-loop](human-in-the-loop.md): Configure approval workflows for sensitive tool operations
+* [Subagents](subagents.md): Configure and use subagents with Deep Agents
+* [Frontend streaming](frontend/overview.md): Build React UIs with [`useStream`](https://reference.langchain.com/javascript/langchain-react/index/useStream) for Deep Agents
+* [LangChain streaming](../langchain/streaming.md): General streaming concepts with LangChain agents
 
 ***
 

@@ -216,6 +216,14 @@ paths:
                 title: >-
                   Response Send Sso Email Confirmation Api V1 Sso Email
                   Verification Send Post
+        '403':
+          description: >-
+            The domain is verified, but the user is not allowed to join the
+            organization.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
         '422':
           description: Validation Error
           content:
@@ -240,6 +248,28 @@ components:
         - email
         - saml_provider_id
       title: SSOEmailVerificationSendRequest
+    ProblemDetails:
+      properties:
+        type:
+          type: string
+          title: Type
+        title:
+          type: string
+          title: Title
+        status:
+          type: integer
+          title: Status
+        detail:
+          type: string
+          title: Detail
+      type: object
+      required:
+        - type
+        - title
+        - status
+        - detail
+      title: ProblemDetails
+      description: Problem details describing an error response, as defined by RFC 7807.
     HTTPValidationError:
       properties:
         detail:

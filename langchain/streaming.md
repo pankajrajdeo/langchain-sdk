@@ -79,22 +79,16 @@ agent = create_agent(
     checkpointer=InMemorySaver()
 )
 config = {"configurable": {"thread_id": str(uuid7())}}
-stream = agent.stream_events(  # [!code highlight]
+for chunk in agent.stream(  # [!code highlight]
     {"messages": [{"role": "user", "content": "What is the weather in SF?"}]},
     config=config,
-    version="v3",  # [!code highlight]
-)
-for kind, item in stream.interleave("messages", "tool_calls"):  # [!code highlight]
-    if kind == "messages":
-        for token in item.text:
-            print(token, end="", flush=True)
-    elif kind == "tool_calls":
-        print(f"\nTool call: {item.tool_name}({item.input})")
-        for delta in item.output_deltas:
-            print(delta, end="", flush=True)
-        print(f"\nTool result: {item.output}")
-
-final_state = stream.output  # [!code highlight]
+    stream_mode="updates",
+    version="v2",  # [!code highlight]
+):
+    if chunk["type"] == "updates":  # [!code highlight]
+        for step, data in chunk["data"].items():  # [!code highlight]
+            print(f"step: {step}")
+            print(f"content: {data['messages'][-1].content_blocks}")
 ```
 
 **OpenAI**
@@ -114,22 +108,16 @@ agent = create_agent(
     checkpointer=InMemorySaver()
 )
 config = {"configurable": {"thread_id": str(uuid7())}}
-stream = agent.stream_events(  # [!code highlight]
+for chunk in agent.stream(  # [!code highlight]
     {"messages": [{"role": "user", "content": "What is the weather in SF?"}]},
     config=config,
-    version="v3",  # [!code highlight]
-)
-for kind, item in stream.interleave("messages", "tool_calls"):  # [!code highlight]
-    if kind == "messages":
-        for token in item.text:
-            print(token, end="", flush=True)
-    elif kind == "tool_calls":
-        print(f"\nTool call: {item.tool_name}({item.input})")
-        for delta in item.output_deltas:
-            print(delta, end="", flush=True)
-        print(f"\nTool result: {item.output}")
-
-final_state = stream.output  # [!code highlight]
+    stream_mode="updates",
+    version="v2",  # [!code highlight]
+):
+    if chunk["type"] == "updates":  # [!code highlight]
+        for step, data in chunk["data"].items():  # [!code highlight]
+            print(f"step: {step}")
+            print(f"content: {data['messages'][-1].content_blocks}")
 ```
 
 **Anthropic**
@@ -149,22 +137,16 @@ agent = create_agent(
     checkpointer=InMemorySaver()
 )
 config = {"configurable": {"thread_id": str(uuid7())}}
-stream = agent.stream_events(  # [!code highlight]
+for chunk in agent.stream(  # [!code highlight]
     {"messages": [{"role": "user", "content": "What is the weather in SF?"}]},
     config=config,
-    version="v3",  # [!code highlight]
-)
-for kind, item in stream.interleave("messages", "tool_calls"):  # [!code highlight]
-    if kind == "messages":
-        for token in item.text:
-            print(token, end="", flush=True)
-    elif kind == "tool_calls":
-        print(f"\nTool call: {item.tool_name}({item.input})")
-        for delta in item.output_deltas:
-            print(delta, end="", flush=True)
-        print(f"\nTool result: {item.output}")
-
-final_state = stream.output  # [!code highlight]
+    stream_mode="updates",
+    version="v2",  # [!code highlight]
+):
+    if chunk["type"] == "updates":  # [!code highlight]
+        for step, data in chunk["data"].items():  # [!code highlight]
+            print(f"step: {step}")
+            print(f"content: {data['messages'][-1].content_blocks}")
 ```
 
 **OpenRouter**
@@ -184,22 +166,16 @@ agent = create_agent(
     checkpointer=InMemorySaver()
 )
 config = {"configurable": {"thread_id": str(uuid7())}}
-stream = agent.stream_events(  # [!code highlight]
+for chunk in agent.stream(  # [!code highlight]
     {"messages": [{"role": "user", "content": "What is the weather in SF?"}]},
     config=config,
-    version="v3",  # [!code highlight]
-)
-for kind, item in stream.interleave("messages", "tool_calls"):  # [!code highlight]
-    if kind == "messages":
-        for token in item.text:
-            print(token, end="", flush=True)
-    elif kind == "tool_calls":
-        print(f"\nTool call: {item.tool_name}({item.input})")
-        for delta in item.output_deltas:
-            print(delta, end="", flush=True)
-        print(f"\nTool result: {item.output}")
-
-final_state = stream.output  # [!code highlight]
+    stream_mode="updates",
+    version="v2",  # [!code highlight]
+):
+    if chunk["type"] == "updates":  # [!code highlight]
+        for step, data in chunk["data"].items():  # [!code highlight]
+            print(f"step: {step}")
+            print(f"content: {data['messages'][-1].content_blocks}")
 ```
 
 **Fireworks**
@@ -219,22 +195,16 @@ agent = create_agent(
     checkpointer=InMemorySaver()
 )
 config = {"configurable": {"thread_id": str(uuid7())}}
-stream = agent.stream_events(  # [!code highlight]
+for chunk in agent.stream(  # [!code highlight]
     {"messages": [{"role": "user", "content": "What is the weather in SF?"}]},
     config=config,
-    version="v3",  # [!code highlight]
-)
-for kind, item in stream.interleave("messages", "tool_calls"):  # [!code highlight]
-    if kind == "messages":
-        for token in item.text:
-            print(token, end="", flush=True)
-    elif kind == "tool_calls":
-        print(f"\nTool call: {item.tool_name}({item.input})")
-        for delta in item.output_deltas:
-            print(delta, end="", flush=True)
-        print(f"\nTool result: {item.output}")
-
-final_state = stream.output  # [!code highlight]
+    stream_mode="updates",
+    version="v2",  # [!code highlight]
+):
+    if chunk["type"] == "updates":  # [!code highlight]
+        for step, data in chunk["data"].items():  # [!code highlight]
+            print(f"step: {step}")
+            print(f"content: {data['messages'][-1].content_blocks}")
 ```
 
 **Baseten**
@@ -254,22 +224,16 @@ agent = create_agent(
     checkpointer=InMemorySaver()
 )
 config = {"configurable": {"thread_id": str(uuid7())}}
-stream = agent.stream_events(  # [!code highlight]
+for chunk in agent.stream(  # [!code highlight]
     {"messages": [{"role": "user", "content": "What is the weather in SF?"}]},
     config=config,
-    version="v3",  # [!code highlight]
-)
-for kind, item in stream.interleave("messages", "tool_calls"):  # [!code highlight]
-    if kind == "messages":
-        for token in item.text:
-            print(token, end="", flush=True)
-    elif kind == "tool_calls":
-        print(f"\nTool call: {item.tool_name}({item.input})")
-        for delta in item.output_deltas:
-            print(delta, end="", flush=True)
-        print(f"\nTool result: {item.output}")
-
-final_state = stream.output  # [!code highlight]
+    stream_mode="updates",
+    version="v2",  # [!code highlight]
+):
+    if chunk["type"] == "updates":  # [!code highlight]
+        for step, data in chunk["data"].items():  # [!code highlight]
+            print(f"step: {step}")
+            print(f"content: {data['messages'][-1].content_blocks}")
 ```
 
 **Ollama**
@@ -289,22 +253,16 @@ agent = create_agent(
     checkpointer=InMemorySaver()
 )
 config = {"configurable": {"thread_id": str(uuid7())}}
-stream = agent.stream_events(  # [!code highlight]
+for chunk in agent.stream(  # [!code highlight]
     {"messages": [{"role": "user", "content": "What is the weather in SF?"}]},
     config=config,
-    version="v3",  # [!code highlight]
-)
-for kind, item in stream.interleave("messages", "tool_calls"):  # [!code highlight]
-    if kind == "messages":
-        for token in item.text:
-            print(token, end="", flush=True)
-    elif kind == "tool_calls":
-        print(f"\nTool call: {item.tool_name}({item.input})")
-        for delta in item.output_deltas:
-            print(delta, end="", flush=True)
-        print(f"\nTool result: {item.output}")
-
-final_state = stream.output  # [!code highlight]
+    stream_mode="updates",
+    version="v2",  # [!code highlight]
+):
+    if chunk["type"] == "updates":  # [!code highlight]
+        for step, data in chunk["data"].items():  # [!code highlight]
+            print(f"step: {step}")
+            print(f"content: {data['messages'][-1].content_blocks}")
 ```
 
 > [card] [View example trace](https://smith.langchain.com/public/d03fd07d-595e-403a-9ac0-9aed4b9d5e6d/r)
@@ -540,6 +498,7 @@ To stream thinking tokens from an agent, use `stream_mode="messages"` and filter
 
 ```python
 from langchain.agents import create_agent
+from langchain.messages import AIMessageChunk
 from langchain_anthropic import ChatAnthropic
 from langchain_core.runnables import Runnable
 
@@ -558,15 +517,20 @@ agent: Runnable = create_agent(
     tools=[get_weather],
 )
 
-stream = agent.stream_events(  # [!code highlight]
+for chunk in agent.stream(
     {"messages": [{"role": "user", "content": "What is the weather in SF?"}]},
-    version="v3",
-)
-for message in stream.messages:
-    for token in message.reasoning:
-        print(f"[thinking] {token}", end="")
-    for token in message.text:
-        print(token, end="", flush=True)
+    stream_mode="messages",  # [!code highlight]
+    version="v2",  # [!code highlight]
+):
+    token, metadata = chunk["data"]
+    if not isinstance(token, AIMessageChunk):
+        continue
+    reasoning = [b for b in token.content_blocks if b["type"] == "reasoning"]
+    text = [b for b in token.content_blocks if b["type"] == "text"]
+    if reasoning:
+        print(f"[thinking] {reasoning[0]['reasoning']}", end="")
+    if text:
+        print(text[0]["text"], end="")
 ```
 
 > [card] [View example trace](https://smith.langchain.com/public/bd79ab0d-e2eb-4775-838a-7404d3c8a453/r)

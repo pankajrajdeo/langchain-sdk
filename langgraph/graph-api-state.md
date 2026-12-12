@@ -445,7 +445,7 @@ Output of graph invocation: {'a': 'set by node_3'}
 
 Input, output, and private schemas constrain what each node reads and what `invoke` returns. They do **not** hide channels from [streaming](streaming.md).
 
-Values streaming emits **all** state channels by default, including private ones. That applies to the values projection from [event streaming](event-streaming.md) (`stream.values` on `stream_events` / `streamEvents` with `version="v3"`), and to `graph.stream` with `stream_mode="values"` / `streamMode: "values"`. Values streaming uses the full state, not the output schema. A private channel can be missing from `invoke` output but visible in the stream.
+Values streaming (`stream_mode="values"` in Python, `streamMode: "values"` in JavaScript) emits **all** state channels by default, including private ones. Values streaming uses the full state, not the output schema. A private channel can be missing from `invoke` output but visible in the stream.
 
 This example uses distinct input, output, overall, and private schemas. `invoke` returns only the output schema:
 
@@ -498,12 +498,11 @@ graph.invoke({"user_input": "My"})
 >
 > Open a public LangSmith run for this example.
 
-Streaming with the values projection still includes the private `bar` channel:
+Streaming with `stream_mode="values"` still includes the private `bar` channel:
 
 ```python
-stream = graph.stream_events({"user_input": "My"}, version="v3")
-for snapshot in stream.values:
-    print(snapshot)
+for chunk in graph.stream({"user_input": "My"}, stream_mode="values", version="v2"):
+    print(chunk["data"])
 # {'user_input': 'My'}
 # {'foo': 'My name', 'user_input': 'My'}
 # {'foo': 'My name', 'user_input': 'My', 'bar': 'My name is'}        # <-- private channel
@@ -517,12 +516,13 @@ for snapshot in stream.values:
 To restrict streamed values to specific channels (for example, only the output schema), pass `output_keys` to `graph.stream`:
 
 ```python
-for snapshot in graph.stream(
+for chunk in graph.stream(
     {"user_input": "My"},
     stream_mode="values",
     output_keys=["graph_output"],  # [!code highlight]
+    version="v2",
 ):
-    print(snapshot)
+    print(chunk["data"])
 # {'graph_output': 'My name is Lance'}
 ```
 
@@ -724,7 +724,6 @@ See below for additional features of Pydantic model state:
 
 * [Graph API overview](graph-api.md#state)
 * [Working with messages in graph state](graph-api.md#working-with-messages-in-graph-state)
-* [Event streaming](event-streaming.md)
 * [Streaming](streaming.md)
 * [Use the Graph API](use-graph-api.md)
 

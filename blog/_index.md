@@ -1,13 +1,13 @@
 ---
 title: "blog"
-description: "Index of 576 pages and 0 subdirectories under blog."
+description: "Index of 579 pages and 0 subdirectories under blog."
 category: "index"
 tags: [index, blog]
 ---
 
 # blog
 
-576 pages here.
+579 pages here.
 
 ## Files
 
@@ -162,6 +162,7 @@ tags: [index, blog]
 - [How Dataherald Makes Natural Language to SQL Easy](dataherald.md) - Discover how Dataherald&#39;s open-source NL-to-SQL engine uses LangChain agents and fine-tuned LLMs to convert natural language into accurate SQL queries.
 - [Dataset schemas for fast and iterative data curation in LangSmith](dataset-schemas.md) - Define and flexibly manage dataset schemas in LangSmith. Validate examples against a defined schema, and update the schema easily in the LangSmith UI.
 - [Debugging Deep Agents with LangSmith](debugging-deep-agents-with-langsmith.md) - Debug deep agents with LangSmith&#39;s tracing and analysis. Analyze complex traces, optimize prompts with Polly, and improve performance.
+- [December 2026: LangChain Newsletter](december-2026-langchain-newsletter.md) - Top findings from our 2027 State of Agent Engineering report, from 1,100+ agent engineers and executives, plus LangSmith Managed Agents and Engine Goals.
 - [Deconstructing RAG](deconstructing-rag.md) - Explore advanced RAG techniques for LLM applications: query transformations, routing, indexing, and post-processing to improve retrieval.
 - [New in Deep Agents v0.6](deep-agents-0-6.md) - Deep Agents 0.6 ships a code interpreter, harness profiles, streaming v3, delta channels, and ContextHub, making agents faster, cheaper, and more scalable.
 - [Deep Agents Code on NemoClaw: a governed blueprint for your most sensitive code](deep-agents-code-on-nemoclaw-a-governed-blueprint-for-your-most-sensitive-code.md) - Run Deep Agents Code on NVIDIA NemoClaw with deny-by-default networking, human approval, and audit logs for sensitive code modernization.
@@ -444,6 +445,7 @@ tags: [index, blog]
 - [New in LangSmith Engine: &gt;2x better issue detection](new-in-langsmith-engine-2x-better-issue-detection.md) - LangSmith Engine now detects agent issues over 2x better, proposes stronger fixes, supports Slack and Linear workflows, and is available for self-hosted deployments.
 - [New in LangSmith Fleet: Bring agents into Slack in one click](new-in-langsmith-fleet-bring-agents-into-slack-in-one-click.md) - Build custom AI agents in Fleet without code, then deploy them to Slack in one click. Give agents custom identities, use them in channels and threads, and keep work moving where your team already...
 - [Not Another Workflow Builder](not-another-workflow-builder.md) - Why LangChain hasn&#39;t built a workflow builder and what we&#39;re building instead: no-code agents and better code generation.
+- [November 2026: LangChain Newsletter](november-2026-langchain-newsletter.md) - LangChain raised a $300M Series C led by CapitalG. This month: a live session with Harrison on the future of agents and a new LangChain Academy course on Managed Agents.
 - [LangChain Announces Enterprise Agentic AI Platform Built with NVIDIA](nvidia-enterprise.md) - Build, deploy, and monitor production-grade AI agents at scale with LangChain&#39;s enterprise agentic AI platform integrated with NVIDIA.
 - [LangChain Integrates NVIDIA NIM for GPU-optimized LLM Inference in RAG](nvidia-nim.md) - Roughly a year and a half ago, OpenAI launched ChatGPT and the generative AI era really kicked off. Since then we’ve seen rapid growth and widespread adoption by all types of industries and all types...
 - [October 2026: LangChain Newsletter](october-2026-langchain-newsletter.md) - What we shipped at Interrupt NYC and London: LangSmith AI Search, Engine v2, Trajectories, Custom Apps, Fine-Tuning, and Managed Deep Agents v0.9.
@@ -502,6 +504,7 @@ tags: [index, blog]
 - [Scaling Agents in Europe &amp; The Middle East: Lessons from Schneider Electric, Vodafone, and monday.com](scaling-agents-in-europe-the-middle-east-lessons-from-schneider-electric-vodafone-and-monday-com.md) - A guide on scaling agents in Europe &amp; the Middle East to see how Schneider Electric, Vodafone, and monday.com are approaching production AI at scale, from establishing shared agent platforms and...
 - [Scaling Agents in Healthcare & Life Sciences: Lessons from Madrigal Pharmaceuticals, Abridge, and Vizient](scaling-agents-in-healthcare-life-sciences-lessons-from-madrigal-pharmaceuticals-abridge-and-vizient.md) - Agent programs in healthcare and life sciences are being built under a different set of constraints than those in most industries. There’s plenty of upside if the constraints can be resolved. Success...
 - [SCIPE - Systematic Chain Improvement and Problem Evaluation](scipe-systematic-chain-improvement-and-problem-evaluation.md) - Debug LLM chains faster with SCIPE. Automatically identify underperforming nodes causing failures in your AI applications—no labeled data required.
+- [What It Actually Takes to Build on the Second Frontier of Intelligence](second-frontier-of-intelligence.md) - How we used LangSmith to cut our agent’s costs by 42% without sacrificing quality.
 - [A Developer’s First 10 Minutes: Secure LangChain Agents with Cisco AI Defense](secure-agents-cisco-ai-defense.md) - Cisco AI Defense integrates with LangChain middleware to enforce runtime security for agents, blocking prompt injection, PII exposure, and risky tool calls from one place.
 - [Building Self-Correcting Memory in OpenWiki](self-correcting-memory-openwiki.md) - Learn how OpenWiki uses evidence-backed claims to detect stale knowledge, reduce hallucinations, and build self-correcting memory for evolving codebases.
 - [Using Feedback to Improve Your Application: Self Learning GPTs](self-learning-gpts.md) - Build LLM applications that improve from user feedback. Learn how LangSmith captures feedback, creates datasets, and optimizes prompts automatically.

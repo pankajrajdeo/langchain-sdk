@@ -20,9 +20,12 @@ drives the pump when its buffer is empty. The same nesting
 limitation as the sync path applies — see `stream_events` for
 details.
 
-!!! warning
+!!! warning "Deprecated v3 streaming API"
 
-    The `version="v3"` API is experimental and may change.
+    `version="v3"` is deprecated and will be removed in LangGraph
+    1.4.0. Use `astream()` with `stream_mode` and `version="v2"`
+    instead. See the
+    [migration guide](../../../../../../migrate/event-streaming.md).
 
 See `stream_events` for full argument and return documentation.
 
@@ -42,4 +45,4 @@ astream_events(
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langgraph/blob/7c7d5cb3ea9da0a83685cc9be6e73799470afe1c/libs/langgraph/langgraph/pregel/main.py#L3859)
+[View source on GitHub](https://github.com/langchain-ai/langgraph/blob/288f4046d72b2af31b1c5a9b3b8f5ce6a97ed0db/libs/langgraph/langgraph/pregel/main.py#L3866)

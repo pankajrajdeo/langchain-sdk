@@ -24,6 +24,8 @@ agent:
 
 [Agent Server](agent-server.md) is an API platform for creating and managing agent-based applications. It provides built-in persistence, a task queue, and supports deploying, configuring, and running assistants (agentic workflows) at scale. This changelog documents all notable updates, features, and fixes to Agent Server releases.
 
+For fixes that change what a client receives from a stream, see [Streaming behavior changes](streaming-behavior-changes.md).
+
 ## Release cadence
 
 `langgraph-api` maintains three release streams:

@@ -22,7 +22,13 @@ agent:
 
 > Stream subagents, messages, tool calls, and final output from Deep Agents.
 
-This page covers streaming concerns specific to Deep Agents—most importantly, streaming from delegated subagents via `stream.subagents`. For general agent streaming (`stream.messages`, `stream.values`, tool calls, custom updates), see [LangChain Event Streaming](../langchain/event-streaming.md).
+> [!WARNING]
+>
+> Event streaming is deprecated, and a future release will remove it. To move to `stream()` and stream modes, see [Move from event streaming to stream()](../migrate/event-streaming.md).
+
+This page documents the deprecated Deep Agents event streaming API for reference while you migrate. For new work, use `stream()` and stream modes: see [Deep Agents streaming](streaming.md) and [Move from event streaming to stream()](../migrate/event-streaming.md).
+
+The deprecated API's Deep Agents-specific surface is streaming from delegated subagents via `stream.subagents`. For the general deprecated agent projections (`stream.messages`, `stream.values`, tool calls, custom updates), see [LangChain Event Streaming](../langchain/event-streaming.md).
 
 ## Stream subagents
 

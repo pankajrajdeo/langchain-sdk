@@ -1427,9 +1427,9 @@ For the default Deep Agents middleware stack, see [Customization](customization.
 
 ## Frontend
 
-Deep Agents use [`useStream`](../langchain/frontend/overview.md) to connect your UI to the agent backend. [`useStream`](https://reference.langchain.com/javascript/langchain-react/index/useStream) is a frontend hook (available for React, Vue, Svelte, and Angular) that streams messages, subagent progress, and custom state from your agent in real time.
+Deep Agents use [`useStream`](../langchain/frontend/overview.md) to connect your UI to the agent backend. [`useStream`](https://reference.langchain.com/javascript/langchain-react/index/useStream) is a React hook from `@langchain/react` that streams messages, subagent progress, and custom state from your agent in real time.
 
-Locally, `useStream` points at `http://localhost:2024`. In production, point it at your [Agent Server](../langsmith/agent-server.md) and configure reconnection so users don't lose progress if their connection drops.
+Locally, `useStream` points at `http://localhost:2024`. In production, point it at your [Agent Server](../langsmith/agent-server.md). A run keeps going on the server when the connection drops, so users do not lose progress. `useStream` reconnects up to `maxReconnectAttempts` times (5 by default), and a page that loads the thread again joins its running run. See [Join & rejoin streams](../langchain/frontend/join-rejoin.md).
 
 ```tsx
 import { useStream } from "@langchain/react";
@@ -1442,15 +1442,12 @@ function App() {
 }
 ```
 
-For deep agent workflows that spawn many subagents, set a high `recursionLimit` when submitting to avoid cutting off long-running executions:
+For deep agent workflows that spawn many subagents, set a high `recursion_limit` when submitting to avoid cutting off long-running executions:
 
 ```tsx
 stream.submit(
   { messages: [{ type: "human", content: text }] },
-  {
-    streamSubgraphs: true,
-    config: { recursionLimit: 10000 },
-  },
+  { config: { recursion_limit: 10000 } },
 );
 ```
 

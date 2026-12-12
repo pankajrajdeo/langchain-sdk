@@ -34,7 +34,7 @@ You can find information about Azure OpenAI's latest models and their costs, con
 >
 > **Use `ChatOpenAI` with v1 API (recommended)**
 >
-> Azure OpenAI's [v1 API](https://learn.microsoft.com/en-us/azure/ai-foundry/openai/api-version-lifecycle?tabs=python) (Generally Available as of August 2025) allows you to use [`ChatOpenAI`](openai.md#using-with-azure-openai) directly with Azure endpoints. This removes the need for dated `api-version` parameters and provides native support for Microsoft Entra ID authentication with automatic token refresh.
+> Azure OpenAI's [v1 API](https://learn.microsoft.com/en-us/azure/foundry/openai/api-version-lifecycle?tabs=python) (Generally Available as of August 2025) allows you to use [`ChatOpenAI`](openai.md#using-with-azure-openai) directly with Azure endpoints. This removes the need for dated `api-version` parameters and provides native support for Microsoft Entra ID authentication with automatic token refresh.
 >
 > We continue to support [`AzureChatOpenAI`](https://reference.langchain.com/python/langchain-openai/chat_models/azure/AzureChatOpenAI), which now shares the same underlying base implementation as [`ChatOpenAI`](https://reference.langchain.com/python/langchain-openai/chat_models/base/ChatOpenAI), which interfaces with OpenAI services directly.
 >
@@ -125,7 +125,7 @@ os.environ["LANGSMITH_TRACING"] = "true"
 
 ### ChatOpenAI with v1 API
 
-Set `base_url` to your Azure endpoint with `/openai/v1/` appended. With the v1 API you can call any model deployed in [Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-foundry/) (including OpenAI, Llama, DeepSeek, Mistral, and Phi) through a single interface by pointing `model` at your deployment name.
+Set `base_url` to your Azure endpoint with `/openai/v1/` appended. With the v1 API you can call any model deployed in [Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/) (including OpenAI, Llama, DeepSeek, Mistral, and Phi) through a single interface by pointing `model` at your deployment name.
 
 > [tab] Entra ID (recommended)
 >
@@ -294,7 +294,7 @@ llm = ChatOpenAI(
 
 ## Responses API
 
-Azure OpenAI supports the [Responses API](https://learn.microsoft.com/en-us/azure/ai-foundry/openai/how-to/responses), which provides stateful conversations, built-in server-side tools (web search, code interpreter, image generation, file search, and remote MCP), and structured reasoning summaries. [`ChatOpenAI`](https://reference.langchain.com/python/langchain-openai/chat_models/base/ChatOpenAI) automatically routes to the Responses API when you set the `reasoning` parameter, or you can opt in explicitly with `use_responses_api=True`:
+Azure OpenAI supports the [Responses API](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/responses), which provides stateful conversations, built-in server-side tools (web search, code interpreter, image generation, file search, and remote MCP), and structured reasoning summaries. [`ChatOpenAI`](https://reference.langchain.com/python/langchain-openai/chat_models/base/ChatOpenAI) automatically routes to the Responses API when you set the `reasoning` parameter, or you can opt in explicitly with `use_responses_api=True`:
 
 ### Invoke without built-in tools
 
@@ -384,11 +384,11 @@ Azure OpenAI supports the [Responses API](https://learn.microsoft.com/en-us/azur
 > print(response.text)
 ```
 
-For details on built-in tools and how to use them, see the [Azure OpenAI Responses API docs](https://learn.microsoft.com/en-us/azure/ai-foundry/openai/how-to/responses).
+For details on built-in tools and how to use them, see the [Azure OpenAI Responses API docs](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/responses).
 
 ## Reasoning effort and summary
 
-Azure OpenAI [reasoning models](https://learn.microsoft.com/en-us/azure/ai-foundry/openai/how-to/reasoning) (for example, `o4-mini`, `gpt-5`) spend extra tokens thinking through a request before producing their final answer. With `ChatOpenAI` on the v1 API, you can configure how much effort the model spends reasoning and optionally request a summary of its chain of thought.
+Azure OpenAI [reasoning models](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/reasoning) (for example, `o4-mini`, `gpt-5`) spend extra tokens thinking through a request before producing their final answer. With `ChatOpenAI` on the v1 API, you can configure how much effort the model spends reasoning and optionally request a summary of its chain of thought.
 
 ### Reasoning effort
 

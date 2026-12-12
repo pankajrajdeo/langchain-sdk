@@ -51,10 +51,9 @@ agent streams.
 >
 > The code examples use `useStream<typeof myAgent>` for type-safe stream state. See Type inference for [Python](overview.md#type-inference) or [JavaScript](../../javascript/langchain/frontend/overview.md#type-inference) backends.
 
-**React**
-
 ```tsx
 import { useStream } from "@langchain/react";
+import { AIMessage } from "langchain";
 
 const AGENT_URL = "http://localhost:2024";
 
@@ -66,82 +65,15 @@ export function Chat() {
 
   return (
     <div>
-      {stream.messages.map((msg) => (
-        <Message key={msg.id} message={msg} toolCalls={stream.toolCalls} />
-      ))}
+      {stream.messages.map((msg) =>
+        AIMessage.isInstance(msg) ? (
+          <Message key={msg.id} message={msg} toolCalls={stream.toolCalls} />
+        ) : (
+          <p key={msg.id}>{msg.text}</p>
+        ),
+      )}
     </div>
   );
-}
-```
-
-**Vue**
-
-```vue
-<script setup lang="ts">
-import { useStream } from "@langchain/vue";
-
-const AGENT_URL = "http://localhost:2024";
-
-const stream = useStream<typeof myAgent>({
-  apiUrl: AGENT_URL,
-  assistantId: "tool_calling",
-});
-</script>
-
-<template>
-  <div>
-    <Message
-      v-for="msg in stream.messages.value"
-      :key="msg.id"
-      :message="msg"
-      :tool-calls="stream.toolCalls.value"
-    />
-  </div>
-</template>
-```
-
-**Svelte**
-
-```svelte
-<script lang="ts">
-  import { useStream } from "@langchain/svelte";
-
-  const AGENT_URL = "http://localhost:2024";
-
-  const stream = useStream<typeof myAgent>({
-    apiUrl: AGENT_URL,
-    assistantId: "tool_calling",
-  });
-</script>
-
-<div>
-  {#each stream.messages as msg (msg.id)}
-    <Message message={msg} toolCalls={stream.toolCalls} />
-  {/each}
-</div>
-```
-
-**Angular**
-
-```ts
-import { Component } from "@angular/core";
-import { injectStream } from "@langchain/angular";
-
-const AGENT_URL = "http://localhost:2024";
-
-@Component({
-  selector: "app-chat",
-  template: `
-    @for (msg of stream.messages(); track msg.id) {
-      <app-message [message]="msg" [toolCalls]="stream.toolCalls()" />
-    }
-  `,
-})
-export class ChatComponent {
-  stream = injectStream<typeof myAgent>({
-    apiUrl: AGENT_URL,
-    assistantId: "tool_calling",
-  });
 }
 ```
 
@@ -162,7 +94,7 @@ interface AssembledToolCall<
   input: TInput;
   args: TInput;
   output: TOutput | null;
-  status: "running" | "finished" | "error";
+  status: "running" | "finished" | "error" | "incomplete";
   error: string | undefined;
 }
 ```
@@ -176,8 +108,13 @@ interface AssembledToolCall<
 | `input` | Structured arguments the agent passed to the tool |
 | `args` | Alias for `input`, matching message-level tool calls |
 | `output` | Tool output after a successful call, or `null` while running or after an error |
-| `status` | Lifecycle state: `"running"`, `"finished"`, or `"error"` |
+| `status` | Lifecycle state: `"running"`, `"finished"`, `"error"`, or `"incomplete"` |
 | `error` | Error details when the tool call fails |
+
+A call is `"incomplete"` when it has no result and no run is streaming one: the
+run stopped, failed, or waits on an interrupt. Check `stream.interrupt` to tell
+a call that waits on an approval from one whose run ended. A run that resumes
+the call makes it `"running"` again.
 
 ## Filtering tool calls per message
 
@@ -211,7 +148,8 @@ function Message({
 ## Building specialized tool cards
 
 Rather than dumping raw JSON, build dedicated UI components for each tool. Use
-`name` to select the right card:
+`name` to select the right card. `input` and `output` are typed as `unknown`, so
+cast them to the types the card expects:
 
 ```tsx
 function ToolCard({ toolCall }: { toolCall: AssembledToolCall }) {
@@ -223,9 +161,18 @@ function ToolCard({ toolCall }: { toolCall: AssembledToolCall }) {
     return <ErrorCard name={toolCall.name} error={toolCall.error} />;
   }
 
+  if (toolCall.status === "incomplete") {
+    return <IncompleteCard name={toolCall.name} />;
+  }
+
   switch (toolCall.name) {
     case "get_weather":
-      return <WeatherCard input={toolCall.input} output={toolCall.output} />;
+      return (
+        <WeatherCard
+          input={toolCall.input as WeatherInput}
+          output={toolCall.output as WeatherOutput}
+        />
+      );
     case "calculator":
       return (
         <CalculatorCard input={toolCall.input} output={toolCall.output} />
@@ -241,12 +188,15 @@ function ToolCard({ toolCall }: { toolCall: AssembledToolCall }) {
 ### Weather card example
 
 ```tsx
+type WeatherInput = { location: string };
+type WeatherOutput = { temperature: number; condition: string };
+
 function WeatherCard({
   input,
   output,
 }: {
-  input: { location: string };
-  output: { temperature: number; condition: string };
+  input: WeatherInput;
+  output: WeatherOutput;
 }) {
   return (
     <div className="rounded-lg border p-4">
@@ -359,8 +309,8 @@ function ToolCallList({ toolCalls }: { toolCalls: AssembledToolCall[] }) {
 
 Follow these guidelines when building tool call UIs:
 
-* **Always handle all three states**: `running`, `finished`, and `error`.
-  Users should never see a blank card.
+* **Always handle all four states**: `running`, `finished`, `error`, and
+  `incomplete`. Users should never see a blank card.
 * **Validate results safely**. Tool outputs are typed as `unknown` until you
   narrow them for a specific card.
 * **Provide a generic fallback**. Not every tool needs a bespoke card. Render

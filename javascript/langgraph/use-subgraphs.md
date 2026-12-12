@@ -130,14 +130,11 @@ const graph = builder.compile();
 >
 > const graph = builder.compile();
 >
-> const stream = await graph.streamEvents(
+> for await (const chunk of await graph.stream(
 >   { foo: "foo" },
->   { subgraphs: true, version: "v3" }
-> );
-> for await (const message of stream.messages) {
->   for await (const token of message.text) {
->     process.stdout.write(token);
->   }
+>   { subgraphs: true }
+> )) {
+>   console.log(chunk);
 > }
 ```
 >
@@ -216,14 +213,11 @@ const graph = builder.compile();
 >
 > const parentGraph = parent.compile();
 >
-> const stream = await parentGraph.streamEvents(
+> for await (const chunk of await parentGraph.stream(
 >   { myKey: "Bob" },
->   { subgraphs: true, version: "v3" }
-> );
-> for await (const message of stream.messages) {
->   for await (const token of message.text) {
->     process.stdout.write(token);
->   }
+>   { subgraphs: true }
+> )) {
+>   console.log(chunk);
 > }
 ```
 >
@@ -319,11 +313,8 @@ const graph = builder.compile();
 >
 > const graph = builder.compile();
 >
-> const stream = await graph.streamEvents({ foo: "foo" }, { version: "v3" });
-> for await (const message of stream.messages) {
->   for await (const token of message.text) {
->     process.stdout.write(token);
->   }
+> for await (const chunk of await graph.stream({ foo: "foo" })) {
+>   console.log(chunk);
 > }
 ```
 >
@@ -861,15 +852,14 @@ for await (const chunk of await graph.stream(
 >
 > const graph = builder.compile();
 >
-> const stream = await graph.streamEvents(
+> for await (const chunk of await graph.stream(
 >   { foo: "foo" },
 >   {
+>     streamMode: "updates",
 >     subgraphs: true,   // [!code highlight]
->     version: "v3",
 >   }
-> );
-> for await (const snapshot of stream.values) {
->   console.log(snapshot);
+> )) {
+>   console.log(chunk);
 > }
 ```
 >

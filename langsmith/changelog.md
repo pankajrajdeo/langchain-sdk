@@ -22,7 +22,7 @@ agent:
 
 > Weekly updates to LangSmith Cloud
 
-Weekly updates to [LangSmith Cloud](observability.md). For LangSmith Fleet, see the [Fleet changelog](fleet/changelog.md).
+Weekly updates to [LangSmith Cloud](observability.md). For LangSmith Fleet, see the [Fleet changelog](fleet/changelog.md). For Managed Agents, see the [Managed Agents changelog](python/managed-agents-changelog.md).
 
 **Subscribe**: This changelog includes an [RSS feed](https://docs.langchain.com/langsmith/changelog/rss.xml) that can integrate with [Slack](https://slack.com/help/articles/218688467-Add-RSS-feeds-to-Slack), [email](https://zapier.com/apps/email/integrations/rss/1441/send-new-rss-feed-entries-via-email), Discord bots like [Readybot](https://readybot.io/) or [RSS Feeds to Discord Bot](https://rss.app/en/bots/rssfeeds-discord-bot), and other subscription tools.
 

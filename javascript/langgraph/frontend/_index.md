@@ -11,6 +11,6 @@ tags: [index, javascript, langgraph, frontend]
 
 ## Files
 
-- [Custom stream channels](custom-stream-channels.md) - Stream custom server-side data to the frontend and read it with useExtension and useChannel
+- [Custom stream channels](custom-stream-channels.md) - Stream custom server-side data to the frontend and read it with useChannel and useChannelEffect
 - [Graph execution](graph-execution.md) - Visualize multi-step graph pipelines with per-node status and streaming content
 - [Overview](overview.md) - Render LangGraph agents to the frontend

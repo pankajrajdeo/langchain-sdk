@@ -30,7 +30,15 @@ Thank you! Your submission has been received!Oops! Something went wrong while su
 
 ### Recent stories
 
-![Introducing LangSmith Managed Agents](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b18cf93671e5aee80c113db_6b18cf7a2a0d1649c4969353_introducing-langsmith-managed-agents-cover.png)LangSmith
+![What It Actually Takes to Build on the Second Frontier of Intelligence](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b1d8f718e65edaaf1bd3714_6b1d8e95563e6961fef60bb8_second-frontier-webflow-cover.png)LangSmith
+
+## What It Actually Takes to Build on the Second Frontier of Intelligence
+
+![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69dcee60745f0e15b18ad4d5_sydney-runkle.png)![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6aadff9dce74725982225a2b_1779587287107.png)![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a056ea05f3880a1361b47cf_Harrison.avif)Sydney RunkleDaniel SheaHarrison ChaseDecember 12, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)10min![December 2026: What's new at LangChain](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b1c927a1a64551d5c030012_6b1c91d95a1614ce752644b9_December-2026-newsletter-blog.jpeg)Newsletter
+
+## December 2026: LangChain Newsletter
+
+![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69d50051c5c24f19b81fd73a_Group%202147239256-2.svg)The LangChain TeamDecember 10, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)2min![Introducing LangSmith Managed Agents](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b18cf93671e5aee80c113db_6b18cf7a2a0d1649c4969353_introducing-langsmith-managed-agents-cover.png)LangSmith
 
 ## Introducing LangSmith Managed Agents
 
@@ -86,15 +94,7 @@ Thank you! Your submission has been received!Oops! Something went wrong while su
 
 ## Protect sensitive data in your traces: new controls in LangSmith
 
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a8dd57932ec9d5fe5ad91d3_1727879885099.jpeg)Trammell SaltzgaberNovember 17, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)5min![What We’ve Learned Building Proactive Agents](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6afbe03740032458b5454817_6afbdfbd4417930ee7bc26c7_what-weve-learned-building-proactive-agents-cover.png)Agent Architecture
-
-## What We’ve Learned Building Proactive Agents
-
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69dcee60745f0e15b18ad4d5_sydney-runkle.png)Sydney RunkleNovember 17, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)7min![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6afb4de42e8c607285a6a62d_From%20tasks%20to%20agent%20goals.png)Harrison's In the Loop
-
-## From tasks to goals
-
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a056ea05f3880a1361b47cf_Harrison.avif)Harrison ChaseNovember 16, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)5min1...1 / 36
+![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a8dd57932ec9d5fe5ad91d3_1727879885099.jpeg)Trammell SaltzgaberNovember 17, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)5min1...1 / 37
 
 #### We couldn't find anything matching that.
 

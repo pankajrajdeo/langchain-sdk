@@ -14,6 +14,13 @@ tags: [reference, langgraph-sdk, sync, threads, syncthreadsclient, stream]
 
 Open a v3 thread-centric streaming session.
 
+!!! warning "Deprecated"
+    `client.threads.stream()` is deprecated and will be removed in
+    langgraph-sdk 0.5.0. Use `client.runs.stream()` to start a run and
+    stream it, `client.runs.join_stream()` to rejoin a run's stream, or
+    `client.threads.join_stream()` to follow every run on a thread. See
+    the [migration guide](../../../../../../migrate/event-streaming.md).
+
 ## Signature
 
 ```python
@@ -45,4 +52,4 @@ A `SyncThreadStream` to use as a context manager.
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langgraph/blob/ccf8409396af28493c2bfb15a79406dabb408c31/libs/sdk-py/langgraph_sdk/_sync/threads.py#L753)
+[View source on GitHub](https://github.com/langchain-ai/langgraph/blob/288f4046d72b2af31b1c5a9b3b8f5ce6a97ed0db/libs/sdk-py/langgraph_sdk/_sync/threads.py#L754)

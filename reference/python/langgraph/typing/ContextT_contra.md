@@ -20,4 +20,4 @@ ContextT_contra = TypeVar('ContextT_contra', bound=StateLike | None, contravaria
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langgraph/blob/7c7d5cb3ea9da0a83685cc9be6e73799470afe1c/libs/langgraph/langgraph/typing.py#L29)
+[View source on GitHub](https://github.com/langchain-ai/langgraph/blob/288f4046d72b2af31b1c5a9b3b8f5ce6a97ed0db/libs/langgraph/langgraph/typing.py#L29)

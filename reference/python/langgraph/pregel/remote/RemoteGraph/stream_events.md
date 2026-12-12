@@ -18,6 +18,13 @@ For `version="v3"`, returns a `_RemoteGraphRunStream` whose surface
 matches the local `GraphRunStream`. For other versions, delegates to
 `Runnable.stream_events`.
 
+!!! warning "Deprecated v3 streaming API"
+
+    `version="v3"` is deprecated and will be removed in LangGraph
+    1.4.0. Use `stream()` with `stream_mode` and `version="v2"`
+    instead. See the
+    [migration guide](../../../../../../migrate/event-streaming.md).
+
 ## Signature
 
 ```python
@@ -38,4 +45,4 @@ stream_events(
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langgraph/blob/7c7d5cb3ea9da0a83685cc9be6e73799470afe1c/libs/langgraph/langgraph/pregel/remote.py#L1035)
+[View source on GitHub](https://github.com/langchain-ai/langgraph/blob/288f4046d72b2af31b1c5a9b3b8f5ce6a97ed0db/libs/langgraph/langgraph/pregel/remote.py#L1038)

@@ -172,8 +172,6 @@ import type { myAgent } from "./agent";
 export type AgentState = typeof myAgent;
 ```
 
-**React**
-
 ```tsx
 import { useStream } from "@langchain/react";
 
@@ -193,82 +191,6 @@ export function Chat() {
 }
 ```
 
-**Vue**
-
-```vue
-<script setup lang="ts">
-import { useStream } from "@langchain/vue";
-
-import { geolocationGet, memoryGet, memoryPut } from "./impl";
-import type { AgentState } from "./types";
-
-const AGENT_URL = "http://localhost:2024";
-
-const stream = useStream<AgentState>({
-  apiUrl: AGENT_URL,
-  assistantId: "headless_tools",
-  tools: [memoryPut, memoryGet, geolocationGet],
-});
-</script>
-
-<template>
-  <ChatView
-    :messages="stream.messages.value"
-    :tool-calls="stream.toolCalls.value"
-  />
-</template>
-```
-
-**Svelte**
-
-```svelte
-<script lang="ts">
-  import { useStream } from "@langchain/svelte";
-
-  import { geolocationGet, memoryGet, memoryPut } from "./impl";
-  import type { AgentState } from "./types";
-
-  const AGENT_URL = "http://localhost:2024";
-
-  const { messages, toolCalls } = useStream<AgentState>({
-    apiUrl: AGENT_URL,
-    assistantId: "headless_tools",
-    tools: [memoryPut, memoryGet, geolocationGet],
-  });
-</script>
-
-<ChatView messages={$messages} toolCalls={$toolCalls} />
-```
-
-**Angular**
-
-```ts
-import { Component } from "@angular/core";
-import { useStream } from "@langchain/angular";
-
-import { geolocationGet, memoryGet, memoryPut } from "./impl";
-import type { AgentState } from "./types";
-
-const AGENT_URL = "http://localhost:2024";
-
-@Component({
-  selector: "app-chat",
-  template: `
-    <app-chat-view
-      [messages]="stream.messages()"
-      [toolCalls]="stream.toolCalls()"
-    />
-  `,
-})
-export class ChatComponent {
-  stream = useStream<AgentState>({
-    apiUrl: AGENT_URL,
-    assistantId: "headless_tools",
-    tools: [memoryPut, memoryGet, geolocationGet],
-  });
-}
-```
-
 ## Render tool activity inline
 
 The playground renders each memory or geolocation operation as its own card and
@@ -276,21 +198,25 @@ keeps a small memory stats panel near the input. The key step is matching each
 entry in `stream.toolCalls` back to the AI message that triggered it:
 
 ```tsx
-import type { ToolCallWithResult, DefaultToolCall } from "@langchain/react";
+import type { AIMessage } from "langchain";
+import type { AssembledToolCall } from "@langchain/react";
 
-function Message({ message, toolCalls }: {
-  message: AIMessage,
-  toolCalls: ToolCallWithResult[]
+function Message({
+  message,
+  toolCalls,
+}: {
+  message: AIMessage;
+  toolCalls: AssembledToolCall[];
 }) {
   const messageToolCalls = toolCalls.filter((tc) =>
-    message.tool_calls?.some((call) => call.id === tc.call.id),
+    message.tool_calls?.some((call) => call.id === tc.callId),
   );
 
   return (
     <div>
       {message.text && <p>{message.text}</p>}
       {messageToolCalls.map((tc) => (
-        <HeadlessToolCard key={tc.call.id} toolCall={tc} />
+        <HeadlessToolCard key={tc.callId} toolCall={tc} />
       ))}
     </div>
   );

@@ -68,6 +68,8 @@ Sets how many seconds the server waits for background runs to finish or drain af
 
 On LangSmith Cloud, the pod termination grace period is capped at one hour, including time reserved for shutdown cleanup. On self-hosted Kubernetes deployments, set the worker pod's termination grace period higher than the worker grace period to leave time for cleanup. The server logs a warning for values above `3600` seconds. Values above that threshold are not recommended.
 
+<a id="bg_job_timeout_secs"></a>
+
 ## `BG_JOB_TIMEOUT_SECS`
 
 The timeout of a background run can be increased. However, the infrastructure for a Cloud deployment enforces a 1 hour timeout limit for API requests. This means the connection between client and server will timeout after 1 hour. This is not configurable.

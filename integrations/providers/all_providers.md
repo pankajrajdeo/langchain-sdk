@@ -256,6 +256,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Data integration platform for ETL and ELT pipelines.
 
+> [card] [airub](https://airub.ru/docs/clients/langchain)
+>
+> OpenAI-compatible API (`https://api.airub.ru/v1`) with one key for GPT, Claude, Gemini and Grok models, available from Russia, via `ChatOpenAI`.
+
 > [card] [Alchemyst AI](https://getalchemystai.com/docs)
 >
 > Context cloud retriever for LangChain.js agents.
@@ -928,6 +932,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Keyless DEX market-data API from CoinPaprika: token search, market data, pool discovery, and OHLCV price history.
 
+> [card] [DexTradingToolkit](https://dextrading.com/mcp)
+>
+> Read-only tools for on-chain trader rankings, wallet report cards, wallet comparisons, copy squads and smart-money buys. No API key.
+
 > [card] [Diffbot](https://github.com/diffbot/langchain-diffbot)
 >
 > Structured web knowledge for developers and LLM applications.
@@ -971,6 +979,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [DProvenanceKit](https://dprovenance.dev/langchain/)
 >
 > Reasoning observability and regression testing for agent runs.
+
+> [card] [DuckDBVectorsStore](https://bernard357.github.io/duckdb-vectors/langchain-guide)
+>
+> Embeddable hybrid vector and BM25 search over a local DuckDB file, with a LangChain VectorStore adapter.
 
 > [card] [DXMTVectorDB](https://github.com/dxmt/dxmt/tree/main/vectordb/clients/langchain-dxmt)
 >
@@ -1623,6 +1635,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [LangFuse](langfuse.md)
 >
 > LLM engineering platform and observability.
+
+> [card] [LangGraphAdapter (As-Agreed)](https://github.com/as-agreed/as-agreed/blob/main/docs/LANGGRAPH.md)
+>
+> Checks each step of a LangGraph run against what was agreed, and stops the step that takes effect if a must term changed.
 
 > [card] [LatAm Synth](https://github.com/jmendozapuche/langchain-latam-synth)
 >

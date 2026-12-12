@@ -91,8 +91,6 @@ tokens arrive.
 >
 > The code examples use `useStream<typeof myAgent>` for type-safe stream state. See Type inference for [Python](overview.md#type-inference) or [JavaScript](../../javascript/langchain/frontend/overview.md#type-inference) backends.
 
-**React**
-
 ```tsx
 import { useStream } from "@langchain/react";
 import { AIMessage, HumanMessage } from "langchain";
@@ -122,95 +120,6 @@ function Chat() {
       })}
     </div>
   );
-}
-```
-
-**Vue**
-
-```vue
-<script setup lang="ts">
-import { useStream } from "@langchain/vue";
-import { AIMessage, HumanMessage } from "langchain";
-
-const stream = useStream<typeof myAgent>({
-  apiUrl: "http://localhost:2024",
-  assistantId: "reasoning",
-});
-</script>
-
-<template>
-  <div class="messages">
-    <template v-for="(msg, i) in stream.messages.value" :key="i">
-      <HumanBubble v-if="HumanMessage.isInstance(msg)" :text="msg.text" />
-      <AIResponse
-        v-else-if="AIMessage.isInstance(msg)"
-        :message="msg"
-        :isStreaming="stream.isLoading.value && i === stream.messages.value.length - 1"
-      />
-    </template>
-  </div>
-</template>
-```
-
-**Svelte**
-
-```svelte
-<script lang="ts">
-  import { useStream } from "@langchain/svelte";
-  import { AIMessage, HumanMessage } from "langchain";
-
-  const stream = useStream<typeof myAgent>({
-    apiUrl: "http://localhost:2024",
-    assistantId: "reasoning",
-  });
-</script>
-
-<div class="messages">
-  {#each stream.messages as msg, i}
-    {#if HumanMessage.isInstance(msg)}
-      <HumanBubble text={msg.text} />
-    {:else if AIMessage.isInstance(msg)}
-      <AIResponse
-        message={msg}
-        isStreaming={stream.isLoading && i === stream.messages.length - 1}
-      />
-    {/if}
-  {/each}
-</div>
-```
-
-**Angular**
-
-```ts
-import { Component } from "@angular/core";
-import { injectStream } from "@langchain/angular";
-import { AIMessage, HumanMessage } from "langchain";
-
-@Component({
-  selector: "app-chat",
-  template: `
-    <div class="messages">
-      @for (msg of stream.messages(); track $index) {
-        @if (isHuman(msg)) {
-          <human-bubble [text]="msg.text" />
-        } @else if (isAI(msg)) {
-          <ai-response
-            [message]="msg"
-            [isStreaming]="stream.isLoading() && $index === stream.messages().length - 1"
-          />
-        }
-      }
-    </div>
-  `,
-})
-export class ChatComponent {
-  stream = injectStream<typeof myAgent>({
-    apiUrl: "http://localhost:2024",
-    assistantId: "reasoning",
-  });
-
-  isHuman = HumanMessage.isInstance;
-  isAI = AIMessage.isInstance;
 }
 ```
 

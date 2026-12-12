@@ -780,11 +780,11 @@ As subagents spawn, `dcode` shows them live in the dynamic subagents panel, grou
 
 Deep Agents support streaming updates from both the coordinator and every delegated subagent.
 
-Use [`stream_events`](event-streaming.md) to get typed projections—separate iterators for subagents, messages, tool calls, and values—so you can consume each independently.
+Pass `subgraphs=True` to `stream()` to receive events from delegated subagents as well as from the coordinator. See [Streaming](streaming.md) for stream modes, namespaces, and more patterns.
 
 ### Stream subagent progress
 
-The simplest pattern is to iterate `stream.subagents` to track each delegated task as it starts, runs, and completes. Each subagent handle exposes `.name`, `.messages`, `.tool_calls`, and `.output`.
+Stream LLM tokens with the `messages` stream mode. The metadata of each token names the agent that produced it under `lc_agent_name`, so you can label output by agent as delegated tasks start and run. Subagent tokens carry the subagent's name. Main agent tokens carry a name only when you pass `name` to the main agent, as this example does.
 
 **Google**
 
@@ -792,6 +792,7 @@ The simplest pattern is to iterate `stream.subagents` to track each delegated ta
 from deepagents import (
     create_deep_agent
 )
+from langchain.messages import AIMessage
 
 agent = create_deep_agent(
     model="google_genai:gemini-4-hydrogen",
@@ -816,7 +817,8 @@ agent = create_deep_agent(
 )
 
 if __name__ == "__main__":
-    stream = agent.stream_events(
+    current_agent = None
+    for chunk in agent.stream(
         {
             "messages": [
                 {
@@ -825,22 +827,18 @@ if __name__ == "__main__":
                 }
             ]
         },
-        version="v3",
-    )
-
-    coordinator_messages: list[str] = []
-    subagent_handles = []
-
-    for name, item in stream.interleave("messages", "subagents"):
-        if name == "messages":
-            print("[coordinator]", item.text)
-            coordinator_messages.append(item.text)
-        else:
-            print(f"[{item.name}] started")
-            subagent_handles.append(item)
-            for message in item.messages:
-                print(f"[{item.name}]", message.text)
-            print(f"[{item.name}] status: {item.status}")
+        stream_mode="messages",
+        subgraphs=True,
+        version="v2",
+    ):
+        token, metadata = chunk["data"]
+        if not isinstance(token, AIMessage) or not token.text:
+            continue
+        agent_name = metadata.get("lc_agent_name")
+        if agent_name != current_agent:
+            current_agent = agent_name
+            print(f"\n[{agent_name}] ", end="")
+        print(token.text, end="", flush=True)
 ```
 
 **OpenAI**
@@ -849,6 +847,7 @@ if __name__ == "__main__":
 from deepagents import (
     create_deep_agent
 )
+from langchain.messages import AIMessage
 
 agent = create_deep_agent(
     model="openai:gpt-6.1-sol",
@@ -873,7 +872,8 @@ agent = create_deep_agent(
 )
 
 if __name__ == "__main__":
-    stream = agent.stream_events(
+    current_agent = None
+    for chunk in agent.stream(
         {
             "messages": [
                 {
@@ -882,22 +882,18 @@ if __name__ == "__main__":
                 }
             ]
         },
-        version="v3",
-    )
-
-    coordinator_messages: list[str] = []
-    subagent_handles = []
-
-    for name, item in stream.interleave("messages", "subagents"):
-        if name == "messages":
-            print("[coordinator]", item.text)
-            coordinator_messages.append(item.text)
-        else:
-            print(f"[{item.name}] started")
-            subagent_handles.append(item)
-            for message in item.messages:
-                print(f"[{item.name}]", message.text)
-            print(f"[{item.name}] status: {item.status}")
+        stream_mode="messages",
+        subgraphs=True,
+        version="v2",
+    ):
+        token, metadata = chunk["data"]
+        if not isinstance(token, AIMessage) or not token.text:
+            continue
+        agent_name = metadata.get("lc_agent_name")
+        if agent_name != current_agent:
+            current_agent = agent_name
+            print(f"\n[{agent_name}] ", end="")
+        print(token.text, end="", flush=True)
 ```
 
 **Anthropic**
@@ -906,6 +902,7 @@ if __name__ == "__main__":
 from deepagents import (
     create_deep_agent
 )
+from langchain.messages import AIMessage
 
 agent = create_deep_agent(
     model="anthropic:claude-sonnet-5",
@@ -930,7 +927,8 @@ agent = create_deep_agent(
 )
 
 if __name__ == "__main__":
-    stream = agent.stream_events(
+    current_agent = None
+    for chunk in agent.stream(
         {
             "messages": [
                 {
@@ -939,22 +937,18 @@ if __name__ == "__main__":
                 }
             ]
         },
-        version="v3",
-    )
-
-    coordinator_messages: list[str] = []
-    subagent_handles = []
-
-    for name, item in stream.interleave("messages", "subagents"):
-        if name == "messages":
-            print("[coordinator]", item.text)
-            coordinator_messages.append(item.text)
-        else:
-            print(f"[{item.name}] started")
-            subagent_handles.append(item)
-            for message in item.messages:
-                print(f"[{item.name}]", message.text)
-            print(f"[{item.name}] status: {item.status}")
+        stream_mode="messages",
+        subgraphs=True,
+        version="v2",
+    ):
+        token, metadata = chunk["data"]
+        if not isinstance(token, AIMessage) or not token.text:
+            continue
+        agent_name = metadata.get("lc_agent_name")
+        if agent_name != current_agent:
+            current_agent = agent_name
+            print(f"\n[{agent_name}] ", end="")
+        print(token.text, end="", flush=True)
 ```
 
 **OpenRouter**
@@ -963,6 +957,7 @@ if __name__ == "__main__":
 from deepagents import (
     create_deep_agent
 )
+from langchain.messages import AIMessage
 
 agent = create_deep_agent(
     model="openrouter:z-ai/glm-5.2",
@@ -987,7 +982,8 @@ agent = create_deep_agent(
 )
 
 if __name__ == "__main__":
-    stream = agent.stream_events(
+    current_agent = None
+    for chunk in agent.stream(
         {
             "messages": [
                 {
@@ -996,22 +992,18 @@ if __name__ == "__main__":
                 }
             ]
         },
-        version="v3",
-    )
-
-    coordinator_messages: list[str] = []
-    subagent_handles = []
-
-    for name, item in stream.interleave("messages", "subagents"):
-        if name == "messages":
-            print("[coordinator]", item.text)
-            coordinator_messages.append(item.text)
-        else:
-            print(f"[{item.name}] started")
-            subagent_handles.append(item)
-            for message in item.messages:
-                print(f"[{item.name}]", message.text)
-            print(f"[{item.name}] status: {item.status}")
+        stream_mode="messages",
+        subgraphs=True,
+        version="v2",
+    ):
+        token, metadata = chunk["data"]
+        if not isinstance(token, AIMessage) or not token.text:
+            continue
+        agent_name = metadata.get("lc_agent_name")
+        if agent_name != current_agent:
+            current_agent = agent_name
+            print(f"\n[{agent_name}] ", end="")
+        print(token.text, end="", flush=True)
 ```
 
 **Fireworks**
@@ -1020,6 +1012,7 @@ if __name__ == "__main__":
 from deepagents import (
     create_deep_agent
 )
+from langchain.messages import AIMessage
 
 agent = create_deep_agent(
     model="fireworks:accounts/fireworks/models/glm-5p2",
@@ -1044,7 +1037,8 @@ agent = create_deep_agent(
 )
 
 if __name__ == "__main__":
-    stream = agent.stream_events(
+    current_agent = None
+    for chunk in agent.stream(
         {
             "messages": [
                 {
@@ -1053,22 +1047,18 @@ if __name__ == "__main__":
                 }
             ]
         },
-        version="v3",
-    )
-
-    coordinator_messages: list[str] = []
-    subagent_handles = []
-
-    for name, item in stream.interleave("messages", "subagents"):
-        if name == "messages":
-            print("[coordinator]", item.text)
-            coordinator_messages.append(item.text)
-        else:
-            print(f"[{item.name}] started")
-            subagent_handles.append(item)
-            for message in item.messages:
-                print(f"[{item.name}]", message.text)
-            print(f"[{item.name}] status: {item.status}")
+        stream_mode="messages",
+        subgraphs=True,
+        version="v2",
+    ):
+        token, metadata = chunk["data"]
+        if not isinstance(token, AIMessage) or not token.text:
+            continue
+        agent_name = metadata.get("lc_agent_name")
+        if agent_name != current_agent:
+            current_agent = agent_name
+            print(f"\n[{agent_name}] ", end="")
+        print(token.text, end="", flush=True)
 ```
 
 **Baseten**
@@ -1077,6 +1067,7 @@ if __name__ == "__main__":
 from deepagents import (
     create_deep_agent
 )
+from langchain.messages import AIMessage
 
 agent = create_deep_agent(
     model="baseten:zai-org/GLM-5.2",
@@ -1101,7 +1092,8 @@ agent = create_deep_agent(
 )
 
 if __name__ == "__main__":
-    stream = agent.stream_events(
+    current_agent = None
+    for chunk in agent.stream(
         {
             "messages": [
                 {
@@ -1110,22 +1102,18 @@ if __name__ == "__main__":
                 }
             ]
         },
-        version="v3",
-    )
-
-    coordinator_messages: list[str] = []
-    subagent_handles = []
-
-    for name, item in stream.interleave("messages", "subagents"):
-        if name == "messages":
-            print("[coordinator]", item.text)
-            coordinator_messages.append(item.text)
-        else:
-            print(f"[{item.name}] started")
-            subagent_handles.append(item)
-            for message in item.messages:
-                print(f"[{item.name}]", message.text)
-            print(f"[{item.name}] status: {item.status}")
+        stream_mode="messages",
+        subgraphs=True,
+        version="v2",
+    ):
+        token, metadata = chunk["data"]
+        if not isinstance(token, AIMessage) or not token.text:
+            continue
+        agent_name = metadata.get("lc_agent_name")
+        if agent_name != current_agent:
+            current_agent = agent_name
+            print(f"\n[{agent_name}] ", end="")
+        print(token.text, end="", flush=True)
 ```
 
 **Ollama**
@@ -1134,6 +1122,7 @@ if __name__ == "__main__":
 from deepagents import (
     create_deep_agent
 )
+from langchain.messages import AIMessage
 
 agent = create_deep_agent(
     model="ollama:north-mini-code-1.0",
@@ -1158,7 +1147,8 @@ agent = create_deep_agent(
 )
 
 if __name__ == "__main__":
-    stream = agent.stream_events(
+    current_agent = None
+    for chunk in agent.stream(
         {
             "messages": [
                 {
@@ -1167,22 +1157,18 @@ if __name__ == "__main__":
                 }
             ]
         },
-        version="v3",
-    )
-
-    coordinator_messages: list[str] = []
-    subagent_handles = []
-
-    for name, item in stream.interleave("messages", "subagents"):
-        if name == "messages":
-            print("[coordinator]", item.text)
-            coordinator_messages.append(item.text)
-        else:
-            print(f"[{item.name}] started")
-            subagent_handles.append(item)
-            for message in item.messages:
-                print(f"[{item.name}]", message.text)
-            print(f"[{item.name}] status: {item.status}")
+        stream_mode="messages",
+        subgraphs=True,
+        version="v2",
+    ):
+        token, metadata = chunk["data"]
+        if not isinstance(token, AIMessage) or not token.text:
+            continue
+        agent_name = metadata.get("lc_agent_name")
+        if agent_name != current_agent:
+            current_agent = agent_name
+            print(f"\n[{agent_name}] ", end="")
+        print(token.text, end="", flush=True)
 ```
 
 > [card] [View example trace](https://smith.langchain.com/public/71a8e770-09d6-4960-94da-9408e07be2c7/r)

@@ -227,10 +227,10 @@ paths:
           name: resource_type
           in: query
           schema:
+            type: string
             enum:
               - SANDBOX
               - SNAPSHOT
-            type: string
             title: Resource Type
         - description: Resource UUID filter; repeat this parameter up to 100 times
           name: resource_ids
@@ -238,9 +238,9 @@ paths:
           style: form
           explode: true
           schema:
+            type: array
             items:
               type: string
-            type: array
             title: Resource Ids
         - description: Maximum rows to return
           name: page_size
@@ -257,11 +257,11 @@ paths:
           name: granularity
           in: query
           schema:
+            default: HOUR
+            type: string
             enum:
               - HOUR
               - RESOURCE
-            default: HOUR
-            type: string
             title: Granularity
         - description: Opaque pagination cursor
           name: cursor

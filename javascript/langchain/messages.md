@@ -553,104 +553,114 @@ for these data that can be used across providers.
 [Chat models](models.md) can accept multimodal data as input and generate
 it as output. Below we show short examples of input messages featuring multimodal data.
 
-> [!NOTE]
->
-> Extra keys can be included top-level in the content block or nested in `"extras": {"key": value}`.
->
-> [OpenAI](../integrations/chat/openai.md),
-> for example, requires a filename for PDFs. See the [provider page](../integrations/providers/overview.md)
-> for your chosen model for specifics.
+For base64 image and PDF inputs, set `mimeType` to match the file format.
+When you send an inline PDF to OpenAI, set `metadata.filename` on the file block.
+See [PDFs with ChatOpenAI](../integrations/chat/openai.md#pdf-input).
 
 **Image input**
 
-```typescript
+```ts
+import { readFileSync } from "node:fs";
+
+import { HumanMessage } from "langchain";
+
 // From URL
-const message = new HumanMessage({
-  content: [
+const urlMessage = new HumanMessage({
+  contentBlocks: [
     { type: "text", text: "Describe the content of this image." },
     {
       type: "image",
-      source_type: "url",
-      url: "https://example.com/path/to/image.jpg"
+      url: "https://example.com/path/to/image.jpg",
     },
   ],
 });
 
 // From base64 data
-const message = new HumanMessage({
-  content: [
+const base64Message = new HumanMessage({
+  contentBlocks: [
     { type: "text", text: "Describe the content of this image." },
     {
       type: "image",
-      source_type: "base64",
-      mime_type: "image/jpeg",
-      data: "AAAAIGZ0eXBtcDQyAAAAAGlzb21tcDQyAAACAGlzb2...",
+      mimeType: "image/jpeg",
+      data: readFileSync("./image.jpg").toString("base64"),
     },
   ],
 });
 
 // From provider-managed File ID
-const message = new HumanMessage({
-  content: [
+const fileIdMessage = new HumanMessage({
+  contentBlocks: [
     { type: "text", text: "Describe the content of this image." },
-    { type: "image", source_type: "id", id: "file-abc123" },
+    { type: "image", fileId: "file-abc123" },
   ],
 });
 ```
 
 **PDF document input**
 
-```typescript
+```ts
+import { readFileSync } from "node:fs";
+
+import { HumanMessage } from "langchain";
+
 // From URL
-const message = new HumanMessage({
-  content: [
+const urlMessage = new HumanMessage({
+  contentBlocks: [
     { type: "text", text: "Describe the content of this document." },
-    { type: "file", source_type: "url", url: "https://example.com/path/to/document.pdf", mime_type: "application/pdf" },
+    {
+      type: "file",
+      url: "https://example.com/path/to/document.pdf",
+      mimeType: "application/pdf",
+    },
   ],
 });
 
 // From base64 data
-const message = new HumanMessage({
-  content: [
+const base64Message = new HumanMessage({
+  contentBlocks: [
     { type: "text", text: "Describe the content of this document." },
     {
       type: "file",
-      source_type: "base64",
-      data: "AAAAIGZ0eXBtcDQyAAAAAGlzb21tcDQyAAACAGlzb2...",
-      mime_type: "application/pdf",
+      data: readFileSync("./document.pdf").toString("base64"),
+      mimeType: "application/pdf",
+      metadata: { filename: "document.pdf" },
     },
   ],
 });
 
 // From provider-managed File ID
-const message = new HumanMessage({
-  content: [
+const fileIdMessage = new HumanMessage({
+  contentBlocks: [
     { type: "text", text: "Describe the content of this document." },
-    { type: "file", source_type: "id", id: "file-abc123" },
+    { type: "file", fileId: "file-abc123" },
   ],
 });
 ```
 
 **Audio input**
 
-```typescript
+```ts
+import { readFileSync } from "node:fs";
+
+import { HumanMessage } from "langchain";
+
 // From base64 data
 const message = new HumanMessage({
-  content: [
+  contentBlocks: [
     { type: "text", text: "Describe the content of this audio." },
     {
       type: "audio",
-      source_type: "base64",
-      data: "AAAAIGZ0eXBtcDQyAAAAAGlzb21tcDQyAAACAGlzb2...",
+      mimeType: "audio/wav",
+      data: readFileSync("./audio.wav").toString("base64"),
     },
   ],
 });
 
 // From provider-managed File ID
-const message = new HumanMessage({
-  content: [
+const fileIdMessage = new HumanMessage({
+  contentBlocks: [
     { type: "text", text: "Describe the content of this audio." },
-    { type: "audio", source_type: "id", id: "file-abc123" },
+    { type: "audio", fileId: "file-abc123" },
   ],
 });
 ```
@@ -658,23 +668,27 @@ const message = new HumanMessage({
 **Video input**
 
 ```typescript
+import { readFileSync } from "node:fs";
+
+import { HumanMessage } from "langchain";
+
 // From base64 data
 const message = new HumanMessage({
-  content: [
+  contentBlocks: [
     { type: "text", text: "Describe the content of this video." },
     {
       type: "video",
-      source_type: "base64",
-      data: "AAAAIGZ0eXBtcDQyAAAAAGlzb21tcDQyAAACAGlzb2...",
+      mimeType: "video/mp4",
+      data: readFileSync("./video.mp4").toString("base64"),
     },
   ],
 });
 
 // From provider-managed File ID
-const message = new HumanMessage({
-  content: [
+const fileIdMessage = new HumanMessage({
+  contentBlocks: [
     { type: "text", text: "Describe the content of this video." },
-    { type: "video", source_type: "id", id: "file-abc123" },
+    { type: "video", fileId: "file-abc123" },
   ],
 });
 ```

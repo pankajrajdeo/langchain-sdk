@@ -25,10 +25,12 @@ All transformer projections live in `extensions`. Native transformer
 projections (those with `_native = True`) are also set as direct
 attributes on this instance (e.g. `run.values`, `run.messages`).
 
-!!! warning
+!!! warning "Deprecated v3 streaming API"
 
     Returned by `Pregel.stream_events(version="v3")`, which is
-    experimental and may change.
+    deprecated and will be removed in LangGraph 1.4.0. Use `stream()`
+    with `stream_mode` and `version="v2"` instead. See the
+    [migration guide](../../../../../migrate/event-streaming.md).
 
 ## Signature
 
@@ -91,4 +93,4 @@ __init__(
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langgraph/blob/7c7d5cb3ea9da0a83685cc9be6e73799470afe1c/libs/langgraph/langgraph/stream/run_stream.py#L56)
+[View source on GitHub](https://github.com/langchain-ai/langgraph/blob/288f4046d72b2af31b1c5a9b3b8f5ce6a97ed0db/libs/langgraph/langgraph/stream/run_stream.py#L54)

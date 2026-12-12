@@ -369,6 +369,8 @@ agent = createAgent({
 The sandbox filesystem is separate from your laptop. You must upload the files you need to it before you invoke the agent:
 
 ```ts
+import { AIMessage } from "langchain";
+
 const rows = [
   ["Date", "Product", "Units", "Revenue"],
   ["2025-08-01", "Widget A", "10", "250"],
@@ -381,7 +383,7 @@ const csv = rows.map((row) => row.join(",")).join("\n");
 const encoder = new TextEncoder();
 await backend.uploadFiles([["/sales.csv", encoder.encode(csv)]]);
 
-const uploadStream = await agent.streamEvents(
+for await (const [message] of await agent.stream(
   {
     messages: [
       {
@@ -391,17 +393,12 @@ const uploadStream = await agent.streamEvents(
       },
     ],
   },
-  { version: "v3", recursionLimit: 8 },
-);
-
-await Promise.all([
-  (async () => {
-    for await (const message of uploadStream.messages) {
-      console.log(await message.text);
-    }
-  })(),
-  uploadStream.output,
-]);
+  { streamMode: "messages", recursionLimit: 8 },
+)) {
+  if (AIMessage.isInstance(message) && message.text) {
+    process.stdout.write(message.text);
+  }
+}
 ```
 
 > [!NOTE]

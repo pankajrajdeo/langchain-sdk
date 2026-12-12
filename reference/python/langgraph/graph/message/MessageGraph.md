@@ -45,4 +45,4 @@ MessageGraph is deprecated in langgraph 1.0.0, to be removed in 2.0.0. Please us
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langgraph/blob/7c7d5cb3ea9da0a83685cc9be6e73799470afe1c/libs/langgraph/langgraph/graph/message.py#L415)
+[View source on GitHub](https://github.com/langchain-ai/langgraph/blob/288f4046d72b2af31b1c5a9b3b8f5ce6a97ed0db/libs/langgraph/langgraph/graph/message.py#L415)

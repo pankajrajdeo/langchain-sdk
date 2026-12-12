@@ -249,7 +249,7 @@ The agent stage processes text transcripts through a LangChain [agent](agents.md
 
 ### Key concepts
 
-**Streaming Responses**: The agent uses [`stream_events(version="v3")`](streaming.md) with `stream.messages` to emit response tokens as they are generated, rather than waiting for the complete response. This enables the TTS stage to begin synthesis immediately.
+**Streaming Responses**: The agent streams in [`messages` mode](streaming.md#llm-tokens) to emit response tokens as they are generated, rather than waiting for the complete response. This enables the TTS stage to begin synthesis immediately.
 
 **Conversation Memory**: A [checkpointer](short-term-memory.md) maintains conversation state across turns using a unique thread ID. This allows the agent to reference previous exchanges in the conversation.
 
@@ -258,7 +258,7 @@ The agent stage processes text transcripts through a LangChain [agent](agents.md
 ```python
 from langchain_core.utils.uuid import uuid7
 from langchain.agents import create_agent
-from langchain.messages import HumanMessage
+from langchain.messages import AIMessage, HumanMessage
 from langgraph.checkpoint.memory import InMemorySaver
 
 # Define agent tools
@@ -300,16 +300,18 @@ async def agent_stream(
         # Process final transcripts through the agent
         if event.type == "stt_output":
             # Stream agent response with conversation context
-            stream = await agent.astream_events(
+            stream = agent.astream(
                 {"messages": [HumanMessage(content=event.transcript)]},
                 {"configurable": {"thread_id": thread_id}},
-                version="v3",
+                stream_mode="messages",
+                version="v2",
             )
 
             # Yield agent response chunks as they arrive
-            async for message in stream.messages:
-                async for token in message.text:
-                    yield AgentChunkEvent.create(token)
+            async for chunk in stream:
+                message, _ = chunk["data"]
+                if isinstance(message, AIMessage) and message.text:
+                    yield AgentChunkEvent.create(message.text)
 ```
 
 ## 3. Text-to-speech

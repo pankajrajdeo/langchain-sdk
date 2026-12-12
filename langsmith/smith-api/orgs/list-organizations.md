@@ -423,6 +423,14 @@ components:
           type: boolean
           title: Topic Search Enabled
           default: false
+        raven_enabled:
+          type: boolean
+          title: Raven Enabled
+          description: >-
+            Whether the organization has opted in to raven-1, LangChain's hosted
+            evaluator model. Off by default. raven-1 evaluators only run once an
+            organization admin turns this on and accepts the raven-1 data terms.
+          default: false
         engine_enabled:
           anyOf:
             - type: boolean

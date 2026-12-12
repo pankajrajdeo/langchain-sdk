@@ -1,20 +1,20 @@
 ---
 title: "langsmith"
-description: "Index of 585 pages and 6 subdirectories under langsmith."
+description: "Index of 580 pages and 6 subdirectories under langsmith."
 category: "index"
 tags: [index, langsmith]
 ---
 
 # langsmith
 
-585 pages here, 1461 pages including subdirectories.
+580 pages here, 1458 pages including subdirectories.
 
 ## Directories
 
 - [agent-server-api/](agent-server-api/_index.md) - 74 pages
 - [fleet/](fleet/_index.md) - 25 pages
-- [javascript/](javascript/_index.md) - 40 pages
-- [python/](python/_index.md) - 67 pages
+- [javascript/](javascript/_index.md) - 41 pages
+- [python/](python/_index.md) - 68 pages
 - [smith-api/](smith-api/_index.md) - 637 pages
 - [tool-gateway-api/](tool-gateway-api/_index.md) - 33 pages
 
@@ -159,17 +159,11 @@ tags: [index, langsmith]
 - [Dataset transformations](dataset-transformations.md) - LangSmith allows you to attach transformations to fields in your dataset's schema that apply to your data before it is added to your dataset, whether that be from UI, API, or run rules.
 - [How to define a decision model evaluator](decision-model-evaluator.md) - Set up a LangSmith evaluator that uses a decision model as the judge with questions that each return typed feedback.
 - [How to define a target function to evaluate](define-target-function.md) - There are three main pieces need to run an evaluation:
-- [Deploy with Cloudflare Workers](deploy-cloudflare-workers.md) - Deploy a LangChain deep agent on Cloudflare Workers with Vite, React, Hono, and Durable Objects for SSE replay.
-- [Deploy with Deno Deploy](deploy-deno.md) - Deploy a LangChain deep agent on Deno Deploy with Hono route handlers and a Vite React SPA served from one entrypoint.
-- [Deploy full-stack web apps](deploy-frameworks-and-platforms.md) - Deploy LangChain agents as full-stack web apps on Next.js, SvelteKit, Nuxt, Cloudflare Workers, Deno Deploy, and Vite with streaming UI and thread history.
 - [Deploy Google ADK agents](deploy-google-adk.md) - Deploy Google Agent Development Kit (ADK) agents to LangSmith Agent Server using the deployments-wrap-sdk package.
-- [Deploy with Next.js](deploy-nextjs.md) - Deploy a LangChain deep agent in a Next.js App Router project with streaming chat, subagents, and thread history.
-- [Deploy with Nuxt](deploy-nuxt.md) - Deploy a LangChain deep agent in a Nuxt 4 app with Nitro server routes, Vue composables, and subagent-aware chat UI.
 - [Deploy other frameworks](deploy-other-frameworks.md) - Deploy agents built with Claude Agent SDK, Strands, CrewAI, AutoGen, and other frameworks to LangSmith Agent Server.
 - [Deploy agents](deploy-overview.md) - Deploy agents to production on LangSmith Agent Server, on LangSmith Cloud, BYOC, your own infrastructure, or a standalone server.
 - [Reference](deploy-reference-overview.md) - Reference for the LangSmith Agent Server SDKs, CLI, and APIs for deploying and interacting with agents.
 - [Self-host standalone servers](deploy-standalone-server.md) - Deploy standalone Agent Servers using Docker, Docker Compose, or Kubernetes without the LangSmith control plane.
-- [Deploy with SvelteKit](deploy-sveltekit.md) - Deploy a LangChain deep agent in a SvelteKit project on Cloudflare Workers with streaming chat and thread history.
 - [Deploy to an agent environment](deploy-to-agent-environment.md) - How the LangGraph and LangSmith Managed Agents CLIs bind a deployment to an agent and an environment, which values each flag takes, and which CLI versions accept them.
 - [Deploy to BYOC](deploy-to-byoc.md) - Deploy a LangSmith Agent Server to a Bring Your Own Cloud data plane.
 - [Deploy to Cloud](deploy-to-cloud-overview.md) - Deploy LangSmith agents to LangChain-managed Cloud infrastructure on AWS, Azure, and GCP.
@@ -512,6 +506,7 @@ tags: [index, langsmith]
 - [Fine-tune models with Smithtune](smithtune.md) - Use Smithtune to fine-tune models on LangSmith conversations and compare the results in LangSmith.
 - [Stateless runs](stateless-runs.md) - Most of the time, you provide a thread_id to your client when you run your graph in order to keep track of prior runs through the persistent state implemented in LangSmith Agent Server. However, if...
 - [Isolate store data per user](store-auth.md) - Scope long-term store data to each authenticated user in LangSmith Agent Server using auth handlers.
+- [Streaming behavior changes](streaming-behavior-changes.md) - Streaming fixes in Agent Server, LangGraph, and LangChain that change what apps receive, who notices each one, and the first release that has it.
 - [Streaming API](streaming.md) - The LangGraph SDK lets you stream outputs from the LangSmith Agent Server API in multiple modes, from full state snapshots after each step to token-by-token LLM output. Thread streaming also supports...
 - [LangSmith Studio](studio.md) - Prerequisites
 - [How to define a summary evaluator](summary.md) - Some metrics can only be defined on the entire experiment level as opposed to the individual runs of the experiment. For example, you may want to compute the overall pass rate or f1 score of your...

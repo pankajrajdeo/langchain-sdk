@@ -263,7 +263,7 @@ The agent stage processes text transcripts through a LangChain [agent](agents.md
 
 ### Key concepts
 
-**Streaming Responses**: The agent uses [`stream_events(version="v3")`](streaming.md) with `stream.messages` to emit response tokens as they are generated, rather than waiting for the complete response. This enables the TTS stage to begin synthesis immediately.
+**Streaming Responses**: The agent streams in [`messages` mode](streaming.md#llm-tokens) to emit response tokens as they are generated, rather than waiting for the complete response. This enables the TTS stage to begin synthesis immediately.
 
 **Conversation Memory**: A [checkpointer](short-term-memory.md) maintains conversation state across turns using a unique thread ID. This allows the agent to reference previous exchanges in the conversation.
 
@@ -271,7 +271,7 @@ The agent stage processes text transcripts through a LangChain [agent](agents.md
 
 ```typescript
 import { createAgent } from "langchain";
-import { HumanMessage } from "@langchain/core/messages";
+import { AIMessage, HumanMessage } from "@langchain/core/messages";
 import { MemorySaver } from "@langchain/langgraph";
 import { tool } from "@langchain/core/tools";
 import { z } from "zod";
@@ -328,18 +328,18 @@ async function* agentStream(
 
     // Process final transcripts through the agent
     if (event.type === "stt_output") {
-      const stream = await agent.streamEvents(
+      const stream = await agent.stream(
         { messages: [new HumanMessage(event.transcript)] },
         {
           configurable: { thread_id: threadId },
-          version: "v3",
+          streamMode: "messages",
         }
       );
 
       // Yield agent response chunks as they arrive
-      for await (const message of stream.messages) {
-        for await (const token of message.text) {
-          yield { type: "agent_chunk", text: token, ts: Date.now() };
+      for await (const [message] of stream) {
+        if (AIMessage.isInstance(message) && message.text) {
+          yield { type: "agent_chunk", text: message.text, ts: Date.now() };
         }
       }
     }

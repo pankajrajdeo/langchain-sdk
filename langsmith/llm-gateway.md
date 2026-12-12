@@ -34,7 +34,7 @@ Without the gateway, each application and deployment holds its own provider keys
 
 The gateway accepts OpenAI Chat Completions, Anthropic Messages, and OpenAI Responses requests. The request format and the provider are independent: a Chat Completions request can call an Anthropic model, and the gateway translates the request and response when the provider uses a different native format. Keep the format your application already uses, and switch providers by changing the model ID. For endpoints, model ID syntax, and translation behavior, see [API formats](llm-gateway-api-formats.md).
 
-LangChain chat models and Deep Agents reach the gateway through the `LANGSMITH_GATEWAY` environment variable, which uses [direct model access](llm-gateway-direct-model-access.md) in each provider's native format, so no translation applies.
+LangChain chat models and Deep Agents reach the gateway through the `LANGSMITH_GATEWAY` environment variable. This variable uses [direct model access](llm-gateway-direct-model-access.md) in each provider's native format, so no translation applies. A `langsmith:` model string, such as `langsmith:anthropic/claude-opus-5-5`, calls the standard endpoint in Responses format instead. Translation applies on that path, and [Anthropic prompt caching](llm-gateway-api-formats.md#use-prompt-caching) needs an explicit caching field.
 
 For OpenAI, Azure Foundry, and Gemini Enterprise Agent Platform (Vertex AI) embeddings, use the provider-specific [embeddings endpoints](llm-gateway-direct-model-access.md#create-embeddings). These routes keep each provider's native embeddings format.
 
