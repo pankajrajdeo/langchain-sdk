@@ -34,7 +34,11 @@ Thank you! Your submission has been received!Oops! Something went wrong while su
 
 ## What It Actually Takes to Build on the Second Frontier of Intelligence
 
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69dcee60745f0e15b18ad4d5_sydney-runkle.png)![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6aadff9dce74725982225a2b_1779587287107.png)![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a056ea05f3880a1361b47cf_Harrison.avif)Sydney RunkleDaniel SheaHarrison ChaseDecember 12, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)10min![December 2026: What's new at LangChain](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b1c927a1a64551d5c030012_6b1c91d95a1614ce752644b9_December-2026-newsletter-blog.jpeg)Newsletter
+![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69dcee60745f0e15b18ad4d5_sydney-runkle.png)![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6aadff9dce74725982225a2b_1779587287107.png)![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a056ea05f3880a1361b47cf_Harrison.avif)Sydney RunkleDaniel SheaHarrison ChaseDecember 12, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)10min![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b1c27a2f8d41438de36e3f9_Expedia_blue-52%20characters%20max.png)Case Studies
+
+## Evaluation of Agentic Products Powered by LangSmith at Expedia Group
+
+![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b1c2f078d00a8ab67cbe059_mani-najmabadi.jpg)![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b1c2ec7e0416463a888db23_niloofar-safi-samghabadi.jpg)![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b1c2ede138c1e162c9873ee_danny-godbout.jpg)![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b1c2e4269374e40f8e7be96_author-headshot-1.jpg)Mani NajmabadiNiloofar Safi SamghabadiDanny GodboutRajesh Kumar Gupta Lakshminarayan GuptaDecember 11, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)11min![December 2026: What's new at LangChain](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b1c927a1a64551d5c030012_6b1c91d95a1614ce752644b9_December-2026-newsletter-blog.jpeg)Newsletter
 
 ## December 2026: LangChain Newsletter
 
@@ -90,11 +94,7 @@ Thank you! Your submission has been received!Oops! Something went wrong while su
 
 ## LangSmith for Coding Agents: Now track spend by outcome
 
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6afd2f0bbca7125b3b37de18_Jacob%20Lee.jpg)Jacob LeeNovember 18, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)8min![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6afc8c729c62441dd562ba85_Control%20Agent%20Traces%20Blog.png)Company Announcements
-
-## Protect sensitive data in your traces: new controls in LangSmith
-
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a8dd57932ec9d5fe5ad91d3_1727879885099.jpeg)Trammell SaltzgaberNovember 17, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)5min1...1 / 37
+![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6afd2f0bbca7125b3b37de18_Jacob%20Lee.jpg)Jacob LeeNovember 18, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)8min1...1 / 37
 
 #### We couldn't find anything matching that.
 

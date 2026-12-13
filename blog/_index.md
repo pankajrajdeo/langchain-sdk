@@ -1,13 +1,13 @@
 ---
 title: "blog"
-description: "Index of 579 pages and 0 subdirectories under blog."
+description: "Index of 580 pages and 0 subdirectories under blog."
 category: "index"
 tags: [index, blog]
 ---
 
 # blog
 
-579 pages here.
+580 pages here.
 
 ## Files
 
@@ -191,6 +191,7 @@ tags: [index, blog]
 - [Evaluating OpenWiki with WikiBench](evaluating-openwiki-with-wikibench.md) - We built WikiBench to test whether generated wikis help coding agents. Pairing a wiki with source code scored higher than source alone, at lower cost.
 - [Evaluating RAG pipelines with Ragas + LangSmith](evaluating-rag-pipelines-with-ragas-langsmith.md) - Learn to evaluate RAG pipelines using Ragas and LangSmith. Measure faithfulness, relevancy, and recall to build reliable QA systems.
 - [Evaluating Skills](evaluating-skills.md) - Best practices for evaluating AI agent skills. Define tasks, measure performance, and iterate faster with LangSmith observability and evals.
+- [Evaluation of Agentic Products Powered by LangSmith at Expedia Group](evaluation-of-agentic-products-powered-by-langsmith-at-expedia-group.md) - - Every agent at Expedia Group is evaluated the same way. We run one lifecycle from product requirements to production monitoring, with LangSmith holding the datasets, experiments and feedback.
 - [How Exa built a Web Research Multi-Agent System with LangGraph and LangSmith](exa.md) - See how Exa used LangGraph and LangSmith to build a multi-agent web research system to process research queries
 - [Execute Code with Sandboxes for Deep Agents](execute-code-with-sandboxes-for-deepagents.md) - Execute DeepAgent code in remote sandboxes. Run parallel agents, protect your machine, and create clean environments with Runloop, Daytona, or Modal.
 - [Yeager.ai x LangChain: Exploring GenWorlds a Framework for Coordinating AI Agents](exploring-genworlds.md) - Discover GenWorlds, an open-source framework for coordinating multi-agent AI systems. Build specialized agents that collaborate to execute complex tasks.
