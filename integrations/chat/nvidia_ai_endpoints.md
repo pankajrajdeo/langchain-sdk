@@ -689,7 +689,7 @@ For detailed documentation of all `ChatNVIDIA` features and configurations head 
 * [Post-training agent workflows](../providers/nvidia.md#post-training-agent-workflows)
 * [NVIDIA Dynamo](https://developer.nvidia.com/dynamo) — open-source inference framework
 * [Dynamo Quickstart Guide](https://docs.nvidia.com/dynamo/latest/) — get a local deployment running
-* [KV Cache-Aware Routing](https://docs.nvidia.com/dynamo/latest/user-guides/kv-cache-aware-routing) — how the Smart Router works
+* [KV Cache-Aware Routing](https://docs.nvidia.com/dynamo/knowledge-base/concepts/system-architecture/kv-aware-routing) — how the Smart Router works
 
 ***
 

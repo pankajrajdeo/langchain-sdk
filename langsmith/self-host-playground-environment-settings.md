@@ -100,7 +100,7 @@ playground:
 
 ### Using workload identity
 
-On self-hosted LangSmith running on GKE, Playground can use Workload Identity Federation and ADC instead of a service account JSON key. See [Authenticate Vertex AI with GKE workload identity](self-host-gke-vertex-ai-workload-identity.md) to configure Playground alongside Chat, Insights, and Fleet.
+On self-hosted LangSmith running on GKE, Playground can use Workload Identity Federation and ADC instead of a service account JSON key. See [Authenticate Vertex AI with GKE workload identity](self-host-gke-vertex-ai-workload-identity.md) to configure Playground alongside [Engine chat](ask-engine.md), Insights, and Fleet.
 
 ## AWS IRSA (EKS)
 

@@ -252,8 +252,8 @@ agent:
 | [`ChatBedrockConverse`](bedrock_converse.md) | ✅ | ✅ | ✅ | ✅ | [  ![Downloads per month](https://img.shields.io/npm/dm/@langchain/aws?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@langchain/aws) |
 | [`ChatGoogle`](google.md) | ✅ | ✅ | ✅ | ✅ | [  ![Downloads per month](https://img.shields.io/npm/dm/@langchain/google?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@langchain/google) |
 | [`ChatOllama`](ollama.md) | ✅ | ✅ | ✅ | ✅ | [  ![Downloads per month](https://img.shields.io/npm/dm/@langchain/ollama?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@langchain/ollama) |
-| [`ChatGroq`](groq.md) | ✅ | ✅ | ✅ | ❌ | [  ![Downloads per month](https://img.shields.io/npm/dm/@langchain/groq?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@langchain/groq) |
 | [`ChatMistralAI`](mistral.md) | ✅ | ✅ | ✅ | ✅ | [  ![Downloads per month](https://img.shields.io/npm/dm/@langchain/mistralai?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@langchain/mistralai) |
+| [`ChatGroq`](groq.md) | ✅ | ✅ | ✅ | ❌ | [  ![Downloads per month](https://img.shields.io/npm/dm/@langchain/groq?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@langchain/groq) |
 | [`ChatXAI`](xai.md) | ✅ | ✅ | ✅ | ❌ | [  ![Downloads per month](https://img.shields.io/npm/dm/@langchain/xai?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@langchain/xai) |
 | [`ChatCohere`](cohere.md) | ✅ | ✅ | ✅ | ❌ | [  ![Downloads per month](https://img.shields.io/npm/dm/@langchain/cohere?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@langchain/cohere) |
 | [`ChatCloudflareWorkersAI`](cloudflare_workersai.md) | ✅ | ❌ | ❌ | ✅ | [  ![Downloads per month](https://img.shields.io/npm/dm/@langchain/cloudflare?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@langchain/cloudflare) |
@@ -270,6 +270,7 @@ Routers and proxies give you access to models from multiple providers through a 
 | Provider | Integration | Description |
 | - | - | - |
 | [OpenRouter](https://openrouter.ai/) | [`ChatOpenRouter`](openrouter.md) | Unified access to models from OpenAI, Anthropic, Google, Meta, and more |
+| [Vercel AI Gateway](https://vercel.com/docs/ai-gateway) | [`ChatOpenAI`](vercel-ai-gateway.md) | Unified access to models from OpenAI, Anthropic, Google, and more, with provider fallbacks and spend tracking |
 
 ## Chat Completions API
 
@@ -287,8 +288,8 @@ Certain model providers offer endpoints that are compatible with OpenAI's (legac
 | [`ChatVertexAI`](google_vertex_ai.md) | ✅ | ✅ | ✅ | ✅ | [  ![Downloads per month](https://img.shields.io/npm/dm/@langchain/google-vertexai?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@langchain/google-vertexai) |
 | [`ChatGoogle`](google.md) | ✅ | ✅ | ✅ | ✅ | [  ![Downloads per month](https://img.shields.io/npm/dm/@langchain/google?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@langchain/google) |
 | [`ChatOllama`](ollama.md) | ✅ | ✅ | ✅ | ✅ | [  ![Downloads per month](https://img.shields.io/npm/dm/@langchain/ollama?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@langchain/ollama) |
-| [`ChatGroq`](groq.md) | ✅ | ✅ | ✅ | ❌ | [  ![Downloads per month](https://img.shields.io/npm/dm/@langchain/groq?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@langchain/groq) |
 | [`ChatMistralAI`](mistral.md) | ✅ | ✅ | ✅ | ✅ | [  ![Downloads per month](https://img.shields.io/npm/dm/@langchain/mistralai?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@langchain/mistralai) |
+| [`ChatGroq`](groq.md) | ✅ | ✅ | ✅ | ❌ | [  ![Downloads per month](https://img.shields.io/npm/dm/@langchain/groq?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@langchain/groq) |
 | [`ChatXAI`](xai.md) | ✅ | ✅ | ✅ | ❌ | [  ![Downloads per month](https://img.shields.io/npm/dm/@langchain/xai?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@langchain/xai) |
 | [`ChatCohere`](cohere.md) | ✅ | ✅ | ✅ | ❌ | [  ![Downloads per month](https://img.shields.io/npm/dm/@langchain/cohere?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@langchain/cohere) |
 | [`ChatOpenRouter`](openrouter.md) | ✅ | ✅ | ✅ | ✅ | [  ![Downloads per month](https://img.shields.io/npm/dm/@langchain/openrouter?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@langchain/openrouter) |
@@ -301,9 +302,9 @@ Certain model providers offer endpoints that are compatible with OpenAI's (legac
 | [`ChatWatsonx`](ibm.md) | ✅ | ✅ | ✅ | ✅ | [  ![Downloads per month](https://img.shields.io/npm/dm/@langchain/ibm?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@langchain/ibm) |
 | [`ChatPerplexity`](perplexity.md) | ✅ | ❌ | ✅ | ❌ | [  ![Downloads per month](https://img.shields.io/npm/dm/@langchain/perplexity?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@langchain/perplexity) |
 | [`ChatExaone`](https://github.com/ykoh42/exaone-integrations/tree/main/packages/langchain-exaone-ts) | ✅ | ✅ | ✅ | ❌ | [  ![Downloads per month](https://img.shields.io/npm/dm/langchain-exaone?style=flat-square\&label=%20&)](https://www.npmjs.com/package/langchain-exaone) |
-| [`ChatWebLLM`](https://github.com/ykoh42/web-llm-adapters/blob/main/packages/langchain-web-llm/README.md) | ✅ | ✅ | ✅ | | [  ![Downloads per month](https://img.shields.io/npm/dm/langchain-web-llm?style=flat-square\&label=%20&)](https://www.npmjs.com/package/langchain-web-llm) |
 | [`ChatYandexGPT`](yandex.md) | | | | | [  ![Downloads per month](https://img.shields.io/npm/dm/@langchain/yandex?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@langchain/yandex) |
 | [`ChatC0mpute`](https://github.com/profullstack/langchain-c0mpute#readme) | ✅ | ✅ | ❌ | ❌ | [  ![Downloads per month](https://img.shields.io/npm/dm/@profullstack/langchain-c0mpute?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@profullstack/langchain-c0mpute) |
+| [`ChatWebLLM`](https://github.com/ykoh42/web-llm-adapters/blob/main/packages/langchain-web-llm/README.md) | ✅ | ✅ | ✅ | | [  ![Downloads per month](https://img.shields.io/npm/dm/langchain-web-llm?style=flat-square\&label=%20&)](https://www.npmjs.com/package/langchain-web-llm) |
 | [`ChatBelcore`](https://github.com/terracore-kr/belcore-integrations#langchainjs) | | ❌ | ❌ | | [  ![Downloads per month](https://img.shields.io/npm/dm/@belcore/langchain?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@belcore/langchain) |
 | [`ChatInterfaze`](https://interfaze.ai/docs) | ✅ | ✅ | ✅ | ✅ | [  ![Downloads per month](https://img.shields.io/npm/dm/@interfaze-ai/langchain?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@interfaze-ai/langchain) |
 | [`ChatDiffbot`](https://github.com/diffbot/langchain-diffbot-typescript) | ✅ | ❌ | | | [  ![Downloads per month](https://img.shields.io/npm/dm/@diffbot/langchain?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@diffbot/langchain) |

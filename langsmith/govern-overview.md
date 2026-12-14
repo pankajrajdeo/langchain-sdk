@@ -36,9 +36,9 @@ Governance also extends to what agents do at runtime: [spend and data protection
 >
 > Manage users, roles (RBAC), attribute-based access (ABAC), and authentication.
 
-> [card] [Tools](chat.md)
+> [card] [Tools](langsmith-cli.md)
 >
-> Administrative tools and the LangSmith CLI.
+> Administrative tools, skills, and the LangSmith CLI.
 
 > [card] [Auditing & compliance](audit-logs.md)
 >

@@ -37,7 +37,7 @@ An alert is scoped to one [environment](agent-environments.md#select-an-environm
 
 Alerts created from the LLM Gateway or the **Evaluators** page are the exception. Gateway alerts watch all traffic routed through the gateway, and evaluator alerts watch the runs of the workspace's evaluators, instead of an agent environment. For more information on gateway alerts, see [Alert on gateway traffic](llm-gateway-monitoring.md#alert-on-gateway-traffic).
 
-Follow these steps to configure an alert.
+Follow these steps to configure an alert in the UI, or, where available, ask [Engine](ask-engine.md#set-up-alerts-follow-ups-and-scheduled-reports) to create and manage alerts in LangSmith or Slack.
 
 ## Step 1: Open the alert builder
 

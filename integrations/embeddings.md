@@ -90,9 +90,9 @@ Two main methods are available:
 | [`OpenAIEmbeddings`](embeddings/openai.md) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-openai/month)](https://pypi.org/project/langchain-openai/) |
 | [`GoogleGenerativeAIEmbeddings`](embeddings/google_generative_ai.md) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-google-genai/month)](https://pypi.org/project/langchain-google-genai/) |
 | [`OllamaEmbeddings`](embeddings/ollama.md) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-ollama/month)](https://pypi.org/project/langchain-ollama/) |
-| [`HuggingFaceEmbeddings (Sentence Transformers)`](embeddings/sentence_transformers.md) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-huggingface/month)](https://pypi.org/project/langchain-huggingface/) |
 | [`MistralAIEmbeddings`](embeddings/mistralai.md) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-mistralai/month)](https://pypi.org/project/langchain-mistralai/) |
 | [`CohereEmbeddings`](embeddings/cohere.md) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-cohere/month)](https://pypi.org/project/langchain-cohere/) |
+| [`HuggingFaceEmbeddings (Sentence Transformers)`](embeddings/sentence_transformers.md) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-huggingface/month)](https://pypi.org/project/langchain-huggingface/) |
 | [`NVIDIAEmbeddings`](embeddings/nvidia_ai_endpoints.md) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-nvidia-ai-endpoints/month)](https://pypi.org/project/langchain-nvidia-ai-endpoints/) |
 | [`DatabricksEmbeddings`](embeddings/databricks.md) | [  ![Downloads per month](https://static.pepy.tech/badge/databricks-langchain/month)](https://pypi.org/project/databricks-langchain/) |
 | [`PerplexityEmbeddings`](embeddings/perplexity.md) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-perplexity/month)](https://pypi.org/project/langchain-perplexity/) |
@@ -264,51 +264,51 @@ In production, you would typically use a more robust persistent store, such as a
 | [`GoogleGenerativeAIEmbeddings`](embeddings/google_generative_ai.md) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-google-genai/month)](https://pypi.org/project/langchain-google-genai/) |
 | [`BedrockEmbeddings`](embeddings/bedrock.md) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-aws/month)](https://pypi.org/project/langchain-aws/) |
 | [`OllamaEmbeddings`](embeddings/ollama.md) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-ollama/month)](https://pypi.org/project/langchain-ollama/) |
+| [`MistralAIEmbeddings`](embeddings/mistralai.md) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-mistralai/month)](https://pypi.org/project/langchain-mistralai/) |
+| [`FireworksEmbeddings`](embeddings/fireworks.md) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-fireworks/month)](https://pypi.org/project/langchain-fireworks/) |
+| [`CohereEmbeddings`](embeddings/cohere.md) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-cohere/month)](https://pypi.org/project/langchain-cohere/) |
 | [`BGE on Hugging Face`](embeddings/bge_huggingface.md) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-huggingface/month)](https://pypi.org/project/langchain-huggingface/) |
 | [`Hugging Face`](embeddings/huggingfacehub.md) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-huggingface/month)](https://pypi.org/project/langchain-huggingface/) |
 | [`HuggingFaceEmbeddings (Sentence Transformers)`](embeddings/sentence_transformers.md) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-huggingface/month)](https://pypi.org/project/langchain-huggingface/) |
 | [`Instructor embeddings on Hugging Face`](embeddings/instruct_embeddings.md) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-huggingface/month)](https://pypi.org/project/langchain-huggingface/) |
-| [`MistralAIEmbeddings`](embeddings/mistralai.md) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-mistralai/month)](https://pypi.org/project/langchain-mistralai/) |
 | [`Text embeddings inference`](embeddings/text_embeddings_inference.md) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-huggingface/month)](https://pypi.org/project/langchain-huggingface/) |
-| [`FireworksEmbeddings`](embeddings/fireworks.md) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-fireworks/month)](https://pypi.org/project/langchain-fireworks/) |
-| [`CohereEmbeddings`](embeddings/cohere.md) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-cohere/month)](https://pypi.org/project/langchain-cohere/) |
 | [`NVIDIAEmbeddings`](embeddings/nvidia_ai_endpoints.md) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-nvidia-ai-endpoints/month)](https://pypi.org/project/langchain-nvidia-ai-endpoints/) |
-| [`DatabricksEmbeddings`](embeddings/databricks.md) | [  ![Downloads per month](https://static.pepy.tech/badge/databricks-langchain/month)](https://pypi.org/project/databricks-langchain/) |
 | [`Pinecone`](embeddings/pinecone.md) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-pinecone/month)](https://pypi.org/project/langchain-pinecone/) |
-| [`WatsonxEmbeddings`](embeddings/ibm_watsonx.md) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-ibm/month)](https://pypi.org/project/langchain-ibm/) |
+| [`DatabricksEmbeddings`](embeddings/databricks.md) | [  ![Downloads per month](https://static.pepy.tech/badge/databricks-langchain/month)](https://pypi.org/project/databricks-langchain/) |
+| [`Voyage AI`](embeddings/voyageai.md) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-voyageai/month)](https://pypi.org/project/langchain-voyageai/) |
 | [`PerplexityEmbeddings`](embeddings/perplexity.md) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-perplexity/month)](https://pypi.org/project/langchain-perplexity/) |
+| [`WatsonxEmbeddings`](embeddings/ibm_watsonx.md) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-ibm/month)](https://pypi.org/project/langchain-ibm/) |
 | [`Oracle AI vector search generate`](embeddings/oracleai.md) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-oracledb/month)](https://pypi.org/project/langchain-oracledb/) |
 | [`Elasticsearch`](embeddings/elasticsearch.md) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-elasticsearch/month)](https://pypi.org/project/langchain-elasticsearch/) |
-| [`Voyage AI`](embeddings/voyageai.md) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-voyageai/month)](https://pypi.org/project/langchain-voyageai/) |
 | [`BasetenEmbeddings`](embeddings/baseten.md) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-baseten/month)](https://pypi.org/project/langchain-baseten/) |
 | [`TogetherEmbeddings`](embeddings/together.md) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-together/month)](https://pypi.org/project/langchain-together/) |
-| [`OCIGenAIEmbeddings`](embeddings/oci_generative_ai.md) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-oci/month)](https://pypi.org/project/langchain-oci/) |
 | [`UpstageEmbeddings`](embeddings/upstage.md) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-upstage/month)](https://pypi.org/project/langchain-upstage/) |
+| [`OCIGenAIEmbeddings`](embeddings/oci_generative_ai.md) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-oci/month)](https://pypi.org/project/langchain-oci/) |
 | [`SambanovaEmbeddings`](embeddings/sambanova.md) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-sambanova/month)](https://pypi.org/project/langchain-sambanova/) |
 | [`Cloudflare workers AI`](https://developers.cloudflare.com/ai/models/#text-embeddings) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-cloudflare/month)](https://pypi.org/project/langchain-cloudflare/) |
 | [`Naver`](https://guide.ncloud-docs.com/docs/clovastudio-dev-langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-naver/month)](https://pypi.org/project/langchain-naver/) |
 | [`NomicEmbeddings`](https://atlas.nomic.ai/) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-nomic/month)](https://pypi.org/project/langchain-nomic/) |
 | [`Nebius`](https://docs.tokenfactory.nebius.com/quickstart) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-nebius/month)](https://pypi.org/project/langchain-nebius/) |
 | [`OpensolrEmbeddings`](https://opensolr.com/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-opensolr/month)](https://pypi.org/project/langchain-opensolr/) |
-| [`EmpirioLabsEmbeddings`](https://docs.empiriolabs.ai) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-empiriolabs/month)](https://pypi.org/project/langchain-empiriolabs/) |
 | [`SingleStoreEmbeddings`](https://docs.singlestore.com/cloud/ai/ai-ml-functions/ai-functions/#embed-text) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-singlestore/month)](https://pypi.org/project/langchain-singlestore/) |
+| [`SovereignEGEmbeddings`](https://sovereigneg.com/docs/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-sovereigneg/month)](https://pypi.org/project/langchain-sovereigneg/) |
 | [`Localai`](https://localai.io/features/embeddings/index.html) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-localai/month)](https://pypi.org/project/langchain-localai/) |
+| [`EmpirioLabsEmbeddings`](https://docs.empiriolabs.ai) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-empiriolabs/month)](https://pypi.org/project/langchain-empiriolabs/) |
+| [`DoublewordEmbeddings`](https://docs.doubleword.ai/inference-api/intro-to-doubleword-inference) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-doubleword/month)](https://pypi.org/project/langchain-doubleword/) |
 | [`PredictionGuardEmbeddings`](https://docs.predictionguard.com/api-reference/api-reference/embeddings) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-predictionguard/month)](https://pypi.org/project/langchain-predictionguard/) |
 | [`AimlapiEmbeddings`](https://docs.aimlapi.com/) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-aimlapi/month)](https://pypi.org/project/langchain-aimlapi/) |
-| [`DoublewordEmbeddings`](https://docs.doubleword.ai/inference-api/intro-to-doubleword-inference) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-doubleword/month)](https://pypi.org/project/langchain-doubleword/) |
-| [`Modelscope`](https://www.modelscope.cn/docs/sdk/pipelines) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-modelscope-integration/month)](https://pypi.org/project/langchain-modelscope-integration/) |
 | [`BrainiallEmbeddings`](https://app.brainiall.com/docs) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-brainiall/month)](https://pypi.org/project/langchain-brainiall/) |
+| [`Modelscope`](https://www.modelscope.cn/docs/sdk/pipelines) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-modelscope-integration/month)](https://pypi.org/project/langchain-modelscope-integration/) |
 | [`PolarDBPGEmbeddings`](https://github.com/polardb/langchain-polardb-pg) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-polardb-pg/month)](https://pypi.org/project/langchain-polardb-pg/) |
 | [`ForgeEmbeddings`](https://voxell.ai/forge) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-voxell/month)](https://pypi.org/project/langchain-voxell/) |
-| [`TelnyxEmbeddings`](https://developers.telnyx.com/docs/inference/models) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-telnyx/month)](https://pypi.org/project/langchain-telnyx/) |
-| [`GreenNodeEmbeddings`](https://greennode.ai/) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-greennode/month)](https://pypi.org/project/langchain-greennode/) |
+| [`LlamayEmbeddings`](https://github.com/kosa8ai/langchain-llamay#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-llamay/month)](https://pypi.org/project/langchain-llamay/) |
 | [`ANEEmbeddings`](https://github.com/sbryngelson/langchain-aneforge) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-aneforge/month)](https://pypi.org/project/langchain-aneforge/) |
 | [`KeiroEmbeddings`](https://github.com/Keirolabs-API/langchain-keiro) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-keiro/month)](https://pypi.org/project/langchain-keiro/) |
-| [`Lindorm`](https://help.aliyun.com/en/lindorm/product-overview/product-introduction-overview) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-lindorm-integration/month)](https://pypi.org/project/langchain-lindorm-integration/) |
-| [`Netmind`](https://github.com/protagolabs/langchain-netmind) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-netmind/month)](https://pypi.org/project/langchain-netmind/) |
 | [`Isaacus`](https://isaacus.com/docs) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-isaacus/month)](https://pypi.org/project/langchain-isaacus/) |
-| [`SovereignEGEmbeddings`](https://sovereigneg.com/docs/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-sovereigneg/month)](https://pypi.org/project/langchain-sovereigneg/) |
-| [`LlamayEmbeddings`](https://github.com/kosa8ai/langchain-llamay#readme) | N/A |
+| [`Netmind`](https://github.com/protagolabs/langchain-netmind) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-netmind/month)](https://pypi.org/project/langchain-netmind/) |
+| [`GreenNodeEmbeddings`](https://greennode.ai/) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-greennode/month)](https://pypi.org/project/langchain-greennode/) |
+| [`TelnyxEmbeddings`](https://developers.telnyx.com/docs/inference/models) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-telnyx/month)](https://pypi.org/project/langchain-telnyx/) |
+| [`Lindorm`](https://help.aliyun.com/en/lindorm/product-overview/product-introduction-overview) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-lindorm-integration/month)](https://pypi.org/project/langchain-lindorm-integration/) |
 
 ***
 

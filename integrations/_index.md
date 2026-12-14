@@ -7,7 +7,7 @@ tags: [index, integrations]
 
 # integrations
 
-15 pages here, 370 pages including subdirectories.
+15 pages here, 373 pages including subdirectories.
 
 ## Directories
 
@@ -15,7 +15,7 @@ tags: [index, integrations]
 - [backends/](backends/_index.md) - 1 page
 - [callbacks/](callbacks/_index.md) - 3 pages
 - [chains/](chains/_index.md) - 1 page
-- [chat/](chat/_index.md) - 37 pages
+- [chat/](chat/_index.md) - 38 pages
 - [chat_message_histories/](chat_message_histories/_index.md) - 1 page
 - [checkpointers/](checkpointers/_index.md) - 1 page
 - [decision_models/](decision_models/_index.md) - 4 pages
@@ -27,12 +27,12 @@ tags: [index, integrations]
 - [long-term-memory/](long-term-memory/_index.md) - 1 page
 - [memory/](memory/_index.md) - 2 pages
 - [middleware/](middleware/_index.md) - 9 pages
-- [providers/](providers/_index.md) - 103 pages
+- [providers/](providers/_index.md) - 104 pages
 - [retrievers/](retrievers/_index.md) - 18 pages
 - [sandboxes/](sandboxes/_index.md) - 7 pages
 - [splitters/](splitters/_index.md) - 8 pages
 - [stores/](stores/_index.md) - 6 pages
-- [tools/](tools/_index.md) - 38 pages
+- [tools/](tools/_index.md) - 39 pages
 - [vectorstores/](vectorstores/_index.md) - 35 pages
 
 ## Files

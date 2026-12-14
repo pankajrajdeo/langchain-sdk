@@ -361,6 +361,52 @@ Select a model that supports [tool-calling](../integrations/providers/overview.m
 > model = ChatOpenRouter(model="auto")
 ```
 
+> [tab] Vercel AI Gateway
+>
+> 👉 Read the [Vercel AI Gateway chat model integration docs](../integrations/chat/vercel-ai-gateway.md)
+>
+**pip**
+
+```bash
+> pip install -U "langchain[openai]"
+```
+>
+**uv**
+
+```bash
+> uv add "langchain[openai]"
+```
+>
+**init_chat_model**
+
+```python
+> import os
+> from langchain.chat_models import init_chat_model
+>
+> os.environ["AI_GATEWAY_API_KEY"] = "vck_..."
+>
+> model = init_chat_model(
+>     "openai:anthropic/claude-sonnet-4-6",
+>     base_url="https://ai-gateway.vercel.sh/v1",
+>     api_key=os.environ["AI_GATEWAY_API_KEY"],
+> )
+```
+>
+**Model Class**
+
+```python
+> import os
+> from langchain_openai import ChatOpenAI
+>
+> os.environ["AI_GATEWAY_API_KEY"] = "vck_..."
+>
+> model = ChatOpenAI(
+>     model="anthropic/claude-sonnet-4-6",
+>     base_url="https://ai-gateway.vercel.sh/v1",
+>     api_key=os.environ["AI_GATEWAY_API_KEY"],
+> )
+```
+
 The output shown in the examples below used OpenAI.
 
 **2. Configure the database**
@@ -371,6 +417,7 @@ For convenience, we have hosted the database (`Chinook.db`) on a public GCS buck
 
 ```python
 import pathlib
+
 import requests
 
 url = "https://storage.googleapis.com/benchmarks-artifacts/chinook/Chinook.db"
@@ -422,6 +469,7 @@ We can implement database [tools](tools.md) as thin wrappers using the `@tool` d
 
 ```python
 import sqlite3
+
 from langchain.tools import tool
 
 # Below are minimal tools for demonstration purposes.
@@ -443,7 +491,8 @@ def sql_db_list_tables() -> str:
 def sql_db_schema(table_names: str) -> str:
     """Input to this tool is a comma-separated list of tables, output is the schema and sample rows for those tables.
     Be sure that the tables actually exist by calling sql_db_list_tables first!
-    Example Input: table1, table2, table3"""
+    Example Input: table1, table2, table3
+    """
     con = sqlite3.connect("Chinook.db")
     try:
         cursor = con.cursor()
@@ -483,7 +532,8 @@ def sql_db_query(query: str) -> str:
     """Input to this tool is a detailed and correct SQL query, output is a result from the database.
     If the query is not correct, an error message will be returned.
     If an error is returned, rewrite the query, check the query, and try again.
-    If you encounter an issue with Unknown column 'xxxx' in 'field list', use sql_db_schema to query the correct table fields."""
+    If you encounter an issue with Unknown column 'xxxx' in 'field list', use sql_db_schema to query the correct table fields.
+    """
     con = sqlite3.connect("Chinook.db")
     try:
         cursor = con.cursor()
@@ -498,8 +548,9 @@ def sql_db_query(query: str) -> str:
 @tool
 def sql_db_query_checker(query: str) -> str:
     """Use this tool to double check if your query is correct before executing it.
-    Always use this tool before executing a query with sql_db_query!"""
-    trigger_prompt = """{query}
+    Always use this tool before executing a query with sql_db_query!
+    """
+    trigger_prompt = f"""{query}
 Double check the sqlite query above for common mistakes, including:
 - Using NOT IN with NULL values
 - Using UNION when UNION ALL should have been used
@@ -514,7 +565,7 @@ If there are any of the above mistakes, rewrite the query. If there are no mista
 
 Output the final SQL query only.
 
-SQL Query: """.format(query=query)
+SQL Query: """
 
     response = model.invoke(trigger_prompt)
     return response.text.strip()
@@ -689,10 +740,6 @@ On average, the genre with the longest tracks is "Sci Fi & Fantasy" with an aver
 
 The agent correctly wrote a query, checked the query, and ran it to inform its final response.
 
-> [!NOTE]
->
-> You can inspect all aspects of the above run, including steps taken, tools invoked, what prompts were seen by the LLM, and more in the [LangSmith trace](https://smith.langchain.com/public/cd2ce887-388a-4bb1-a29d-48208ce50d15/r).
-
 **6. (Optional) Use Studio**
 
 [Studio](../langsmith/studio.md) provides a "client side" loop as well as memory so you can run this as a chat interface and query the database. You can ask questions like "Tell me the scheme of the database" or "Show me the invoices for the 5 top customers". You will see the SQL command that is generated and the resulting output. The details of how to get that started are below.
@@ -765,7 +812,8 @@ The agent correctly wrote a query, checked the query, and ran it to inform its f
 > def sql_db_schema(table_names: str) -> str:
 >     """Input to this tool is a comma-separated list of tables, output is the schema and sample rows for those tables.
 >     Be sure that the tables actually exist by calling sql_db_list_tables first!
->     Example Input: table1, table2, table3"""
+>     Example Input: table1, table2, table3
+>     """
 >     con = sqlite3.connect("Chinook.db")
 >     try:
 >         cursor = con.cursor()
@@ -805,7 +853,8 @@ The agent correctly wrote a query, checked the query, and ran it to inform its f
 >     """Input to this tool is a detailed and correct SQL query, output is a result from the database.
 >     If the query is not correct, an error message will be returned.
 >     If an error is returned, rewrite the query, check the query, and try again.
->     If you encounter an issue with Unknown column 'xxxx' in 'field list', use sql_db_schema to query the correct table fields."""
+>     If you encounter an issue with Unknown column 'xxxx' in 'field list', use sql_db_schema to query the correct table fields.
+>     """
 >     con = sqlite3.connect("Chinook.db")
 >     try:
 >         cursor = con.cursor()
@@ -820,8 +869,9 @@ The agent correctly wrote a query, checked the query, and ran it to inform its f
 > @tool
 > def sql_db_query_checker(query: str) -> str:
 >     """Use this tool to double check if your query is correct before executing it.
->     Always use this tool before executing a query with sql_db_query!"""
->     trigger_prompt = """{query}
+>     Always use this tool before executing a query with sql_db_query!
+>     """
+>     trigger_prompt = f"""{query}
 > Double check the sqlite query above for common mistakes, including:
 > - Using NOT IN with NULL values
 > - Using UNION when UNION ALL should have been used
@@ -836,7 +886,7 @@ The agent correctly wrote a query, checked the query, and ran it to inform its f
 >
 > Output the final SQL query only.
 >
-> SQL Query: """.format(query=query)
+> SQL Query: """
 >
 >     response = model.invoke(trigger_prompt)
 >     return response.text.strip()
@@ -889,8 +939,8 @@ LangChain agents feature support for built-in [human-in-the-loop middleware](hum
 
 ```python
 from langchain.agents import create_agent
-from langchain.agents.middleware import HumanInTheLoopMiddleware # [!code highlight]
-from langgraph.checkpoint.memory import InMemorySaver # [!code highlight]
+from langchain.agents.middleware import HumanInTheLoopMiddleware  # [!code highlight]
+from langgraph.checkpoint.memory import InMemorySaver  # [!code highlight]
 
 agent = create_agent(
     model,
@@ -944,7 +994,7 @@ Args: {'query': 'SELECT g.Name AS Genre, AVG(t.Milliseconds) AS AvgTrackLength F
 We can resume execution, in this case accepting the query, using [Command](../langgraph/graph-api-send-command.md#combine-control-flow-and-state-updates-with-command):
 
 ```python
-from langgraph.types import Command # [!code highlight]
+from langgraph.types import Command  # [!code highlight]
 
 for step in agent.stream(
     Command(resume={"decisions": [{"type": "approve"}]}), # [!code highlight]

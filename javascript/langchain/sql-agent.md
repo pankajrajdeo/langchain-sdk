@@ -599,10 +599,6 @@ ai: Sci Fi & Fantasy — average track length ≈ 48.5 minutes (about 2,911,783 
 
 The agent correctly wrote a query, checked the query, and ran it to inform its final response.
 
-> [!NOTE]
->
-> You can inspect all aspects of the above run, including steps taken, tools invoked, what prompts were seen by the LLM, and more in the [LangSmith trace](https://smith.langchain.com/public/653d218b-af67-4854-95ca-6abecb9b2520/r).
-
 **6. (Optional) Use Studio**
 
 [Studio](../../langsmith/studio.md) provides a "client side" loop as well as memory so you can run this as a chat interface and query the database. You can ask questions like "Tell me the scheme of the database" or "Show me the invoices for the 5 top customers". You will see the SQL command that is generated and the resulting output. The details of how to get that started are below.

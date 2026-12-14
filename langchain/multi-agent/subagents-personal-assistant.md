@@ -380,6 +380,52 @@ We will need to select a chat model from LangChain's suite of integrations:
 > model = ChatOpenRouter(model="auto")
 ```
 
+> [tab] Vercel AI Gateway
+>
+> 👉 Read the [Vercel AI Gateway chat model integration docs](../../integrations/chat/vercel-ai-gateway.md)
+>
+**pip**
+
+```bash
+> pip install -U "langchain[openai]"
+```
+>
+**uv**
+
+```bash
+> uv add "langchain[openai]"
+```
+>
+**init_chat_model**
+
+```python
+> import os
+> from langchain.chat_models import init_chat_model
+>
+> os.environ["AI_GATEWAY_API_KEY"] = "vck_..."
+>
+> model = init_chat_model(
+>     "openai:anthropic/claude-sonnet-4-6",
+>     base_url="https://ai-gateway.vercel.sh/v1",
+>     api_key=os.environ["AI_GATEWAY_API_KEY"],
+> )
+```
+>
+**Model Class**
+
+```python
+> import os
+> from langchain_openai import ChatOpenAI
+>
+> os.environ["AI_GATEWAY_API_KEY"] = "vck_..."
+>
+> model = ChatOpenAI(
+>     model="anthropic/claude-sonnet-4-6",
+>     base_url="https://ai-gateway.vercel.sh/v1",
+>     api_key=os.environ["AI_GATEWAY_API_KEY"],
+> )
+```
+
 ## 1. Define tools
 
 Start by defining the tools that require structured inputs. In real applications, these would call actual APIs (Google Calendar, SendGrid, etc.). For this tutorial, you'll use stubs to demonstrate the pattern.

@@ -169,7 +169,7 @@ In the Playground you can:
 * Run the prompt through the model
 * Observe the outputs
 
-Use the **[Chat](chat.md)** in the Playground to optimize prompts, generate tools, and create output schemas with AI assistance.
+In the Playground, ask [Engine](ask-engine.md#prompt-engineering) to optimize prompts, generate tools, and create output schemas.
 
 ## Testing multiple prompts
 

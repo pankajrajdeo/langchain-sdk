@@ -196,6 +196,10 @@ Connect LangGraph agents to front ends and observability platforms.
 >
 > Governed OpenAI-compatible endpoint for model access, policy checks, and usage accounting.
 
+> [card] [Vercel AI Gateway](../chat/vercel-ai-gateway.md)
+>
+> Access models from multiple providers through Vercel AI Gateway.
+
 > [card] [xAI](../chat/xai.md)
 >
 > xAI's Grok models for conversational AI.
@@ -804,6 +808,10 @@ Connect LangGraph agents to front ends and observability platforms.
 >
 > Time-aware document retrieval and ranking.
 
+> [card] [WikiVectorsRetriever](https://wikivectors.com/docs/frameworks#langchain-js)
+>
+> Retriever over current English Wikipedia: returns matching paragraphs with page link and revision, updated within an hour of each edit.
+
 ## Stores
 
 > [card] [AlBuddyMemoryStore](https://github.com/flytomoon/al-buddy-memory/blob/main/docs/integrations/langchain.md)
@@ -822,11 +830,19 @@ Connect LangGraph agents to front ends and observability platforms.
 >
 > LangGraph.js BaseStore backed by a self-hosted Loom server; uses the Python LoomStore key layout, so both read each other's items.
 
+> [card] [MirabaseStore](https://github.com/mirabase/mirabase/blob/main/docs/integrations/langgraph.md)
+>
+> Mirabase provides a LangGraph BaseStore that stores items as versioned JSON files and searches them by meaning without a local embedder.
+
 ## Sandboxes
 
 > [card] [CreateOS Sandbox](https://createos.sh/docs/Sandbox/Overview)
 >
 > CreateOS Sandbox runs agent code in Firecracker micro-VMs with pause/resume and private networking.
+
+> [card] [TuistSandbox](https://tuist.dev/en/docs/guides/features/sandboxes/deepagents?utm_source=langchain\&utm_medium=referral\&utm_campaign=sandbox-integrations)
+>
+> Deep Agents sandbox backend that runs an agent's commands and files in a Tuist sandbox, on Linux or on macOS with Xcode and the iOS Simulator.
 
 ## LLM caching
 

@@ -352,6 +352,52 @@ Select a model that supports [tool-calling](../integrations/providers/overview.m
 > model = ChatOpenRouter(model="auto")
 ```
 
+> [tab] Vercel AI Gateway
+>
+> 👉 Read the [Vercel AI Gateway chat model integration docs](../integrations/chat/vercel-ai-gateway.md)
+>
+**pip**
+
+```bash
+> pip install -U "langchain[openai]"
+```
+>
+**uv**
+
+```bash
+> uv add "langchain[openai]"
+```
+>
+**init_chat_model**
+
+```python
+> import os
+> from langchain.chat_models import init_chat_model
+>
+> os.environ["AI_GATEWAY_API_KEY"] = "vck_..."
+>
+> model = init_chat_model(
+>     "openai:anthropic/claude-sonnet-4-6",
+>     base_url="https://ai-gateway.vercel.sh/v1",
+>     api_key=os.environ["AI_GATEWAY_API_KEY"],
+> )
+```
+>
+**Model Class**
+
+```python
+> import os
+> from langchain_openai import ChatOpenAI
+>
+> os.environ["AI_GATEWAY_API_KEY"] = "vck_..."
+>
+> model = ChatOpenAI(
+>     model="anthropic/claude-sonnet-4-6",
+>     base_url="https://ai-gateway.vercel.sh/v1",
+>     api_key=os.environ["AI_GATEWAY_API_KEY"],
+> )
+```
+
 The output shown in the examples below used OpenAI.
 
 ## 2. Configure the database
@@ -362,6 +408,7 @@ For convenience, we have hosted the database (`Chinook.db`) on a public GCS buck
 
 ```python
 import pathlib
+
 import requests
 
 url = "https://storage.googleapis.com/benchmarks-artifacts/chinook/Chinook.db"
@@ -413,6 +460,7 @@ We can implement database [tools](../langchain/tools.md) as thin wrappers using 
 
 ```python
 import sqlite3
+
 from langchain.tools import tool
 
 # Below are minimal tools for demonstration purposes.
@@ -437,7 +485,8 @@ def sql_db_list_tables() -> str:
 def sql_db_schema(table_names: str) -> str:
     """Input to this tool is a comma-separated list of tables, output is the schema and sample rows for those tables.
     Be sure that the tables actually exist by calling sql_db_list_tables first!
-    Example Input: table1, table2, table3"""
+    Example Input: table1, table2, table3
+    """
     con = sqlite3.connect("Chinook.db")
     try:
         cursor = con.cursor()
@@ -486,7 +535,8 @@ def sql_db_query(query: str) -> str:
     """Input to this tool is a detailed and correct SQL query, output is a result from the database.
     If the query is not correct, an error message will be returned.
     If an error is returned, rewrite the query, check the query, and try again.
-    If you encounter an issue with Unknown column 'xxxx' in 'field list', use sql_db_schema to query the correct table fields."""
+    If you encounter an issue with Unknown column 'xxxx' in 'field list', use sql_db_schema to query the correct table fields.
+    """
     con = sqlite3.connect("Chinook.db")
     try:
         cursor = con.cursor()
@@ -642,8 +692,7 @@ def should_continue(state: MessagesState) -> Literal[END, "check_query"]:
     last_message = messages[-1]
     if not last_message.tool_calls:
         return END
-    else:
-        return "check_query"
+    return "check_query"
 
 builder = StateGraph(MessagesState)
 builder.add_node(list_tables)
@@ -764,10 +813,6 @@ Name: sql_db_query
 The genre with the longest tracks on average is "Sci Fi & Fantasy," with an average track length of approximately 2,911,783 milliseconds. Other genres with relatively long tracks include "Science Fiction," "Drama," "TV Shows," and "Comedy."
 ```
 
-> [!TIP]
->
-> See [LangSmith trace](https://smith.langchain.com/public/94b8c9ac-12f7-4692-8706-836a1f30f1ea/r) for the above run.
-
 ## 6. Implement human-in-the-loop review
 
 It can be prudent to check the agent's SQL queries before they are executed for any unintended actions or inefficiencies.
@@ -779,7 +824,6 @@ Let's wrap the `sql_db_query` tool in a node that receives human input. We can i
 ```python
 from langchain.tools import tool
 from langgraph.types import interrupt
-from langchain_core.runnables import RunnableConfig
 
 @tool(
     run_query_tool.name,
@@ -827,8 +871,7 @@ def should_continue(state: MessagesState) -> Literal[END, "run_query"]:
     last_message = messages[-1]
     if not last_message.tool_calls:
         return END
-    else:
-        return "run_query"
+    return "run_query"
 
 builder = StateGraph(MessagesState)
 builder.add_node(list_tables)

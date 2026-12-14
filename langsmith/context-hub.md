@@ -48,7 +48,7 @@ Prompts, retrieval context, skills, and task instructions change more often than
 >
 > Learn step-by-step techniques, like optimizing classifiers and advanced prompt engineering.
 
-Use the **[Chat](chat.md)** in the Playground to optimize prompts, generate tools, and create output schemas with AI-powered assistance.
+In the Playground, ask [Engine](ask-engine.md#prompt-engineering) to optimize prompts, generate tools, and create output schemas.
 
 ## Context Hub
 

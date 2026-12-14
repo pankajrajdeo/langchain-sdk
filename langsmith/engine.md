@@ -101,7 +101,7 @@ Engine learns from these actions, including any reason you give with them:
 
 For example, suppose your agent processes payments, and Engine flags a trace that contains a full credit card number as unredacted personally identifiable information (PII). Your agent handles card numbers by design, so you mark the recommendation **Incorrectly Flagged** with the reason "This agent processes card numbers as part of checkout." Engine records that card numbers in the payment flow are expected. If you keep dismissing recommendations in the same category, Engine lowers that category's severity one level at a time. It does not go below low, so the pattern stays visible without crowding out urgent recommendations.
 
-Engine does not learn from changes that come from automation, such as a pull request merging, or from actions taken through [LangSmith Chat](chat.md#engine). To review or correct what Engine has learned, edit the **User Preferences** section of the agent overview.
+Engine does not learn from changes that come from automation, such as a pull request merging, or from actions you [ask Engine to take](ask-engine.md#engine). To review or correct what Engine has learned, edit the **User Preferences** section of the agent overview.
 
 ## Why connect a repository
 
@@ -178,6 +178,7 @@ For offline self-hosted deployments, spend reporting and limit enforcement diffe
 
 ## See also
 
+* [Chat with Engine](ask-engine.md): Investigate traces and create datasets in LangSmith or Slack, and schedule checks in Slack.
 * [Engine notifications](engine-notifications.md): Send recommendations to Slack, Jira, or your incident-management and paging tools.
 * [Validate fixes automatically](engine-fix-validation.md): Replay a recommendation's traces before and after Engine's fix to confirm that the fix works (beta, LangSmith Cloud only).
 * [Probe your agent with Red Teaming](engine-red-teaming.md): Probe a deployed agent with synthetic requests before failures reach production (beta, LangSmith Cloud only).

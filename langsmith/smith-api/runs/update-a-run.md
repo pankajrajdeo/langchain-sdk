@@ -291,29 +291,29 @@ components:
         error:
           type: string
         events:
-          items:
-            additionalProperties: true
-            type: object
           type: array
+          items:
+            type: object
+            additionalProperties: {}
         extra:
-          additionalProperties: true
           type: object
+          additionalProperties: {}
         id:
           type: string
         input_attachments:
-          additionalProperties: true
           type: object
+          additionalProperties: {}
         inputs:
-          additionalProperties: true
           type: object
+          additionalProperties: {}
         name:
           type: string
         output_attachments:
-          additionalProperties: true
           type: object
+          additionalProperties: {}
         outputs:
-          additionalProperties: true
           type: object
+          additionalProperties: {}
         parent_run_id:
           type: string
         reference_example_id:
@@ -329,8 +329,8 @@ components:
             - prompt
             - parser
         serialized:
-          additionalProperties: true
           type: object
+          additionalProperties: {}
         session_id:
           type: string
         session_name:

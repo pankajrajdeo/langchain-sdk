@@ -1,13 +1,13 @@
 ---
 title: "langsmith"
-description: "Index of 580 pages and 6 subdirectories under langsmith."
+description: "Index of 585 pages and 6 subdirectories under langsmith."
 category: "index"
 tags: [index, langsmith]
 ---
 
 # langsmith
 
-580 pages here, 1458 pages including subdirectories.
+585 pages here, 1463 pages including subdirectories.
 
 ## Directories
 
@@ -47,11 +47,12 @@ tags: [index, langsmith]
 - [Analyze an experiment](analyze-an-experiment.md) - This page describes some of the essential tasks for working with experiments in LangSmith:
 - [Custom instrumentation](annotate-code.md) - Instrument your code directly to control which functions are traced and how they appear in LangSmith.
 - [Annotate traces and runs inline](annotate-traces-inline.md) - LangSmith allows you to manually annotate traces with feedback within the application. This can be useful for adding context to a trace, such as a user's comment or a note about a specific issue. You...
-- [Build custom views for annotation queues](annotation-queue-custom-views.md) - Build a custom view with LangSmith Chat to control how runs and threads appear to reviewers in an annotation queue.
+- [Build custom views for annotation queues](annotation-queue-custom-views.md) - Build a custom view with Engine to control how runs and threads appear to reviewers in an annotation queue.
 - [Manage feedback & annotation queues programmatically](annotation-queues-sdk.md) - Use the LangSmith SDK to manage feedback configurations and annotation queue rubrics programmatically, and to add runs and threads to a queue for review. Define reusable feedback schemas at the...
 - [Use annotation queues](annotation-queues.md) - Annotation queues give human reviewers a focused workflow for attaching feedback to specific runs or threads. While you can always annotate traces inline, annotation queues let you group runs and...
 - [Control plane API reference for Agent Server hosting](api-ref-control-plane.md) - Use the LangSmith control plane API to programmatically create, manage, and automate Agent Server deployments.
 - [Application structure](application-structure.md) - To deploy on LangSmith, an application must consist of one or more graphs, a configuration file (langgraph.json), a file that specifies dependencies, and an optional .env file that specifies...
+- [Ask Engine](ask-engine.md) - Ask LangSmith Engine questions in LangSmith and Slack to investigate traces, create assets, and configure alerts and scheduled checks.
 - [Use assertions](assertions.md) - Review and edit the assertions LangSmith Engine proposes from a recommendation's traces, then save them as dataset examples for offline evaluation.
 - [Assistants](assistants.md) - Assistants are an Agent Server concept that allow you to manage configurations (e.g., prompts, LLM selection, tools) separately from your graph's core logic. This enables you to create multiple...
 - [Log user feedback using the SDK](attach-user-feedback.md) - LangSmith makes it easy to attach feedback to traces. This feedback can come from users, annotators, automated evaluators, and so on, which is crucial for monitoring and evaluating agents.
@@ -66,7 +67,7 @@ tags: [index, langsmith]
 - [Export trace data to BigQuery](big-query-bulk-export.md) - Load LangSmith trace data into BigQuery using bulk export to GCS.
 - [Manage billing in your account](billing.md) - This page describes how to manage billing for your LangSmith organization:
 - [Automatically run evaluators on experiments](bind-evaluator-to-dataset.md) - LangSmith supports two ways to grade experiments created via the SDK:
-- [Get started with Studio](build-an-agent.md) - Describe an agent in Studio, let LangSmith Chat draft its configuration, then review, save, and test it without writing code.
+- [Get started with Studio](build-an-agent.md) - Describe an agent in Studio, let Engine draft its configuration, then review, save, and test it without writing code.
 - [BYOC architecture on AWS](byoc-architecture-aws.md) - How a LangSmith BYOC deployment is structured across the LangChain control plane and the data plane in your AWS account.
 - [BYOC architecture on Azure](byoc-architecture-azure.md) - What LangSmith BYOC deploys in your Azure subscription, how the data plane connects to the LangChain control plane, the access LangSmith gets, and how your data is protected.
 - [BYOC architecture on GCP](byoc-architecture-gcp.md) - What LangSmith BYOC deploys in your GCP project, how the data plane connects to the LangChain control plane, and the access LangSmith gets in your project.
@@ -98,7 +99,7 @@ tags: [index, langsmith]
 - [Use server-side caching](caching.md) - Cache values server-side in your agent deployment using stale-while-revalidate and key-value cache APIs.
 - [How to cancel a run](cancel-run.md) - Cancel a single run or multiple runs via the API, and choose between interrupt and rollback actions.
 - [LangSmith Cloud changelog](changelog.md) - Weekly updates to LangSmith Cloud
-- [LangSmith Chat](chat.md) - Use Chat in LangSmith to analyze traces, threads, prompts, and evaluations.
+- [Ask Engine](chat.md) - Ask LangSmith Engine questions in LangSmith and Slack to investigate traces, create assets, and configure alerts and scheduled checks.
 - [Implement a CI/CD pipeline using LangSmith Agent Server and Evaluation](cicd-pipeline-example.md) - This guide demonstrates how to implement a comprehensive CI/CD pipeline for AI agent applications deployed in LangSmith Agent Server. In this example, you'll use the LangGraph open source framework...
 - [LangGraph CLI](cli.md) - LangGraph CLI is a command-line tool for building and running the Agent Server locally. The resulting server exposes all API endpoints for runs, threads, assistants, etc., and includes supporting...
 - [LangSmith Cloud architecture](cloud-architecture-and-scalability.md) - The components every LangSmith Cloud region runs, and the GCP, AWS, and Azure services that host them.
@@ -135,7 +136,7 @@ tags: [index, langsmith]
 - [Create an agent](create-an-agent.md) - Register an agent before tracing, choose its identifier, and configure an environment with the UI, Python SDK, or REST API.
 - [How to improve your evaluator with few-shot examples](create-few-shot-evaluators.md) - Using LLM-as-a-judge evaluators can be very helpful when you can't evaluate your system programmatically. However, their effectiveness depends on their quality and how well they align with human...
 - [Use cron jobs](cron-jobs.md) - There are many situations in which it is useful to run an assistant on a schedule.
-- [Custom Apps](custom-apps.md) - Build custom UIs that run inside LangSmith and call the LangSmith API, either by chatting with LangSmith Chat or locally with the LangSmith CLI.
+- [Custom Apps](custom-apps.md) - Build custom UIs that run inside LangSmith and call the LangSmith API, either by asking Engine in the browser or locally with the LangSmith CLI.
 - [Add custom authentication](custom-auth.md) - This guide shows you how to add custom authentication to your LangSmith application. The steps on this page apply to both cloud and self-hosted deployments. It does not apply to isolated usage of the...
 - [How to use a custom checkpointer](custom-checkpointer.md) - Replace the built-in Postgres checkpointer with a custom BaseCheckpointSaver implementation in your agent deployment.
 - [How to customize the Dockerfile](custom-docker.md) - Users can add an array of additional lines to add to the Dockerfile following the import from the parent LangGraph image. In order to do this, you simply need to modify your langgraph.json file by...
@@ -253,7 +254,7 @@ tags: [index, langsmith]
 - [Interrupt concurrent](interrupt-concurrent.md) - This guide assumes knowledge of what double-texting is, which you can learn about in the double-texting conceptual guide.
 - [Restrict access with an IP allowlist](ip-allowlist.md) - Limit access to your LangSmith Cloud organization to requests from approved IP addresses and CIDR ranges.
 - [Manage user access in SSO organizations](jit-invite-sso.md) - Control how users join a LangSmith organization that uses SSO with JIT provisioning, invites, and default organization and workspace roles.
-- [Self-host LangSmith on Kubernetes](kubernetes.md) - Install self-hosted LangSmith and its dependencies in a Kubernetes cluster with Helm, including Insights and Chat.
+- [Self-host LangSmith on Kubernetes](kubernetes.md) - Install self-hosted LangSmith and its dependencies in a Kubernetes cluster with Helm, including Insights and Engine chat.
 - [How to evaluate a runnable](langchain-runnable.md) - langchain: Python and JS/TS Runnable: Python and JS/TS
 - [LangSmith CLI](langsmith-cli.md) - Query and manage agent traces, runs, datasets, evaluators, experiments, insights, and threads from the terminal or a coding agent
 - [Configure your collector for LangSmith telemetry](langsmith-collector.md) - The various services in a LangSmith deployment emit telemetry data in the form of logs, metrics, and traces. You may already have telemetry collectors set up in your Kubernetes cluster, or would like...
@@ -348,7 +349,7 @@ tags: [index, langsmith]
 - [Redact sensitive data with the OpenTelemetry Gateway architecture](otel-gateway-trace-redaction.md) - Use an OpenTelemetry collector to redact sensitive data from traces before they land in LangSmith.
 - [Set up LangSmith](platform-setup.md) - Host and manage LangSmith infrastructure for observability, evaluation, and prompt engineering.
 - [Model providers](playground-model-providers.md) - Configure model providers for the LangSmith Playground and LLM-as-a-judge evaluators.
-- [LangSmith Chat](polly.md) - Use Chat in LangSmith to analyze traces, threads, prompts, and evaluations.
+- [Ask Engine](polly.md) - Ask LangSmith Engine questions in LangSmith and Slack to investigate traces, create assets, and configure alerts and scheduled checks.
 - [Collect feedback with presigned URLs](presigned-feedback-tokens.md) - Use presigned feedback tokens to collect user feedback from client-side applications without exposing your LangSmith API key.
 - [Preview builds](preview-builds.md) - Create temporary preview Agent Servers for pull requests to test Agent Server changes before merging.
 - [Profile configuration](profile-configuration.md) - Configure LangSmith SDK credentials and endpoints with a local profile file.
@@ -416,9 +417,9 @@ tags: [index, langsmith]
 - [Connect to an external PostgreSQL database](self-host-external-postgres.md) - LangSmith uses a PostgreSQL database as the primary data store for transactional workloads and operational data (almost everything besides runs). By default, LangSmith Self-Hosted will use an...
 - [Connect to an external Redis or Valkey database](self-host-external-redis.md) - LangSmith uses Redis to back our queuing/caching operations. By default, LangSmith Self-Hosted will use an internal Redis instance. However, you can configure LangSmith to use an external Redis...
 - [FIPS-compliant images](self-host-fips.md) - Run self-hosted LangSmith installation on FIPS 140 compliant container images
-- [Authenticate Vertex AI with GKE workload identity](self-host-gke-vertex-ai-workload-identity.md) - Configure keyless Vertex AI authentication for Playground, Chat, Insights, and Fleet on self-hosted LangSmith running on GKE.
+- [Authenticate Vertex AI with GKE workload identity](self-host-gke-vertex-ai-workload-identity.md) - Configure keyless Vertex AI authentication for Playground, Engine chat, Insights, and Fleet on self-hosted LangSmith running on GKE.
 - [Create an Ingress for installations (Kubernetes)](self-host-ingress.md) - By default, LangSmith will provision a LoadBalancer service for the langsmith-frontend. Depending on your cloud provider, this may result in a public IP address being assigned to the service. If you...
-- [Configure Insights and Chat on self-hosted LangSmith](self-host-insights-chat.md) - Configure encryption keys and model access for Insights and Chat on self-hosted LangSmith, disable either feature, or upgrade a legacy configuration.
+- [Configure Insights and Engine chat on self-hosted LangSmith](self-host-insights-chat.md) - Configure encryption keys and model access for Insights and Engine chat on self-hosted LangSmith, disable either feature, or upgrade a legacy configuration.
 - [Built-in observability](self-host-instance-health.md) - Monitor a self-hosted LangSmith installation from the built-in Instance settings page, which is available to instance admins.
 - [Mirror images for your LangSmith installation](self-host-mirroring-images.md) - Mirror LangSmith container images to a private registry and configure your self-hosted Helm installation to pull from it.
 - [Monitor self-hosted LangSmith with Datadog or Grafana](self-host-observability-dashboards.md) - Import tabbed SmithDB and Sandbox dashboards into your own monitoring instance and configure component telemetry collection.
@@ -437,6 +438,10 @@ tags: [index, langsmith]
 - [SmithDB architecture](self-host-smithdb-architecture.md) - How SmithDB and LangSmith components depend on each other on self-hosted LangSmith.
 - [Diagnose common SmithDB issues](self-host-smithdb-common-issues.md) - How to find the cause of the SmithDB issues that occur most often in production on self-hosted LangSmith, and what to change.
 - [How SmithDB handles data](self-host-smithdb-data-paths.md) - How SmithDB writes runs, answers queries, applies feedback and deletes, and compacts stored data on self-hosted LangSmith.
+- [Decommission self-managed external ClickHouse](self-host-smithdb-decommission-clickhouse-external.md) - Disconnect self-hosted LangSmith from a ClickHouse deployment you run, then back up and remove that deployment.
+- [Decommission in-cluster ClickHouse](self-host-smithdb-decommission-clickhouse-in-cluster.md) - Back up, disable, and remove the ClickHouse StatefulSet that the LangSmith Helm chart runs, and roll back if needed.
+- [Decommission LangSmith-managed ClickHouse](self-host-smithdb-decommission-clickhouse-langsmith-managed.md) - Decommission a LangSmith-managed ClickHouse service together with LangChain support, which keeps backups for rollback and deletes the service.
+- [Decommission ClickHouse](self-host-smithdb-decommission-clickhouse.md) - Remove ClickHouse from a self-hosted LangSmith installation after SmithDB handles all trace ingestion and queries.
 - [SmithDB feature availability](self-host-smithdb-features.md) - LangSmith features that are unavailable on self-hosted installations that query ClickHouse, and what still works without SmithDB.
 - [Prepare SmithDB supporting infrastructure](self-host-smithdb-infrastructure.md) - Provide a dedicated PostgreSQL metastore, object storage, and cache storage before enabling SmithDB.
 - [Install LangSmith with SmithDB](self-host-smithdb-install.md) - Enable SmithDB on a self-hosted LangSmith Kubernetes installation through staged Helm updates.
@@ -478,7 +483,7 @@ tags: [index, langsmith]
 - [Deployment namespaces for self-hosted Agent Server](self-hosted-deployment-namespaces.md) - Configure per-workspace Kubernetes namespaces for self-hosted LangSmith Agent Server deployments using the Helm chart, UI, and control plane API.
 - [Install Mission Control](self-hosted-mission-control.md) - Install Mission Control, an in-cluster console for monitoring, configuring, and operating self-hosted LangSmith on Kubernetes.
 - [Self-hosted platform features](self-hosted-platform-features.md) - Self-hosted-only platform features for LangSmith Agent Server, including custom databases, listeners, and resource customization.
-- [Self-hosted LangSmith](self-hosted.md) - Run LangSmith in your own Kubernetes cluster, with Insights and Chat enabled by default and optional features such as Sandboxes, Engine, Fleet, LLM Gateway, and Agent Server hosting.
+- [Self-hosted LangSmith](self-hosted.md) - Run LangSmith in your own Kubernetes cluster. Compare default features such as Insights and Engine chat with optional features such as Sandboxes and Fleet.
 - [How to add semantic search to your agent deployment](semantic-search.md) - Semantic search lets your agent recall stored memories and documents by meaning rather than exact wording. For example, a query for "UI preferences" surfaces a memory written as "user prefers dark...
 - [A2A endpoint in Agent Server](server-a2a.md) - Use the A2A protocol to enable agent-to-agent communication with distributed tracing in LangSmith.
 - [Agent Server API reference](server-api-ref.md) - Browse the Agent Server API reference, available within each Agent Server at the /docs endpoint.

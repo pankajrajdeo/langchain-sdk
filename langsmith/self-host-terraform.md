@@ -99,7 +99,7 @@ Each module exposes flags for the optional LangSmith add-ons. Toggle each in `te
 * **[Agent Server hosting](enable-self-hosted-agent-server.md)** (`enable_deployments`): Agent Server plus the host-backend, listener, and operator that run and manage deployed agents.
 * **[Fleet](fleet.md)** (`enable_fleet`): The agent-building product, formerly Agent Builder, deployed as a standalone service.
 * **Insights** (`enable_insights`): ClickHouse-backed analytics.
-* **Polly** (`enable_polly`): AI evaluation and monitoring.
+* **[Engine chat](ask-engine.md)** (`enable_polly`, formerly LangSmith Chat and Polly): Conversational trace investigation, evaluation, and prompt assistance.
 * **[LLM Gateway](llm-gateway.md)** (`enable_llm_gateway`): One LangSmith API key for models across the providers your organization configures, in beta. `enable_gateway_pii_redaction` adds PII redaction.
 * **[SSO with OIDC](self-host-sso.md)** (`enable_sso_oidc`): Log in through a standard OIDC provider instead of basic auth. Enable it only after you have logged in as the org admin with basic auth, because the flag disables basic auth.
 

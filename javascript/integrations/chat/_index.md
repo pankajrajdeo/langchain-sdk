@@ -1,13 +1,13 @@
 ---
 title: "javascript/integrations/chat"
-description: "Index of 24 pages and 0 subdirectories under javascript/integrations/chat."
+description: "Index of 25 pages and 0 subdirectories under javascript/integrations/chat."
 category: "index"
 tags: [index, javascript, integrations, chat]
 ---
 
 # javascript/integrations/chat
 
-24 pages here.
+25 pages here.
 
 ## Files
 
@@ -33,5 +33,6 @@ tags: [index, javascript, integrations, chat]
 - [ChatOpenRouter integration](openrouter.md) - Integrate with the ChatOpenRouter chat model using LangChain JavaScript.
 - [ChatPerplexity integration](perplexity.md) - Integrate with the ChatPerplexity chat model using LangChain JavaScript.
 - [ChatTogetherAI integration](togetherai.md) - Integrate with the ChatTogetherAI chat model using LangChain JavaScript.
+- [Vercel AI Gateway](vercel-ai-gateway.md) - Integrate with Vercel AI Gateway through the ChatOpenAI chat model using LangChain JavaScript.
 - [ChatXAI integration](xai.md) - Integrate with the ChatXAI chat model using LangChain JavaScript.
 - [ChatYandexGPT integration](yandex.md) - Integrate with the ChatYandexGPT chat model using LangChain JavaScript.

@@ -41,7 +41,7 @@ These models perform well on the [Deep Agents eval suite](https://github.com/lan
 | [Anthropic](../integrations/providers/anthropic.md) | `claude-opus-4-8`, `claude-opus-4-7`, `claude-opus-4-6` |
 | Open-weight | `GLM-5.2`, `Kimi-K2.7 Code`, `MiniMax-M3` |
 
-Open-weight models are available through providers like [OpenRouter](../integrations/chat/openrouter.md) and [Ollama](../integrations/chat/ollama.md).
+Open-weight models are available through providers like [OpenRouter](../integrations/chat/openrouter.md), [Ollama](../integrations/chat/ollama.md), and [Vercel AI Gateway](../integrations/chat/vercel-ai-gateway.md).
 
 ### Model evaluations
 

@@ -1,6 +1,6 @@
 ---
 title: "Authenticate Vertex AI with GKE workload identity"
-description: "Configure keyless Vertex AI authentication for Playground, Chat, Insights, and Fleet on self-hosted LangSmith running on GKE."
+description: "Configure keyless Vertex AI authentication for Playground, Engine chat, Insights, and Fleet on self-hosted LangSmith running on GKE."
 source: "https://docs.langchain.com/langsmith/self-host-gke-vertex-ai-workload-identity"
 category: "docs"
 tags: [docs, langsmith, self-host-gke-vertex-ai-workload-identity]
@@ -20,12 +20,12 @@ agent:
 
 # Authenticate Vertex AI with GKE workload identity
 
-> Configure keyless Vertex AI authentication for Playground, Chat, Insights, and Fleet on self-hosted LangSmith running on GKE.
+> Configure keyless Vertex AI authentication for Playground, Engine chat, Insights, and Fleet on self-hosted LangSmith running on GKE.
 
 GKE Workload Identity Federation lets these self-hosted LangSmith services call Vertex AI without long-lived service account keys:
 
 * [Playground](prompt-engineering-concepts.md#playground)
-* [Chat](chat.md) (`polly` in Helm)
+* [Engine chat](ask-engine.md) (`polly` in Helm)
 * [Insights](insights.md)
 * [Fleet](fleet/index.md)
 
@@ -33,7 +33,7 @@ Each workload uses its Kubernetes service account (KSA) to impersonate a Google 
 
 > [!NOTE]
 >
-> Keyless authentication for Chat and Insights requires Helm chart version 0.17.0 or later and LangSmith application version 0.17.29 or later. For Fleet, it requires Helm chart version 0.18.0 or later and LangSmith application version 0.18.2026112100 or later.
+> Keyless authentication for Engine chat and Insights requires Helm chart version 0.17.0 or later and LangSmith application version 0.17.29 or later. For Fleet, it requires Helm chart version 0.18.0 or later and LangSmith application version 0.18.2026112100 or later.
 
 To configure keyless authentication:
 
@@ -67,7 +67,7 @@ To configure keyless authentication:
 
    Bind only these specific KSA subjects. If the workloads use different namespaces, run the command separately with each KSA's namespace.
 
-4. **Annotate every KSA.** Add the GSA annotation through your Helm values. Chat, Insights, and Fleet each run an API server and a queue under separate KSAs. Annotate both KSAs for each service, and bind each one in the previous step:
+4. **Annotate every KSA.** Add the GSA annotation through your Helm values. Engine chat, Insights, and Fleet each run an API server and a queue under separate KSAs. Annotate both KSAs for each service, and bind each one in the previous step:
 
 **Helm**
 
@@ -82,7 +82,7 @@ To configure keyless authentication:
        annotations:
          iam.gke.io/gcp-service-account: "<gsa-name>@<gsa-project-id>.iam.gserviceaccount.com"
 
-   # Chat
+   # Engine chat
    polly:
      apiServer:
        serviceAccount:

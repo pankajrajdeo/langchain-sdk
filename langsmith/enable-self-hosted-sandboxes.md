@@ -474,7 +474,7 @@ This requires wildcard DNS and TLS for `*.sandbox-services.example.com`. When `i
 
 Service URLs also require an Ed25519 private JWKS with a nonempty `kid` on its first key. Set `config.signingJwks`, or add `langsmith_signing_jwks` to your [existing LangSmith app Secret](self-host-using-an-existing-secret.md). This is separate from `sandboxes.callbackSigningJwk`. For key generation instructions, see [Configure a signing JWKS](kubernetes.md#configure-a-signing-jwks).
 
-Service URLs are required to [build and edit custom apps with chat](custom-apps.md#configure-self-hosted-chat), even though they are optional for other sandbox workflows.
+Service URLs are required to [build and edit custom apps with Engine](custom-apps.md#configure-self-hosted-chat), even though they are optional for other sandbox workflows.
 
 ## Optional: route egress through a forward proxy
 

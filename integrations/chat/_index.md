@@ -1,13 +1,13 @@
 ---
 title: "integrations/chat"
-description: "Index of 37 pages and 0 subdirectories under integrations/chat."
+description: "Index of 38 pages and 0 subdirectories under integrations/chat."
 category: "index"
 tags: [index, integrations, chat]
 ---
 
 # integrations/chat
 
-37 pages here.
+38 pages here.
 
 ## Files
 
@@ -46,5 +46,6 @@ tags: [index, integrations, chat]
 - [ChatSambanova integration](sambanova.md) - Integrate with the ChatSambanova chat model using LangChain Python.
 - [ChatTogether integration](together.md) - Integrate with the ChatTogether chat model using LangChain Python.
 - [ChatUpstage integration](upstage.md) - Integrate with the ChatUpstage chat model using LangChain Python.
+- [Vercel AI Gateway](vercel-ai-gateway.md) - Integrate with Vercel AI Gateway through the ChatOpenAI chat model using LangChain Python.
 - [vLLM integration](vllm.md) - Integrate with the vLLM chat model using LangChain Python.
 - [ChatXAI integration](xai.md) - Integrate with the ChatXAI chat model using LangChain Python.

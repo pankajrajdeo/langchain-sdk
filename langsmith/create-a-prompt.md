@@ -65,7 +65,7 @@ Adding an output schema to your prompt will get output in a structured format. L
 
 You can also add a tool by clicking the **+ Tool** button at the bottom of the prompt editor. For more information on how to use tools, refer to [Use tools](use-tools.md).
 
-Use the **[Chat](chat.md)** in the Playground to generate tools, create output schemas, and optimize your prompts with AI assistance.
+In the Playground, ask [Engine](ask-engine.md#prompt-engineering) to generate tools, create output schemas, and optimize your prompts.
 
 ## Run the prompt
 

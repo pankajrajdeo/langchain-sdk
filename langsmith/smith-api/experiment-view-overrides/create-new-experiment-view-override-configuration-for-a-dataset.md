@@ -403,8 +403,8 @@ components:
             type: array
             items: {}
         color_map:
-          additionalProperties: true
           type: object
+          additionalProperties: {}
         column:
           type: string
           maxLength: 200

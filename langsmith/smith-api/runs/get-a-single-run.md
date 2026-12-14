@@ -234,7 +234,6 @@ paths:
           style: form
           explode: true
           schema:
-            type: array
             items:
               enum:
                 - ID
@@ -285,6 +284,7 @@ paths:
                 - LS_USER_ID
                 - INSERTED_AT
               type: string
+            type: array
             title: Selects
         - description: >-
             `start_time` is the run's `start_time` (RFC3339 date-time).

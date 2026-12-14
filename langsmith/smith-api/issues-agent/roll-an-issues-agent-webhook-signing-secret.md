@@ -395,7 +395,7 @@ components:
             Message is the custom instruction after the mention; "" means the
             default
 
-            text ("Investigate this issue and open a fix if needed.").
+            text ("Investigate this recommendation and open a fix if needed.").
           type: string
   securitySchemes:
     API Key:

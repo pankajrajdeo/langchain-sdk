@@ -103,8 +103,8 @@ LangChain.js categorizes document loaders in two different ways:
 | [`Google cloud SQL for postgresql`](document_loaders/web_loaders/google_cloudsql_pg.md) | [  ![Downloads per month](https://img.shields.io/npm/dm/@langchain/google-cloud-sql-pg?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@langchain/google-cloud-sql-pg) |
 | [`DiffbotCrawlLoader`](https://github.com/diffbot/langchain-diffbot-typescript) | [  ![Downloads per month](https://img.shields.io/npm/dm/@diffbot/langchain?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@diffbot/langchain) |
 | [`DiffbotExtractLoader`](https://github.com/diffbot/langchain-diffbot-typescript) | [  ![Downloads per month](https://img.shields.io/npm/dm/@diffbot/langchain?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@diffbot/langchain) |
-| [`GetYouTubeTranscriptLoader`](https://github.com/tubeagentkit/langchain-getyoutubetranscript#document-loader) | [  ![Downloads per month](https://img.shields.io/npm/dm/@tubeagentkit/langchain-getyoutubetranscript?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@tubeagentkit/langchain-getyoutubetranscript) |
 | [`Soniox`](document_loaders/web_loaders/soniox.md) | [  ![Downloads per month](https://img.shields.io/npm/dm/@soniox/langchain?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@soniox/langchain) |
+| [`GetYouTubeTranscriptLoader`](https://github.com/tubeagentkit/langchain-getyoutubetranscript#document-loader) | [  ![Downloads per month](https://img.shields.io/npm/dm/@tubeagentkit/langchain-getyoutubetranscript?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@tubeagentkit/langchain-getyoutubetranscript) |
 | [`DirectoryLoader`](document_loaders/file_loaders/directory.md) | N/A |
 | [`JSON files`](document_loaders/file_loaders/json.md) | N/A |
 | [`Jsonlines files -`](document_loaders/file_loaders/jsonlines.md) | N/A |

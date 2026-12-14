@@ -30,7 +30,11 @@ Thank you! Your submission has been received!Oops! Something went wrong while su
 
 ### Recent stories
 
-![What It Actually Takes to Build on the Second Frontier of Intelligence](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b1d8f718e65edaaf1bd3714_6b1d8e95563e6961fef60bb8_second-frontier-webflow-cover.png)LangSmith
+![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b202323ef7c6566498a1c33_engine-hero-v2.png)Agent ArchitectureEngineering
+
+## How we rebuilt LangSmith Chat into a persistent agent
+
+![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69dd2ce47650a7400dec1de7_vishnu-suresh.png)![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b201e64d6412be0b08bdcef_Tom%20Headshot.jpeg)Vishnu SureshTom NguyenDecember 14, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)15min![What It Actually Takes to Build on the Second Frontier of Intelligence](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b1d8f718e65edaaf1bd3714_6b1d8e95563e6961fef60bb8_second-frontier-webflow-cover.png)LangSmith
 
 ## What It Actually Takes to Build on the Second Frontier of Intelligence
 
@@ -90,11 +94,7 @@ Thank you! Your submission has been received!Oops! Something went wrong while su
 
 ## Why agent governance starts with observability
 
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6aff9820466b8dbd8694adda_Christine%20Manegan.jpg)Christine ManeganNovember 19, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)10min![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6afd2e9dfe8e56017d39e855_langsmith-coding-agents-cover.png)Company AnnouncementsObservability & Evals
-
-## LangSmith for Coding Agents: Now track spend by outcome
-
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6afd2f0bbca7125b3b37de18_Jacob%20Lee.jpg)Jacob LeeNovember 18, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)8min1...1 / 37
+![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6aff9820466b8dbd8694adda_Christine%20Manegan.jpg)Christine ManeganNovember 19, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)10min1...1 / 37
 
 #### We couldn't find anything matching that.
 

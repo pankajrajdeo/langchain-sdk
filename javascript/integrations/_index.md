@@ -7,14 +7,14 @@ tags: [index, javascript, integrations]
 
 # javascript/integrations
 
-17 pages here, 187 pages including subdirectories.
+17 pages here, 188 pages including subdirectories.
 
 ## Directories
 
 - [agents/](agents/_index.md) - 1 page
 - [backends/](backends/_index.md) - 1 page
 - [chains/](chains/_index.md) - 1 page
-- [chat/](chat/_index.md) - 24 pages
+- [chat/](chat/_index.md) - 25 pages
 - [checkpointers/](checkpointers/_index.md) - 1 page
 - [decision_models/](decision_models/_index.md) - 2 pages
 - [document_compressors/](document_compressors/_index.md) - 3 pages

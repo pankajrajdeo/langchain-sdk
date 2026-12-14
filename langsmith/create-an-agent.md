@@ -32,7 +32,7 @@ An agent can be created in four ways, which differ in how the identifier is set 
 
 | Method | What you do | Identifier | Environments at creation |
 | - | - | - | - |
-| [LangSmith Managed Agents in Studio](build-an-agent.md) | Describe an agent and let LangSmith Chat build it inside LangSmith | Generated for you | Production alone |
+| [LangSmith Managed Agents in Studio](build-an-agent.md) | Describe an agent and let [Engine](ask-engine.md) build it inside LangSmith | Generated for you | Production alone |
 | [UI](#name-an-agent-traced-from-outside-langsmith) | Create an agent record by entering its name and ID in LangSmith | You set it | All four |
 | [SDK or API](#create-an-agent-programmatically) | Create an agent record with an SDK call or API request | You set it | All four |
 | [Deployment](deploy-to-agent-environment.md) | Deploy your agent code to LangSmith | The agent ID you pass, or derived from the deployment name | All four |
@@ -55,7 +55,7 @@ An identifier cannot be changed after the agent is created. The display name can
 
 Two controls open the new agent menu: **+ Agent** on the agent list, and the **+** button beside the search box in the agent switcher, which shows a **New agent** tooltip on hover. The switcher button appears only for users with the `projects:create` permission. The menu hands off to three flows:
 
-* **Build** > **Without code**: Opens Studio, where you describe the agent and LangSmith Chat drafts it. See [Build an agent with LangSmith Studio](build-an-agent.md).
+* **Build** > **Without code**: Opens Studio, where you describe the agent and Engine drafts it. See [Build an agent with LangSmith Studio](build-an-agent.md).
 * **Build** > **With code**: Opens the **Build with code** pane. **Hosted by LangSmith** covers [LangSmith Managed Agents](python/managed-agents-overview.md), which creates the agent when you deploy and requires a paid plan. **Host it yourself** covers building with the [open source frameworks](../langchain/overview.md), then creating the agent's LangSmith record using the UI or API below.
 * **Connect** > **Connect an existing agent**: Opens the **Connect an agent** dialog, where you name an agent traced from outside LangSmith. See the next section.
 

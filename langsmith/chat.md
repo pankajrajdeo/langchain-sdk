@@ -1,6 +1,6 @@
 ---
-title: "LangSmith Chat"
-description: "Use Chat in LangSmith to analyze traces, threads, prompts, and evaluations."
+title: "Ask Engine"
+description: "Ask LangSmith Engine questions in LangSmith and Slack to investigate traces, create assets, and configure alerts and scheduled checks."
 source: "https://docs.langchain.com/langsmith/chat"
 category: "docs"
 tags: [docs, langsmith, chat]
@@ -18,214 +18,207 @@ agent:
 > Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-# LangSmith Chat
+# Ask Engine
 
-> Use Chat in LangSmith to analyze traces, threads, prompts, and evaluations.
+> Ask LangSmith Engine questions in LangSmith and Slack to investigate traces, create assets, and configure alerts and scheduled checks.
 
-**LangSmith Chat** (formerly Polly) is built directly into your LangSmith [workspace](administration-overview.md#workspaces) to help you analyze and understand your application data.
+Ask [LangSmith Engine](engine.md) questions in [LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-ask-engine) or Slack. Engine investigates traces, creates datasets and evaluators, configures alerts, and schedules follow-ups or recurring reports. Answers from Engine link to supporting traces and to [Engine recommendations](engine-recommendations.md).
 
-Chat helps you gain insight from your traces, conversation threads, and prompts without having to dig through data manually. By asking natural language questions, you can quickly understand agent performance, debug issues, and analyze user sentiment.
+## Where to ask Engine
 
-To open Chat, click the **Chat** button in the top-right corner of the page. Chat is available in the following locations in the [LangSmith UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-chat):
+You can ask Engine questions in two places:
 
-**Observability & Debugging:**
-
-* [Projects](#projects): Browse and filter runs across a project.
-* [Trace pages](#trace-pages): Analyze individual runs and execution traces.
-* [Thread views](#thread-views): Understand conversation threads and user interactions.
-* [Engine](#engine): Investigate Engine's recommendations and the traces behind them.
-
-**Prompt Engineering:**
-
-* [Playground](#playground): Edit and optimize prompts.
-* [Prompt Hub pages](#prompt-hub-pages): Explore and understand shared prompts.
-
-**Evaluation & Testing:**
-
-* [Dataset Experiments](#dataset-experiments): Analyze experiment results and compare runs.
-* [Dataset Examples](#dataset-examples): Browse and understand dataset structure.
-* [Annotation Queues](#annotation-queues): Review runs and make informed annotation decisions.
-* [Evaluators](#evaluators): Build and refine evaluators with AI assistance.
-
-![Chat in the sidebar on a dataset view.](https://mintcdn.com/langchain-5e9cc07a/Cd9j6FYj16b1asiM/langsmith/images/polly-datasets-light.png?fit=max\&auto=format\&n=Cd9j6FYj16b1asiM\&q=85\&s=771a678928374d181e5d9d5e33d16cb0)
+* **LangSmith**: Select **Ask Engine** in the top-right header anywhere in your [workspace](administration-overview.md#workspaces). In self-hosted LangSmith and on BYOC, the button and panel are labeled **Chat**. Press `Cmd+I` (Mac) or `Ctrl+I` (Windows/Linux) to toggle the panel, and `Cmd+Shift+O` or `Ctrl+Shift+O` to start a new conversation.
+* **Slack**: Mention `@LangSmith Engine` in any channel where the LangSmith Slack app is installed, or send it a direct message.
 
 ## Get started
 
-Before you start using Chat, you need to add an API key for the model you're using:
+On LangSmith Cloud, a billing admin can enable LangChain-provided inference where it is available for your organization. Otherwise, a workspace admin must configure a [model provider](model-configurations.md) and enable it for conversations with Engine. Self-hosted and BYOC deployments require their own model provider.
 
-In the [LangSmith UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=snippets-langsmith-set-workspace-secrets), add your model provider's API key as a workspace secret:
+> [tab] LangSmith
+>
+> To ask Engine a question in LangSmith:
+>
+> 1. Open an [agent environment](agent-environments.md), dataset, or experiment in [LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-ask-engine).
+> 2. Select **Ask Engine** in the top-right header.
+> 3. Ask a question about your traces, errors, or evaluations.
 
-1. Open  **Settings**. If your organization has workspaces, select **Workspace** at the top of the sidebar and pick the workspace that needs the secret. Under **Configuration**, select **Secrets**.
-2. Click **+ Secret**. Under **Provider**, select your model provider, enter your API key, and click **Save**.
+> [tab] Slack
+>
+> Any organization member can connect Slack once for the organization. Engine uses the same LangSmith Slack app as [Engine notifications](engine-notifications.md#notify-a-slack-channel) and [alerts](alerts.md#step-4-configure-notification-channel).
+>
+> To ask Engine a question in Slack:
+>
+> **1. Connect Slack to your LangSmith organization**
+>
+> If you use `smith.langchain.com`, open [Connect Slack](https://smith.langchain.com/slack-install?skipOnboarding=true). Confirm that the page shows the correct LangSmith organization, then select **Continue to Slack**.
+>
+> Alternatively, go to **Settings** > **Organization Integrations** in LangSmith and select **Connect Slack**.
+>
+> **2. Authorize the LangSmith Slack app**
+>
+> Choose your Slack workspace and authorize the app. To answer questions, Engine needs permission to read messages that mention the app and access Slack email addresses.
+>
+> Invite the app to any private channels where you want to use it.
+>
+> **3. Mention @LangSmith Engine in a channel or DM**
+>
+> Start a request in any channel with `@LangSmith Engine <request>`, or send a direct message to LangSmith Engine.
+>
+> **4. Link your LangSmith account**
+>
+> If you have not linked your account, or your sign-in has expired, Engine sends a sign-in link only you can see. The link expires after 10 minutes. Sign in with the LangSmith account that uses your Slack email and choose your organization. Engine then answers your original request in the thread.
 
-If you use self-hosted LangSmith, your provider is not listed, or you cannot add secrets, see [Workspace secrets](workspace-secrets.md).
+## What you can ask
+
+Include agent names or LangSmith links to focus your request. You can also refer to the page or conversation you have open.
+
+### Investigate traces, threads, and recommendations
+
+Engine analyzes [agents and environments](observability-concepts.md#agents-and-environments), individual [traces](observability-concepts.md#traces), conversation [threads](observability-concepts.md#threads), and [Engine recommendations](engine-recommendations.md). For a recommendation, Engine can also check whether the traces it cites support that recommendation.
+
+**Example prompts:**
+
+* `"What is the error rate on this agent today?"`
+* `"Why did latency spike yesterday?"`
+* `"Which open recommendations for the support bot matter most?"`
+* `"Do the traces on this recommendation actually support it?"`
+* `"Did the user seem frustrated in this thread, and did they get what they needed?"`
+* `"Summarize what happened in this trace and show where time was spent"`
+
+### Create assets and visualizations
+
+Engine can create [datasets](manage-datasets.md) from filtered traces, build LLM-as-judge [evaluators](evaluators.md), compare [experiments](analyze-an-experiment.md), and explain where a run in an [annotation queue](annotation-queues.md) meets or misses the queue's rubric before you score it. Engine can also check how often an LLM-as-judge evaluator agrees with your human reviewers, and help you improve it.
+
+When numbers are easier to read as a picture, such as error rate by day or cost by model, Engine draws a chart under its answer in LangSmith. In Slack, Engine attaches a chart or a table to its reply. For something you can reuse, ask Engine to build a [custom app](custom-apps.md) over your workspace data. To change how an annotation queue shows runs to reviewers, ask Engine to write a [custom view](annotation-queue-custom-views.md).
+
+**Example prompts:**
+
+* `"Make a dataset from this week's thumbs-down traces"`
+* `"Add an LLM-as-judge helpfulness evaluator to this agent"`
+* `"How often does my helpfulness evaluator agree with human reviewers?"`
+* `"Which experiment performed best, and what patterns appear in the failures?"`
+* `"Show examples with errors in this dataset"`
+
+### Arrange future work
+
+Engine can watch your agents over time. You can set up alerts from Slack, and from LangSmith where available for your workspace. One-time follow-ups and recurring reports work only in Slack. For broader objectives, you can also [hand off a goal](#hand-off-long-term-goals) for Engine to track.
+
+| Request type | Example | Where results appear | Who owns it and how long it runs |
+| - | - | - | - |
+| **Alert** | `"Tell me if thumbs-down goes above 10%"` | Set up from a Slack channel: a new message in that channel each time it fires. Set up in LangSmith: a destination you choose, such as a webhook. | Shared on the agent environment. Runs until someone with the required permissions deletes it. |
+| **One-time follow-up** (Slack only) | `"Check again after tomorrow's deploy"` | The same Slack thread | Personal. Runs once at the confirmed time, posts its findings, and ends. |
+| **Recurring report or check** (Slack only) | `"Every Monday, summarize feedback on the support bot"` | The same Slack thread, only when there is something new | Personal. Runs until you stop it, its end date passes, or its stop condition is met. |
+
+#### Create and manage alerts
+
+Engine can create, list, update, delete, and test [LangSmith alert rules](alerts.md) from a plain-language request. If your request has no number, such as `"Keep an eye on feedback"`, Engine looks at the last 7 days and suggests a threshold for you to approve.
+
+An alert watches one number on one agent environment over the last 1 to 60 minutes. It can watch run count, error count or rate, average latency, cost, or a feedback score. Alerts cannot watch p95 latency, token counts, daily budgets, or more than one agent. If you ask for one of these, Engine explains the limit and offers the closest alert it can create.
+
+To list an agent's alerts, ask `"What alerts are on the support bot?"`. Users with the required permissions can update or delete them.
+
+#### Schedule follow-ups and recurring reports
+
+Follow-ups and recurring reports work in Slack. Each check runs with your LangSmith permissions and posts in the thread where you asked.
+
+* **One-time follow-ups**: Engine confirms the time with you, for example for `"Check again after tomorrow's deploy"`. At the confirmed time, Engine runs the check, posts the findings in the same thread, and ends.
+* **Recurring reports and checks**: Engine confirms when the first check runs, how often it repeats, and when it ends. It uses your Slack time zone. Set an end date, such as `"Every day until Friday, report on the checkout-v2 rollout"`, or a stop condition, such as `"Check every 30 minutes until the deploy reaches production"`. After each check, Engine posts only if there is something new.
+* **List or stop**: Ask `"What are you watching for me?"` to list your follow-ups and recurring reports, then tell Engine which one to stop. Only you can see or stop yours, and you can have up to 3 at a time.
+
+#### Hand off long-term goals
+
+Some requests need ongoing work, not a one-time answer. In Slack, share a broader objective, such as `"Reduce agent cost by 30% this quarter"`. Engine offers to set up a goal for the agent and settles its metric with you. In LangSmith, create goals from the [goal chat](engine-goals.md#create-a-goal). Engine then tracks the goal over time and files recommendations under it. Goals are available only on LangSmith Cloud.
+
+### Get help with LangSmith
+
+Ask Engine how a LangSmith feature works or where to find something. Engine can also suggest what to set up next, based on what your workspace already has, such as agents, datasets, and evaluators.
+
+**Example prompts:**
+
+* `"How do I do this in LangSmith?"`
+* `"What should I set up next?"`
+
+### Work on prompts
+
+In the [Playground](prompt-engineering-concepts.md#playground) and [Prompt Hub](prompt-context-hub.md#prompts), Engine can explain what a prompt does and suggest changes.
+
+In the Playground, select **Optimize my prompt**, or ask Engine for a rewrite, a new tool, or an output schema. Depending on your workspace, Engine either applies the change to the open prompt for you to review, or writes the new text and says which message it replaces so you can paste it in. To improve an agent's prompt, ask Engine to look at the agent's traces and suggest what to change.
+
+## Approvals and permissions
+
+Every request runs with the LangSmith permissions of the person who sent it, and each operation requires the corresponding access. The review step depends on the action:
+
+* **Alerts**: Engine describes a proposed alert change and asks for your approval before creating, updating, or deleting the alert.
+* **Evaluators**: In LangSmith, Engine drafts the evaluator for you to review and create. In Slack, Engine can create the evaluator, and asks before attaching it to an agent.
+* **Goals**: Engine sets up a goal only after you accept its offer.
+* **Other assets**: Some requested actions, such as creating a dataset from runs, take effect directly without a separate confirmation step.
+* **Requester-only answers in Slack**: Everyone in the thread can see the answer buttons, but only the person who made the request can select them. If someone else selects one, Engine tells them privately and makes no change.
+
+## Ask Engine in Slack
+
+In Slack, Engine replies in the thread with findings and links.
+
+* **Replies in a thread**: Where available for your organization, users who have linked their LangSmith account can reply in a public thread without mentioning `@LangSmith Engine` again. Engine responds to replies meant for it and stays quiet when people talk to each other. In private channels and group DMs, mention `@LangSmith Engine` in each reply.
+* **Teammate follow-ups**: When a teammate mentions `@LangSmith Engine` in a thread, Engine runs with that teammate's own LangSmith permissions. If they have not linked their account, Engine sends them a private sign-in prompt first. Engine can read only what the teammate's account can access. Messages already posted in the channel remain visible to its members.
+* **Trace data in channels**: Everyone in a channel can read Engine's replies, so Engine does not paste trace inputs, outputs, or personal data there. It describes them and links to them instead. In a one-to-one direct message, only you see the reply, so Engine can include that data.
+* **Slack Connect channels**: In channels shared with another organization, Engine answers questions as usual. It cannot create alerts or schedule follow-ups and recurring reports there.
+
+## Usage and billing
+
+### LangSmith Cloud
+
+Available inference options and usage limits depend on your organization's configuration. For plan details, see [LangChain pricing](https://www.langchain.com/pricing). For usage and billing settings, see [Manage billing](billing.md).
+
+#### Estimate usage per request
+
+With LangChain-provided inference, each request to Engine consumes LSUs. The following estimates are for a new request in a new conversation. Actual usage varies with the amount of data Engine examines and the steps it takes.
+
+| Task | Estimated LSUs |
+| - | - |
+| Check an agent's error rate or filter its traces by metadata | \~0.15 |
+| Check whether yesterday's deploy changed the error rate | \~0.15 |
+| Draft an online evaluator for a failure mode | \~0.15 |
+| Set up an error-rate alert | \~0.20 |
+| Analyze a month of runs to estimate tokens spent on tool retries | \~0.20 |
+| Summarize a multi-turn thread or trace | \~0.25 |
+| Spot hallucinations or user frustration in a thread | \~0.25 |
+| Rank the tools with the most failures this week | \~0.25 |
+| Suggest prompt or tool fixes from a failing trace | \~0.30 |
+| Recommend evaluators to build for an agent | \~0.35 |
+| Write a custom view for an annotation queue | \~0.35 |
+| Compare two experiments and summarize the differences | \~0.65 |
+
+Follow-up questions can use fewer LSUs when they build on context from earlier in the conversation.
 
 > [!NOTE]
 >
-> Chat calls model providers from LangSmith's egress IP addresses. If your model provider (or a proxy in front of it) restricts traffic by IP, allowlist the LangSmith egress IPs listed in [Allowlist IP addresses](cloud-platform-features.md#allowlist-ip-addresses).
+> When using your own model provider credentials, Engine calls model providers from LangSmith egress IP addresses. If your model provider or proxy restricts traffic by IP, allowlist the addresses listed in [Allowlist IP addresses](cloud-platform-features.md#allowlist-ip-addresses).
 
-### Supported models
+### Self-hosted and BYOC deployments
 
-Chat supports the following model providers out of the box:
+On self-hosted and [BYOC](byoc.md) deployments, Engine uses your configured [model providers](model-configurations.md). Asking Engine a question does not consume LSUs. For encryption keys, provider configuration, and Helm settings, see [Configure Insights and Engine chat on self-hosted LangSmith](self-host-insights-chat.md).
 
-* Anthropic (Claude)
-* OpenAI
-* Google Gemini
-* AWS Bedrock
-* Groq
-* Mistral
-* xAI
-* DeepSeek
-* Fireworks AI
+## Troubleshooting
 
-You can also use any custom model you've configured in [Playground Settings](prompt-engineering-concepts.md#playground) by enabling the **Available in Chat** toggle on that configuration. Workspace admins manage which custom models are available.
+* **Engine says you do not have permission**: Engine enforces your LangSmith workspace role. Request the required role or permission from a workspace admin to create datasets, evaluators, or alerts.
+* **Engine stopped answering on LangSmith Cloud**: Check whether LangChain-provided inference is enabled and has usage remaining, or whether your configured model provider is available. Ask a billing admin to review usage limits, or a workspace admin to review model configuration.
+* **The panel is labeled Chat**: On self-hosted LangSmith and BYOC, select **Chat** to ask Engine a question.
+* **Engine does not create alerts in LangSmith**: Conversational alerts in LangSmith are not available for every workspace. Create the alert from Slack, or [configure it in the UI](alerts.md).
+* **Mentioning `@LangSmith Engine` gets no response in Slack**: Verify someone in your organization connected Slack under **Settings** > **Organization Integrations** and invited the LangSmith app to the channel.
+* **A follow-up or recurring report stopped**: If you lose access to LangSmith, Engine stops your follow-ups and recurring reports and posts a note in the thread. Set them up again after an admin restores your access. Alerts keep running even if their creator loses access.
 
-### Keyboard shortcuts
+## See also
 
-| Action | Mac | Windows/Linux |
-| - | - | - |
-| Toggle Chat open/closed | `Cmd+I` | `Ctrl+I` |
-| Clear current thread | `Cmd+Shift+O` | `Ctrl+Shift+O` |
-
-## Observability
-
-### Projects
-
-On a project's run list, Chat can browse and filter runs across the entire project, create datasets, and add examples. Use Chat to quickly explore what's happening across your traces without manually paging through results.
-
-**Example questions:**
-
-* "Show me all the failed runs from the last 24 hours"
-* "Which runs took the longest?"
-* "Add the failing runs to my test dataset"
-* "How many runs errored this week?"
-
-### Trace pages
-
-On an individual [trace](observability-concepts.md#traces), Chat analyzes the [run](observability-concepts.md#runs) data and execution trajectory. Chat examines the full trace context, including [run metadata](observability-concepts.md#metadata), inputs, outputs, intermediate steps, and configuration to help you understand what happened and identify areas for improvement.
-
-**Example questions:**
-
-* "Is there anything that the agent could have done better here?"
-* "Why did this run fail?"
-* "What took the most time in this trace?"
-* "Summarize what happened in this trace"
-
-### Thread views
-
-Under the **Threads** tab, Chat analyzes conversation [threads](observability-concepts.md#threads) to help you understand user sentiment, conversation outcomes, and interaction patterns. Use Chat to identify user pain points and understand whether issues were resolved.
-
-**Example questions:**
-
-* "Did the user seem frustrated?"
-* "What issues is the user experiencing?"
-* "Was the user's problem solved?"
-* "What was the main topic of this thread?"
-
-### Engine
-
-On the [Engine](engine-recommendations.md) page, open Chat to investigate Engine's recommendations and the traces behind them. Chat can explain the selected recommendation or answer questions across your recommendations.
-
-**Example questions:**
-
-* "What did Engine find?"
-* "Why was this flagged?"
-* "Explain the proposed fix."
-* "Which recommendations need the most attention?"
-* "How many new recommendations are open?"
-
-## Prompt engineering
-
-### Playground
-
-In the [Playground](prompt-engineering-concepts.md#playground), Chat helps you edit and optimize your [prompts](prompt-engineering-concepts.md#prompts-in-langsmith). Use automated options like **Optimize prompt**, **Generate a tool**, or **Generate an output schema**, or give Chat custom instructions for editing your prompt. Chat can directly modify the playground state—updating messages, tools, output schemas, and examples—so you can iterate on prompts conversationally.
-
-**Example questions:**
-
-* "Make it respond in Italian"
-* "Add more context about the user's role"
-* "Make the tone more professional"
-* "Simplify the instructions"
-
-### Prompt Hub pages
-
-When viewing a prompt in the [LangSmith Hub](prompt-engineering-concepts.md#prompts-in-langsmith), Chat helps you understand the prompt's structure, messages, tools, and configuration. This is useful for exploring and learning from shared prompts.
-
-**Example questions:**
-
-* "What does this prompt do?"
-* "What tools does this prompt use?"
-* "Explain the structure of this prompt"
-* "What are the key instructions in this prompt?"
-
-## Evaluation
-
-### Dataset Experiments
-
-On the **Datasets** page under the **Experiments** tab, Chat analyzes experiment results and helps you compare runs across different experiments. Chat can identify patterns, summarize performance, and help you understand which approaches work best.
-
-**Example questions:**
-
-* "Which experiment performed best?"
-* "What are the main differences between these runs?"
-* "Summarize the results of this experiment"
-* "What patterns do you see in the failures?"
-
-### Dataset Examples
-
-On the **Datasets** page under the **Examples** tab, Chat helps you understand your dataset structure, browse examples, and identify data patterns. This is useful for understanding what data you're working with and preparing datasets for experiments.
-
-**Example questions:**
-
-* "What type of data is in this dataset?"
-* "Show me examples with errors"
-* "What patterns do you see in the inputs?"
-* "How many examples are in this dataset?"
-
-### Annotation Queues
-
-In **Annotation Queues**, Chat helps you analyze runs before making annotation decisions. Whether you're reviewing runs individually or comparing them pairwise, Chat provides insights into run behavior, errors, and execution patterns to inform your scoring.
-
-**Example questions:**
-
-* "What went wrong in this run?"
-* "Summarize what happened in this run"
-* "Compare these two runs"
-* "What should I consider when scoring this?"
-
-### Evaluators
-
-In the **Evaluators** builder, Chat helps you write and refine evaluator logic. Chat can generate evaluator code, suggest improvements, and help you test your evaluator against examples.
-
-**Example questions:**
-
-* "Write an evaluator that checks for hallucinations"
-* "Improve the accuracy of this evaluator"
-* "What does this evaluator check for?"
-* "Add handling for edge cases"
-
-## What's next
-
-Learn more about the features that Chat helps you explore:
-
-> [card] [Observability](observability.md)
->
-> Learn more about tracing and monitoring your LLM applications
-
-> [card] [Threads](threads.md)
->
-> Understand how threads work in LangSmith
-
-> [card] [Prompt Engineering](prompt-context-hub.md#prompts)
->
-> Create and iterate on prompts in the Playground
-
-> [card] [Evaluation](evaluation.md)
->
-> Evaluate and test your applications systematically
+* [LangSmith Engine](engine.md): Recommendations, goals, and proposed fixes for your agents.
+* [Set up Engine](engine-setup.md): Enable Engine for your organization and agent environments.
+* [Engine notifications](engine-notifications.md): Configure Slack, Jira, and webhook notifications.
+* [Alerts in LangSmith](alerts.md): Configure threshold-based alert rules in the UI.
+* [Manage billing](billing.md): Manage plans, spend limits, and usage.
+* [Configure Insights and Engine chat on self-hosted LangSmith](self-host-insights-chat.md): Self-hosted encryption keys and model provider setup.
 
 ***
 
 [Connect these docs](../use-these-docs.md) to your agent of choice via MCP for real-time answers.
 
-[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/chat.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/ask-engine.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).

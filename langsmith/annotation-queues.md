@@ -297,7 +297,7 @@ Automation rules work differently: the **Extend Data Retention** toggle is [on b
 
 ### Customize the review pane
 
-A custom view replaces the default trace view in the middle pane with a display you describe to LangSmith Chat, such as a chat transcript without tool calls. One view can serve several queues. For more information, see [Build custom views for annotation queues](annotation-queue-custom-views.md).
+A custom view replaces the default trace view in the middle pane with a display you describe to [Engine](ask-engine.md), such as a chat transcript without tool calls. One view can serve several queues. For more information, see [Build custom views for annotation queues](annotation-queue-custom-views.md).
 
 ## Pairwise annotation queues
 

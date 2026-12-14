@@ -623,6 +623,10 @@ components:
         - create_agent_auth_oidc_integration
         - update_agent_auth_oidc_integration
         - delete_agent_auth_oidc_integration
+        - create_agent_auth_outbound_identity
+        - update_agent_auth_outbound_identity
+        - delete_agent_auth_outbound_identity
+        - issue_agent_auth_outbound_identity_token
         - update_agent_auth_settings
         - resolve_agent_auth_agent
         - create_agent_auth_app

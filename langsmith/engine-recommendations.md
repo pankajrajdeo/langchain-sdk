@@ -127,7 +127,7 @@ At the top of the list, you can click:
 
 To [configure Engine](engine-setup.md#configure-engine), click the **Configure Engine**  icon at the top of the panel.
 
-Open [LangSmith Chat](chat.md#engine) to ask questions across your recommendations, for example, which ones need the most attention or how many new ones are open.
+[Ask Engine about your recommendations](ask-engine.md#engine). For example, ask which ones need the most attention or how many new ones are open.
 
 If no recommendations appear after setup completes, Engine found no recurring patterns in the analyzed traces. Try checking back after more traces have been collected.
 

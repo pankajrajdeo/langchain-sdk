@@ -514,14 +514,14 @@ console.log(result);
 
 #### Error handling strategies
 
-You can customize how errors are handled using the `handleErrors` parameter:
+You can customize how errors are handled using the `handleError` parameter:
 
 **Custom error message:**
 
 ```ts
 const responseFormat = toolStrategy(ProductRating, {
     handleError: "Please provide a valid rating between 1-5 and include a comment."
-)
+})
 
 // Error message becomes:
 // { role: "tool", content: "Please provide a valid rating between 1-5 and include a comment." }
@@ -539,7 +539,7 @@ const responseFormat = toolStrategy(ProductRating, {
         }
         return error.message;
     }
-)
+})
 
 // Only validation errors get retried with default message:
 // { role: "tool", content: "Error: Failed to parse structured output for tool 'ProductRating': ...\n Please fix your mistakes." }
@@ -558,7 +558,7 @@ const responseFormat = toolStrategy(ProductRating, {
         }
         return error.message;
     }
-)
+})
 ```
 
 **No error handling:**
@@ -566,7 +566,7 @@ const responseFormat = toolStrategy(ProductRating, {
 ```ts
 const responseFormat = toolStrategy(ProductRating, {
     handleError: false  // All errors raised
-)
+})
 ```
 
 #### Model refusal

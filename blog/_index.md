@@ -1,13 +1,13 @@
 ---
 title: "blog"
-description: "Index of 580 pages and 0 subdirectories under blog."
+description: "Index of 579 pages and 0 subdirectories under blog."
 category: "index"
 tags: [index, blog]
 ---
 
 # blog
 
-580 pages here.
+579 pages here.
 
 ## Files
 
@@ -37,7 +37,6 @@ tags: [index, blog]
 - [Agents that can pay: building Restock with Stripe&#39;s Link and Managed Deep Agents](agents-that-can-pay-with-stripe-link.md) - Build an agent that pays for real purchases. Restock runs in Slack on Managed Deep Agents and pays with Stripe&#39;s Link over the Machine Payments Protocol.
 - [Agents That Pay | How Nevermined Empowers LangChain Agents to Buy and Sell Services](agents-that-pay-how-nevermined-empowers-langchain-agents-to-buy-and-sell-services.md) - Long-running agents can hit impediments mid-task: lacking access to an API, running out of AI service tokens, or missing an AI tool or service they need. Today the whole workflow stalls when a human...
 - [How We Achieved ISO 42001 with LangSmith](ai-governance-iso-iec-42001-langsmith.md) - LangChain earned ISO/IEC 42001 certification, the international standard for AI management systems, using LangSmith. Learn how.
-- [AI-Powered Medical Knowledge: Revolutionizing Care for Rare Conditions](ai-powered-medical-knowledge.md) - LangChain AI chatbots use retrieval-augmented generation to make specialized medical knowledge accessible for rare conditions like appendiceal cancer.
 - [Aligning LLM-as-a-Judge with Human Preferences](aligning-llm-as-a-judge-with-human-preferences.md) - Deep dive into self-improving evaluators in LangSmith, motivated by the rise of LLM-as-a-Judge evaluators plus research on few-shot learning and aligning human preferences.
 - [Ally Financial Collaborates with LangChain to Deliver Critical Coding Module to Mask Personal Identifying Information in a Compliant and Safe Manner](ally-financial-collaborates-with-langchain-to-deliver-critical-coding-module-to-mask-personal-identifying-information-in-a-compliant-and-safe-manner.md) - Ally Financial and LangChain built an open-source PII masking module to help regulated industries deploy secure AI and protect customer data.
 - [Announcing Data Annotation Queues](announcing-data-annotation-queue.md) - Review logs, annotate data, and build datasets with LangSmith&#39;s Data Annotation Queues. Improve LLM app performance from prototype to production.
@@ -66,7 +65,6 @@ tags: [index, blog]
 - [Benchmarking Question/Answering Over CSV Data](benchmarking-question-answering-over-csv-data.md) - Build better Q&amp;A systems for CSV data using LangChain agents, retrieval, and LLM evaluation. Includes benchmarks, debugging insights, and open-source code.
 - [Benchmarking RAG on tables](benchmarking-rag-on-tables.md) - Compare 3 RAG approaches for table insights: long-context LLMs, targeted extraction, and chunking. See benchmark results and best practices.
 - [Better Harness: A Recipe for Harness Hill-Climbing with Evals](better-harness-a-recipe-for-harness-hill-climbing-with-evals.md) - We can build better agents by building better harnesses. But to autonomously build a “better” harness, we need a strong learning signal to “hill-climb” on. We share how we use evals as that signal...
-- [Beyond RAG: Implementing Agent Search with LangGraph for Smarter Knowledge Retrieval](beyond-rag-implementing-agent-search-with-langgraph-for-smarter-knowledge-retrieval.md) - Learn how to implement Agent Search with LangGraph. Best practices for parallelization, state management, and building scalable enterprise AI agents.
 - [Beyond Text: Making GenAI Applications Accessible to All](beyond-text-making-genai-applications-accessible-to-all.md) - Design accessible GenAI interfaces bridging LLM capabilities and user experience. Practical UX strategies for shortcuts, feedback, and anthropomorphism.
 - [Bringing Free OSS Models to the Playground with Fireworks AI](bringing-free-oss-models-to-the-playground-with-fireworks-ai.md) - Try open-source LLMs like Llama 2 free in LangSmith Playground with Fireworks AI integration. Test prompts instantly without API keys or coding required.
 - [Browser Use in Managed Deep Agents](browser-use-in-managed-deep-agents.md) - Managed Deep Agents now runs a browser for your agent, with tools tuned for context-efficient browser use and a handoff so you can sign in yourself.
@@ -280,6 +278,7 @@ tags: [index, blog]
 - [How We Deployed our Multi-Agent Flow to LangGraph Cloud](how-we-deployed-our-multi-agent-flow-to-langgraph-cloud-2.md) - Read this guest blog post on how to create a LangGraph multi-agent flow via React &amp; LangGraph Cloud.
 - [How We Made Coding Agent Spend Predictable](how-we-made-coding-agent-spend-predictable.md) - Learn how LangChain uses LangSmith LLM Gateway to track coding agent spend in real time, set budgets by team and user, and prevent runaway AI costs.
 - [How We Optimized Browser Use for Deep Agents](how-we-optimized-browser-use-for-deep-agents.md) - We compared seven browser toolsets for Deep Agents, picked Stagehand from Browserbase, and tuned it with LangSmith traces and evals. Here&#39;s what we learned.
+- [How we rebuilt LangSmith Chat into a persistent agent](how-we-rebuilt-langsmith-chat-into-a-persistent-agent.md) - We rebuilt LangSmith Chat as a persistent agent. Here&#39;s how we handled ongoing work, identity, tool access, and evals, with patterns you can reuse.
 - [How Workday Built an Enterprise-Scale AI Agent Platform with LangGraph and LangSmith](how-workday-built-an-enterprise-scale-ai-agent-platform-with-langgraph-and-langsmith.md) - See how Workday used LangGraph and LangSmith to build an internal AI agent platform that cut prototype time from months to less than a day and compliance needs.
 - [Human-in-the-loop with OpenGPTs and LangGraph](human-in-the-loop-with-opengpts-and-langgraph.md) - Build stateful LLM applications with human oversight using LangGraph. Add Interrupt and Authorize controls to pause, review, and guide AI workflows.
 - [Why human insight is a strategic advantage for building better agents](human-insight-strategic-advantage-agents.md) - Explore 3 principles for effective human-in-the-loop workflows and how human-review is a strategic imperative for production-ready agents.

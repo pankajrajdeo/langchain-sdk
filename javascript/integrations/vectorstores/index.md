@@ -725,28 +725,28 @@ LangChain.js integrates with a variety of vector stores. You can check out a ful
 
 ## All vector stores
 
-| Vectorstore | Downloads |
-| :- | :- |
-| [`WeaviateStore`](weaviate.md) | [  ![Downloads per month](https://img.shields.io/npm/dm/@langchain/weaviate?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@langchain/weaviate) |
-| [`PineconeStore`](pinecone.md) | [  ![Downloads per month](https://img.shields.io/npm/dm/@langchain/pinecone?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@langchain/pinecone) |
-| [`MongoDBAtlasVectorSearch`](mongodb_atlas.md) | [  ![Downloads per month](https://img.shields.io/npm/dm/@langchain/mongodb?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@langchain/mongodb) |
-| [`QdrantVectorStore`](qdrant.md) | [  ![Downloads per month](https://img.shields.io/npm/dm/@langchain/qdrant?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@langchain/qdrant) |
-| [`RedisVectorStore`](redis.md) | [  ![Downloads per month](https://img.shields.io/npm/dm/@langchain/redis?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@langchain/redis) |
-| [`OracleVS`](oracleai.md) | [  ![Downloads per month](https://img.shields.io/npm/dm/@oracle/langchain-oracledb?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@oracle/langchain-oracledb) |
-| [`PGVectorStore`](pgvector.md) | [  ![Downloads per month](https://img.shields.io/npm/dm/@langchain/pgvector?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@langchain/pgvector) |
-| [`Cloudflare vectorize`](cloudflare_vectorize.md) | [  ![Downloads per month](https://img.shields.io/npm/dm/@langchain/cloudflare?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@langchain/cloudflare) |
-| [`TurbopufferVectorStore`](turbopuffer.md) | [  ![Downloads per month](https://img.shields.io/npm/dm/@langchain/turbopuffer?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@langchain/turbopuffer) |
-| [`Google cloud SQL for postgresql`](google_cloudsql_pg.md) | [  ![Downloads per month](https://img.shields.io/npm/dm/@langchain/google-cloud-sql-pg?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@langchain/google-cloud-sql-pg) |
-| [`Azure Cosmos DB for MongoDB vCore (deprecated)`](azure_cosmosdb_mongodb.md) | [  ![Downloads per month](https://img.shields.io/npm/dm/@langchain/azure-cosmosdb?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@langchain/azure-cosmosdb) |
-| [`Azure Cosmos DB for NoSQL`](azure_cosmosdb_nosql.md) | [  ![Downloads per month](https://img.shields.io/npm/dm/@langchain/azure-cosmosdb?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@langchain/azure-cosmosdb) |
-| [`Azure DocumentDB`](azure_documentdb.md) | [  ![Downloads per month](https://img.shields.io/npm/dm/@langchain/azure-cosmosdb?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@langchain/azure-cosmosdb) |
-| [`Neo4jVectorStore`](neo4jvector.md) | [  ![Downloads per month](https://img.shields.io/npm/dm/@langchain/neo4j?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@langchain/neo4j) |
-| [`SAP HANA Cloud Vector Engine`](sap_hanavector.md) | [  ![Downloads per month](https://img.shields.io/npm/dm/@sap/hana-langchain?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@sap/hana-langchain) |
-| [`RushDBVectorStore`](https://docs.rushdb.com/connect/langchain) | [  ![Downloads per month](https://img.shields.io/npm/dm/@rushdb/langchain?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@rushdb/langchain) |
-| [`LambdaDB`](https://docs.lambdadb.ai/guides/get-started/quickstart) | [  ![Downloads per month](https://img.shields.io/npm/dm/@functional-systems/langchain-lambdadb?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@functional-systems/langchain-lambdadb) |
-| [`Infino`](https://infino.ai/docs) | [  ![Downloads per month](https://img.shields.io/npm/dm/@infino-ai/langchain-infino?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@infino-ai/langchain-infino) |
-| [`YDB`](ydb.md) | [  ![Downloads per month](https://img.shields.io/npm/dm/@ydbjs/langchain?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@ydbjs/langchain) |
-| [`langchain`](memory.md) | N/A |
+| Vectorstore | Delete by ID | Filtering | Search by Vector | Search with score | Async | IDs in add Documents | Downloads |
+| :- | :- | :- | :- | :- | :- | :- | :- |
+| [`WeaviateStore`](weaviate.md) | | | | | | | [  ![Downloads per month](https://img.shields.io/npm/dm/@langchain/weaviate?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@langchain/weaviate) |
+| [`PineconeStore`](pinecone.md) | | | | | | | [  ![Downloads per month](https://img.shields.io/npm/dm/@langchain/pinecone?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@langchain/pinecone) |
+| [`MongoDBAtlasVectorSearch`](mongodb_atlas.md) | | | | | | | [  ![Downloads per month](https://img.shields.io/npm/dm/@langchain/mongodb?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@langchain/mongodb) |
+| [`QdrantVectorStore`](qdrant.md) | | | | | | | [  ![Downloads per month](https://img.shields.io/npm/dm/@langchain/qdrant?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@langchain/qdrant) |
+| [`RedisVectorStore`](redis.md) | | | | | | | [  ![Downloads per month](https://img.shields.io/npm/dm/@langchain/redis?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@langchain/redis) |
+| [`PGVectorStore`](pgvector.md) | | | | | | | [  ![Downloads per month](https://img.shields.io/npm/dm/@langchain/pgvector?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@langchain/pgvector) |
+| [`Cloudflare vectorize`](cloudflare_vectorize.md) | | | | | | | [  ![Downloads per month](https://img.shields.io/npm/dm/@langchain/cloudflare?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@langchain/cloudflare) |
+| [`Google cloud SQL for postgresql`](google_cloudsql_pg.md) | | | | | | | [  ![Downloads per month](https://img.shields.io/npm/dm/@langchain/google-cloud-sql-pg?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@langchain/google-cloud-sql-pg) |
+| [`TurbopufferVectorStore`](turbopuffer.md) | | | | | | | [  ![Downloads per month](https://img.shields.io/npm/dm/@langchain/turbopuffer?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@langchain/turbopuffer) |
+| [`Neo4jVectorStore`](neo4jvector.md) | | | | | | | [  ![Downloads per month](https://img.shields.io/npm/dm/@langchain/neo4j?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@langchain/neo4j) |
+| [`Azure Cosmos DB for MongoDB vCore (deprecated)`](azure_cosmosdb_mongodb.md) | | | | | | | [  ![Downloads per month](https://img.shields.io/npm/dm/@langchain/azure-cosmosdb?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@langchain/azure-cosmosdb) |
+| [`Azure Cosmos DB for NoSQL`](azure_cosmosdb_nosql.md) | | | | | | | [  ![Downloads per month](https://img.shields.io/npm/dm/@langchain/azure-cosmosdb?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@langchain/azure-cosmosdb) |
+| [`Azure DocumentDB`](azure_documentdb.md) | | | | | | | [  ![Downloads per month](https://img.shields.io/npm/dm/@langchain/azure-cosmosdb?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@langchain/azure-cosmosdb) |
+| [`YDB`](ydb.md) | | | | | | | [  ![Downloads per month](https://img.shields.io/npm/dm/@ydbjs/langchain?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@ydbjs/langchain) |
+| [`SAP HANA Cloud Vector Engine`](sap_hanavector.md) | | | | | | | [  ![Downloads per month](https://img.shields.io/npm/dm/@sap/hana-langchain?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@sap/hana-langchain) |
+| [`LambdaDB`](https://docs.lambdadb.ai/guides/get-started/quickstart) | | | | | | | [  ![Downloads per month](https://img.shields.io/npm/dm/@functional-systems/langchain-lambdadb?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@functional-systems/langchain-lambdadb) |
+| [`RushDBVectorStore`](https://docs.rushdb.com/connect/langchain) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [  ![Downloads per month](https://img.shields.io/npm/dm/@rushdb/langchain?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@rushdb/langchain) |
+| [`Infino`](https://infino.ai/docs) | | | | | | | [  ![Downloads per month](https://img.shields.io/npm/dm/@infino-ai/langchain-infino?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@infino-ai/langchain-infino) |
+| [`langchain`](memory.md) | | | | | | | N/A |
+| [`OracleVS`](oracleai.md) | | | | | | | N/A |
 
 ***
 

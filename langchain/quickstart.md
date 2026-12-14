@@ -292,6 +292,20 @@ Set the API keys in your shell or in a `.env` file, for example:
 > HUGGINGFACEHUB_API_TOKEN=hf_...
 ```
 
+> [tab] Vercel AI Gateway
+>
+**Shell**
+
+```bash
+> export AI_GATEWAY_API_KEY="your-api-key"
+```
+>
+**.env**
+
+```bash
+> AI_GATEWAY_API_KEY=your-api-key
+```
+
 > [tab] Other
 >
 > See the full list of supported [chat model integrations](../integrations/chat.md).
@@ -524,6 +538,34 @@ result = agent.invoke(
 print(result["messages"][-1].content_blocks)
 ```
 
+**Vercel AI Gateway**
+
+```python
+import os
+from langchain.agents import create_agent
+from langchain.chat_models import init_chat_model
+
+def get_weather(city: str) -> str:
+    """Get weather for a given city."""
+    return f"It's always sunny in {city}!"
+
+model = init_chat_model(
+    "openai:anthropic/claude-sonnet-4-6",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+agent = create_agent(
+    model=model,
+    tools=[get_weather],
+    system_prompt="You are a helpful assistant",
+)
+
+result = agent.invoke(
+    {"messages": [{"role": "user", "content": "What's the weather in San Francisco?"}]}
+)
+print(result["messages"][-1].content_blocks)
+```
+
 When you run the code and prompt the agent to tell you about the weather in San Francisco, the agent uses that input and its available context.
 The agent understands that you are asking about the weather for the city San Francisco and therefore calls the weather tool with the provided city name.
 
@@ -731,6 +773,22 @@ from langchain.chat_models import init_chat_model
 model = init_chat_model(
     "microsoft/Phi-3-mini-4k-instruct",
     model_provider="huggingface",
+    temperature=0.5,
+    timeout=300,
+    max_tokens=25000,
+)
+```
+
+**Vercel AI Gateway**
+
+```python
+import os
+from langchain.chat_models import init_chat_model
+
+model = init_chat_model(
+    "openai:anthropic/claude-sonnet-4-6",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
     temperature=0.5,
     timeout=300,
     max_tokens=25000,

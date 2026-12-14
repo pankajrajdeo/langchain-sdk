@@ -146,6 +146,7 @@ For a list of the chat model integrations and their capabilities, see the [chat 
 | Provider | Integration | Description |
 | :- | :- | :- |
 | [OpenRouter](https://openrouter.ai/) | [`ChatOpenRouter`](../integrations/chat/openrouter.md) | Unified access to models from OpenAI, Anthropic, Google, Meta, and more |
+| [Vercel AI Gateway](https://vercel.com/docs/ai-gateway) | [`ChatOpenAI`](../integrations/chat/vercel-ai-gateway.md) | Unified access to models from OpenAI, Anthropic, Google, and more, with provider fallbacks and spend tracking |
 | [LiteLLM](https://www.litellm.ai/) | [`ChatLiteLLM`](../integrations/chat/litellm.md) | Unified interface for 100+ providers with routing, fallbacks, and spend tracking |
 
 Routers are useful when you want to:

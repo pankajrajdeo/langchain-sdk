@@ -22,7 +22,7 @@ agent:
 
 > Choose which optional self-hosted LangSmith features to install, such as Sandboxes, Engine, Fleet, and Agent Server hosting, and in what order.
 
-[Self-hosted LangSmith](self-hosted.md) supports optional features beyond the base installation. Complete the [Kubernetes installation](kubernetes.md) first. It already includes observability and evaluation, plus [Insights and Chat](self-host-insights-chat.md). Then follow only the guides your use case requires.
+[Self-hosted LangSmith](self-hosted.md) supports optional features beyond the base installation. Complete the [Kubernetes installation](kubernetes.md) first. It already includes observability and evaluation, plus [Insights and Engine chat](self-host-insights-chat.md). Then follow only the guides your use case requires.
 
 ## Choose additional features
 

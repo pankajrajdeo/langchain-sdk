@@ -27,7 +27,7 @@ Model configurations define the model and parameters that LangSmith features use
 * [**Playground**](prompt-engineering-concepts.md)
 * [**Evaluators**](evaluation.md)
 * [**Fleet**](fleet/index.md)
-* [**Chat**](chat.md)
+* [**Engine**](ask-engine.md)
 * [**Insights**](insights.md)
 * [**LLM Gateway**](llm-gateway-model-configurations.md)
 
@@ -44,7 +44,7 @@ The **Feature Access** table controls provider and model availability independen
 | Playground | Full model controls—view and adjust all parameters. No built-in models; relies on workspace configurations. |
 | Evaluators | Full model controls—view and adjust all parameters. No built-in models; relies on workspace configurations. |
 | Fleet | Choose from a curated list by default. You can also add custom workspace configurations. |
-| Chat | Choose from a curated list by default. You can also add custom workspace configurations. |
+| Engine | Choose from a curated list by default. You can also add custom workspace configurations. |
 | Insights (Thinking) | Model used for deep analysis. Choose from a curated list with provider recommendations by default. You can also add custom workspace configurations. |
 | Insights (Summarization) | Model used for lightweight summarization. Choose from a curated list with provider recommendations by default. You can also add custom workspace configurations. |
 
@@ -198,7 +198,7 @@ When a request runs against an OAuth-enabled configuration, LangSmith mints a be
 ```mermaid
 sequenceDiagram
     autonumber
-    participant Caller as LangSmith service<br/>(Playground, Evals, Insights, Chat, Fleet)
+    participant Caller as LangSmith service<br/>(Playground, Evals, Insights, Engine, Fleet)
     participant Broker as Token broker
     participant Cache as Redis cache
     participant IdP as Customer IdP
@@ -233,7 +233,7 @@ OAuth-enabled configurations are honored wherever model configurations are consu
 * [**Playground**](prompt-engineering-concepts.md): chat runs and experiment runs.
 * [**Evaluators**](evaluation.md): LLM-as-judge configuration, Reuse, Preview Test, and Evaluator Details Test all skip the workspace-secrets prompt when every prompt resolves to an OAuth-enabled configuration.
 * [**Insights**](insights.md): Thinking and Summarization configurations are resolved independently.
-* [**Chat**](chat.md)
+* [**Engine**](ask-engine.md)
 * [**Fleet**](fleet/index.md)
 
 When OAuth is enabled on a configuration, LangSmith does not prompt for a workspace secret for that configuration, because the broker supplies the credential at request time.

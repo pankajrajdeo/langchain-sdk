@@ -262,16 +262,16 @@ components:
         enabled:
           type: boolean
         metadata:
-          additionalProperties: true
           type: object
+          additionalProperties: {}
         name:
           type: string
         parameters:
-          additionalProperties: true
           type: object
+          additionalProperties: {}
         returns:
-          additionalProperties: true
           type: object
+          additionalProperties: {}
     tools.Tool:
       type: object
       properties:
@@ -286,16 +286,16 @@ components:
         id:
           type: string
         metadata:
-          additionalProperties: true
           type: object
+          additionalProperties: {}
         name:
           type: string
         parameters:
-          additionalProperties: true
           type: object
+          additionalProperties: {}
         returns:
-          additionalProperties: true
           type: object
+          additionalProperties: {}
         tenant_id:
           type: string
         updated_at:

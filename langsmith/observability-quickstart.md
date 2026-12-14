@@ -604,7 +604,7 @@ The outer span captures your `assistant` function's inputs and outputs. The nest
 * [Log traces to an agent](log-traces-to-agent.md): configure the agent and environment in code or with environment variables.
 * [Agent Registry](agent-registry.md): how workspaces organize agents and their environments.
 
-After logging traces, use **[Chat](chat.md)** to analyze them and get AI-powered insights into your agent's performance.
+After logging traces, ask [Engine](ask-engine.md) to analyze them and get AI-powered insights into your agent's performance.
 
 ***
 

@@ -35,14 +35,14 @@ In the Playground you can:
 
 To test a prompt or model configuration over a dataset and score the results, [run an evaluation from the Playground](run-evaluation-from-playground.md).
 
-Use the [Chat](chat.md) in the Playground to optimize prompts, generate tools, and create output schemas with AI assistance.
+In the Playground, ask [Engine](ask-engine.md#prompt-engineering) to optimize prompts, generate tools, and create output schemas.
 
 ## See also
 
 * [Prompt engineering concepts: Playground](prompt-engineering-concepts.md#playground)
 * [Manage datasets in the application: From the Playground](manage-datasets-in-application.md#from-the-playground)
 * [Run an evaluation from the Playground: Create an experiment in the Playground](run-evaluation-from-playground.md#create-an-experiment-in-the-playground)
-* [Chat: Playground](chat.md#playground)
+* [Work on prompts with Engine](ask-engine.md#work-on-prompts)
 * [Studio: Playground](observability-studio.md#playground)
 
 ***

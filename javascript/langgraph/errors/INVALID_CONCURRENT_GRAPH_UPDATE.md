@@ -54,7 +54,7 @@ there is uncertainty around how to update the internal state.
 To get around this, you can define a reducer that combines multiple values:
 
 ```typescript
-import { StateSchema, ReducedValue } from "@langchain/langgraph";
+import { StateGraph, StateSchema, ReducedValue, START } from "@langchain/langgraph";
 import { z } from "zod/v4";
 
 const State = new StateSchema({  // [!code highlight]
@@ -66,6 +66,17 @@ const State = new StateSchema({  // [!code highlight]
     }
   ),
 });
+
+const builder = new StateGraph(State)
+  .addNode("node", (state) => {
+    // inputSchema expects an array, so each update is a list  // [!code highlight]
+    return { someKey: ["some_string_value"] };  // [!code highlight]
+  })
+  .addNode("otherNode", (state) => {
+    return { someKey: ["some_string_value"] };  // [!code highlight]
+  })
+  .addEdge(START, "node")
+  .addEdge(START, "otherNode");
 ```
 
 This will allow you to define logic that handles the same key returned from multiple nodes executed in parallel.

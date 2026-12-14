@@ -1,13 +1,13 @@
 ---
 title: "integrations/providers"
-description: "Index of 102 pages and 1 subdirectory under integrations/providers."
+description: "Index of 103 pages and 1 subdirectory under integrations/providers."
 category: "index"
 tags: [index, integrations, providers]
 ---
 
 # integrations/providers
 
-102 pages here, 103 pages including subdirectories.
+103 pages here, 104 pages including subdirectories.
 
 ## Directories
 
@@ -113,6 +113,7 @@ tags: [index, integrations, providers]
 - [TypeSafe integrations](typesafe.md) - Integrate with TypeSafe using LangChain
 - [Unstructured integrations](unstructured.md) - Integrate with Unstructured using LangChain Python.
 - [Upstage integrations](upstage.md) - Integrate with Upstage using LangChain Python.
+- [Vercel AI Gateway integrations](vercel-ai-gateway.md) - Access models from multiple providers through Vercel AI Gateway using LangChain Python.
 - [VoyageAI by MongoDB integrations](voyageai.md) - Integrate with VoyageAI by MongoDB using LangChain Python.
 - [Weaviate integrations](weaviate.md) - Integrate with Weaviate using LangChain Python.
 - [xAI integrations](xai.md) - Integrate with xAI using LangChain Python.

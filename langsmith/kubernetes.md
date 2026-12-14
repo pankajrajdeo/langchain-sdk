@@ -1,6 +1,6 @@
 ---
 title: "Self-host LangSmith on Kubernetes"
-description: "Install self-hosted LangSmith and its dependencies in a Kubernetes cluster with Helm, including Insights and Chat."
+description: "Install self-hosted LangSmith and its dependencies in a Kubernetes cluster with Helm, including Insights and Engine chat."
 source: "https://docs.langchain.com/langsmith/kubernetes"
 category: "docs"
 tags: [docs, langsmith, kubernetes]
@@ -20,7 +20,7 @@ agent:
 
 # Self-host LangSmith on Kubernetes
 
-> Install self-hosted LangSmith and its dependencies in a Kubernetes cluster with Helm, including Insights and Chat.
+> Install self-hosted LangSmith and its dependencies in a Kubernetes cluster with Helm, including Insights and Engine chat.
 
 > [!NOTE]
 >
@@ -30,7 +30,7 @@ This guide describes how to set up LangSmith in a Kubernetes cluster. You use He
 
 After completing this guide, you'll have:
 
-* **LangSmith UI and APIs**: Observability, tracing, evaluation, Insights, and Chat.
+* **LangSmith UI and APIs**: Observability, tracing, evaluation, Insights, and [Engine chat](ask-engine.md).
 * **Backend services**: Queue, playground, and ACE.
 * **Datastores**: PostgreSQL, Redis, ClickHouse, and blob storage.
 
@@ -66,7 +66,7 @@ To self-host LangSmith on Kubernetes, gather the following before you install.
   openssl rand -base64 32
 ```
 
-* **Insights and Chat encryption keys**: Insights and Chat (formerly Polly) are enabled by default in Helm chart version 0.15.1 or later. Each requires a Fernet encryption key at installation time. A Fernet key is 32 random bytes encoded in URL-safe base64. Generate a separate key for each feature:
+* **Insights and Engine chat encryption keys**: Insights and Engine chat (formerly LangSmith Chat and Polly) are enabled by default in Helm chart version 0.15.1 or later. Each requires a Fernet encryption key at installation time. A Fernet key is 32 random bytes encoded in URL-safe base64. Generate a separate key for each feature:
 
 ```bash
   openssl rand -base64 32 | tr '+/' '-_'
@@ -129,7 +129,7 @@ You need a working Kubernetes cluster that you can access with `kubectl`. Your c
 ### Network access
 
 * **License verification**: Unless you run in offline (air-gapped) mode, LangSmith requires egress to `https://beacon.langchain.com` for license verification and usage reporting. For details, refer to [Egress](self-host-egress.md).
-* **Model provider access**: Insights and Chat require [provider credentials and model configurations](model-configurations.md). If your cluster has no internet access, confirm which model provider endpoints it can reach before you install.
+* **Model provider access**: Insights and Engine chat require [provider credentials and model configurations](model-configurations.md). If your cluster has no internet access, confirm which model provider endpoints it can reach before you install.
 * **Container images and charts**: If your cluster cannot reach public registries, [mirror the LangSmith images](self-host-mirroring-images.md) to your own registry and install from local charts.
 
 ### Datastores
@@ -183,10 +183,10 @@ For the minimum supported version of each datastore, refer to [Minimum versions 
 
    polly:
      enabled: true # Enabled by default; key required
-     encryptionKey: "<chat-encryption-key>"
+     encryptionKey: "<polly-encryption-key>"
 ```
 
-   To store the keys in an existing Secret, or to disable Insights or Chat, see [Configure Insights and Chat](self-host-insights-chat.md).
+   To store the keys in an existing Secret, or to disable Insights or Engine chat, see [Configure Insights and Engine chat](self-host-insights-chat.md).
 
 3. If you use external datastores, add their connection details.
 
@@ -369,7 +369,7 @@ After completing this guide, your LangSmith instance should be running, but it m
 
 1. Log in with the admin email address and password you set in `langsmith_config.yaml`.
 
-2. Configure model access for Insights and Chat. See [Configure model access](self-host-insights-chat.md#configure-model-access).
+2. Configure model access for Insights and Engine chat. See [Configure model access](self-host-insights-chat.md#configure-model-access).
 
 3. Point your agents at the instance and start tracing. See [Interact with your self-hosted instance](self-host-usage.md).
 

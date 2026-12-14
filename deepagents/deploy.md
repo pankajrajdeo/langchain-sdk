@@ -30,7 +30,7 @@ LangSmith Managed Agents is the simplest way to build and deploy production agen
 
 Choose how you build:
 
-* **[Studio](../langsmith/build-an-agent.md)** (default): Describe the agent in the UI. [LangSmith Chat](../langsmith/chat.md) drafts its configuration. You review each step, save, and test without a local project.
+* **[Studio](../langsmith/build-an-agent.md)** (default): Describe the agent in the UI. [Engine](../langsmith/ask-engine.md) drafts its configuration. You review each step, save, and test without a local project.
 * **[Code](../langsmith/python/managed-agents-quickstart.md)**: Define the agent as a project of files and deploy with the [`mda` CLI](../langsmith/python/managed-agents-cli.md). Use this when you need custom tools, middleware, or other capabilities that are only available in code.
 
 Either path produces a regular [agent](../langsmith/agent-registry.md#agent). Its traces, dashboards, and evaluators behave the same. LangSmith provides everything underneath:
@@ -205,7 +205,7 @@ Start with Managed Agents to run production agents without managing infrastructu
 
 > [card] [Get started with Studio](../langsmith/build-an-agent.md)
 >
-> Describe an agent in Studio and let LangSmith Chat draft its configuration.
+> Describe an agent in Studio and let Engine draft its configuration.
 
 > [card] [Get started locally](../langsmith/python/managed-agents-quickstart.md)
 >

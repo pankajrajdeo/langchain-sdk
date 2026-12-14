@@ -1,6 +1,6 @@
 ---
 title: "Self-hosted LangSmith"
-description: "Run LangSmith in your own Kubernetes cluster, with Insights and Chat enabled by default and optional features such as Sandboxes, Engine, Fleet, LLM Gateway, and Agent Server hosting."
+description: "Run LangSmith in your own Kubernetes cluster. Compare default features such as Insights and Engine chat with optional features such as Sandboxes and Fleet."
 source: "https://docs.langchain.com/langsmith/self-hosted"
 category: "docs"
 tags: [docs, langsmith, self-hosted]
@@ -20,22 +20,22 @@ agent:
 
 # Self-hosted LangSmith
 
-> Run LangSmith in your own Kubernetes cluster, with Insights and Chat enabled by default and optional features such as Sandboxes, Engine, Fleet, LLM Gateway, and Agent Server hosting.
+> Run LangSmith in your own Kubernetes cluster. Compare default features such as Insights and Engine chat with optional features such as Sandboxes and Fleet.
 
 > [!NOTE]
 >
 > Self-hosted LangSmith is an add-on to the Enterprise plan designed for LangChain's largest, most security-conscious customers. For more details, refer to [Pricing](https://www.langchain.com/pricing). [Contact our sales team](https://www.langchain.com/contact-sales) if you want a license key to trial LangSmith in your environment.
 
-Self-hosted LangSmith runs the LangSmith platform in your own infrastructure so that trace and operational data stay in your environment. The base installation includes [observability](observability.md), [evaluation](evaluation.md), [prompt engineering](prompt-context-hub.md#prompts), [Insights](insights.md), and [Chat](chat.md). You can add [Sandboxes](sandboxes.md), [Engine](engine.md), [Fleet](fleet/index.md), [LLM Gateway](llm-gateway.md), and [Agent Server hosting](deploy-to-self-hosted-overview.md) when your use case requires them.
+Self-hosted LangSmith runs the LangSmith platform in your own infrastructure so that trace and operational data stay in your environment. The base installation includes [observability](observability.md), [evaluation](evaluation.md), [prompt engineering](prompt-context-hub.md#prompts), [Insights](insights.md), and [Engine chat](ask-engine.md). You can add [Sandboxes](sandboxes.md), [Engine recommendations and fixes](engine.md), [Fleet](fleet/index.md), [LLM Gateway](llm-gateway.md), and [Agent Server hosting](deploy-to-self-hosted-overview.md) when your use case requires them.
 
 ## Features
 
 | Feature | Availability | What setup requires |
 | - | - | - |
 | Observability, evaluation, and prompt engineering | Included | The [base installation](kubernetes.md). |
-| [Insights](insights.md) and [Chat](chat.md) (formerly Polly) | Enabled by default in Helm chart version 0.15.1 or later | One encryption key per feature and model access. See [Configure Insights and Chat](self-host-insights-chat.md). |
+| [Insights](insights.md) and [Engine chat](ask-engine.md) (formerly LangSmith Chat and Polly) | Enabled by default in Helm chart version 0.15.1 or later | One encryption key per feature and model access. See [Configure Insights and Engine chat](self-host-insights-chat.md). |
 | [Sandboxes](enable-self-hosted-sandboxes.md) | Optional | KVM-capable nodes and JuiceFS storage on EKS, GKE, or AKS. |
-| [Engine](engine-self-hosted.md) | Optional | Sandboxes, a license with the Engine entitlement, and Helm chart version 0.16.0 or later. Air-gapped installations require Helm chart version 0.17.0 or later. |
+| [Engine recommendations and fixes](engine-self-hosted.md) | Optional | Sandboxes, a license with the Engine entitlement, and Helm chart version 0.16.0 or later. Air-gapped installations require Helm chart version 0.17.0 or later. |
 | [Fleet](enable-self-hosted-fleet.md) | Optional | Fleet services in your cluster. Does not require Agent Server hosting. |
 | [LLM Gateway](llm-gateway-self-hosted.md) | Optional (beta) | Helm chart version 0.17.1 or later. The `agent-gateway` service needs access to PostgreSQL, Redis, and other LangSmith pods. |
 | [Agent Server hosting](enable-self-hosted-agent-server.md) | Optional | KEDA, an ingress, and a control plane and data plane. To run Agent Servers without a control plane, see [standalone servers](deploy-standalone-server.md). |
@@ -47,7 +47,7 @@ A self-hosted LangSmith instance runs a set of application services backed by se
 
 ![Self-hosted LangSmith architecture showing the application services, including SmithDB, and the storage services inside your network](https://mintcdn.com/langchain-5e9cc07a/_f6szyy0yLkfc_tI/langsmith/images/self-hosted-architecture-light.png?fit=max\&auto=format\&n=_f6szyy0yLkfc_tI\&q=85\&s=08fe7e7229ce4633b99c7d59f8448013)
 
-The diagram groups the backend, platform backend, queue, ingest queue, and Insights and Chat agents as backend services. The [Services](#services) table describes each one.
+The diagram groups the backend, platform backend, queue, ingest queue, and Insights and Engine chat agents as backend services. The [Services](#services) table describes each one.
 
 To access the LangSmith UI and send API requests, expose the [LangSmith frontend](#services) service. Depending on your installation method, this can be a load balancer or a port exposed on the host machine.
 
@@ -64,7 +64,7 @@ For architecture patterns and best practices on each cloud provider, see the [AW
 |  **LangSmith platform backend** | The platform backend is another critical service that primarily handles authentication, run ingestion, and other high-volume tasks. |
 |  **LangSmith Playground** | The Playground is a service that handles forwarding requests to various LLM APIs to support the Playground feature. This can also be used to connect to your own custom model servers. |
 |  **LangSmith ACE (Arbitrary Code Execution) backend** | The ACE backend is a service that handles executing arbitrary code in a secure environment. This is used to support running custom code within LangSmith. |
-|  **Insights and Chat agents** | The [Insights](insights.md) and [Chat](chat.md) agents run as separate deployments, each with its own bundled PostgreSQL and Redis. Both are enabled by default. See [Configure Insights and Chat](self-host-insights-chat.md). |
+|  **Insights and Engine chat agents** | The [Insights](insights.md) and [Engine chat](ask-engine.md) agents run as separate deployments, each with its own bundled PostgreSQL and Redis. Both are enabled by default. See [Configure Insights and Engine chat](self-host-insights-chat.md). |
 
 ### Storage services
 
@@ -88,7 +88,7 @@ To go from this page to a running instance:
 
 **1. Install the base platform**
 
-Follow [Self-host LangSmith on Kubernetes](kubernetes.md) from start to finish. It covers prerequisites, Helm configuration, Insights and Chat encryption keys, deployment, and verification. When you complete it, you'll have a running LangSmith instance with observability, evaluation, prompt engineering, Insights, and Chat.
+Follow [Self-host LangSmith on Kubernetes](kubernetes.md) from start to finish. It covers prerequisites, Helm configuration, Insights and Engine chat encryption keys, deployment, and verification. When you complete it, you have a running LangSmith instance with observability, evaluation, prompt engineering, Insights, and Engine chat.
 
 Before you start, review the [minimum versions for self-hosting dependencies](self-host-dependency-versions.md). To provision the cluster, datastores, and Helm release together, use [Deploy with Terraform](self-host-terraform.md) instead of the Helm-only guide.
 

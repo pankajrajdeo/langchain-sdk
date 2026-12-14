@@ -106,6 +106,8 @@ Use this section to route LangSmith traffic back to ClickHouse and disable the S
 >
 > Disabling migration removes chart-managed TaskDB and, by default, its PVC holding migration progress. To pause without losing progress, keep migration enabled and use `smithdb.migration.job.suspend: true`. See [Pause and resume migration](self-host-smithdb-migrate.md#pause-and-resume-migration).
 
+This procedure requires a running ClickHouse. After you [decommission ClickHouse](self-host-smithdb-decommission-clickhouse.md), follow its rollback steps instead.
+
 If you re-enable SmithDB ingestion later, you need to run another migration to bring it back in sync with ClickHouse.
 
 ### Step 1. Route traffic back to ClickHouse

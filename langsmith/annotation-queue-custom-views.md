@@ -1,6 +1,6 @@
 ---
 title: "Build custom views for annotation queues"
-description: "Build a custom view with LangSmith Chat to control how runs and threads appear to reviewers in an annotation queue."
+description: "Build a custom view with Engine to control how runs and threads appear to reviewers in an annotation queue."
 source: "https://docs.langchain.com/langsmith/annotation-queue-custom-views"
 category: "docs"
 tags: [docs, langsmith, annotation-queue-custom-views]
@@ -20,9 +20,9 @@ agent:
 
 # Build custom views for annotation queues
 
-> Build a custom view with LangSmith Chat to control how runs and threads appear to reviewers in an annotation queue.
+> Build a custom view with Engine to control how runs and threads appear to reviewers in an annotation queue.
 
-A *custom view* replaces the default trace view in the middle pane of an [annotation queue](annotation-queues.md) with a display you describe to [LangSmith Chat](chat.md). Use one to show reviewers only what they need to score, such as a chat transcript without tool calls or a question-and-answer card.
+A *custom view* replaces the default trace view in the middle pane of an [annotation queue](annotation-queues.md) with a display you describe to [Engine](ask-engine.md). Use one to show reviewers only what they need to score, such as a chat transcript without tool calls or a question-and-answer card.
 
 A custom view is display only. It cannot call the LangSmith API or the network, and it does not change the item list, the rubric, or the feedback reviewers submit. Custom views are workspace resources, so one view can serve several queues.
 
@@ -30,7 +30,7 @@ Custom views succeed [custom output rendering](custom-output-rendering.md), whic
 
 > [!NOTE]
 >
-> Custom views are on by default on LangSmith Cloud. On self-hosted LangSmith, custom views require v0.18 or later, with [Chat enabled](self-host-insights-chat.md).
+> Custom views are on by default on LangSmith Cloud. On self-hosted LangSmith, custom views require v0.18 or later with [Engine chat enabled](self-host-insights-chat.md).
 
 ## Requirements
 
@@ -44,14 +44,14 @@ To create a custom view for a queue:
 
 1. Open the annotation queue.
 2. In the item header, turn on the **Custom view** toggle. If the queue has no view yet, the pane shows **No custom view configured for this annotation queue**.
-3. Click **New custom view**. Chat opens and asks **What should reviewers see?**
+3. Click **New custom view**. The chat panel opens and Engine asks **What should reviewers see?**
 4. Describe the view, or pick a suggestion such as **Show it as a chat conversation**, **Summarize as a Q\&A card**, or **Hide tool calls and system messages**.
-5. Check the live preview, which renders the current queue item. Keep describing changes in Chat until the view looks right.
+5. Check the live preview, which renders the current queue item. Keep describing changes to Engine until the view looks right.
 6. Click **Save**, enter a name in the **Name your custom view** dialog, and click **Save view**.
 
 Nothing is saved until you click **Save**. To discard the draft, click **Cancel**.
 
-One view renders every item in the queue. When a queue holds both runs and threads, ask Chat to handle both item types.
+One view renders every item in the queue. When a queue holds both runs and threads, ask Engine to handle both item types.
 
 ## Reuse a view across queues
 
@@ -66,7 +66,7 @@ The settings picker is disabled while [custom output rendering](custom-output-re
 
 With the **Custom view** toggle on, click **Edit** in the item header to open the view menu:
 
-* **Edit current view**: Reopen Chat with the saved view and describe the changes.
+* **Edit current view**: Reopen the saved view with Engine and describe the changes.
 * **Rename view**: Change the name. The new name shows on every queue that uses the view.
 * **New custom view**: Build a different view for this queue.
 * **Remove custom view**: Detach the view from this queue. The view stays in the workspace for other queues.
@@ -84,7 +84,7 @@ The **Custom view** toggle in the item header switches between the default trace
 ## See also
 
 * [Use annotation queues](annotation-queues.md)
-* [LangSmith Chat](chat.md)
+* [Chat with Engine](ask-engine.md)
 * [Custom apps](custom-apps.md)
 
 ***

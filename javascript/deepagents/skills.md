@@ -113,7 +113,10 @@ Use the fetch_url tool to read the selected documentation URLs, then answer the 
 
 **4. Pass the skills path when creating your agent**
 
-Pass the path to your top-level skills directory in the `skills` argument when creating your agent:
+Pass skill source paths in the `skills` argument when creating your agent. Each path can be either:
+
+* A directory of skills (for example `/skills/`), where each subdirectory contains a `SKILL.md`
+* A single skill directory (for example `/skills/langgraph-docs/`), where that directory itself contains a `SKILL.md`
 
 ```ts
 import { createDeepAgent, FilesystemBackend } from "deepagents";
@@ -128,8 +131,6 @@ const agent = await createDeepAgent({
 ```
 
 This example uses `FilesystemBackend` to load skills from disk. For other storage options, including loading skills from remote sources, see [Backends and remote skill loading](#backends-and-remote-skill-loading).
-
-Each source path can point at a directory that contains skill directories, or directly at a skill directory with `SKILL.md`.
 
 **skills** `list[str]`
 

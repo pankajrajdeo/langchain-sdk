@@ -187,8 +187,8 @@ const chain = new StateGraph(State)
   .addNode("polishJoke", polishJoke)
   .addEdge("__start__", "generateJoke")
   .addConditionalEdges("generateJoke", checkPunchline, {
-    Pass: "improveJoke",
-    Fail: "__end__"
+    Fail: "improveJoke",
+    Pass: "__end__"
   })
   .addEdge("improveJoke", "polishJoke")
   .addEdge("polishJoke", "__end__")
@@ -207,7 +207,8 @@ if (state.improvedJoke !== undefined) {
   console.log("Final joke:");
   console.log(state.finalJoke);
 } else {
-  console.log("Joke failed quality gate - no punchline detected!");
+  console.log("Final joke:");
+  console.log(state.joke);
 }
 ```
 
