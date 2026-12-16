@@ -22,6 +22,10 @@ agent:
 
 > Get all workspaces visible to this auth in the current org. Does not create a new workspace/org.
 
+Deprecated: use GET /api/v2/workspaces, which returns an object with items
+and next_cursor. Pass next_cursor as cursor until it is null. The
+include_deleted option is supported on both versions.
+
 ## OpenAPI
 
 **/langsmith/langsmith-platform-openapi.json get /api/v1/workspaces**
@@ -200,6 +204,13 @@ paths:
       description: >-
         Get all workspaces visible to this auth in the current org. Does not
         create a new workspace/org.
+
+        Deprecated: use GET /api/v2/workspaces, which returns an object with
+        items
+
+        and next_cursor. Pass next_cursor as cursor until it is null. The
+
+        include_deleted option is supported on both versions.
       operationId: list_workspaces_api_v1_workspaces_get
       parameters:
         - name: include_deleted
@@ -234,6 +245,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/HTTPValidationError'
+      deprecated: true
       security:
         - API Key: []
         - Organization ID: []

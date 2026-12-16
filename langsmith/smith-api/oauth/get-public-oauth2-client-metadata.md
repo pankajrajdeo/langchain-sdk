@@ -243,6 +243,10 @@ components:
           type: string
         policy_uri:
           type: string
+        snowflake:
+          $ref: '#/components/schemas/oauth.DeviceTarget'
+        snowflake_request:
+          type: string
         tos_uri:
           type: string
     oauth.TokenErrorResponse:
@@ -251,6 +255,17 @@ components:
         error:
           type: string
         error_description:
+          type: string
+    oauth.DeviceTarget:
+      type: object
+      properties:
+        account:
+          type: string
+        organization_id:
+          type: string
+        user:
+          type: string
+        workspace_id:
           type: string
 
 ````

@@ -392,6 +392,12 @@ components:
             one. vpc_cidr must then be omitted.
           allOf:
             - $ref: '#/components/schemas/data_planes.DataPlaneBYOVPCSettings'
+        custom_domain:
+          description: >-
+            CustomDomain serves the data plane at a customer hostname. It cannot
+            change after creation.
+          allOf:
+            - $ref: '#/components/schemas/data_planes.CreateDataPlaneCustomDomainAws'
         customer_managed_keys:
           description: >-
             CustomerManagedKeys encrypts data plane storage with
@@ -1005,6 +1011,26 @@ components:
           description: >-
             VPCID is the ID of the existing VPC, for example
             vpc-0123456789abcdef0.
+          type: string
+    data_planes.CreateDataPlaneCustomDomainAws:
+      type: object
+      required:
+        - certificate_arn
+        - hostname
+      properties:
+        certificate_arn:
+          description: >-
+            CertificateARN is an ISSUED ACM certificate for hostname and
+            *.hostname, in the
+
+            data plane region and role_arn account, tagged managed_by=langsmith.
+          type: string
+        hostname:
+          description: >-
+            Hostname, such as langsmith.example.com. Point it and *.hostname at
+            the load
+
+            balancer. LangSmith creates no public DNS records.
           type: string
     data_planes.CreateDataPlaneCMKSettings:
       type: object

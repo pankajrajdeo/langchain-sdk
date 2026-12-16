@@ -1344,6 +1344,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Pauses a LangChain agent while Halfdesk waits for the user to approve spending, deleting or a safety change, then gives the model the real outcome.
 
+> [card] [HalfdeskToolkit](https://halfdesk.io/docs/integrations/langchain)
+>
+> Tools to read and write records, run workflows and actions, and edit AI Suites in the Halfdesk desktop app on the same computer, through its MCP server.
+
 > [card] [HappyHorse by Ace Data Cloud](https://github.com/AceDataCloud/LangChain/tree/main/packages/happyhorse)
 >
 > Video generation submission and same-ID task retrieval tools provided by Ace Data Cloud for HappyHorse.
@@ -1647,6 +1651,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [LangGraphAdapter (As-Agreed)](https://github.com/as-agreed/as-agreed/blob/main/docs/LANGGRAPH.md)
 >
 > Checks each step of a LangGraph run against what was agreed, and stops the step that takes effect if a must term changed.
+
+> [card] [LangGraphMemory](https://github.com/A79-ai/ampup-memory/tree/main/clients/sdk/python#langgraph)
+>
+> create\_agent middleware that adds AmpUp Memory to each conversation: recalled facts and advice before answers.
 
 > [card] [LatAm Synth](https://github.com/jmendozapuche/langchain-latam-synth)
 >
@@ -2067,6 +2075,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [OdileDirectToolkit](https://github.com/tolga-boop/langchain-odile#readme)
 >
 > Odile Direct lets AI agents find participating businesses by phone number, send messages, and book times.
+
+> [card] [OdileGateToolkit](https://github.com/tolga-boop/langchain-odile-gate#readme)
+>
+> Odile Gate lets LangChain agents make scoped API requests, request approval for writes, and test customer isolation with fictional tickets.
 
 > [card] [Ollama](ollama.md)
 >

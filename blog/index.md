@@ -34,7 +34,7 @@ Thank you! Your submission has been received!Oops! Something went wrong while su
 
 ## Advancing scientific discovery with Deep Agents, LangSmith and open-weight models
 
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6aab2af46aa1d37d5dbb3893_Michael%20Cunningham.jpg)Michael CunninghamDecember 15, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)10min![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b202323ef7c6566498a1c33_engine-hero-v2.png)Agent ArchitectureEngineering
+![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6aab2af46aa1d37d5dbb3893_Michael%20Cunningham.jpg)Michael CunninghamDecember 15, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)6min![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b202323ef7c6566498a1c33_engine-hero-v2.png)Agent ArchitectureEngineering
 
 ## How we rebuilt LangSmith Chat into a persistent agent
 

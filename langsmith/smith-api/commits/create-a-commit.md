@@ -245,6 +245,14 @@ paths:
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/shared.ProblemDetails'
+        '409':
+          description: >-
+            parent_commit is not the latest commit, the manifest matches the
+            latest commit, or a concurrent commit won
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/shared.ProblemDetails'
         '500':
           description: Internal Server Error
           content:
@@ -263,10 +271,21 @@ components:
         - manifest
       properties:
         description:
+          description: >-
+            Description is an optional human-readable note stored with the
+            commit.
           type: string
         manifest:
+          description: >-
+            Manifest is the serialized prompt object (LangChain JSON) to store
+            as the new commit. A manifest identical to the latest commit is
+            rejected with 409.
           type: object
         parent_commit:
+          description: >-
+            ParentCommit is the hash (8 to 64 characters) of the repository's
+            latest commit. Omit it only for the first commit; any other value is
+            rejected with 409.
           type: string
         skip_webhooks:
           description: >-

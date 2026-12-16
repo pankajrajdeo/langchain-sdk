@@ -237,11 +237,14 @@ paths:
           required: true
           schema:
             type: string
-        - name: get_examples
+        - description: >-
+            GetExamples includes the example runs linked to the commit; requires
+            authentication
+          name: get_examples
           in: query
           schema:
-            type: boolean
             default: false
+            type: boolean
             title: Get Examples
         - description: 'Comma-separated list of optional fields: "model", "is_draft"'
           name: include
@@ -253,14 +256,17 @@ paths:
           name: include_model
           in: query
           schema:
-            type: boolean
             default: false
+            type: boolean
             title: Include Model
-        - name: is_view
+        - description: >-
+            IsView counts this read as a view instead of a download in the
+            commit's statistics
+          name: is_view
           in: query
           schema:
-            type: boolean
             default: false
+            type: boolean
             title: Is View
       responses:
         '200':

@@ -200,6 +200,189 @@ paths:
       description: Get all repo tags.
       operationId: list_repo_tags_api_v1_repos_tags_get
       parameters:
+        - name: tenant_handle
+          in: query
+          required: false
+          schema:
+            anyOf:
+              - type: string
+              - type: 'null'
+            description: >-
+              Only repos owned by the workspace with this handle. Ignored when
+              tenant_id is set.
+            title: Tenant Handle
+          description: >-
+            Only repos owned by the workspace with this handle. Ignored when
+            tenant_id is set.
+        - name: tenant_id
+          in: query
+          required: false
+          schema:
+            anyOf:
+              - type: string
+                format: uuid
+              - type: 'null'
+            description: Only repos owned by this workspace ID.
+            title: Tenant Id
+          description: Only repos owned by this workspace ID.
+        - name: query
+          in: query
+          required: false
+          schema:
+            anyOf:
+              - type: string
+              - type: 'null'
+            description: >-
+              Search text matched against the repo handle, description and owner
+              handle. An owner/repo value searches that owner's repos by name.
+            title: Query
+          description: >-
+            Search text matched against the repo handle, description and owner
+            handle. An owner/repo value searches that owner's repos by name.
+        - name: has_commits
+          in: query
+          required: false
+          schema:
+            anyOf:
+              - type: boolean
+              - type: 'null'
+            description: When true, only repos with at least one published commit.
+            title: Has Commits
+          description: When true, only repos with at least one published commit.
+        - name: tags
+          in: query
+          required: false
+          schema:
+            anyOf:
+              - items:
+                  type: string
+                type: array
+              - type: 'null'
+            description: >-
+              Only repos that have every one of these tags (the repo's tags
+              field, not resource tags).
+            title: Tags
+          description: >-
+            Only repos that have every one of these tags (the repo's tags field,
+            not resource tags).
+        - name: is_archived
+          in: query
+          required: false
+          schema:
+            anyOf:
+              - enum:
+                  - 'true'
+                  - allow
+                  - 'false'
+                type: string
+              - type: 'null'
+            description: >-
+              true returns only archived repos, allow returns archived and
+              active repos, and false (the default) only active ones.
+            title: Is Archived
+          description: >-
+            true returns only archived repos, allow returns archived and active
+            repos, and false (the default) only active ones.
+        - name: is_public
+          in: query
+          required: false
+          schema:
+            anyOf:
+              - $ref: '#/components/schemas/TrueFalseLiteral'
+              - type: 'null'
+            description: >-
+              true returns only public repos and false only private ones. Omit
+              for both.
+            title: Is Public
+          description: >-
+            true returns only public repos and false only private ones. Omit for
+            both.
+        - name: upstream_repo_owner
+          in: query
+          required: false
+          schema:
+            anyOf:
+              - type: string
+              - type: 'null'
+            description: >-
+              Owner handle of the repo given in upstream_repo_handle. Defaults
+              to the current workspace.
+            title: Upstream Repo Owner
+          description: >-
+            Owner handle of the repo given in upstream_repo_handle. Defaults to
+            the current workspace.
+        - name: upstream_repo_handle
+          in: query
+          required: false
+          schema:
+            anyOf:
+              - type: string
+              - type: 'null'
+            description: Only repos forked from the repo with this handle.
+            title: Upstream Repo Handle
+          description: Only repos forked from the repo with this handle.
+        - name: tag_value_id
+          in: query
+          required: false
+          schema:
+            anyOf:
+              - items:
+                  type: string
+                  format: uuid
+                type: array
+              - type: 'null'
+            description: Only repos with these resource tag value IDs.
+            title: Tag Value Id
+          description: Only repos with these resource tag value IDs.
+        - name: repo_type
+          in: query
+          required: false
+          schema:
+            anyOf:
+              - enum:
+                  - prompt
+                  - file
+                  - agent
+                  - skill
+                type: string
+              - type: 'null'
+            description: Single repo type to include. Use repo_types to pass several.
+            title: Repo Type
+          description: Single repo type to include. Use repo_types to pass several.
+        - name: repo_types
+          in: query
+          required: false
+          schema:
+            anyOf:
+              - type: array
+                items:
+                  enum:
+                    - prompt
+                    - file
+                    - agent
+                    - skill
+                  type: string
+              - type: 'null'
+            description: >-
+              Repo types to include: prompt, file, agent or skill. Defaults to
+              prompt only.
+            title: Repo Types
+          description: >-
+            Repo types to include: prompt, file, agent or skill. Defaults to
+            prompt only.
+        - name: source
+          in: query
+          required: false
+          schema:
+            anyOf:
+              - type: string
+                enum:
+                  - internal
+                  - external
+              - type: 'null'
+            description: 'Only repos with this source: internal or external.'
+            title: Source
+          description: 'Only repos with this source: internal or external.'
         - name: limit
           in: query
           required: false
@@ -217,135 +400,6 @@ paths:
             minimum: 0
             title: Offset
             default: 0
-        - name: tenant_handle
-          in: query
-          required: false
-          schema:
-            anyOf:
-              - type: string
-              - type: 'null'
-            title: Tenant Handle
-        - name: tenant_id
-          in: query
-          required: false
-          schema:
-            anyOf:
-              - type: string
-                format: uuid
-              - type: 'null'
-            title: Tenant Id
-        - name: query
-          in: query
-          required: false
-          schema:
-            anyOf:
-              - type: string
-              - type: 'null'
-            title: Query
-        - name: has_commits
-          in: query
-          required: false
-          schema:
-            anyOf:
-              - type: boolean
-              - type: 'null'
-            title: Has Commits
-        - name: tags
-          in: query
-          required: false
-          schema:
-            anyOf:
-              - items:
-                  type: string
-                type: array
-              - type: 'null'
-            title: Tags
-        - name: is_archived
-          in: query
-          required: false
-          schema:
-            anyOf:
-              - enum:
-                  - 'true'
-                  - allow
-                  - 'false'
-                type: string
-              - type: 'null'
-            title: Is Archived
-        - name: is_public
-          in: query
-          required: false
-          schema:
-            anyOf:
-              - $ref: '#/components/schemas/TrueFalseLiteral'
-              - type: 'null'
-            title: Is Public
-        - name: upstream_repo_owner
-          in: query
-          required: false
-          schema:
-            anyOf:
-              - type: string
-              - type: 'null'
-            title: Upstream Repo Owner
-        - name: upstream_repo_handle
-          in: query
-          required: false
-          schema:
-            anyOf:
-              - type: string
-              - type: 'null'
-            title: Upstream Repo Handle
-        - name: tag_value_id
-          in: query
-          required: false
-          schema:
-            anyOf:
-              - items:
-                  type: string
-                  format: uuid
-                type: array
-              - type: 'null'
-            title: Tag Value Id
-        - name: repo_type
-          in: query
-          required: false
-          schema:
-            anyOf:
-              - enum:
-                  - prompt
-                  - file
-                  - agent
-                  - skill
-                type: string
-              - type: 'null'
-            title: Repo Type
-        - name: repo_types
-          in: query
-          required: false
-          schema:
-            anyOf:
-              - type: array
-                items:
-                  enum:
-                    - prompt
-                    - file
-                    - agent
-                    - skill
-                  type: string
-              - type: 'null'
-            title: Repo Types
-        - name: source
-          in: query
-          required: false
-          schema:
-            anyOf:
-              - type: string
-                enum:
-                  - internal
-                  - external
-              - type: 'null'
-            title: Source
       responses:
         '200':
           description: Successful Response

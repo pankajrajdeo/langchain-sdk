@@ -1,6 +1,6 @@
 ---
 title: "Delete service account"
-description: "Delete a service account"
+description: "Delete a service account and every API key of it."
 source: "https://docs.langchain.com/langsmith/smith-api/service-accounts/delete-service-account"
 category: "docs"
 tags: [docs, langsmith, smith-api, service-accounts, delete-service-account]
@@ -20,7 +20,10 @@ agent:
 
 # Delete service account
 
-> Delete a service account
+> Delete a service account and every API key of it.
+
+Requires organization:service-key:manage, or the rights to manage the
+keys of a workspace account in all of its workspaces.
 
 ## OpenAPI
 
@@ -197,7 +200,11 @@ paths:
       tags:
         - service-accounts
       summary: Delete service account
-      description: Delete a service account
+      description: |-
+        Delete a service account and every API key of it.
+
+        Requires organization:service-key:manage, or the rights to manage the
+        keys of a workspace account in all of its workspaces.
       operationId: >-
         delete_service_account_api_v1_service_accounts__service_account_id__delete
       parameters:
@@ -214,7 +221,33 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ServiceAccountDeleteResponse'
+                $ref: '#/components/schemas/ServiceAccountDetail'
+        '400':
+          description: This account can't be deleted here, such as a tracing account.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+        '403':
+          description: Insufficient permission for the account or the requested access.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+        '404':
+          description: Service account not found.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+        '409':
+          description: >-
+            The account is still in use, such as by a deployment or a data
+            plane.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
         '422':
           description: Validation Error
           content:
@@ -227,7 +260,7 @@ paths:
         - Bearer Auth: []
 components:
   schemas:
-    ServiceAccountDeleteResponse:
+    ServiceAccountDetail:
       properties:
         id:
           type: string
@@ -254,6 +287,54 @@ components:
               format: uuid
             - type: 'null'
           title: Default Workspace Id
+        lifecycle:
+          $ref: '#/components/schemas/ServiceAccountLifecycle'
+          default: KEY_MANAGED
+        kind:
+          type: string
+          enum:
+            - SERVICE
+            - TRACING
+          title: Kind
+        access_scope:
+          $ref: '#/components/schemas/AccessScope'
+        organization_identity_id:
+          anyOf:
+            - type: string
+              format: uuid
+            - type: 'null'
+          title: Organization Identity Id
+        role_id:
+          anyOf:
+            - type: string
+              format: uuid
+            - type: 'null'
+          title: Role Id
+        org_role_id:
+          anyOf:
+            - type: string
+              format: uuid
+            - type: 'null'
+          title: Org Role Id
+        workspace_ids:
+          items:
+            type: string
+            format: uuid
+          type: array
+          title: Workspace Ids
+          default: []
+        api_keys:
+          items:
+            $ref: '#/components/schemas/APIKeyGetResponse'
+          type: array
+          title: Api Keys
+          default: []
+        last_used_at:
+          anyOf:
+            - type: string
+              format: date-time
+            - type: 'null'
+          title: Last Used At
       type: object
       required:
         - id
@@ -262,7 +343,35 @@ components:
         - name
         - organization_id
         - default_workspace_id
-      title: ServiceAccountDeleteResponse
+        - kind
+        - access_scope
+      title: ServiceAccountDetail
+      description: |-
+        A service account, its access and its credentials.
+
+        workspace_ids lists only workspaces you can read.
+    ProblemDetails:
+      properties:
+        type:
+          type: string
+          title: Type
+        title:
+          type: string
+          title: Title
+        status:
+          type: integer
+          title: Status
+        detail:
+          type: string
+          title: Detail
+      type: object
+      required:
+        - type
+        - title
+        - status
+        - detail
+      title: ProblemDetails
+      description: Problem details describing an error response, as defined by RFC 7807.
     HTTPValidationError:
       properties:
         detail:
@@ -272,6 +381,127 @@ components:
           title: Detail
       type: object
       title: HTTPValidationError
+    ServiceAccountLifecycle:
+      type: string
+      enum:
+        - KEY_MANAGED
+        - INDEPENDENT
+      title: ServiceAccountLifecycle
+      description: |-
+        What deleting the account's last key does.
+
+        key_managed: the account is deleted with its key.
+        independent: the account is kept until it is deleted itself.
+    AccessScope:
+      type: string
+      enum:
+        - organization
+        - workspace
+      title: AccessScope
+    APIKeyGetResponse:
+      properties:
+        created_at:
+          anyOf:
+            - type: string
+              format: date-time
+            - type: 'null'
+          title: Created At
+        id:
+          type: string
+          format: uuid
+          title: Id
+        short_key:
+          type: string
+          title: Short Key
+        description:
+          type: string
+          title: Description
+        read_only:
+          type: boolean
+          title: Read Only
+          default: false
+          deprecated: true
+        last_used_at:
+          anyOf:
+            - type: string
+              format: date-time
+            - type: 'null'
+          title: Last Used At
+        expires_at:
+          anyOf:
+            - type: string
+              format: date-time
+            - type: 'null'
+          title: Expires At
+        revoked_at:
+          anyOf:
+            - type: string
+              format: date-time
+            - type: 'null'
+          title: Revoked At
+        workspace_names:
+          anyOf:
+            - items:
+                type: string
+              type: array
+            - type: 'null'
+          title: Workspace Names
+        default_workspace_name:
+          anyOf:
+            - type: string
+            - type: 'null'
+          title: Default Workspace Name
+        role_id:
+          anyOf:
+            - type: string
+              format: uuid
+            - type: 'null'
+          title: Role Id
+        org_role_id:
+          anyOf:
+            - type: string
+              format: uuid
+            - type: 'null'
+          title: Org Role Id
+        access_scope:
+          anyOf:
+            - $ref: '#/components/schemas/AccessScope'
+            - type: 'null'
+        created_by:
+          anyOf:
+            - type: string
+            - type: 'null'
+          title: Created By
+        is_tracing_key:
+          type: boolean
+          title: Is Tracing Key
+          default: false
+        workspace_ids:
+          items:
+            type: string
+            format: uuid
+          type: array
+          title: Workspace Ids
+          default: []
+        can_delete:
+          type: boolean
+          title: Can Delete
+          description: >-
+            Whether tracing-key deletion authority has been confirmed. Legacy
+            key responses do not evaluate this capability.
+          default: false
+      type: object
+      required:
+        - id
+        - short_key
+        - description
+      title: APIKeyGetResponse
+      description: |-
+        API key GET schema.
+
+        role_id, org_role_id, and access_scope let clients render the key's
+        current role state without a second round trip. For workspace-scoped
+        service keys, org_role_id comes from the parent organization identity.
   securitySchemes:
     API Key:
       type: apiKey

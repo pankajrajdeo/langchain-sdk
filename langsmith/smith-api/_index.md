@@ -7,7 +7,7 @@ tags: [index, langsmith, smith-api]
 
 # langsmith/smith-api
 
-0 pages here, 639 pages including subdirectories.
+0 pages here, 644 pages including subdirectories.
 
 ## Directories
 
@@ -27,7 +27,7 @@ tags: [index, langsmith, smith-api]
 - [commits/](commits/_index.md) - 3 pages
 - [custom-apps/](custom-apps/_index.md) - 5 pages
 - [data_planes/](data_planes/_index.md) - 5 pages
-- [datasets/](datasets/_index.md) - 31 pages
+- [datasets/](datasets/_index.md) - 32 pages
 - [directories/](directories/_index.md) - 5 pages
 - [evaluators/](evaluators/_index.md) - 7 pages
 - [examples/](examples/_index.md) - 17 pages
@@ -63,7 +63,7 @@ tags: [index, langsmith, smith-api]
 - [runsanalytics/](runsanalytics/_index.md) - 1 page
 - [sandboxes/](sandboxes/_index.md) - 57 pages
 - [scim-tokens/](scim-tokens/_index.md) - 5 pages
-- [service-accounts/](service-accounts/_index.md) - 3 pages
+- [service-accounts/](service-accounts/_index.md) - 6 pages
 - [sessions/](sessions/_index.md) - 8 pages
 - [settings/](settings/_index.md) - 2 pages
 - [tag-transitions/](tag-transitions/_index.md) - 1 page
@@ -76,4 +76,4 @@ tags: [index, langsmith, smith-api]
 - [usage-limits/](usage-limits/_index.md) - 7 pages
 - [user-groups/](user-groups/_index.md) - 17 pages
 - [users/](users/_index.md) - 4 pages
-- [workspaces/](workspaces/_index.md) - 43 pages
+- [workspaces/](workspaces/_index.md) - 44 pages

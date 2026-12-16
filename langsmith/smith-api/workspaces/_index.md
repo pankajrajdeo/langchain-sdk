@@ -1,13 +1,13 @@
 ---
 title: "langsmith/smith-api/workspaces"
-description: "Index of 43 pages and 0 subdirectories under langsmith/smith-api/workspaces."
+description: "Index of 44 pages and 0 subdirectories under langsmith/smith-api/workspaces."
 category: "index"
 tags: [index, langsmith, smith-api, workspaces]
 ---
 
 # langsmith/smith-api/workspaces
 
-43 pages here.
+44 pages here.
 
 ## Files
 
@@ -46,6 +46,7 @@ tags: [index, langsmith, smith-api, workspaces]
 - [List tags for resources](list-tags-for-resources.md) - /langsmith/langsmith-platform-openapi.json post /api/v1/workspaces/current/tags/resources
 - [List tags](list-tags.md) - List the workspace's tag keys, each with its values.
 - [List workspace secrets](list-workspace-secrets.md) - List the current workspace's secret keys in ascending key order. Secret values are never returned. Set include_configs to include allowed hosts and header configuration. Pass next_cursor as cursor to...
+- [List workspaces](list-workspaces-1.md) - List the workspaces in the current organization where the caller has a role, with the caller's role and permissions in each. Workspaces are sorted by sort_by, then by id. Pass next_cursor as cursor...
 - [List workspaces](list-workspaces.md) - Get all workspaces visible to this auth in the current org. Does not create a new workspace/org.
 - [Patch current workspace member](patch-current-workspace-member.md) - /langsmith/langsmith-platform-openapi.json patch /api/v1/workspaces/current/members/{identity_id}
 - [Patch current workspace pending member](patch-current-workspace-pending-member.md) - Update the role on a pending workspace member invite.

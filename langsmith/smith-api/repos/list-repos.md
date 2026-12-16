@@ -1,6 +1,6 @@
 ---
 title: "List repos"
-description: "Get all repos."
+description: "List the prompt, file, agent and skill repos the caller can read."
 source: "https://docs.langchain.com/langsmith/smith-api/repos/list-repos"
 category: "docs"
 tags: [docs, langsmith, smith-api, repos, list-repos]
@@ -20,7 +20,11 @@ agent:
 
 # List repos
 
-> Get all repos.
+> List the prompt, file, agent and skill repos the caller can read.
+
+Returns the current workspace's repos and public repos, sorted by likes
+by default. Only prompt repos are returned unless repo_types is set, and
+archived repos are hidden unless is_archived is set.
 
 Page with page_size and cursor: pass next_cursor from the previous response
 as cursor until next_cursor is null. The limit and offset parameters are
@@ -202,7 +206,13 @@ paths:
         - repos
       summary: List repos
       description: >-
-        Get all repos.
+        List the prompt, file, agent and skill repos the caller can read.
+
+        Returns the current workspace's repos and public repos, sorted by likes
+
+        by default. Only prompt repos are returned unless repo_types is set, and
+
+        archived repos are hidden unless is_archived is set.
 
         Page with page_size and cursor: pass next_cursor from the previous
         response
@@ -267,15 +277,19 @@ paths:
           required: false
           schema:
             type: boolean
+            description: Include each repo's latest commit manifest.
             default: false
             title: With Latest Manifest
+          description: Include each repo's latest commit manifest.
         - name: include_owners
           in: query
           required: false
           schema:
             type: boolean
+            description: Include each repo's owners.
             default: false
             title: Include Owners
+          description: Include each repo's owners.
         - name: tenant_handle
           in: query
           required: false
@@ -283,7 +297,13 @@ paths:
             anyOf:
               - type: string
               - type: 'null'
+            description: >-
+              Only repos owned by the workspace with this handle. Ignored when
+              tenant_id is set.
             title: Tenant Handle
+          description: >-
+            Only repos owned by the workspace with this handle. Ignored when
+            tenant_id is set.
         - name: tenant_id
           in: query
           required: false
@@ -292,7 +312,9 @@ paths:
               - type: string
                 format: uuid
               - type: 'null'
+            description: Only repos owned by this workspace ID.
             title: Tenant Id
+          description: Only repos owned by this workspace ID.
         - name: query
           in: query
           required: false
@@ -300,7 +322,13 @@ paths:
             anyOf:
               - type: string
               - type: 'null'
+            description: >-
+              Search text matched against the repo handle, description and owner
+              handle. An owner/repo value searches that owner's repos by name.
             title: Query
+          description: >-
+            Search text matched against the repo handle, description and owner
+            handle. An owner/repo value searches that owner's repos by name.
         - name: has_commits
           in: query
           required: false
@@ -308,7 +336,9 @@ paths:
             anyOf:
               - type: boolean
               - type: 'null'
+            description: When true, only repos with at least one published commit.
             title: Has Commits
+          description: When true, only repos with at least one published commit.
         - name: tags
           in: query
           required: false
@@ -318,7 +348,13 @@ paths:
                   type: string
                 type: array
               - type: 'null'
+            description: >-
+              Only repos that have every one of these tags (the repo's tags
+              field, not resource tags).
             title: Tags
+          description: >-
+            Only repos that have every one of these tags (the repo's tags field,
+            not resource tags).
         - name: is_archived
           in: query
           required: false
@@ -330,7 +366,13 @@ paths:
                   - 'false'
                 type: string
               - type: 'null'
+            description: >-
+              true returns only archived repos, allow returns archived and
+              active repos, and false (the default) only active ones.
             title: Is Archived
+          description: >-
+            true returns only archived repos, allow returns archived and active
+            repos, and false (the default) only active ones.
         - name: is_public
           in: query
           required: false
@@ -338,7 +380,13 @@ paths:
             anyOf:
               - $ref: '#/components/schemas/TrueFalseLiteral'
               - type: 'null'
+            description: >-
+              true returns only public repos and false only private ones. Omit
+              for both.
             title: Is Public
+          description: >-
+            true returns only public repos and false only private ones. Omit for
+            both.
         - name: upstream_repo_owner
           in: query
           required: false
@@ -346,7 +394,13 @@ paths:
             anyOf:
               - type: string
               - type: 'null'
+            description: >-
+              Owner handle of the repo given in upstream_repo_handle. Defaults
+              to the current workspace.
             title: Upstream Repo Owner
+          description: >-
+            Owner handle of the repo given in upstream_repo_handle. Defaults to
+            the current workspace.
         - name: upstream_repo_handle
           in: query
           required: false
@@ -354,7 +408,9 @@ paths:
             anyOf:
               - type: string
               - type: 'null'
+            description: Only repos forked from the repo with this handle.
             title: Upstream Repo Handle
+          description: Only repos forked from the repo with this handle.
         - name: tag_value_id
           in: query
           required: false
@@ -365,7 +421,9 @@ paths:
                   format: uuid
                 type: array
               - type: 'null'
+            description: Only repos with these resource tag value IDs.
             title: Tag Value Id
+          description: Only repos with these resource tag value IDs.
         - name: repo_type
           in: query
           required: false
@@ -378,7 +436,9 @@ paths:
                   - skill
                 type: string
               - type: 'null'
+            description: Single repo type to include. Use repo_types to pass several.
             title: Repo Type
+          description: Single repo type to include. Use repo_types to pass several.
         - name: repo_types
           in: query
           required: false
@@ -393,7 +453,13 @@ paths:
                     - skill
                   type: string
               - type: 'null'
+            description: >-
+              Repo types to include: prompt, file, agent or skill. Defaults to
+              prompt only.
             title: Repo Types
+          description: >-
+            Repo types to include: prompt, file, agent or skill. Defaults to
+            prompt only.
         - name: source
           in: query
           required: false
@@ -404,7 +470,9 @@ paths:
                   - internal
                   - external
               - type: 'null'
+            description: 'Only repos with this source: internal or external.'
             title: Source
+          description: 'Only repos with this source: internal or external.'
         - name: sort_field
           in: query
           required: false
@@ -418,7 +486,13 @@ paths:
                   - relevance
                 type: string
               - type: 'null'
+            description: >-
+              Field to sort by: num_likes (the default), num_downloads,
+              num_views, updated_at or relevance.
             title: Sort Field
+          description: >-
+            Field to sort by: num_likes (the default), num_downloads, num_views,
+            updated_at or relevance.
         - name: sort_direction
           in: query
           required: false
@@ -429,7 +503,9 @@ paths:
               - const: desc
                 type: string
               - type: 'null'
+            description: 'Sort direction: asc or desc (the default).'
             title: Sort Direction
+          description: 'Sort direction: asc or desc (the default).'
       responses:
         '200':
           description: Successful Response

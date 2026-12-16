@@ -309,14 +309,6 @@ components:
           items:
             type: string
           type: array
-        red_team_target:
-          description: >-
-            RedTeamTarget sets the external agent endpoint red-team runs probe
-            and
-
-            its authentication headers. An empty url clears both.
-          allOf:
-            - $ref: '#/components/schemas/agent.RedTeamTargetInput'
         run_filter:
           description: Trace-scope DSL. nil = don't change; "" clears it.
           type: string
@@ -447,16 +439,6 @@ components:
           items:
             type: string
           type: array
-        red_team_target:
-          description: >-
-            RedTeamTarget is the external endpoint red-team runs probe instead
-            of
-
-            the validation deployment, or null when none is configured.
-          anyOf:
-            - allOf:
-                - $ref: '#/components/schemas/agent.RedTeamTargetView'
-            - type: 'null'
         run_filter:
           description: >-
             RunFilter is a runs-filter-DSL string scoping which traces Engine
@@ -553,45 +535,6 @@ components:
           type: string
         workspace_name:
           type: string
-    agent.RedTeamTargetInput:
-      type: object
-      properties:
-        headers:
-          description: |-
-            Headers are write-only and required unless clearing. An empty value
-            keeps that header's saved value while the url is unchanged.
-          type: object
-          additionalProperties:
-            type: string
-        kind:
-          description: Kind is the protocol the endpoint speaks. Defaults to a2a.
-          type: string
-          enum:
-            - a2a
-            - openapi
-        openapi_operations:
-          description: >-
-            OpenAPIOperations are the 1 to 10 operations probes may call on an
-
-            openapi target, by operationId or as "METHOD /path". DELETE
-            operations
-
-            are not allowed. Required with a new spec; omit to keep the saved
-            list.
-          type: array
-          items:
-            type: string
-        openapi_spec:
-          description: >-
-            OpenAPISpec is the endpoint's OpenAPI 3 document, for an openapi
-            target.
-
-            Omit it to keep the saved document while the url is unchanged. An
-
-            openapi target cannot clear it with null.
-          type: object
-        url:
-          type: string
     agent.TargetAuthInput:
       type: object
       properties:
@@ -654,32 +597,6 @@ components:
           type: integer
         synced:
           type: integer
-    agent.RedTeamTargetView:
-      type: object
-      properties:
-        auth:
-          description: Auth describes the headers sent to this endpoint, and only to it.
-          allOf:
-            - $ref: '#/components/schemas/agent.TargetAuthStatus'
-        kind:
-          description: >-
-            Kind is the protocol the endpoint speaks: an A2A agent, or an HTTP
-            API
-
-            described by an OpenAPI spec.
-          type: string
-          enum:
-            - a2a
-            - openapi
-        openapi_operations:
-          description: |-
-            OpenAPIOperations are the operations probes may call on an OpenAPI
-            target, by operationId or as "METHOD /path".
-          type: array
-          items:
-            type: string
-        url:
-          type: string
     agent.TargetAuthStatus:
       type: object
       properties:

@@ -7,7 +7,7 @@ tags: [index, langsmith]
 
 # langsmith
 
-586 pages here, 1466 pages including subdirectories.
+586 pages here, 1471 pages including subdirectories.
 
 ## Directories
 
@@ -15,7 +15,7 @@ tags: [index, langsmith]
 - [fleet/](fleet/_index.md) - 25 pages
 - [javascript/](javascript/_index.md) - 41 pages
 - [python/](python/_index.md) - 68 pages
-- [smith-api/](smith-api/_index.md) - 639 pages
+- [smith-api/](smith-api/_index.md) - 644 pages
 - [tool-gateway-api/](tool-gateway-api/_index.md) - 33 pages
 
 ## Files

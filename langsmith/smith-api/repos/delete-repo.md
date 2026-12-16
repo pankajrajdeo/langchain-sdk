@@ -1,6 +1,6 @@
 ---
 title: "Delete repo"
-description: "Delete a repo."
+description: "Delete a repo with all its commits and tags."
 source: "https://docs.langchain.com/langsmith/smith-api/repos/delete-repo"
 category: "docs"
 tags: [docs, langsmith, smith-api, repos, delete-repo]
@@ -20,7 +20,10 @@ agent:
 
 # Delete repo
 
-> Delete a repo.
+> Delete a repo with all its commits and tags.
+
+Deleting a repo that does not exist succeeds. In restricted mode only the
+repo's owners can delete it.
 
 ## OpenAPI
 
@@ -197,7 +200,13 @@ paths:
       tags:
         - repos
       summary: Delete repo
-      description: Delete a repo.
+      description: >-
+        Delete a repo with all its commits and tags.
+
+        Deleting a repo that does not exist succeeds. In restricted mode only
+        the
+
+        repo's owners can delete it.
       operationId: delete_repo_api_v1_repos__owner___repo__delete
       parameters:
         - name: owner
@@ -205,13 +214,21 @@ paths:
           required: true
           schema:
             type: string
+            description: >-
+              Handle of the workspace that owns the repo, or - for the current
+              workspace.
             title: Owner
+          description: >-
+            Handle of the workspace that owns the repo, or - for the current
+            workspace.
         - name: repo
           in: path
           required: true
           schema:
             type: string
+            description: Handle of the repo.
             title: Repo
+          description: Handle of the repo.
       responses:
         '200':
           description: Successful Response

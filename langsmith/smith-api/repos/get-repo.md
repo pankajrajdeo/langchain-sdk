@@ -1,6 +1,6 @@
 ---
 title: "Get repo"
-description: "Get a repo."
+description: "Get a repo by owner and handle, with its likes, downloads and latest commit hash."
 source: "https://docs.langchain.com/langsmith/smith-api/repos/get-repo"
 category: "docs"
 tags: [docs, langsmith, smith-api, repos, get-repo]
@@ -20,7 +20,7 @@ agent:
 
 # Get repo
 
-> Get a repo.
+> Get a repo by owner and handle, with its likes, downloads and latest commit hash.
 
 ## OpenAPI
 
@@ -197,7 +197,9 @@ paths:
       tags:
         - repos
       summary: Get repo
-      description: Get a repo.
+      description: >-
+        Get a repo by owner and handle, with its likes, downloads and latest
+        commit hash.
       operationId: get_repo_api_v1_repos__owner___repo__get
       parameters:
         - name: owner
@@ -205,13 +207,21 @@ paths:
           required: true
           schema:
             type: string
+            description: >-
+              Handle of the workspace that owns the repo, or - for the current
+              workspace.
             title: Owner
+          description: >-
+            Handle of the workspace that owns the repo, or - for the current
+            workspace.
         - name: repo
           in: path
           required: true
           schema:
             type: string
+            description: Handle of the repo.
             title: Repo
+          description: Handle of the repo.
       responses:
         '200':
           description: Successful Response

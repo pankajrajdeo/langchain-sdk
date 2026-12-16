@@ -24,14 +24,15 @@ agent:
 
 > [Google Drive](https://en.wikipedia.org/wiki/Google_Drive) is a file storage and synchronization service developed by Google.
 
-This notebook covers how to load documents from `Google Drive`. Currently, only `Google Docs` are supported.
+This notebook covers how to load documents from `Google Drive`. Google Docs, Google Sheets, Google Slides, and PDF files are supported by default.
 
 ## Prerequisites
 
 1. Create a Google Cloud project or use an existing project
 2. Enable the [Google Drive API](https://console.cloud.google.com/flows/enableapi?apiid=drive.googleapis.com)
-3. [Authorize credentials for desktop app](https://developers.google.com/drive/api/quickstart/python#authorize_credentials_for_a_desktop_application)
-4. `pip install -U google-api-python-client google-auth-httplib2 google-auth-oauthlib`
+3. To load Google Sheets, also enable the [Google Sheets API](https://console.cloud.google.com/flows/enableapi?apiid=sheets.googleapis.com)
+4. [Authorize credentials for desktop app](https://developers.google.com/drive/api/quickstart/python#authorize_credentials_for_a_desktop_application)
+5. `pip install -U google-api-python-client google-auth-httplib2 google-auth-oauthlib`
 
 ## 🧑 Instructions for ingesting your Google docs data
 
@@ -67,7 +68,7 @@ loader = GoogleDriveLoader(
 docs = loader.load()
 ```
 
-When you pass a `folder_id` by default all files of type document, sheet and pdf are loaded. You can modify this behaviour by passing a `file_types` argument
+When you pass a `folder_id` by default all files of type document, sheet, presentation, and pdf are loaded. You can modify this behaviour by passing a `file_types` argument
 
 ```python
 loader = GoogleDriveLoader(

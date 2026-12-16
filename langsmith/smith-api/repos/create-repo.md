@@ -1,6 +1,6 @@
 ---
 title: "Create repo"
-description: "Create a repo."
+description: "Create an empty repo in the current workspace."
 source: "https://docs.langchain.com/langsmith/smith-api/repos/create-repo"
 category: "docs"
 tags: [docs, langsmith, smith-api, repos, create-repo]
@@ -20,7 +20,10 @@ agent:
 
 # Create repo
 
-> Create a repo.
+> Create an empty repo in the current workspace.
+
+Push content to it with a commit. Returns 409 when the workspace already
+has a repo with the same handle.
 
 ## OpenAPI
 
@@ -197,7 +200,11 @@ paths:
       tags:
         - repos
       summary: Create repo
-      description: Create a repo.
+      description: |-
+        Create an empty repo in the current workspace.
+
+        Push content to it with a commit. Returns 409 when the workspace already
+        has a repo with the same handle.
       operationId: create_repo_api_v1_repos_post
       requestBody:
         required: true
@@ -223,6 +230,12 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CreateRepoResponse'
+        '409':
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+          description: The workspace already has a repo with this handle.
         '422':
           description: The request has an invalid path, query, header, or body parameter.
           content:
@@ -258,22 +271,31 @@ components:
               maxItems: 100
             - type: 'null'
           title: Tag Value Ids
+          description: IDs of resource tag values to apply to the new repo. At most 100.
         repo_handle:
           type: string
           title: Repo Handle
+          description: >-
+            Name of the repo, unique in the workspace: lowercase letters,
+            digits, hyphens and underscores, starting with a letter.
         description:
           anyOf:
             - type: string
             - type: 'null'
           title: Description
+          description: Short description of the repo.
         readme:
           anyOf:
             - type: string
             - type: 'null'
           title: Readme
+          description: Markdown readme shown on the repo page.
         is_public:
           type: boolean
           title: Is Public
+          description: >-
+            Whether anyone can read the repo. Public repos are refused when the
+            organization disables public sharing.
         tags:
           anyOf:
             - items:
@@ -281,6 +303,9 @@ components:
               type: array
             - type: 'null'
           title: Tags
+          description: >-
+            Free-form labels stored on the repo, for example a use case or
+            model.
         repo_type:
           type: string
           enum:
@@ -289,6 +314,7 @@ components:
             - agent
             - skill
           title: Repo Type
+          description: 'Kind of repo: prompt (the default), file, agent or skill.'
           default: prompt
         source:
           anyOf:
@@ -298,11 +324,15 @@ components:
                 - external
             - type: 'null'
           title: Source
+          description: 'Where the repo comes from: internal or external.'
         restricted_mode:
           anyOf:
             - type: boolean
             - type: 'null'
           title: Restricted Mode
+          description: >-
+            When true, only the repo's owners can manage its tags and owners or
+            delete it. The creator becomes the first owner.
       type: object
       required:
         - repo_handle

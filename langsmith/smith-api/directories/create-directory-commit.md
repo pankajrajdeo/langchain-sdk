@@ -295,6 +295,11 @@ components:
             or unlink an existing path.
           type: object
         parent_commit:
+          description: >-
+            ParentCommit is the hash (8 to 64 characters) of the commit these
+            changes build on. When set and it is no longer the latest commit,
+            the request fails with 409 stale_parent_commit. Omit it to commit on
+            top of the latest commit.
           type: string
         skip_webhooks:
           description: SkipWebhooks suppresses Context Hub commit webhooks for this commit.

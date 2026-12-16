@@ -585,6 +585,8 @@ components:
         - update_approval_rule
         - delete_approval_rule
         - decide_approval_request
+        - create_snowflake_installation
+        - disable_snowflake_installation
         - create_mcp_server
         - update_mcp_server
         - delete_mcp_server
@@ -775,6 +777,7 @@ components:
         - update_playground_settings
         - delete_playground_settings
         - create_service_account
+        - update_service_account
         - delete_service_account
         - create_tenant
         - create_filter_view
@@ -856,6 +859,7 @@ components:
         - list_org_personal_access_tokens
         - list_all_org_personal_access_tokens
         - list_service_accounts
+        - get_service_account
         - list_filter_views
         - get_filter_view
         - list_insights_jobs
@@ -880,6 +884,7 @@ components:
         - list_taggings
         - get_shared_examples_count
         - list_datasets
+        - list_dataset_versions
         - list_examples
         - get_example
         - get_experiment_view_overrides
@@ -972,6 +977,10 @@ components:
         - upload_simulation_agent_service_graph
         - upload_simulation_task
         - delete_simulation_task
+        - create_simulation_version
+        - create_simulation_build_reply
+        - cancel_simulation_build
+        - resume_simulation_build
         - publish_simulation_version
         - create_simulation_run
         - upload_simulation_run_world
@@ -981,6 +990,8 @@ components:
         - start_simulation_run
         - cancel_simulation_run
         - download_simulation_run_bundle
+        - upload_simulation_run_artifacts
+        - download_simulation_run_artifacts
         - create_simulation_flag_or_blocker
         - resolve_simulation_flag_or_blocker
         - create_red_team_target

@@ -282,6 +282,8 @@ components:
           type: integer
         id_token:
           type: string
+        refresh_expires_at:
+          type: integer
         refresh_token:
           type: string
         token_type:

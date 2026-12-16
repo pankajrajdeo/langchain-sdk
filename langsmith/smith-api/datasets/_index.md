@@ -1,13 +1,13 @@
 ---
 title: "langsmith/smith-api/datasets"
-description: "Index of 31 pages and 0 subdirectories under langsmith/smith-api/datasets."
+description: "Index of 32 pages and 0 subdirectories under langsmith/smith-api/datasets."
 category: "index"
 tags: [index, langsmith, smith-api, datasets]
 ---
 
 # langsmith/smith-api/datasets
 
-31 pages here.
+32 pages here.
 
 ## Files
 
@@ -28,6 +28,7 @@ tags: [index, langsmith, smith-api, datasets]
 - [Get dataset splits](get-dataset-splits.md) - List the split names a dataset's examples belong to.
 - [Get dataset version](get-dataset-version.md) - Get dataset version by as_of or exact tag.
 - [Get dataset versions](get-dataset-versions.md) - Get dataset versions.
+- [List dataset versions](list-dataset-versions.md) - Returns one page of the versions of a dataset, newest first. A version is the state of the dataset after a change to its examples; its as_of is the time of that change, and its tags are the tags...
 - [List datasets](list-datasets.md) - Returns one page of the datasets in the workspace, filtered and sorted by the query parameters. Pass the next_cursor of a response as cursor, with the same filters and sort, to get the next page...
 - [Read dataset share state](read-dataset-share-state.md) - Get a dataset's share token.
 - [Read dataset](read-dataset.md) - Get a specific dataset.

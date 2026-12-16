@@ -311,6 +311,7 @@ uv sync
 export OPENAI_API_KEY="your_openai_api_key"
 export ANTHROPIC_API_KEY="your_anthropic_api_key"   # If using Claude
 export GOOGLE_API_KEY="your_google_api_key"         # If using Gemini
+export AI_GATEWAY_API_KEY="your_ai_gateway_api_key" # If using Vercel AI Gateway
 ```
 
 For any other provider, please see the respective [chat model](../integrations/chat.md) documentation.
@@ -1053,7 +1054,6 @@ Add model initialization and agent creation to `agent.py`:
 
 ```python
 from deepagents import create_deep_agent
-from langchain.chat_models import init_chat_model
 
 max_concurrent_analysts = 3
 
@@ -1076,10 +1076,8 @@ chunk_analyst_subagent = {
     "system_prompt": CHUNK_ANALYST_INSTRUCTIONS,
 }
 
-model = init_chat_model(model="google_genai:gemini-4-hydrogen")
-
 agent = create_deep_agent(
-    model=model,
+    model="google_genai:gemini-4-hydrogen",
     tools=[search_documentation],
     backend=backend,
     system_prompt=INSTRUCTIONS,
@@ -1091,7 +1089,6 @@ agent = create_deep_agent(
 
 ```python
 from deepagents import create_deep_agent
-from langchain.chat_models import init_chat_model
 
 max_concurrent_analysts = 3
 
@@ -1114,10 +1111,8 @@ chunk_analyst_subagent = {
     "system_prompt": CHUNK_ANALYST_INSTRUCTIONS,
 }
 
-model = init_chat_model(model="openai:gpt-6.1-sol")
-
 agent = create_deep_agent(
-    model=model,
+    model="openai:gpt-6.1-sol",
     tools=[search_documentation],
     backend=backend,
     system_prompt=INSTRUCTIONS,
@@ -1129,7 +1124,6 @@ agent = create_deep_agent(
 
 ```python
 from deepagents import create_deep_agent
-from langchain.chat_models import init_chat_model
 
 max_concurrent_analysts = 3
 
@@ -1152,10 +1146,8 @@ chunk_analyst_subagent = {
     "system_prompt": CHUNK_ANALYST_INSTRUCTIONS,
 }
 
-model = init_chat_model(model="anthropic:claude-sonnet-5")
-
 agent = create_deep_agent(
-    model=model,
+    model="anthropic:claude-sonnet-5",
     tools=[search_documentation],
     backend=backend,
     system_prompt=INSTRUCTIONS,
@@ -1167,7 +1159,6 @@ agent = create_deep_agent(
 
 ```python
 from deepagents import create_deep_agent
-from langchain.chat_models import init_chat_model
 
 max_concurrent_analysts = 3
 
@@ -1190,10 +1181,8 @@ chunk_analyst_subagent = {
     "system_prompt": CHUNK_ANALYST_INSTRUCTIONS,
 }
 
-model = init_chat_model(model="openrouter:z-ai/glm-5.2")
-
 agent = create_deep_agent(
-    model=model,
+    model="openrouter:z-ai/glm-5.2",
     tools=[search_documentation],
     backend=backend,
     system_prompt=INSTRUCTIONS,
@@ -1205,7 +1194,6 @@ agent = create_deep_agent(
 
 ```python
 from deepagents import create_deep_agent
-from langchain.chat_models import init_chat_model
 
 max_concurrent_analysts = 3
 
@@ -1228,10 +1216,8 @@ chunk_analyst_subagent = {
     "system_prompt": CHUNK_ANALYST_INSTRUCTIONS,
 }
 
-model = init_chat_model(model="fireworks:accounts/fireworks/models/glm-5p2")
-
 agent = create_deep_agent(
-    model=model,
+    model="fireworks:accounts/fireworks/models/glm-5p2",
     tools=[search_documentation],
     backend=backend,
     system_prompt=INSTRUCTIONS,
@@ -1243,7 +1229,6 @@ agent = create_deep_agent(
 
 ```python
 from deepagents import create_deep_agent
-from langchain.chat_models import init_chat_model
 
 max_concurrent_analysts = 3
 
@@ -1266,10 +1251,8 @@ chunk_analyst_subagent = {
     "system_prompt": CHUNK_ANALYST_INSTRUCTIONS,
 }
 
-model = init_chat_model(model="baseten:zai-org/GLM-5.2")
-
 agent = create_deep_agent(
-    model=model,
+    model="baseten:zai-org/GLM-5.2",
     tools=[search_documentation],
     backend=backend,
     system_prompt=INSTRUCTIONS,
@@ -1281,7 +1264,6 @@ agent = create_deep_agent(
 
 ```python
 from deepagents import create_deep_agent
-from langchain.chat_models import init_chat_model
 
 max_concurrent_analysts = 3
 
@@ -1304,10 +1286,52 @@ chunk_analyst_subagent = {
     "system_prompt": CHUNK_ANALYST_INSTRUCTIONS,
 }
 
-model = init_chat_model(model="ollama:north-mini-code-1.0")
+agent = create_deep_agent(
+    model="ollama:north-mini-code-1.0",
+    tools=[search_documentation],
+    backend=backend,
+    system_prompt=INSTRUCTIONS,
+    subagents=[chunk_analyst_subagent],
+)
+```
+
+**Vercel AI Gateway**
+
+```python
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import create_deep_agent
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+max_concurrent_analysts = 3
+
+INSTRUCTIONS = (
+    RAG_WORKFLOW_INSTRUCTIONS
+    + "\n\n"
+    + "=" * 80
+    + "\n\n"
+    + SUBAGENT_DELEGATION_INSTRUCTIONS.format(
+        max_concurrent_analysts=max_concurrent_analysts,
+    )
+)
+
+chunk_analyst_subagent = {
+    "name": "chunk-analyst",
+    "description": (
+        "Analyze one retrieved documentation chunk file. "
+        "Pass the user question and a single file path under /retrieved/."
+    ),
+    "system_prompt": CHUNK_ANALYST_INSTRUCTIONS,
+}
 
 agent = create_deep_agent(
-    model=model,
+    model=gateway_model,
     tools=[search_documentation],
     backend=backend,
     system_prompt=INSTRUCTIONS,

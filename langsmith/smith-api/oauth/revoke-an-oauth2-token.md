@@ -1,6 +1,6 @@
 ---
 title: "Revoke an OAuth2 token"
-description: "Revokes an access token or refresh token per RFC 7009. Always returns 200 regardless of whether the token was found."
+description: "Revokes an access token or refresh token per RFC 7009. Unknown or already revoked tokens return 200. Retry if the revocation service is unavailable."
 source: "https://docs.langchain.com/langsmith/smith-api/oauth/revoke-an-oauth2-token"
 category: "docs"
 tags: [docs, langsmith, smith-api, oauth, revoke-an-oauth2-token]
@@ -20,7 +20,7 @@ agent:
 
 # Revoke an OAuth2 token
 
-> Revokes an access token or refresh token per RFC 7009. Always returns 200 regardless of whether the token was found.
+> Revokes an access token or refresh token per RFC 7009. Unknown or already revoked tokens return 200. Retry if the revocation service is unavailable.
 
 ## OpenAPI
 
@@ -198,8 +198,9 @@ paths:
         - oauth
       summary: Revoke an OAuth2 token
       description: >-
-        Revokes an access token or refresh token per RFC 7009. Always returns
-        200 regardless of whether the token was found.
+        Revokes an access token or refresh token per RFC 7009. Unknown or
+        already revoked tokens return 200. Retry if the revocation service is
+        unavailable.
       parameters: []
       requestBody:
         required: true
@@ -216,6 +217,8 @@ paths:
       responses:
         '200':
           description: OK
+        '503':
+          description: Revocation service unavailable
       security:
         - API Key: []
         - Tenant ID: []

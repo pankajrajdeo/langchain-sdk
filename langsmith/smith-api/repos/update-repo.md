@@ -1,6 +1,6 @@
 ---
 title: "Update repo"
-description: "Update a repo."
+description: "Update a repo's description, readme, tags, visibility, archive state or restricted mode."
 source: "https://docs.langchain.com/langsmith/smith-api/repos/update-repo"
 category: "docs"
 tags: [docs, langsmith, smith-api, repos, update-repo]
@@ -20,7 +20,10 @@ agent:
 
 # Update repo
 
-> Update a repo.
+> Update a repo's description, readme, tags, visibility, archive state or restricted mode.
+
+Only the fields sent change; send at least one. Only repos in the current
+workspace can be updated.
 
 ## OpenAPI
 
@@ -197,7 +200,14 @@ paths:
       tags:
         - repos
       summary: Update repo
-      description: Update a repo.
+      description: >-
+        Update a repo's description, readme, tags, visibility, archive state or
+        restricted mode.
+
+        Only the fields sent change; send at least one. Only repos in the
+        current
+
+        workspace can be updated.
       operationId: update_repo_api_v1_repos__owner___repo__patch
       parameters:
         - name: owner
@@ -205,13 +215,21 @@ paths:
           required: true
           schema:
             type: string
+            description: >-
+              Handle of the workspace that owns the repo, or - for the current
+              workspace.
             title: Owner
+          description: >-
+            Handle of the workspace that owns the repo, or - for the current
+            workspace.
         - name: repo
           in: path
           required: true
           schema:
             type: string
+            description: Handle of the repo.
             title: Repo
+          description: Handle of the repo.
       requestBody:
         required: true
         content:
@@ -256,11 +274,13 @@ components:
             - type: string
             - type: 'null'
           title: Description
+          description: New description. Omitted fields keep their current value.
         readme:
           anyOf:
             - type: string
             - type: 'null'
           title: Readme
+          description: New markdown readme.
         tags:
           anyOf:
             - items:
@@ -268,21 +288,32 @@ components:
               type: array
             - type: 'null'
           title: Tags
+          description: Labels for the repo, replacing the current list.
         is_public:
           anyOf:
             - type: boolean
             - type: 'null'
           title: Is Public
+          description: >-
+            Make the repo public or private. Changing it requires the
+            prompts:make-public permission.
         is_archived:
           anyOf:
             - type: boolean
             - type: 'null'
           title: Is Archived
+          description: >-
+            Archive the repo (true) or restore it (false). Archived repos are
+            hidden from lists by default.
         restricted_mode:
           anyOf:
             - type: boolean
             - type: 'null'
           title: Restricted Mode
+          description: >-
+            Turn restricted mode on or off. Turning it on requires the
+            prompts:tag permission; turning it off requires being an owner of
+            the repo.
       additionalProperties: false
       type: object
       title: UpdateRepoRequest

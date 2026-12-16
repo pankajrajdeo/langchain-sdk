@@ -242,6 +242,9 @@ components:
               format: uuid
             - type: 'null'
           title: Default Workspace Id
+        lifecycle:
+          $ref: '#/components/schemas/ServiceAccountLifecycle'
+          default: KEY_MANAGED
       type: object
       required:
         - id
@@ -251,6 +254,17 @@ components:
         - organization_id
         - default_workspace_id
       title: ServiceAccount
+    ServiceAccountLifecycle:
+      type: string
+      enum:
+        - KEY_MANAGED
+        - INDEPENDENT
+      title: ServiceAccountLifecycle
+      description: |-
+        What deleting the account's last key does.
+
+        key_managed: the account is deleted with its key.
+        independent: the account is kept until it is deleted itself.
   securitySchemes:
     API Key:
       type: apiKey

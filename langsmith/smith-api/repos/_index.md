@@ -11,12 +11,12 @@ tags: [index, langsmith, smith-api, repos]
 
 ## Files
 
-- [Create repo](create-repo.md) - Create a repo.
-- [Delete repo](delete-repo.md) - Delete a repo.
+- [Create repo](create-repo.md) - Create an empty repo in the current workspace.
+- [Delete repo](delete-repo.md) - Delete a repo with all its commits and tags.
 - [Delete repos](delete-repos.md) - Delete multiple repos with partial success support.
 - [Fork repo](fork-repo.md) - Fork a repo.
-- [Get repo](get-repo.md) - Get a repo.
+- [Get repo](get-repo.md) - Get a repo by owner and handle, with its likes, downloads and latest commit hash.
 - [List repo tags](list-repo-tags.md) - Get all repo tags.
-- [List repos](list-repos.md) - Get all repos.
+- [List repos](list-repos.md) - List the prompt, file, agent and skill repos the caller can read.
 - [Optimize prompt job](optimize-prompt-job.md) - Optimize prompt
-- [Update repo](update-repo.md) - Update a repo.
+- [Update repo](update-repo.md) - Update a repo's description, readme, tags, visibility, archive state or restricted mode.

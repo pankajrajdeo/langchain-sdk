@@ -1,6 +1,6 @@
 ---
 title: "Create service account"
-description: "Create a service account"
+description: "Create a service account."
 source: "https://docs.langchain.com/langsmith/smith-api/service-accounts/create-service-account"
 category: "docs"
 tags: [docs, langsmith, smith-api, service-accounts, create-service-account]
@@ -20,7 +20,11 @@ agent:
 
 # Create service account
 
-> Create a service account
+> Create a service account.
+
+The account gets the access a service key with the same fields would get,
+and requires the same permissions. Add keys to it with
+POST /service-accounts/{service_account_id}/api-keys.
 
 ## OpenAPI
 
@@ -197,7 +201,15 @@ paths:
       tags:
         - service-accounts
       summary: Create service account
-      description: Create a service account
+      description: >-
+        Create a service account.
+
+        The account gets the access a service key with the same fields would
+        get,
+
+        and requires the same permissions. Add keys to it with
+
+        POST /service-accounts/{service_account_id}/api-keys.
       operationId: create_service_account_api_v1_service_accounts_post
       requestBody:
         content:
@@ -211,7 +223,21 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ServiceAccountCreateResponse'
+                $ref: '#/components/schemas/ServiceAccountDetail'
+        '400':
+          description: >-
+            Invalid access, such as an unknown role or a workspace role without
+            workspaces.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+        '403':
+          description: Insufficient permission for the account or the requested access.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
         '422':
           description: Validation Error
           content:
@@ -230,16 +256,63 @@ components:
           type: string
           title: Name
         workspaces:
-          items:
-            $ref: '#/components/schemas/ServiceAccountWorkspaceAssignment'
-          type: array
+          anyOf:
+            - items:
+                type: string
+                format: uuid
+              type: array
+            - items:
+                properties:
+                  workspace_id:
+                    type: string
+                    format: uuid
+                  role_id:
+                    anyOf:
+                      - type: string
+                        format: uuid
+                      - type: 'null'
+                type: object
+                required:
+                  - workspace_id
+              type: array
+              deprecated: true
+            - type: 'null'
           title: Workspaces
-          default: []
+        role_id:
+          anyOf:
+            - type: string
+              format: uuid
+            - type: 'null'
+          title: Role Id
+        org_role_id:
+          anyOf:
+            - type: string
+              format: uuid
+            - type: 'null'
+          title: Org Role Id
       type: object
       required:
         - name
       title: ServiceAccountCreateRequest
-    ServiceAccountCreateResponse:
+      description: >-
+        Create a service account with the access a service key would get.
+
+        workspaces: Workspaces the account can use, with role_id in each. null
+            makes the account org-wide (every workspace, including future ones),
+            which requires the Organization Admin role. An empty list creates the
+            account without workspace access, to add with PATCH later.
+        role_id: Workspace role in each workspace. Defaults as for a service
+        key.
+
+        org_role_id: Organization role. Workspace accounts accept only the
+            built-in Organization Viewer or Organization Restricted role, and
+            default to Organization Viewer; org-wide accounts default to
+            Organization User.
+
+        For compatibility, workspaces also accepts a list of
+
+        {"workspace_id", "role_id"} objects that share one role.
+    ServiceAccountDetail:
       properties:
         id:
           type: string
@@ -266,10 +339,54 @@ components:
               format: uuid
             - type: 'null'
           title: Default Workspace Id
-        organization_identity_id:
+        lifecycle:
+          $ref: '#/components/schemas/ServiceAccountLifecycle'
+          default: KEY_MANAGED
+        kind:
           type: string
-          format: uuid
+          enum:
+            - SERVICE
+            - TRACING
+          title: Kind
+        access_scope:
+          $ref: '#/components/schemas/AccessScope'
+        organization_identity_id:
+          anyOf:
+            - type: string
+              format: uuid
+            - type: 'null'
           title: Organization Identity Id
+        role_id:
+          anyOf:
+            - type: string
+              format: uuid
+            - type: 'null'
+          title: Role Id
+        org_role_id:
+          anyOf:
+            - type: string
+              format: uuid
+            - type: 'null'
+          title: Org Role Id
+        workspace_ids:
+          items:
+            type: string
+            format: uuid
+          type: array
+          title: Workspace Ids
+          default: []
+        api_keys:
+          items:
+            $ref: '#/components/schemas/APIKeyGetResponse'
+          type: array
+          title: Api Keys
+          default: []
+        last_used_at:
+          anyOf:
+            - type: string
+              format: date-time
+            - type: 'null'
+          title: Last Used At
       type: object
       required:
         - id
@@ -278,8 +395,35 @@ components:
         - name
         - organization_id
         - default_workspace_id
-        - organization_identity_id
-      title: ServiceAccountCreateResponse
+        - kind
+        - access_scope
+      title: ServiceAccountDetail
+      description: |-
+        A service account, its access and its credentials.
+
+        workspace_ids lists only workspaces you can read.
+    ProblemDetails:
+      properties:
+        type:
+          type: string
+          title: Type
+        title:
+          type: string
+          title: Title
+        status:
+          type: integer
+          title: Status
+        detail:
+          type: string
+          title: Detail
+      type: object
+      required:
+        - type
+        - title
+        - status
+        - detail
+      title: ProblemDetails
+      description: Problem details describing an error response, as defined by RFC 7807.
     HTTPValidationError:
       properties:
         detail:
@@ -289,22 +433,127 @@ components:
           title: Detail
       type: object
       title: HTTPValidationError
-    ServiceAccountWorkspaceAssignment:
+    ServiceAccountLifecycle:
+      type: string
+      enum:
+        - KEY_MANAGED
+        - INDEPENDENT
+      title: ServiceAccountLifecycle
+      description: |-
+        What deleting the account's last key does.
+
+        key_managed: the account is deleted with its key.
+        independent: the account is kept until it is deleted itself.
+    AccessScope:
+      type: string
+      enum:
+        - organization
+        - workspace
+      title: AccessScope
+    APIKeyGetResponse:
       properties:
-        workspace_id:
+        created_at:
+          anyOf:
+            - type: string
+              format: date-time
+            - type: 'null'
+          title: Created At
+        id:
           type: string
           format: uuid
-          title: Workspace Id
+          title: Id
+        short_key:
+          type: string
+          title: Short Key
+        description:
+          type: string
+          title: Description
+        read_only:
+          type: boolean
+          title: Read Only
+          default: false
+          deprecated: true
+        last_used_at:
+          anyOf:
+            - type: string
+              format: date-time
+            - type: 'null'
+          title: Last Used At
+        expires_at:
+          anyOf:
+            - type: string
+              format: date-time
+            - type: 'null'
+          title: Expires At
+        revoked_at:
+          anyOf:
+            - type: string
+              format: date-time
+            - type: 'null'
+          title: Revoked At
+        workspace_names:
+          anyOf:
+            - items:
+                type: string
+              type: array
+            - type: 'null'
+          title: Workspace Names
+        default_workspace_name:
+          anyOf:
+            - type: string
+            - type: 'null'
+          title: Default Workspace Name
         role_id:
           anyOf:
             - type: string
               format: uuid
             - type: 'null'
           title: Role Id
+        org_role_id:
+          anyOf:
+            - type: string
+              format: uuid
+            - type: 'null'
+          title: Org Role Id
+        access_scope:
+          anyOf:
+            - $ref: '#/components/schemas/AccessScope'
+            - type: 'null'
+        created_by:
+          anyOf:
+            - type: string
+            - type: 'null'
+          title: Created By
+        is_tracing_key:
+          type: boolean
+          title: Is Tracing Key
+          default: false
+        workspace_ids:
+          items:
+            type: string
+            format: uuid
+          type: array
+          title: Workspace Ids
+          default: []
+        can_delete:
+          type: boolean
+          title: Can Delete
+          description: >-
+            Whether tracing-key deletion authority has been confirmed. Legacy
+            key responses do not evaluate this capability.
+          default: false
       type: object
       required:
-        - workspace_id
-      title: ServiceAccountWorkspaceAssignment
+        - id
+        - short_key
+        - description
+      title: APIKeyGetResponse
+      description: |-
+        API key GET schema.
+
+        role_id, org_role_id, and access_scope let clients render the key's
+        current role state without a second round trip. For workspace-scoped
+        service keys, org_role_id comes from the parent organization identity.
   securitySchemes:
     API Key:
       type: apiKey

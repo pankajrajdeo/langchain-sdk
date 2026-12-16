@@ -224,7 +224,7 @@ The following table shows tools that generate video, image, or audio assets:
 
 | Tool/Toolkit | Pricing | Capabilities |
 | - | - | - |
-| [Magic Hour](https://docs.magichour.ai) | Free tier (400 credits + 100/day) | Text-to-video, image-to-video, and image generation with Sora 2, Veo 3.1, Kling 3.0, WAN 2.2, GPT-image, Nano Banana Pro. Sync and async, returns URLs or local downloads. |
+| [Magic Hour](https://docs.magichour.ai) | Free tier (100 credits/day for 7 days) | Text-to-video, image-to-video, and image generation with Sora 2, Veo 3.1, Kling 3.0, WAN 2.2, GPT-image, Nano Banana Pro. Sync and async, returns URLs or local downloads. |
 | [PopNow](https://popnow.ai/docs/langchain) | Pay-as-you-go in USD, every call quoted first | Image generation and editing, text-to-video, image-to-video, music and text-to-speech with Nano Banana, GPT Image, Seedream, Kling, MiniMax H3, Seedance, Wan, Suno and Gemini TTS. Sync and async, returns URLs. |
 
 ## All tools and toolkits
@@ -708,6 +708,8 @@ The following table shows tools that generate video, image, or audio assets:
 | [`CAEL provenance tool`](https://github.com/Vovala14/CAEL/tree/codex/agent-provenance/examples/agent_provenance) | [  ![Downloads per month](https://static.pepy.tech/badge/cael-provenance-bridge/month)](https://pypi.org/project/cael-provenance-bridge/) |
 | [`MAQPNA`](https://docs.maqpna.com/sdk/framework-adapters/#langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/kosa8-maqpna/month)](https://pypi.org/project/kosa8-maqpna/) |
 | [`scoutwyze_rank`](https://github.com/scoutwyze-max/scoutwyze-compute/blob/main/examples/README.md) | [  ![Downloads per month](https://static.pepy.tech/badge/scoutwyze-compute/month)](https://pypi.org/project/scoutwyze-compute/) |
+| [`HalfdeskToolkit`](https://halfdesk.io/docs/integrations/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-halfdesk/month)](https://pypi.org/project/langchain-halfdesk/) |
+| [`OdileGateToolkit`](https://github.com/tolga-boop/langchain-odile-gate#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-odile-gate/month)](https://pypi.org/project/langchain-odile-gate/) |
 | [`PeopleSearchToolkit`](https://github.com/founden-bot/peoplesearch-python/tree/main/integrations/langchain-peoplesearch) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-peoplesearch/month)](https://pypi.org/project/langchain-peoplesearch/) |
 | [`HashlockToolkit`](https://docs.hashlock.markets/) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-hashlock/month)](https://pypi.org/project/langchain-hashlock/) |
 | [`MartToolkit`](https://github.com/Mart-API/langchain-mart#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-mart/month)](https://pypi.org/project/langchain-mart/) |
