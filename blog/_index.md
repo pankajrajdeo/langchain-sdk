@@ -1,13 +1,13 @@
 ---
 title: "blog"
-description: "Index of 579 pages and 0 subdirectories under blog."
+description: "Index of 580 pages and 0 subdirectories under blog."
 category: "index"
 tags: [index, blog]
 ---
 
 # blog
 
-579 pages here.
+580 pages here.
 
 ## Files
 
@@ -503,6 +503,7 @@ tags: [index, blog]
 - [The runtime behind production deep agents](runtime-behind-production-deep-agents.md) - Deploying long horizon agents in production requires purpose-built infrastructure. This guide covers durable execution, memory, HITL, observability, and how deepagents deploy ships it all to...
 - [Scaling Agents in Europe &amp; The Middle East: Lessons from Schneider Electric, Vodafone, and monday.com](scaling-agents-in-europe-the-middle-east-lessons-from-schneider-electric-vodafone-and-monday-com.md) - A guide on scaling agents in Europe &amp; the Middle East to see how Schneider Electric, Vodafone, and monday.com are approaching production AI at scale, from establishing shared agent platforms and...
 - [Scaling Agents in Healthcare & Life Sciences: Lessons from Madrigal Pharmaceuticals, Abridge, and Vizient](scaling-agents-in-healthcare-life-sciences-lessons-from-madrigal-pharmaceuticals-abridge-and-vizient.md) - Agent programs in healthcare and life sciences are being built under a different set of constraints than those in most industries. There’s plenty of upside if the constraints can be resolved. Success...
+- [Advancing scientific discovery with Deep Agents, LangSmith and open-weight models](scientific-discovery-deep-agents-langsmith-open-weight-models.md) - Deep Agents running Kimi K3 and GLM-5.3 designed protein binders for five disease targets, often matching frontier closed models on the small targets.
 - [SCIPE - Systematic Chain Improvement and Problem Evaluation](scipe-systematic-chain-improvement-and-problem-evaluation.md) - Debug LLM chains faster with SCIPE. Automatically identify underperforming nodes causing failures in your AI applications—no labeled data required.
 - [What It Actually Takes to Build on the Second Frontier of Intelligence](second-frontier-of-intelligence.md) - How we used LangSmith to cut our agent’s costs by 42% without sacrificing quality.
 - [A Developer’s First 10 Minutes: Secure LangChain Agents with Cisco AI Defense](secure-agents-cisco-ai-defense.md) - Cisco AI Defense integrates with LangChain middleware to enforce runtime security for agents, blocking prompt injection, PII exposure, and risky tool calls from one place.

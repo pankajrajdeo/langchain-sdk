@@ -38,9 +38,9 @@ Deployments use the newest `stable` version by default and are automatically upd
 
 ## v0.21
 
-Latest version: `0.21.0rc4`
+Latest version: `0.21.0rc5`
 
-This minor line is still a release candidate. The last stable release is `0.20.2`.
+This minor line is still a release candidate. The last stable release is `0.20.4`.
 
 ### Changes
 
@@ -82,6 +82,7 @@ This minor line is still a release candidate. The last stable release is `0.20.2
 * Fixes `keep_latest` thread pruning and thread TTL leaving every checkpoint in place on threads with DeltaChannels, such as deep agent threads. Pruning now keeps only the checkpoints needed to read each thread's latest state.
 * Fixed Agent Server startup failures when BYOC or self-hosted deployments use an organization-scoped LangSmith API key.
 * Fixes "database is locked" errors when two local dev servers share one SQLite file on Windows
+* Updates the thread event streaming deprecation warning: apps on `@langchain/vue`, `@langchain/svelte` or `@langchain/angular` 1.x now move to `client.runs.stream` from `@langchain/langgraph-sdk`, since those packages are no longer maintained.
 
 #### Security
 
@@ -97,6 +98,14 @@ This minor line is still a release candidate. The last stable release is `0.20.2
 * Deprecates the thread event streaming endpoints (`POST /threads/{thread_id}/stream/events`, its WebSocket, and `POST /threads/{thread_id}/commands`), which now send `Deprecation` and `Link` headers and log a warning. Use `POST /threads/{thread_id}/runs/stream` and `GET /threads/{thread_id}/stream` instead, or upgrade `@langchain/react` to 2.0.
 
 > [accordion] v0.21 releases
+>
+> **2026-12-15**
+>
+> ## v0.21.0rc5
+>
+> ### Fixes
+>
+> * Updates the thread event streaming deprecation warning: apps on `@langchain/vue`, `@langchain/svelte` or `@langchain/angular` 1.x now move to `client.runs.stream` from `@langchain/langgraph-sdk`, since those packages are no longer maintained.
 >
 > **2026-12-14**
 >
@@ -180,7 +189,7 @@ This minor line is still a release candidate. The last stable release is `0.20.2
 
 ## v0.20
 
-Latest version: `0.20.2`
+Latest version: `0.20.4`
 
 ### Changes
 
@@ -232,6 +241,8 @@ Latest version: `0.20.2`
 * Reduces serialization overhead for thread history requests that use `select` with `LANGGRAPH_THREAD_HISTORY_MAX_STATE_BYTES` enabled.
 * Stops stream publishing for the rest of a run after a publish exhausts its retries when the async publish queue is enabled, so runs no longer stall during a stream outage. A single event over the stream publish rate limit burst is replaced with a gap instead of failing the stream. Allows server-side cache entries set with `cache_set` to be kept for up to 7 days, and `swr` entries for up to 6 days, when the caller asks for it. Entries with no TTL still expire after 24 hours.
 * Fixed Agent Server startup failures when BYOC or self-hosted deployments use an organization-scoped LangSmith API key.
+* Fixes "database is locked" errors when two local dev servers share one SQLite file on Windows
+* Updates the thread event streaming deprecation warning: apps on `@langchain/vue`, `@langchain/svelte` or `@langchain/angular` 1.x now move to `client.runs.stream` from `@langchain/langgraph-sdk`, since those packages are no longer maintained.
 
 #### Security
 
@@ -252,8 +263,29 @@ Latest version: `0.20.2`
 #### General Notes
 
 * Drops support for langgraph versions older than 1.2.6, which fixes nested subgraph checkpoints being saved under the parent's namespace.
+* Deprecates the thread event streaming endpoints (`POST /threads/{thread_id}/stream/events`, its WebSocket, and `POST /threads/{thread_id}/commands`), which now send `Deprecation` and `Link` headers and log a warning. Use `POST /threads/{thread_id}/runs/stream` and `GET /threads/{thread_id}/stream` instead, or upgrade `@langchain/react` to 2.0.
 
 > [accordion] v0.20 releases
+>
+> **2026-12-15**
+>
+> ## v0.20.4
+>
+> ### Fixes
+>
+> * Updates the thread event streaming deprecation warning: apps on `@langchain/vue`, `@langchain/svelte` or `@langchain/angular` 1.x now move to `client.runs.stream` from `@langchain/langgraph-sdk`, since those packages are no longer maintained.
+>
+> **2026-12-14**
+>
+> ## v0.20.3
+>
+> ### Fixes
+>
+> * Fixes "database is locked" errors when two local dev servers share one SQLite file on Windows
+>
+> ### General Notes
+>
+> * Deprecates the thread event streaming endpoints (`POST /threads/{thread_id}/stream/events`, its WebSocket, and `POST /threads/{thread_id}/commands`), which now send `Deprecation` and `Link` headers and log a warning. Use `POST /threads/{thread_id}/runs/stream` and `GET /threads/{thread_id}/stream` instead, or upgrade `@langchain/react` to 2.0.
 >
 > **2026-12-11**
 >

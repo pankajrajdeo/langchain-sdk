@@ -119,7 +119,8 @@ paths:
         - description: >-
             Use `taken` to mark run input absorbed for steering. Records a
             `cancel_reason` starting with `taken:`. Only supported with
-            `action=interrupt`; cancellation behavior is unchanged. A 404
+            `action=interrupt`, and only for a run that hasn't started: a run
+            that's already running is neither taken nor cancelled. A 404
             response means the run was not cancelled.
           required: false
           schema:

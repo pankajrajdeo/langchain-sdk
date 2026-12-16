@@ -24,7 +24,7 @@ agent:
 
 > [!WARNING]
 >
-> The event streaming API (`client.threads.stream` in the LangGraph SDK) is deprecated, and a future release will remove it. Use `client.runs.stream` and the [streaming API](streaming.md) instead. Apps on `@langchain/react` 1.x (`useStream`) move to `@langchain/react` 2.0: see the [React 2.0 migration guide](../javascript/migrate/react-v2.md). Apps on the Vue, Svelte, or Angular 1.x packages move to their 0.4.x line (npm tag `lts`), which uses the streaming API.
+> The event streaming API (`client.threads.stream` in the LangGraph SDK) is deprecated, and a future release will remove it. Use `client.runs.stream` and the [streaming API](streaming.md) instead. Apps on `@langchain/react` 1.x (`useStream`) move to `@langchain/react` 2.0: see the [React 2.0 migration guide](../javascript/migrate/react-v2.md). The Vue, Svelte, and Angular packages are no longer maintained. Apps on them move to `client.runs.stream` from `@langchain/langgraph-sdk`: see [Stream from a deployment](../javascript/migrate/event-streaming.md#stream-from-a-deployment).
 
 This page documents the deprecated event streaming API for LangSmith deployments for reference while you migrate. For new work, use `client.runs.stream` and the [streaming API](streaming.md). For in-process graphs and agents, see [Move from event streaming to stream()](../migrate/event-streaming.md).
 

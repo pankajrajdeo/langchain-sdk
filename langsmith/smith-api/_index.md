@@ -7,7 +7,7 @@ tags: [index, langsmith, smith-api]
 
 # langsmith/smith-api
 
-0 pages here, 637 pages including subdirectories.
+0 pages here, 639 pages including subdirectories.
 
 ## Directories
 
@@ -36,7 +36,7 @@ tags: [index, langsmith, smith-api]
 - [features/](features/_index.md) - 5 pages
 - [feedback/](feedback/_index.md) - 14 pages
 - [feedback-configs/](feedback-configs/_index.md) - 4 pages
-- [gateway-policies/](gateway-policies/_index.md) - 6 pages
+- [gateway-policies/](gateway-policies/_index.md) - 7 pages
 - [hub_environments/](hub_environments/_index.md) - 4 pages
 - [info/](info/_index.md) - 2 pages
 - [integrations/](integrations/_index.md) - 2 pages
@@ -58,7 +58,7 @@ tags: [index, langsmith, smith-api]
 - [public/](public/_index.md) - 17 pages
 - [repos/](repos/_index.md) - 9 pages
 - [rules/](rules/_index.md) - 1 page
-- [run/](run/_index.md) - 24 pages
+- [run/](run/_index.md) - 25 pages
 - [runs/](runs/_index.md) - 14 pages
 - [runsanalytics/](runsanalytics/_index.md) - 1 page
 - [sandboxes/](sandboxes/_index.md) - 57 pages

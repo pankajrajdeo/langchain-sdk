@@ -233,20 +233,20 @@ paths:
           in: query
           required: true
           schema:
-            type: string
             enum:
               - open
               - waiting_on_others
               - needs_my_review
               - needs_others_review
               - archived
+            type: string
             title: Status
         - description: Page size (max 100)
           name: page_size
           in: query
           schema:
-            default: 20
             type: integer
+            default: 20
             title: Page Size
         - description: Opaque pagination cursor
           name: cursor
@@ -258,10 +258,10 @@ paths:
           name: item_type
           in: query
           schema:
-            type: string
             enum:
               - RUN
               - THREAD
+            type: string
             title: Item Type
         - description: >-
             Only items whose trace start time is at or after this timestamp.
@@ -281,17 +281,24 @@ paths:
             format: date-time
             type: string
             title: Max Start Time
+        - description: Only items added by this automation rule
+          name: source_rule_id
+          in: query
+          schema:
+            format: uuid
+            type: string
+            title: Source Rule Id
         - description: >-
             Pagination direction. backward without a cursor starts from the end
             of the list
           name: direction
           in: query
           schema:
-            default: forward
-            type: string
             enum:
               - forward
               - backward
+            type: string
+            default: forward
             title: Direction
         - description: >-
             Only completed items whose reviewers disagreed on at least one
@@ -300,9 +307,9 @@ paths:
           name: agreement
           in: query
           schema:
-            type: string
             enum:
               - disagreed
+            type: string
             title: Agreement
         - description: >-
             true: only completed items with a disagreed rubric key that has no
@@ -442,6 +449,15 @@ components:
           type: string
         source_proposed_example_id:
           type: string
+        source_rule_id:
+          type: string
+          format: uuid
+        source_type:
+          anyOf:
+            - allOf:
+                - $ref: >-
+                    #/components/schemas/annotationqueues.AnnotationQueueItemSourceType
+            - type: 'null'
         start_time:
           type: string
         thread_id:
@@ -486,6 +502,20 @@ components:
           type: boolean
         state:
           $ref: '#/components/schemas/agreement.State'
+    annotationqueues.AnnotationQueueItemSourceType:
+      type: string
+      enum:
+        - RULE
+        - UI
+        - API
+        - BULK_ADD
+        - FLAG_ISSUE
+      x-enum-varnames:
+        - AnnotationQueueItemSourceRule
+        - AnnotationQueueItemSourceUI
+        - AnnotationQueueItemSourceAPI
+        - AnnotationQueueItemSourceBulkAdd
+        - AnnotationQueueItemSourceFlagIssue
     agreement.Answer:
       type: object
       properties:

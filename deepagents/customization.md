@@ -122,6 +122,29 @@ agent = create_deep_agent(
 )
 ```
 
+**Vercel AI Gateway**
+
+```python
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import create_deep_agent
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+agent = create_deep_agent(
+    model=gateway_model,
+    system_prompt="You are a helpful assistant.",
+    tools=[search, fetch_url],
+    memory=["./AGENTS.md"],
+    skills=["./skills/"],
+)
+```
+
 | Parameter | What it does |
 | - | - |
 | [`model=`](#model) | Which model to use |
@@ -810,6 +833,43 @@ agent = create_deep_agent(
 )
 ```
 
+**Vercel AI Gateway**
+
+```python
+from langchain_openai import ChatOpenAI
+import os
+from typing import Literal
+from tavily import TavilyClient
+from deepagents import create_deep_agent
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+tavily_client = TavilyClient(api_key=os.environ["TAVILY_API_KEY"])
+
+def internet_search(
+    query: str,
+    max_results: int = 5,
+    topic: Literal["general", "news", "finance"] = "general",
+    include_raw_content: bool = False,
+):
+    """Run a web search"""
+    return tavily_client.search(
+        query,
+        max_results=max_results,
+        include_raw_content=include_raw_content,
+        topic=topic,
+    )
+
+agent = create_deep_agent(
+    model=gateway_model,
+    tools=[internet_search],
+)
+```
+
 ### MCP tools
 
 > [!TIP]
@@ -1004,6 +1064,41 @@ async def main():
         )
 ```
 
+**Vercel AI Gateway**
+
+```python
+import os
+
+from langchain_openai import ChatOpenAI
+import asyncio
+
+from deepagents import create_deep_agent
+from langchain.mcp import MCPAdapter
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+async def main():
+    config = {"mcpServers": {"my_server": {"url": "http://localhost:8000/mcp"}}}
+    async with MCPAdapter(config) as adapter:
+        tools = await adapter.list_tools()
+        agent = create_deep_agent(
+            model=gateway_model,
+            tools=tools,
+        )
+        await agent.ainvoke(
+            {
+                "messages": [
+                    {"role": "user", "content": "Use the MCP server to help me."}
+                ]
+            },
+            config={"configurable": {"thread_id": "1"}},
+        )
+```
+
 For detailed configuration options including stdio servers, OAuth authentication, tool filtering, and stateful sessions, see the full [MCP guide](../langchain/mcp.md).
 
 ## System prompt
@@ -1122,6 +1217,31 @@ agent = create_deep_agent(
 )
 ```
 
+**Vercel AI Gateway**
+
+```python
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import create_deep_agent
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+research_instructions = """\
+You are an expert researcher. Your job is to conduct \
+thorough research, and then write a polished report. \
+"""
+
+agent = create_deep_agent(
+    model=gateway_model,
+    system_prompt=research_instructions,
+)
+```
+
 > [!NOTE]
 >
 > Besides a string, the main agent also accepts a [`SystemMessage`](https://reference.langchain.com/python/langchain-core/messages/system/SystemMessage) with structured [content blocks](../langchain/messages.md#standard-content-blocks); Deep Agents preserve those blocks ([subagent](subagents.md) dictionary specs remain strings).
@@ -1176,7 +1296,7 @@ With only a `model` (no other optional arguments), the main agent typically incl
 2. [`SubAgentMiddleware`](https://reference.langchain.com/python/deepagents/middleware/subagents/SubAgentMiddleware) (because the [general-purpose subagent](subagents.md#default-subagent) is auto-added unless a harness profile disables it)
 3. [`SummarizationMiddleware`](https://reference.langchain.com/python/langchain/agents/middleware/summarization/SummarizationMiddleware)
 4. [`PatchToolCallsMiddleware`](https://reference.langchain.com/python/deepagents/middleware/patch_tool_calls/PatchToolCallsMiddleware)
-5. **Prompt caching** middleware (always registered; each entry no-ops on models it does not support)
+5. **Prompt caching** middleware (no-ops on unsupported models)
 6. **Harness profile extras**, if the resolved model profile defines them
 7. [`UnsupportedContentMiddleware`](https://reference.langchain.com/python/deepagents/middleware/unsupported_content/UnsupportedContentMiddleware)
 8. [`ModelRefusalMiddleware`](https://reference.langchain.com/python/langchain/agents/middleware/model_refusal/ModelRefusalMiddleware)
@@ -1202,7 +1322,7 @@ From first to last:
 
 8. [`SkillsMiddleware`](https://reference.langchain.com/python/deepagents/middleware/skills/SkillsMiddleware): Only when you pass `skills`. Runs after your middleware and directly before prompt caching, so it sees the summarized conversation and the model that is actually called. Passing a middleware named `SkillsMiddleware` replaces it in place.
 
-9. **Prompt caching** ([`AnthropicPromptCachingMiddleware`](https://reference.langchain.com/python/langchain-anthropic/middleware/prompt_caching/AnthropicPromptCachingMiddleware) and [`BedrockPromptCachingMiddleware`](https://reference.langchain.com/python/langchain-aws/middleware/prompt_caching/BedrockPromptCachingMiddleware)): Both are always registered and run **after** Patch and after your middleware so the cached prefix matches what is actually sent to the model. Each no-ops on models it does not support (`unsupported_model_behavior="ignore"`), so the Anthropic middleware applies on `ChatAnthropic` models and the Bedrock middleware on AWS Bedrock models with cache support.
+9. **Prompt caching**: Runs after Patch and your middleware. [`AnthropicPromptCachingMiddleware`](https://reference.langchain.com/python/langchain-anthropic/middleware/prompt_caching/AnthropicPromptCachingMiddleware) applies to `ChatAnthropic` models. When the relevant integrations are installed, Deep Agents also adds caching middleware for Amazon Bedrock, Fireworks, and Anthropic models on the [LLM Gateway Responses endpoint](../langsmith/llm-gateway-api-formats.md#use-prompt-caching) at `https://gateway.smith.langchain.com`.
 
 10. [`MemoryMiddleware`](https://reference.langchain.com/python/deepagents/middleware/memory/MemoryMiddleware): Only when you pass `memory`.
 
@@ -1503,6 +1623,53 @@ def log_tool_calls(request, handler):
 
 agent = create_deep_agent(
     model="ollama:north-mini-code-1.0",
+    tools=[get_weather],
+    middleware=[log_tool_calls],
+)
+```
+
+**Vercel AI Gateway**
+
+```python
+import os
+
+from langchain_openai import ChatOpenAI
+from langchain.agents.middleware import wrap_tool_call
+from langchain.tools import tool
+from deepagents import create_deep_agent
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+@tool
+def get_weather(city: str) -> str:
+    """Get the weather in a city."""
+    return f"The weather in {city} is sunny."
+
+call_count = [0]  # Use list to allow modification in nested function
+
+@wrap_tool_call
+def log_tool_calls(request, handler):
+    """Intercept and log every tool call - demonstrates cross-cutting concern."""
+    call_count[0] += 1
+    tool_name = request.name if hasattr(request, "name") else str(request)
+
+    print(f"[Middleware] Tool call #{call_count[0]}: {tool_name}")
+    print(f"[Middleware] Arguments: {request.args if hasattr(request, 'args') else 'N/A'}")
+
+    # Execute the tool call
+    result = handler(request)
+
+    # Log the result
+    print(f"[Middleware] Tool call #{call_count[0]} completed")
+
+    return result
+
+agent = create_deep_agent(
+    model=gateway_model,
     tools=[get_weather],
     middleware=[log_tool_calls],
 )
@@ -1859,6 +2026,27 @@ agent = create_deep_agent(
 )
 ```
 
+**Vercel AI Gateway**
+
+```python
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import create_deep_agent
+from langchain_quickjs import CodeInterpreterMiddleware
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+agent = create_deep_agent(
+    model=gateway_model,
+    middleware=[CodeInterpreterMiddleware()],
+)
+```
+
 For setup, programmatic tool calling, subagent orchestration, and limits, see [Interpreters](interpreters.md).
 
 ## Subagents
@@ -2028,6 +2216,31 @@ If you are using [skills](#skills) or [memory](#memory), you must add the expect
 >     backend=StateBackend(),
 > )
 ```
+>
+**Vercel AI Gateway**
+
+```python
+> import os
+>
+> from langchain_openai import ChatOpenAI
+> from deepagents import create_deep_agent
+> from deepagents.backends import StateBackend
+>
+> gateway_model = ChatOpenAI(
+>     model="anthropic/claude-sonnet-5",
+>     base_url="https://ai-gateway.vercel.sh/v1",
+>     api_key=os.environ["AI_GATEWAY_API_KEY"],
+> )
+>
+> # By default we provide a StateBackend
+> agent = create_deep_agent(model=gateway_model)
+>
+> # Under the hood, it looks like
+> agent2 = create_deep_agent(
+>     model=gateway_model,
+>     backend=StateBackend(),
+> )
+```
 
 > [tab] FilesystemBackend
 >
@@ -2119,6 +2332,27 @@ If you are using [skills](#skills) or [memory](#memory), you must add the expect
 >
 > agent = create_deep_agent(
 >     model="ollama:north-mini-code-1.0",
+>     backend=FilesystemBackend(root_dir=".", virtual_mode=True),
+> )
+```
+>
+**Vercel AI Gateway**
+
+```python
+> import os
+>
+> from langchain_openai import ChatOpenAI
+> from deepagents import create_deep_agent
+> from deepagents.backends import FilesystemBackend
+>
+> gateway_model = ChatOpenAI(
+>     model="anthropic/claude-sonnet-5",
+>     base_url="https://ai-gateway.vercel.sh/v1",
+>     api_key=os.environ["AI_GATEWAY_API_KEY"],
+> )
+>
+> agent = create_deep_agent(
+>     model=gateway_model,
 >     backend=FilesystemBackend(root_dir=".", virtual_mode=True),
 > )
 ```
@@ -2217,6 +2451,27 @@ If you are using [skills](#skills) or [memory](#memory), you must add the expect
 >
 > agent = create_deep_agent(
 >     model="ollama:north-mini-code-1.0",
+>     backend=LocalShellBackend(root_dir=".", virtual_mode=True, env={"PATH": "/usr/bin:/bin"}),
+> )
+```
+>
+**Vercel AI Gateway**
+
+```python
+> import os
+>
+> from langchain_openai import ChatOpenAI
+> from deepagents import create_deep_agent
+> from deepagents.backends import LocalShellBackend
+>
+> gateway_model = ChatOpenAI(
+>     model="anthropic/claude-sonnet-5",
+>     base_url="https://ai-gateway.vercel.sh/v1",
+>     api_key=os.environ["AI_GATEWAY_API_KEY"],
+> )
+>
+> agent = create_deep_agent(
+>     model=gateway_model,
 >     backend=LocalShellBackend(root_dir=".", virtual_mode=True, env={"PATH": "/usr/bin:/bin"}),
 > )
 ```
@@ -2337,6 +2592,31 @@ If you are using [skills](#skills) or [memory](#memory), you must add the expect
 > )
 ```
 >
+**Vercel AI Gateway**
+
+```python
+> import os
+>
+> from langchain_openai import ChatOpenAI
+> from deepagents import create_deep_agent
+> from deepagents.backends import StoreBackend
+> from langgraph.store.memory import InMemoryStore
+>
+> gateway_model = ChatOpenAI(
+>     model="anthropic/claude-sonnet-5",
+>     base_url="https://ai-gateway.vercel.sh/v1",
+>     api_key=os.environ["AI_GATEWAY_API_KEY"],
+> )
+>
+> agent = create_deep_agent(
+>     model=gateway_model,
+>     backend=StoreBackend(
+>         namespace=lambda rt: (rt.server_info.user.identity,),
+>     ),
+>     store=InMemoryStore(),  # Good for local dev; omit for LangSmith Agent Server
+> )
+```
+>
 > > [!NOTE]
 > >
 > > When deploying to [LangSmith Agent Server](../langsmith/agent-server.md#persistence), omit the `store` parameter. The platform automatically provisions a store for your agent.
@@ -2429,6 +2709,27 @@ If you are using [skills](#skills) or [memory](#memory), you must add the expect
 >
 > agent = create_deep_agent(
 >     model="ollama:north-mini-code-1.0",
+>     backend=ContextHubBackend("my-agent"),
+> )
+```
+>
+**Vercel AI Gateway**
+
+```python
+> import os
+>
+> from langchain_openai import ChatOpenAI
+> from deepagents import create_deep_agent
+> from deepagents.backends import ContextHubBackend
+>
+> gateway_model = ChatOpenAI(
+>     model="anthropic/claude-sonnet-5",
+>     base_url="https://ai-gateway.vercel.sh/v1",
+>     api_key=os.environ["AI_GATEWAY_API_KEY"],
+> )
+>
+> agent = create_deep_agent(
+>     model=gateway_model,
 >     backend=ContextHubBackend("my-agent"),
 > )
 ```
@@ -2562,6 +2863,34 @@ If you are using [skills](#skills) or [memory](#memory), you must add the expect
 >
 > agent = create_deep_agent(
 >     model="ollama:north-mini-code-1.0",
+>     backend=CompositeBackend(
+>         default=StateBackend(),
+>         routes={
+>             "/memories/": StoreBackend(namespace=lambda _rt: ("memories",)),
+>         },
+>     ),
+>     store=InMemoryStore(),  # Store passed to create_deep_agent, not backend
+> )
+```
+>
+**Vercel AI Gateway**
+
+```python
+> import os
+>
+> from langchain_openai import ChatOpenAI
+> from deepagents import create_deep_agent
+> from deepagents.backends import CompositeBackend, StateBackend, StoreBackend
+> from langgraph.store.memory import InMemoryStore
+>
+> gateway_model = ChatOpenAI(
+>     model="anthropic/claude-sonnet-5",
+>     base_url="https://ai-gateway.vercel.sh/v1",
+>     api_key=os.environ["AI_GATEWAY_API_KEY"],
+> )
+>
+> agent = create_deep_agent(
+>     model=gateway_model,
 >     backend=CompositeBackend(
 >         default=StateBackend(),
 >         routes={
@@ -3115,6 +3444,52 @@ agent = create_deep_agent(
 )
 ```
 
+**Vercel AI Gateway**
+
+```python
+import os
+
+from langchain_openai import ChatOpenAI
+from langchain.tools import tool
+from deepagents import create_deep_agent
+from langgraph.checkpoint.memory import MemorySaver
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+@tool
+def remove_file(path: str) -> str:
+    """Delete a file from the filesystem."""
+    return f"Deleted {path}"
+
+@tool
+def fetch_file(path: str) -> str:
+    """Read a file from the filesystem."""
+    return f"Contents of {path}"
+
+@tool
+def notify_email(to: str, subject: str, body: str) -> str:
+    """Send an email."""
+    return f"Sent email to {to}"
+
+# Checkpointer is REQUIRED for human-in-the-loop
+checkpointer = MemorySaver()
+
+agent = create_deep_agent(
+    model=gateway_model,
+    tools=[remove_file, fetch_file, notify_email],
+    interrupt_on={
+        "remove_file": True,  # Default: approve, edit, reject, respond
+        "fetch_file": False,  # No interrupts needed
+        "notify_email": {"allowed_decisions": ["approve", "reject"]},  # No editing
+    },
+    checkpointer=checkpointer,  # Required!
+)
+```
+
 You can configure interrupt for agents and subagents on tool call as well as from within tool calls.
 For more information, see [Human-in-the-loop](human-in-the-loop.md).
 
@@ -3375,6 +3750,52 @@ To add skills to your deep agent, pass them as an argument to `create_deep_agent
 >
 > agent = create_deep_agent(
 >     model="ollama:north-mini-code-1.0",
+>     backend=backend,
+>     skills=["/skills/"],
+>     checkpointer=checkpointer,
+> )
+>
+> result = agent.invoke(
+>     {
+>         "messages": [{"role": "user", "content": "What is langgraph?"}],
+>         # Seed the default StateBackend's in-state filesystem (virtual paths must start with "/").
+>         "files": skills_files,
+>     },
+>     config={"configurable": {"thread_id": "12345"}},
+> )
+```
+>
+**Vercel AI Gateway**
+
+```python
+> import os
+>
+> from langchain_openai import ChatOpenAI
+> from urllib.request import urlopen
+> from deepagents import create_deep_agent
+> from deepagents.backends import StateBackend
+> from deepagents.backends.utils import create_file_data
+> from langgraph.checkpoint.memory import MemorySaver
+>
+> gateway_model = ChatOpenAI(
+>     model="anthropic/claude-sonnet-5",
+>     base_url="https://ai-gateway.vercel.sh/v1",
+>     api_key=os.environ["AI_GATEWAY_API_KEY"],
+> )
+>
+> checkpointer = MemorySaver()
+> backend = StateBackend()
+>
+> skill_url = "https://raw.githubusercontent.com/langchain-ai/deepagents/refs/heads/main/libs/code/examples/skills/langgraph-docs/SKILL.md"
+> with urlopen(skill_url) as response:
+>     skill_content = response.read().decode('utf-8')
+>
+> skills_files = {
+>     "/skills/langgraph-docs/SKILL.md": create_file_data(skill_content),
+> }
+>
+> agent = create_deep_agent(
+>     model=gateway_model,
 >     backend=backend,
 >     skills=["/skills/"],
 >     checkpointer=checkpointer,
@@ -3740,6 +4161,53 @@ You can pass one or more file paths to the `memory` parameter when creating your
 >     config={"configurable": {"thread_id": "123456"}},
 > )
 ```
+>
+**Vercel AI Gateway**
+
+```python
+> import os
+>
+> from langchain_openai import ChatOpenAI
+> from urllib.request import urlopen
+>
+> from deepagents import create_deep_agent
+> from deepagents.backends.utils import create_file_data
+> from langgraph.checkpoint.memory import MemorySaver
+>
+> gateway_model = ChatOpenAI(
+>     model="anthropic/claude-sonnet-5",
+>     base_url="https://ai-gateway.vercel.sh/v1",
+>     api_key=os.environ["AI_GATEWAY_API_KEY"],
+> )
+>
+> with urlopen(
+>     "https://raw.githubusercontent.com/langchain-ai/deepagents/refs/heads/main/examples/text-to-sql-agent/AGENTS.md"
+> ) as response:
+>     agents_md = response.read().decode("utf-8")
+> checkpointer = MemorySaver()
+>
+> agent = create_deep_agent(
+>     model=gateway_model,
+>     memory=[
+>         "/AGENTS.md"
+>     ],
+>     checkpointer=checkpointer,
+> )
+>
+> result = agent.invoke(
+>     {
+>         "messages": [
+>             {
+>                 "role": "user",
+>                 "content": "Please tell me what's in your memory files.",
+>             }
+>         ],
+>         # Seed the default StateBackend's in-state filesystem (virtual paths must start with "/").
+>         "files": {"/AGENTS.md": create_file_data(agents_md)},
+>     },
+>     config={"configurable": {"thread_id": "123456"}},
+> )
+```
 
 > [tab] StoreBackend
 >
@@ -4057,6 +4525,60 @@ You can pass one or more file paths to the `memory` parameter when creating your
 >     config={"configurable": {"thread_id": "12345"}},
 > )
 ```
+>
+**Vercel AI Gateway**
+
+```python
+> import os
+>
+> from langchain_openai import ChatOpenAI
+> from urllib.request import urlopen
+>
+> from deepagents import create_deep_agent
+> from deepagents.backends import StoreBackend
+> from deepagents.backends.utils import create_file_data
+> from langgraph.store.memory import InMemoryStore
+>
+> gateway_model = ChatOpenAI(
+>     model="anthropic/claude-sonnet-5",
+>     base_url="https://ai-gateway.vercel.sh/v1",
+>     api_key=os.environ["AI_GATEWAY_API_KEY"],
+> )
+>
+> with urlopen(
+>     "https://raw.githubusercontent.com/langchain-ai/deepagents/refs/heads/main/examples/text-to-sql-agent/AGENTS.md"
+> ) as response:
+>     agents_md = response.read().decode("utf-8")
+>
+> # Create the store and add the file to it
+> store = InMemoryStore()
+> file_data = create_file_data(agents_md)
+> store.put(
+>     namespace=("filesystem",),
+>     key="/AGENTS.md",
+>     value=file_data,
+> )
+>
+> agent = create_deep_agent(
+>     model=gateway_model,
+>     backend=StoreBackend(namespace=lambda _rt: ("filesystem",)),
+>     store=store,
+>     memory=["/AGENTS.md"],
+> )
+>
+> result = agent.invoke(
+>     {
+>         "messages": [
+>             {
+>                 "role": "user",
+>                 "content": "Please tell me what's in your memory files.",
+>             }
+>         ],
+>         "files": {"/AGENTS.md": create_file_data(agents_md)},
+>     },
+>     config={"configurable": {"thread_id": "12345"}},
+> )
+```
 
 > [tab] FilesystemBackend
 >
@@ -4318,6 +4840,52 @@ You can pass one or more file paths to the `memory` parameter when creating your
 >     config={"configurable": {"thread_id": "12345"}},
 > )
 ```
+>
+**Vercel AI Gateway**
+
+```python
+> import os
+>
+> from langchain_openai import ChatOpenAI
+> from deepagents import create_deep_agent
+> from deepagents.backends import FilesystemBackend
+> from langgraph.checkpoint.memory import MemorySaver
+>
+> gateway_model = ChatOpenAI(
+>     model="anthropic/claude-sonnet-5",
+>     base_url="https://ai-gateway.vercel.sh/v1",
+>     api_key=os.environ["AI_GATEWAY_API_KEY"],
+> )
+>
+> # Checkpointer is REQUIRED for human-in-the-loop
+> checkpointer = MemorySaver()
+>
+> agent = create_deep_agent(
+>     model=gateway_model,
+>     backend=FilesystemBackend(root_dir="/Users/user/{project}"),
+>     memory=[
+>         "./AGENTS.md"
+>     ],
+>     interrupt_on={
+>         "write_file": True,  # Default: approve, edit, reject
+>         "read_file": False,  # No interrupts needed
+>         "edit_file": True,   # Default: approve, edit, reject
+>     },
+>     checkpointer=checkpointer,  # Required!
+> )
+>
+> result = agent.invoke(
+>     {
+>         "messages": [
+>             {
+>                 "role": "user",
+>                 "content": "Please tell me what's in your memory files.",
+>             }
+>         ],
+>     },
+>     config={"configurable": {"thread_id": "12345"}},
+> )
+```
 
 ## Profiles
 
@@ -4400,7 +4968,7 @@ print(result["structured_response"])
 # location='San Francisco, California' temperature=18.3 condition='Sunny' humidity=48 wind_speed=7.6 forecast='Pleasant sunny conditions expected to continue with temperatures around 64°F (18°C) during the day, dropping to around 52°F (11°C) at night. Clear skies with minimal precipitation expected.'
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/23bf51d1-28fa-45fc-b329-6fb32a1104f5/r)
+> [card] [View example trace](https://smith.langchain.com/public/7913039e-4ca3-4686-a5d6-f0736968c8a9/r)
 >
 > Open a public LangSmith run for this example.
 

@@ -106,7 +106,7 @@ try {
 }
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/b6d78ad3-6742-4840-ba4c-21d2863da079/r)
+> [card] [View example trace](https://smith.langchain.com/public/d97e0e13-3f61-431f-b45c-0655283c52b7/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -332,6 +332,43 @@ export async function agent(config: LangGraphRunnableConfig) {
 }
 ```
 
+**Vercel AI Gateway**
+
+```ts
+import { ChatOpenAI } from "@langchain/openai";
+import { createDeepAgent, LangSmithSandbox } from "deepagents";
+import { SandboxClient } from "langsmith/sandbox";
+import type { LangGraphRunnableConfig } from "@langchain/langgraph";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const client = new SandboxClient();
+
+export async function agent(config: LangGraphRunnableConfig) {
+  const threadId = config.configurable?.thread_id as string; // [!code highlight]
+  const sandboxName = `thread-${threadId}`;
+  const existing = (await client.listSandboxes()).filter(
+    (sb) => sb.name === sandboxName,
+  );
+  const lsSandbox =
+    existing[0] ??
+    (await client.createSandbox({
+      name: sandboxName,
+      idleTtlSeconds: 3600, // TTL: clean up when idle
+    }));
+  return createDeepAgent({
+    model: gatewayModel,
+    backend: new LangSmithSandbox({ sandbox: lsSandbox }),
+  });
+}
+```
+
 ### Assistant-scoped
 
 Every thread on the same assistant reuses one sandbox. Files, installed packages, and cloned repositories persist across conversations.
@@ -529,6 +566,42 @@ export async function agent(config: LangGraphRunnableConfig) {
 }
 ```
 
+**Vercel AI Gateway**
+
+```ts
+import { ChatOpenAI } from "@langchain/openai";
+import { createDeepAgent, LangSmithSandbox } from "deepagents";
+import { SandboxClient } from "langsmith/sandbox";
+import type { LangGraphRunnableConfig } from "@langchain/langgraph";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const client = new SandboxClient();
+
+export async function agent(config: LangGraphRunnableConfig) {
+  const assistantId = config.configurable?.assistant_id as string; // [!code highlight]
+  const sandboxName = `assistant-${assistantId}`;
+  const existing = (await client.listSandboxes()).filter(
+    (sb) => sb.name === sandboxName,
+  );
+  const lsSandbox =
+    existing[0] ??
+    (await client.createSandbox({
+      name: sandboxName,
+    }));
+  return createDeepAgent({
+    model: gatewayModel,
+    backend: new LangSmithSandbox({ sandbox: lsSandbox }),
+  });
+}
+```
+
 For manual create, execute, and teardown outside a graph factory, see [Basic usage](#basic-usage) and [sandbox integrations](../integrations/sandboxes.md) for provider-specific APIs.
 
 ## Integration patterns
@@ -612,7 +685,7 @@ try {
 }
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/34adc19c-1e09-4590-88e4-1d0db5e76e2e/r)
+> [card] [View example trace](https://smith.langchain.com/public/594264f6-b014-44cd-8d2b-ff9e99e8ca9d/r)
 >
 > Open a public LangSmith run for this example.
 

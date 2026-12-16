@@ -305,10 +305,6 @@ AIMessage(content='', additional_kwargs={'refusal': None}, response_metadata={'t
 
 ### Strict mode
 
-> [!NOTE]
->
-> **Requires `langchain-openai>=0.1.21`**
-
 OpenAI tools accept a `strict` argument. In strict mode, OpenAI constrains the model's tool arguments to match the tool's JSON schema. [See more](https://platform.openai.com/docs/guides/function-calling).
 
 When you bind tools without `strict`, strict mode is off on both APIs:
@@ -381,10 +377,6 @@ def lookup_price(sku: str) -> str:
 > Async tools are only supported via the Responses API (`use_responses_api=True`). The `async` flag is round-tripped through the message history so that prompt-cache prefixes remain intact across turns.
 
 ### Custom tools
-
-> [!NOTE]
->
-> **Requires `langchain-openai>=0.3.29`**
 
 [Custom tools](https://platform.openai.com/docs/guides/function-calling#custom-tools) support tools with arbitrary string inputs. They can be particularly useful when you expect your string arguments to be long or complex.
 
@@ -601,10 +593,6 @@ structured_response = structured_llm.invoke(
 
 ## Responses API
 
-> [!NOTE]
->
-> **Requires `langchain-openai>=0.3.9`**
-
 OpenAI supports a [Responses](https://platform.openai.com/docs/guides/responses-vs-chat-completions) API that is oriented toward building [agentic](../../langchain/agents.md) applications. It includes a suite of [built-in tools](https://platform.openai.com/docs/guides/tools?api-mode=responses), including web and file search. It also supports management of [conversation state](https://platform.openai.com/docs/guides/conversation-state?api-mode=responses), allowing you to continue a conversational thread without explicitly passing in previous messages, as well as the output from [reasoning processes](https://platform.openai.com/docs/guides/reasoning?api-mode=responses).
 
 [`ChatOpenAI`](https://reference.langchain.com/python/langchain-openai/chat_models/base/ChatOpenAI) will route to the Responses API if one of these features is used, or when a `gpt-6` model is called with tools (`langchain-openai>=1.6.3`). You can also specify `use_responses_api=True` when instantiating [`ChatOpenAI`](https://reference.langchain.com/python/langchain-openai/chat_models/base/ChatOpenAI).
@@ -673,10 +661,6 @@ response.content_blocks
 > See the [streaming guide](../../langchain/streaming.md) for more detail.
 
 ### Image generation
-
-> [!NOTE]
->
-> **Requires `langchain-openai>=0.3.19`**
 
 To trigger an image generation, pass `{"type": "image_generation"}` to the model as you would another tool.
 
@@ -1805,10 +1789,6 @@ See below for examples of content blocks.
 
 ## Predicted output
 
-> [!NOTE]
->
-> **Requires `langchain-openai>=0.2.6`**
-
 Some OpenAI models (such as their `gpt-4o` and `gpt-4o-mini` series) support [Predicted Outputs](https://platform.openai.com/docs/guides/latency-optimization#use-predicted-outputs), which allow you to pass in a known portion of the LLM's expected output ahead of time to reduce latency. This is useful for cases such as editing text or code, where only a small part of the model's output will change.
 
 Here's an example:
@@ -1879,10 +1859,6 @@ public class User
 > Predictions are billed as additional tokens and may increase your usage and costs in exchange for this reduced latency.
 
 ## Audio generation (Preview)
-
-> [!NOTE]
->
-> Requires `langchain-openai>=0.2.3`
 
 OpenAI has a new [audio generation feature](https://platform.openai.com/docs/guides/audio?audio-generation-quickstart-example=audio-out) that allows you to use audio inputs and outputs with the `gpt-4o-audio-preview` model.
 
@@ -2054,7 +2030,7 @@ To mark a content block as a cache breakpoint, add `"prompt_cache_breakpoint": {
 > response = llm.invoke(messages, prompt_cache_key="docs-breakpoint-v1")
 ```
 >
-> > [card] [View example trace](https://smith.langchain.com/public/0084dc0f-d743-42b8-ae86-c43b03c20aab/r)
+> > [card] [View example trace](https://smith.langchain.com/public/000211fd-958a-47e5-b273-1f83eee1f480/r)
 > >
 > > Open a public LangSmith run for this example.
 
@@ -2088,7 +2064,7 @@ To mark a content block as a cache breakpoint, add `"prompt_cache_breakpoint": {
 > response = llm.invoke(messages, prompt_cache_key="docs-breakpoint-v1")
 ```
 >
-> > [card] [View example trace](https://smith.langchain.com/public/bf176fb3-31f9-4f4c-a890-82a2b3518540/r)
+> > [card] [View example trace](https://smith.langchain.com/public/bc94b175-505b-4fd9-a6b9-6efff104d84a/r)
 > >
 > > Open a public LangSmith run for this example.
 
@@ -2102,7 +2078,7 @@ content_block = {
 }
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/bb668e09-e7ce-4837-9a00-00e16642b4f4/r)
+> [card] [View example trace](https://smith.langchain.com/public/600a0a59-d4ab-4299-89a9-8454139f25bd/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -2134,7 +2110,7 @@ response = llm.invoke(
 )
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/56ad2ac6-4bde-4bf0-a06b-197d4266b9f5/r)
+> [card] [View example trace](https://smith.langchain.com/public/364d58d1-93a0-4182-889e-1dde2479e2e2/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -2153,7 +2129,7 @@ print(f"Cache read tokens:     {cache_read}")
 print(f"Cache creation tokens: {cache_creation}")
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/b350b3b1-32d1-4d48-9a8b-f83e0a2f9817/r)
+> [card] [View example trace](https://smith.langchain.com/public/fc3276dc-3f47-4e34-ba91-af9182155684/r)
 >
 > Open a public LangSmith run for this example.
 

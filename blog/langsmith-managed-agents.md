@@ -18,7 +18,7 @@ Today, we’re launching [LangSmith Managed Agents](https://www.langchain.com/la
 
 In the enterprise and regulated industries, persistent agents often need to adhere to data residency and privacy requirements. Managed Agents work with any model provider and can enforce deterministic guardrails for sensitive agent actions. They run on LangSmith Cloud, your private cloud with BYOC, or self-hosted deployments; providing teams with flexibility and control.
 
-You can start building with [Managed Agents](https://smith.langchain.com/try/studio/) today. We’re offering **free access** to LangSmith Plus for all new subscribers through the end of the year.
+You can start building with [Managed Agents](https://smith.langchain.com/try/studio/?utm_source=blog&utm_medium=cta&utm_campaign=langsmith-managed-agents&utm_content=intro) today. We’re offering **free access** to LangSmith Plus for all new subscribers through the end of the year.
 
 ## Agents that complete work in the background
 
@@ -99,4 +99,4 @@ Customers can also restrict which hosts a sandbox can reach with an [egress allo
 
 ## Get started
 
-You can start building in [Studio on LangSmith](https://smith.langchain.com/try/studio/) today. Through the end of 2026, we’re offering **free access** to LangSmith Plus for all new subscribers. We're excited to see what you will build.
+You can start building in [Studio on LangSmith](https://smith.langchain.com/try/studio/?utm_source=blog&utm_medium=cta&utm_campaign=langsmith-managed-agents&utm_content=get-started) today. Through the end of 2026, we’re offering **free access** to LangSmith Plus for all new subscribers. We're excited to see what you will build.

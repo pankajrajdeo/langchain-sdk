@@ -41,7 +41,7 @@ Agent deployments running on Cloud require a [Plus plan or above](https://www.la
 >
 > Deploy your first LangGraph application to Cloud in a few minutes.
 
-To deploy a code-first Deep Agent without standing up your own Agent Server, [LangSmith Managed Agents](python/managed-agents-overview.md) offers a CLI-first managed runtime in [beta](release-stages.md).
+To deploy a code-first Deep Agent without standing up your own Agent Server, [LangSmith Managed Agents](python/managed-agents-overview.md) offers a managed runtime in [beta](release-stages.md).
 
 ## Next steps
 

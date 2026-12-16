@@ -17,7 +17,7 @@ Today we are doubling down on solving that problem for the new wave of [“deep 
 In this blog we:
 
 - Explain why debugging deep agents is different than debugging simpler LLM applications
-- Introduce [Polly](https://blog.langchain.com/introducing-polly-your-ai-agent-engineer/) (an AI assistant for agent engineering) to help in LangSmith for debugging deep agents
+- Introduce [Polly](https://blog.langchain.com/introducing-polly-your-ai-agent-engineer/) (an AI assistant for agent engineering) to help in LangSmith for debugging deep agents (**note: as of December 2026, Polly is now a part of **[**LangSmith Engine**](../langsmith/ask-engine.md))
 - Launch l[angsmith-fetch](https://blog.langchain.com/introducing-langsmith-fetch/), a CLI for equipping coding agents like Claude Code or DeepAgents CLI with debugging capabilities
 
 ## How Deep Agents are different than simpler LLM applications

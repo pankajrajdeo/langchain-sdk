@@ -32,4 +32,4 @@ To specify 50% of the model's max input tokens:
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langchain/blob/46707462845632924d7f262f80ca8eac9cd3a557/libs/langchain_v1/langchain/agents/middleware/summarization.py#L156)
+[View source on GitHub](https://github.com/langchain-ai/langchain/blob/10e49245bf80fac129416d3857e21cc03abd7db8/libs/langchain_v1/langchain/agents/middleware/summarization.py#L156)

@@ -589,7 +589,7 @@ const agent = createAgent({
 >
 > > [!TIP]
 > >
-> > The `fraction` conditions for `trigger` and `keep` (shown below) rely on a chat model's [profile data](../models.md#model-profiles) if using `langchain@1.1.0`. If data are not available, use another condition or specify manually:
+> > The `fraction` conditions for `trigger` and `keep` (shown below) rely on a chat model's [profile data](../models.md#model-profiles). If data are not available, use another condition or specify manually:
 > >
 > > ```typescript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > > const customProfile: ModelProfile = {
@@ -1564,6 +1564,57 @@ const agent = createAgent({
 });
 ```
 
+**Vercel AI Gateway**
+
+```ts
+import { ChatOpenAI } from "@langchain/openai";
+import { tool } from "langchain";
+import { createAgent } from "langchain";
+import { createSubAgentMiddleware } from "deepagents";
+import { z } from "zod";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const getWeather = tool(
+  async ({ city }: { city: string }) => {
+    return `The weather in ${city} is sunny.`;
+  },
+  {
+    name: "get_weather",
+    description: "Get the weather in a city.",
+    schema: z.object({
+      city: z.string(),
+    }),
+  },
+);
+
+const agent = createAgent({
+  model: gatewayModel,
+  middleware: [
+    createSubAgentMiddleware({
+      defaultModel: "claude-sonnet-4-6",
+      defaultTools: [],
+      subagents: [
+        {
+          name: "weather",
+          description: "This subagent can get weather in cities.",
+          systemPrompt: "Use the get_weather tool to get the weather in a city.",
+          tools: [getWeather],
+          model: "gpt-6.1-sol",
+          middleware: [],
+        },
+      ],
+    }),
+  ],
+});
+```
+
 A subagent is defined with a **name**, **description**, **system prompt**, and **tools**. You can also provide a subagent with a custom **model**, or with additional **middleware**. This can be particularly useful when you want to give the subagent an additional state key to share with the main agent.
 
 For more complex use cases, you can also provide your own prebuilt LangGraph graph as a subagent.
@@ -1840,6 +1891,56 @@ const weatherSubagent: SubAgent = {
   systemPrompt: "Use the get_weather tool to get the weather in a city.",
   tools: [getWeather],
   model: "ollama:north-mini-code-1.0",
+  middleware: [],
+};
+
+const agent = createAgent({
+  model: "claude-sonnet-4-6",
+  middleware: [
+    createSubAgentMiddleware({
+      defaultModel: "claude-sonnet-4-6",
+      defaultTools: [],
+      subagents: [weatherSubagent],
+    }),
+  ],
+});
+```
+
+**Vercel AI Gateway**
+
+```ts
+import { ChatOpenAI } from "@langchain/openai";
+import { tool, createAgent } from "langchain";
+import { createSubAgentMiddleware, type SubAgent } from "deepagents";
+import { z } from "zod";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const getWeather = tool(
+  async ({ city }: { city: string }) => {
+    return `The weather in ${city} is sunny.`;
+  },
+  {
+    name: "get_weather",
+    description: "Get the weather in a city.",
+    schema: z.object({
+      city: z.string(),
+    }),
+  },
+);
+
+const weatherSubagent: SubAgent = {
+  name: "weather",
+  description: "This subagent can get weather in cities.",
+  systemPrompt: "Use the get_weather tool to get the weather in a city.",
+  tools: [getWeather],
+  model: gatewayModel,
   middleware: [],
 };
 

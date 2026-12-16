@@ -121,7 +121,7 @@ These examples assume you have already created a sandbox/devbox using the provid
 >     client.delete_sandbox(ls_sandbox.name)
 ```
 >
-> > [card] [View example trace](https://smith.langchain.com/public/cfde5f3f-3896-4398-90f1-241c8fa89216/r)
+> > [card] [View example trace](https://smith.langchain.com/public/b56cf23a-226f-425c-8909-8ddc9a5776dd/r)
 > >
 > > Open a public LangSmith run for this example.
 
@@ -169,7 +169,7 @@ These examples assume you have already created a sandbox/devbox using the provid
 >     sandbox.stop()
 ```
 >
-> > [card] [View example trace](https://smith.langchain.com/public/214ce86b-6ea5-443e-8024-4ab084cc9c2a/r)
+> > [card] [View example trace](https://smith.langchain.com/public/cc8448f9-cd26-4bbe-8d40-b77e0bf2fe12/r)
 > >
 > > Open a public LangSmith run for this example.
 
@@ -600,6 +600,46 @@ async def agent(config: RunnableConfig):
     )
 ```
 
+**Vercel AI Gateway**
+
+```python
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import create_deep_agent
+from deepagents.backends.langsmith import LangSmithSandbox
+from langchain_core.runnables import RunnableConfig
+from langsmith.sandbox import SandboxClient
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+client = SandboxClient()
+
+async def agent(config: RunnableConfig):
+    thread_id = config["configurable"]["thread_id"]  # [!code highlight]
+    sandbox_name = f"thread-{thread_id}"
+    existing = [
+        sb
+        for sb in client.list_sandboxes()
+        if getattr(sb, "name", None) == sandbox_name
+    ]
+    if existing:
+        ls_sandbox = existing[0]
+    else:
+        ls_sandbox = client.create_sandbox(
+            name=sandbox_name,
+            idle_ttl_seconds=3600,  # TTL: clean up when idle
+        )
+    return create_deep_agent(
+        model=gateway_model,
+        backend=LangSmithSandbox(sandbox=ls_sandbox),
+    )
+```
+
 ### Assistant-scoped
 
 Every thread on the same assistant reuses one sandbox. Files, installed packages, and cloned repositories persist across conversations.
@@ -800,6 +840,43 @@ async def agent(config: RunnableConfig):
         ls_sandbox = client.create_sandbox(name=sandbox_name)
     return create_deep_agent(
         model="ollama:north-mini-code-1.0",
+        backend=LangSmithSandbox(sandbox=ls_sandbox),
+    )
+```
+
+**Vercel AI Gateway**
+
+```python
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import create_deep_agent
+from deepagents.backends.langsmith import LangSmithSandbox
+from langchain_core.runnables import RunnableConfig
+from langsmith.sandbox import SandboxClient
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+client = SandboxClient()
+
+async def agent(config: RunnableConfig):
+    assistant_id = config["configurable"]["assistant_id"]  # [!code highlight]
+    sandbox_name = f"assistant-{assistant_id}"
+    existing = [
+        sb
+        for sb in client.list_sandboxes()
+        if getattr(sb, "name", None) == sandbox_name
+    ]
+    if existing:
+        ls_sandbox = existing[0]
+    else:
+        ls_sandbox = client.create_sandbox(name=sandbox_name)
+    return create_deep_agent(
+        model=gateway_model,
         backend=LangSmithSandbox(sandbox=ls_sandbox),
     )
 ```
@@ -1063,6 +1140,48 @@ backend = LangSmithSandbox(sandbox=ls_sandbox)
 
 agent = create_deep_agent(
     model="ollama:north-mini-code-1.0",
+    backend=backend,
+    system_prompt="You are a coding assistant with sandbox access. You can create and run code in the sandbox.",
+)
+
+try:
+    result = agent.invoke(
+        {
+            "messages": [
+                {
+                    "role": "user",
+                    "content": "Create a hello world Python script and run it",
+                }
+            ]
+        }
+    )
+    print(result["messages"][-1].content)
+finally:
+    client.delete_sandbox(ls_sandbox.name)
+```
+
+**Vercel AI Gateway**
+
+```python
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import create_deep_agent
+from deepagents.backends.langsmith import LangSmithSandbox
+from langsmith.sandbox import SandboxClient
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+client = SandboxClient()
+ls_sandbox = client.create_sandbox()
+backend = LangSmithSandbox(sandbox=ls_sandbox)
+
+agent = create_deep_agent(
+    model=gateway_model,
     backend=backend,
     system_prompt="You are a coding assistant with sandbox access. You can create and run code in the sandbox.",
 )

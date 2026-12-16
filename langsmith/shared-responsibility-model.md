@@ -1,6 +1,6 @@
 ---
-title: "LangSmith shared responsibility model"
-description: "Overview of how LangChain and customers share security responsibilities for the LangSmith platform."
+title: "Cloud shared responsibility model"
+description: "How LangChain and your organization share security responsibilities for LangSmith Cloud, the multi-tenant SaaS deployment."
 source: "https://docs.langchain.com/langsmith/shared-responsibility-model"
 category: "docs"
 tags: [docs, langsmith, shared-responsibility-model]
@@ -18,15 +18,17 @@ agent:
 > Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-# LangSmith shared responsibility model
+# Cloud shared responsibility model
 
-> Overview of how LangChain and customers share security responsibilities for the LangSmith platform.
+> How LangChain and your organization share security responsibilities for LangSmith Cloud, the multi-tenant SaaS deployment.
 
-LangSmith is a multi-tenant SaaS product. Under the shared responsibility model, LangChain secures the platform infrastructure and application, and you secure your usage, data inputs, and the agents you build.
+[LangSmith Cloud](cloud.md) is a multi-tenant SaaS deployment. Under the shared responsibility model, LangChain secures the platform infrastructure and application, and you secure your usage, data inputs, and the agents you build.
 
-For the Bring Your Own Cloud (BYOC) equivalent, see the [BYOC shared responsibility model](byoc-shared-responsibility.md).
-
-For LangSmith's certifications and the security controls available to administrators, see the [security overview](security-overview.md).
+> [!NOTE]
+>
+> For the other hosting options, see the [BYOC](byoc-shared-responsibility.md) and [self-hosted](self-hosted-shared-responsibility.md) shared responsibility models.
+>
+> For LangSmith's certifications and the security controls available to administrators, see the [security overview](security-overview.md).
 
 ## Responsibility matrix
 

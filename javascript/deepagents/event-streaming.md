@@ -108,7 +108,7 @@ await Promise.all(watchers);
 console.log({ running, completed, failed });
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/2df672ee-2f1d-4707-b37f-66ad443656d5/r)
+> [card] [View example trace](https://smith.langchain.com/public/935a0706-226f-43c5-9e13-4885b5b2d4c4/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -163,7 +163,7 @@ for await (const subagent of stream.subagents) {
 }
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/8c666059-f17b-41ae-a8a0-a9ad9cf657f0/r)
+> [card] [View example trace](https://smith.langchain.com/public/3c7a3c44-0441-49de-a0ef-c37e8fafff99/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -197,7 +197,7 @@ for await (const subagent of stream.subagents) {
 }
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/8e8aa430-1974-4f96-bb8e-fa8d3a19f03f/r)
+> [card] [View example trace](https://smith.langchain.com/public/1615efd3-30f0-4423-9acc-65d31069d94d/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -228,7 +228,7 @@ await Promise.all([
 ]);
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/5866fd2f-7590-47ba-b8f8-3b6d7b2bc791/r)
+> [card] [View example trace](https://smith.langchain.com/public/987db9a3-5107-4c8b-ba06-990d7e619270/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -256,7 +256,7 @@ for await (const event of stream) {
 }
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/70f8de65-087c-4370-a271-c68c9a356814/r)
+> [card] [View example trace](https://smith.langchain.com/public/4dcc64eb-53dd-4495-b79f-34510108c1f1/r)
 >
 > Open a public LangSmith run for this example.
 

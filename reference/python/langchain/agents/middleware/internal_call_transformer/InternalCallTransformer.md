@@ -23,6 +23,10 @@ The mutated events are then dropped from the raw log.
 
 Only events within this transformer's scope are modified.
 
+!!! warning "Deprecated"
+    Deprecated since langchain 1.7.0 and will be removed in 1.8.0. Tag the
+    model call's config with `langgraph.constants.TAG_NOSTREAM` instead.
+
 ## Signature
 
 ```python
@@ -67,4 +71,4 @@ __init__(
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langchain/blob/46707462845632924d7f262f80ca8eac9cd3a557/libs/langchain_v1/langchain/agents/middleware/internal_call_transformer.py#L43)
+[View source on GitHub](https://github.com/langchain-ai/langchain/blob/10e49245bf80fac129416d3857e21cc03abd7db8/libs/langchain_v1/langchain/agents/middleware/internal_call_transformer.py#L75)

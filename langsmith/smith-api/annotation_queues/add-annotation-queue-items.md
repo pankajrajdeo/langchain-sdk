@@ -354,6 +354,15 @@ components:
           type: string
         source_proposed_example_id:
           type: string
+        source_rule_id:
+          type: string
+          format: uuid
+        source_type:
+          anyOf:
+            - allOf:
+                - $ref: >-
+                    #/components/schemas/annotationqueues.AnnotationQueueItemSourceType
+            - type: 'null'
         start_time:
           type: string
         thread_id:
@@ -379,6 +388,20 @@ components:
       x-enum-varnames:
         - AnnotationQueueItemTypeRun
         - AnnotationQueueItemTypeThread
+    annotationqueues.AnnotationQueueItemSourceType:
+      type: string
+      enum:
+        - RULE
+        - UI
+        - API
+        - BULK_ADD
+        - FLAG_ISSUE
+      x-enum-varnames:
+        - AnnotationQueueItemSourceRule
+        - AnnotationQueueItemSourceUI
+        - AnnotationQueueItemSourceAPI
+        - AnnotationQueueItemSourceBulkAdd
+        - AnnotationQueueItemSourceFlagIssue
   securitySchemes:
     API Key:
       type: apiKey

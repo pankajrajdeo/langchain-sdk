@@ -92,6 +92,23 @@ from langchain.agents import create_agent
 agent = create_agent(model="ollama:north-mini-code-1.0", tools=tools)
 ```
 
+**Vercel AI Gateway**
+
+```python
+import os
+
+from langchain_openai import ChatOpenAI
+from langchain.agents import create_agent
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+agent = create_agent(model=gateway_model, tools=tools)
+```
+
 Building on that, you can configure the basics directly with the `model=`, `tools=`, and `system_prompt=` parameters. For more advanced capabilities, extend the harness with [middleware](#configure-the-harness).
 
 > [!TIP]
@@ -160,6 +177,23 @@ agent = create_agent(model="baseten:zai-org/GLM-5.2", tools=tools)
 from langchain.agents import create_agent
 
 agent = create_agent(model="ollama:north-mini-code-1.0", tools=tools)
+```
+
+**Vercel AI Gateway**
+
+```python
+import os
+
+from langchain_openai import ChatOpenAI
+from langchain.agents import create_agent
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+agent = create_agent(model=gateway_model, tools=tools)
 ```
 
 ### Tools
@@ -264,6 +298,29 @@ def search(query: str) -> str:
 agent = create_agent(model="ollama:north-mini-code-1.0", tools=[search])
 ```
 
+**Vercel AI Gateway**
+
+```python
+import os
+
+from langchain_openai import ChatOpenAI
+from langchain.agents import create_agent
+from langchain.tools import tool
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+@tool
+def search(query: str) -> str:
+    """Search for information."""
+    return f"Results for: {query}"
+
+agent = create_agent(model=gateway_model, tools=[search])
+```
+
 ### System prompt
 
 Shape how the agent approaches tasks. The system prompt parameter accepts a string or `SystemMessage`. For dynamic prompts at runtime, use [middleware](../../langchain/middleware.md).
@@ -333,6 +390,26 @@ agent = create_agent(
 ```python
 agent = create_agent(
     model="ollama:north-mini-code-1.0",
+    tools=tools,
+    system_prompt="You are a helpful assistant. Be concise and accurate.",
+)
+```
+
+**Vercel AI Gateway**
+
+```python
+import os
+
+from langchain_openai import ChatOpenAI
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+agent = create_agent(
+    model=gateway_model,
     tools=tools,
     system_prompt="You are a helpful assistant. Be concise and accurate.",
 )
@@ -443,6 +520,30 @@ class Answer(BaseModel):
     confidence: float
 
 agent = create_agent(model="ollama:north-mini-code-1.0", tools=tools, response_format=Answer)
+result = agent.invoke({"messages": [{"role": "user", "content": "Summarize AI trends"}]})
+result["structured_response"]  # Answer(summary=..., confidence=...)
+```
+
+**Vercel AI Gateway**
+
+```python
+import os
+
+from langchain_openai import ChatOpenAI
+from pydantic import BaseModel
+from langchain.agents import create_agent
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+class Answer(BaseModel):
+    summary: str
+    confidence: float
+
+agent = create_agent(model=gateway_model, tools=tools, response_format=Answer)
 result = agent.invoke({"messages": [{"role": "user", "content": "Summarize AI trends"}]})
 result["structured_response"]  # Answer(summary=..., confidence=...)
 ```
@@ -568,6 +669,31 @@ class MyState(AgentState):
 
 agent = create_agent(
     model="ollama:north-mini-code-1.0",
+    tools=[],
+    state_schema=MyState,  # [!code highlight]
+)
+```
+
+**Vercel AI Gateway**
+
+```python
+import os
+
+from langchain_openai import ChatOpenAI
+from langchain.agents import AgentState, create_agent
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+class MyState(AgentState):
+    user_id: str
+    call_count: int
+
+agent = create_agent(
+    model=gateway_model,
     tools=[],
     state_schema=MyState,  # [!code highlight]
 )
@@ -772,7 +898,43 @@ result = agent.invoke(
 )
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/772193b7-44db-4560-844d-a6c4ce54b034/r)
+**Vercel AI Gateway**
+
+```python
+import os
+
+from langchain_openai import ChatOpenAI
+from langchain.agents import create_agent
+from langchain_core.utils.uuid import uuid7
+from langgraph.checkpoint.memory import InMemorySaver
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+agent = create_agent(
+    model=gateway_model,
+    tools=[],
+    checkpointer=InMemorySaver(),
+)
+
+config = {"configurable": {"thread_id": str(uuid7())}}
+
+result = agent.invoke(
+    {"messages": [{"role": "user", "content": "What's the weather in San Francisco?"}]},
+    config=config,
+)
+
+# A follow-up turn on the same conversation: reuse the same thread_id to keep history
+result = agent.invoke(
+    {"messages": [{"role": "user", "content": "What about tomorrow?"}]},
+    config=config,
+)
+```
+
+> [card] [View example trace](https://smith.langchain.com/public/16e3e496-8e7c-4c9d-a82f-b8e403576206/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -971,7 +1133,43 @@ result = agent.invoke(
 )
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/319f5abe-c9ae-4ae8-8025-8ababe86d8a1/r)
+**Vercel AI Gateway**
+
+```python
+import os
+
+from langchain_openai import ChatOpenAI
+from dataclasses import dataclass
+
+from langchain.agents import create_agent
+from langchain_core.utils.uuid import uuid7
+from langgraph.checkpoint.memory import InMemorySaver
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+@dataclass
+class Context:
+    user_id: str
+
+agent = create_agent(
+    model=gateway_model,
+    tools=[],
+    context_schema=Context,
+    checkpointer=InMemorySaver(),
+)
+
+result = agent.invoke(
+    {"messages": [{"role": "user", "content": "What's the weather in San Francisco?"}]},
+    config={"configurable": {"thread_id": str(uuid7())}},
+    context=Context(user_id="user-123"),
+)
+```
+
+> [card] [View example trace](https://smith.langchain.com/public/c5b27b4b-cb13-49b8-b248-9b6e5eaeaab4/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -1000,7 +1198,7 @@ for chunk in agent.stream(
         print(f"Calling tools: {[tc['name'] for tc in latest_message.tool_calls]}")
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/ccaf67d7-3b9c-4086-81a8-1e14c418d8b3/r)
+> [card] [View example trace](https://smith.langchain.com/public/71e18478-8e05-40d7-ad11-3c66170a8ca4/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -1143,6 +1341,29 @@ from deepagents.middleware import FilesystemMiddleware
 
 agent = create_agent(
     model="ollama:north-mini-code-1.0",
+    tools=[search],
+    middleware=[FilesystemMiddleware(backend=StateBackend())],
+)
+```
+
+**Vercel AI Gateway**
+
+```python
+import os
+
+from langchain_openai import ChatOpenAI
+from langchain.agents import create_agent
+from deepagents.backends import StateBackend
+from deepagents.middleware import FilesystemMiddleware
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+agent = create_agent(
+    model=gateway_model,
     tools=[search],
     middleware=[FilesystemMiddleware(backend=StateBackend())],
 )
@@ -1304,6 +1525,36 @@ from deepagents.middleware import FilesystemMiddleware, MemoryMiddleware, Skills
 
 backend = StateBackend()
 model = "ollama:north-mini-code-1.0"
+
+agent = create_agent(
+    model=model,
+    tools=[search],
+    middleware=[
+        FilesystemMiddleware(backend=backend),
+        SummarizationMiddleware(model=model, backend=backend),
+        MemoryMiddleware(backend=backend, sources=["./AGENTS.md"]),
+        SkillsMiddleware(backend=backend, sources=["./skills/"]),
+    ],
+)
+```
+
+**Vercel AI Gateway**
+
+```python
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents.backends import StateBackend
+from deepagents.middleware import FilesystemMiddleware, MemoryMiddleware, SkillsMiddleware, SummarizationMiddleware
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+backend = StateBackend()
+model = gateway_model
 
 agent = create_agent(
     model=model,
@@ -1619,6 +1870,55 @@ agent = create_agent(
 )
 ```
 
+**Vercel AI Gateway**
+
+```python
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents.backends import StateBackend
+from deepagents.middleware import FilesystemMiddleware
+from deepagents.middleware.subagents import SubAgentMiddleware
+from langchain.agents import create_agent
+from langchain.agents.middleware import TodoListMiddleware
+from langchain.tools import tool
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+@tool
+def search(query: str) -> str:
+    """Search for a query and return a short summary."""
+    return f"Search results for: {query}"
+
+backend = StateBackend()
+
+agent = create_agent(
+    model=gateway_model,
+    tools=[search],
+    middleware=[
+        FilesystemMiddleware(backend=backend),
+        TodoListMiddleware(),
+        SubAgentMiddleware(
+            backend=backend,
+            subagents=[
+                {
+                    "name": "researcher",
+                    "description": "Searches and returns a structured summary.",
+                    "system_prompt": "Use the search tool to research the question and summarize key points.",
+                    "tools": [search],
+                    "model": "anthropic:claude-sonnet-4-6",
+                    "middleware": [],
+                }
+            ],
+        ),
+    ],
+)
+```
+
 See [Subagents](../../langchain/multi-agent/subagents.md).
 
 > [!NOTE]
@@ -1681,6 +1981,22 @@ agent = create_agent(model="baseten:zai-org/GLM-5.2", tools=tools, name="researc
 
 ```python
 agent = create_agent(model="ollama:north-mini-code-1.0", tools=tools, name="research_assistant")
+```
+
+**Vercel AI Gateway**
+
+```python
+import os
+
+from langchain_openai import ChatOpenAI
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+agent = create_agent(model=gateway_model, tools=tools, name="research_assistant")
 ```
 
 ### Fault tolerance
@@ -1841,6 +2157,37 @@ agent = create_agent(
 )
 ```
 
+**Vercel AI Gateway**
+
+```python
+import os
+
+from langchain_openai import ChatOpenAI
+from langchain.agents import create_agent
+from langchain.agents.middleware import ModelRetryMiddleware, ToolRetryMiddleware
+from langchain.tools import tool
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+@tool
+def search(query: str) -> str:
+    """Search for a query and return a short summary."""
+    return f"Search results for: {query}"
+
+agent = create_agent(
+    model=gateway_model,
+    tools=[search],
+    middleware=[
+        ModelRetryMiddleware(max_retries=3),
+        ToolRetryMiddleware(max_retries=2),
+    ],
+)
+```
+
 See [`ModelRetryMiddleware`](https://reference.langchain.com/python/langchain/agents/middleware/model_retry/ModelRetryMiddleware), [`ToolRetryMiddleware`](https://reference.langchain.com/python/langchain/agents/middleware/tool_retry/ToolRetryMiddleware), [Prebuilt middleware](../../langchain/middleware/built-in.md).
 
 Without another limit, an agent that keeps calling tools stops only at its recursion limit. `create_agent` sets that limit to 9,999 steps. For production agents, pass a lower `recursion_limit` in the invoke config, or cap model calls with [`ModelCallLimitMiddleware`](https://reference.langchain.com/python/langchain/agents/middleware/model_call_limit/ModelCallLimitMiddleware).
@@ -1982,6 +2329,34 @@ agent = create_agent(
 )
 ```
 
+**Vercel AI Gateway**
+
+```python
+import os
+
+from langchain_openai import ChatOpenAI
+from langchain.agents import create_agent
+from langchain.agents.middleware import PIIMiddleware
+from langchain.tools import tool
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+@tool
+def search(query: str) -> str:
+    """Search for a query and return a short summary."""
+    return f"Search results for: {query}"
+
+agent = create_agent(
+    model=gateway_model,
+    tools=[search],
+    middleware=[PIIMiddleware("email")],
+)
+```
+
 See [`PIIMiddleware`](https://reference.langchain.com/python/langchain/agents/middleware/pii/PIIMiddleware), [Prebuilt middleware](../../langchain/middleware/built-in.md).
 
 ### Steering
@@ -2116,6 +2491,34 @@ def search(query: str) -> str:
 
 agent = create_agent(
     model="ollama:north-mini-code-1.0",
+    tools=[search],
+    middleware=[HumanInTheLoopMiddleware(interrupt_on={"write_file": True})],
+)
+```
+
+**Vercel AI Gateway**
+
+```python
+import os
+
+from langchain_openai import ChatOpenAI
+from langchain.agents import create_agent
+from langchain.agents.middleware import HumanInTheLoopMiddleware
+from langchain.tools import tool
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+@tool
+def search(query: str) -> str:
+    """Search for a query and return a short summary."""
+    return f"Search results for: {query}"
+
+agent = create_agent(
+    model=gateway_model,
     tools=[search],
     middleware=[HumanInTheLoopMiddleware(interrupt_on={"write_file": True})],
 )

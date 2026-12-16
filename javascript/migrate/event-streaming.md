@@ -169,6 +169,10 @@ if (isInterrupted(result)) {
 const finalState = result;
 ```
 
+> [card] [View example trace](https://smith.langchain.com/public/b2099873-ee8f-4631-8e36-6914b7807822/r)
+>
+> Open a public LangSmith run for this example.
+
 `invoke()` returns the state, in place of `stream.output`. When the run pauses, `isInterrupted(result)` is `true`, and `result[INTERRUPT]` lists the pending interrupts. Each one has `id` and `value`, where `stream.interrupts` had `interruptId` and `payload`. To stream while the run works, use `streamMode: "values"`: when the graph pauses, it yields a chunk that passes `isInterrupted()`. Resume with `new Command({ resume: ... })` on the same thread, as before. For more, see [Interrupts](../langgraph/interrupts.md).
 
 ## Stream tool calls
@@ -225,6 +229,10 @@ for await (const [mode, chunk] of await agent.stream(inputs, {
 }
 ```
 
+> [card] [View example trace](https://smith.langchain.com/public/3f7fb378-be2e-4c90-8382-b4db85a03d62/r)
+>
+> Open a public LangSmith run for this example.
+
 > [!NOTE]
 >
 > The `tools` stream mode requires `@langchain/langgraph>=1.2.0`.
@@ -277,6 +285,10 @@ for await (const [namespace, mode, chunk] of await agent.stream(
   }
 }
 ```
+
+> [card] [View example trace](https://smith.langchain.com/public/9a71653c-77ad-420a-bf28-a07742148017/r)
+>
+> Open a public LangSmith run for this example.
 
 With `subgraphs: true`, chunks from a subagent or subgraph carry its namespace. A subagent runs inside a tool call, so its namespace has a segment that starts with `tools:`. The ID after the colon identifies the task that ran the tool, not the tool call. A subgraph's segment starts with the name of the node that runs it. Check for a `tools:` segment anywhere in the namespace, because some versions add a segment for the node that made the model call.
 
@@ -332,6 +344,10 @@ for await (const chunk of await agent.stream(inputs, { streamMode: "custom" })) 
   console.log(chunk);
 }
 ```
+
+> [card] [View example trace](https://smith.langchain.com/public/99328676-9438-4011-bf76-cb7b12434c4e/r)
+>
+> Open a public LangSmith run for this example.
 
 A stream transformer turned protocol events into a projection on `stream.extensions`. With `stream()`, write the data where it is produced: call `config.writer?.(...)` in a tool or node, or `runtime.writer?.(...)` in a middleware hook, and read it with `streamMode: "custom"`. A transformer that only reshaped events from other stream modes becomes code in your loop over those modes. Transformers passed in `streamTransformers` to `createAgent` or `createMiddleware` run only on event streaming. For more, see [Custom data](../langgraph/streaming.md#custom-data).
 

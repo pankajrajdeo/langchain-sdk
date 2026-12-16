@@ -87,7 +87,7 @@ for chunk in graph.stream(inputs, stream_mode="updates"):
 | `debug` | `bool` | No | Whether to enable verbose logging for graph execution.  When enabled, prints detailed information about each node execution, state updates, and transitions during agent runtime. Useful for debugging middleware behavior and understanding agent execution flow. (default: `False`) |
 | `name` | `str \| None` | No | An optional name for the `CompiledStateGraph`.  This name will be automatically used when adding the agent graph to another graph as a subgraph node - particularly useful for building multi-agent systems. (default: `None`) |
 | `cache` | `BaseCache[Any] \| None` | No | An optional `BaseCache` instance to enable caching of graph execution. (default: `None`) |
-| `transformers` | `Sequence[TransformerFactory] \| None` | No | Optional sequence of scope-aware `StreamTransformer` factories to register on the compiled graph in addition to the agent defaults. Each factory is invoked as `factory(scope)` so every invocation receives a fresh instance. The final order on the compiled graph is: `ToolCallTransformer`, then any factories declared by middleware via `AgentMiddleware.transformers`, then any factories supplied here. (default: `None`) |
+| `transformers` | `Sequence[TransformerFactory] \| None` | No | Optional sequence of scope-aware `StreamTransformer` factories to register on the compiled graph in addition to the agent defaults. Each factory is invoked as `factory(scope)` so every invocation receives a fresh instance. The final order on the compiled graph is: `ToolCallTransformer`, then any factories declared by middleware via `AgentMiddleware.transformers`, then any factories supplied here.  !!! warning "Deprecated"     Deprecated since langchain 1.7.0 and will be removed in 2.0.0,     along with `AgentMiddleware.transformers`. Stream transformers     only apply to event streaming (`stream_events(version="v3")`),     which is deprecated. To stream custom data, write it with     `get_stream_writer()` and read it with `stream_mode="custom"`. (default: `None`) |
 
 ## Returns
 
@@ -97,4 +97,4 @@ A compiled `StateGraph` that can be used for chat interactions.
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langchain/blob/46707462845632924d7f262f80ca8eac9cd3a557/libs/langchain_v1/langchain/agents/factory.py#L895)
+[View source on GitHub](https://github.com/langchain-ai/langchain/blob/10e49245bf80fac129416d3857e21cc03abd7db8/libs/langchain_v1/langchain/agents/factory.py#L906)

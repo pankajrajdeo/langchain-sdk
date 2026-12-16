@@ -50,7 +50,7 @@ This operation fails if an override already exists for the dataset (use PATCH to
 
 ## OpenAPI
 
-**/langsmith/langsmith-platform-openapi.json post /datasets/{dataset_id}/experiment-view-overrides**
+**/langsmith/langsmith-platform-openapi.json post /api/v1/platform/datasets/{dataset_id}/experiment-view-overrides**
 
 ````yaml
 openapi: 3.1.0
@@ -218,7 +218,7 @@ tags:
   - name: user-groups
   - name: users
 paths:
-  /datasets/{dataset_id}/experiment-view-overrides:
+  /api/v1/platform/datasets/{dataset_id}/experiment-view-overrides:
     post:
       tags:
         - experiment-view-overrides
@@ -303,17 +303,7 @@ paths:
                 $ref: >-
                   #/components/schemas/experiment_view_overrides.ExperimentViewOverride
         '400':
-          description: >-
-            Invalid request data" example({"error":"column_overrides field is
-            required"})
-          content:
-            application/json:
-              schema:
-                type: object
-                additionalProperties:
-                  type: string
-        '401':
-          description: Unauthorized access" example({"error":"Unauthorized"})
+          description: Invalid request data
           content:
             application/json:
               schema:
@@ -321,9 +311,7 @@ paths:
                 additionalProperties:
                   type: string
         '404':
-          description: >-
-            Dataset not found" example({"error":"dataset not found or not
-            accessible"})
+          description: Dataset not found
           content:
             application/json:
               schema:
@@ -331,9 +319,7 @@ paths:
                 additionalProperties:
                   type: string
         '409':
-          description: >-
-            Override already exists" example({"error":"experiment view override
-            already exists"})
+          description: Override already exists
           content:
             application/json:
               schema:
@@ -341,18 +327,7 @@ paths:
                 additionalProperties:
                   type: string
         '422':
-          description: >-
-            Validation error" example({"error":"column name at index 0 must
-            start with one of: inputs, outputs, reference_outputs, feedback,
-            metrics, attachments, metadata"})
-          content:
-            application/json:
-              schema:
-                type: object
-                additionalProperties:
-                  type: string
-        '500':
-          description: Internal server error" example({"error":"internal server error"})
+          description: Validation error
           content:
             application/json:
               schema:

@@ -1,6 +1,6 @@
 ---
 title: "event"
-description: "Event names are of the format: on_[runnable_type]_(start|stream|end)."
+description: "Event names are of the format: on_[runnable_type]_(start|stream|end|error)."
 source: "https://reference.langchain.com/python/langchain-core/runnables/schema/BaseStreamEvent/event"
 category: "reference"
 tags: [reference, langchain-core, runnables, schema, basestreamevent, event]
@@ -12,7 +12,7 @@ tags: [reference, langchain-core, runnables, schema, basestreamevent, event]
 
 📖 [View in docs](https://reference.langchain.com/python/langchain-core/runnables/schema/BaseStreamEvent/event)
 
-Event names are of the format: `on_[runnable_type]_(start|stream|end)`.
+Event names are of the format: `on_[runnable_type]_(start|stream|end|error)`.
 
 Runnable types are one of:
 
@@ -41,4 +41,4 @@ event: str
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langchain/blob/4ff349f6f030ec4b6aefb0813f65077980d0b283/libs/core/langchain_core/runnables/schema.py#L102)
+[View source on GitHub](https://github.com/langchain-ai/langchain/blob/7f785342578c8a3b0353fdf2fa25438c57c8f84c/libs/core/langchain_core/runnables/schema.py#L102)

@@ -140,7 +140,7 @@ See constructor for the full argument list.
 |------|------|----------|-------------|
 | `backend` | `BackendProtocol` | Yes | Backend instance (e.g. `StateBackend()`). |
 | `sources` | `Sequence[SkillSource]` | Yes | List of skill sources.  Each entry is either a bare path (e.g. `'/skills/user/'`) or a `(path, label)` tuple (e.g. `('/home/me/.claude/skills', 'User Claude')`). Labels are rendered as `**{label} Skills**` in the system prompt (do not include the trailing `Skills` in your label). |
-| `system_prompt` | `str \| None` | No | System-prompt fragment template. Must contain `{skills_locations}`, `{skills_load_warnings}`, and `{skills_list}` slots for runtime substitution. Pass `None` to skip appending entirely (skills are still loaded into `state["skills_metadata"]`). (default: `SKILLS_SYSTEM_PROMPT`) |
+| `system_prompt` | `str \| None` | No | System-prompt fragment template. Must contain `{skills_locations}`, `{skills_load_warnings}`, and `{skills_list}` slots for runtime substitution. The optional `{skill_script_usage}` slot describes backend execution support. Pass `None` to skip appending entirely (skills are still loaded into `state["skills_metadata"]`). (default: `SKILLS_SYSTEM_PROMPT`) |
 | `tools` | `Sequence[BaseTool \| Callable[..., Any]] \| SkillToolResolver \| None` | No | Tools the model sees only after reading a skill that lists them in `metadata.include_tools`.  A list of tools, or a `SkillToolResolver` that returns the tools for a name. Plain functions in a list are converted to tools, as `create_agent` does. (default: `None`) |
 
 ## Extends
@@ -191,4 +191,4 @@ __init__(
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/fcd20d61f2fee5c66257378e66e52e8aac9a3de8/libs/deepagents/deepagents/middleware/skills.py#L906)
+[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/189ccb850c82c66cf11f2f3e5c781bbe3ac25f6b/libs/deepagents/deepagents/middleware/skills.py#L906)

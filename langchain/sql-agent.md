@@ -654,6 +654,10 @@ for step in agent.stream(
     step["data"]["messages"][-1].pretty_print()
 ```
 
+> [card] [View example trace](https://smith.langchain.com/public/fa76965e-9cb1-49c0-93a6-1ff78fd9b044/r)
+>
+> Open a public LangSmith run for this example.
+
 ```
 ================================ Human Message =================================
 
@@ -930,6 +934,10 @@ The agent correctly wrote a query, checked the query, and ran it to inform its f
 >     system_prompt=system_prompt,
 > )
 ```
+>
+> > [card] [View example trace](https://smith.langchain.com/public/ba53fab6-cf60-407d-99c6-a80e3fd2ba3a/r)
+> >
+> > Open a public LangSmith run for this example.
 
 **7. Implement human-in-the-loop review**
 
@@ -956,6 +964,10 @@ agent = create_agent(
 )
 ```
 
+> [card] [View example trace](https://smith.langchain.com/public/3321ab9d-d516-4257-ac11-5178df6f0ffe/r)
+>
+> Open a public LangSmith run for this example.
+
 > [!NOTE]
 >
 > We've added a [checkpointer](short-term-memory.md) to our agent to allow execution to be paused and resumed. See the [human-in-the-loop guide](human-in-the-loop.md) for details on this as well as available middleware configurations.
@@ -980,6 +992,10 @@ for step in agent.stream(
     else:
         step["data"]["messages"][-1].pretty_print()
 ```
+
+> [card] [View example trace](https://smith.langchain.com/public/5a25369a-e236-48c3-9bf5-63bce1308cef/r)
+>
+> Open a public LangSmith run for this example.
 
 ```
 ...
@@ -1010,6 +1026,10 @@ for step in agent.stream(
     else:
         step["data"]["messages"][-1].pretty_print()
 ```
+
+> [card] [View example trace](https://smith.langchain.com/public/d88ed5e5-b304-45be-9024-01a59803dd12/r)
+>
+> Open a public LangSmith run for this example.
 
 ```
 ================================== Ai Message ==================================

@@ -11,5 +11,5 @@ tags: [index, langsmith, agent-server-api, streaming]
 
 ## Files
 
-- [Protocol v2 Command](protocol-v2-command.md) - Send a single protocol command scoped to a thread. The request body is a ProtocolCommand envelope with a method (e.g. run.start, input.respond, agent.getTree) and method-specific params. The response...
-- [Protocol v2 Event Stream (SSE)](protocol-v2-event-stream-sse.md) - Open a connection-scoped SSE event stream for a thread. The request body is a ProtocolEventStreamRequest carrying channel and namespace filters; the server replies with Content-Type...
+- [Protocol v2 Command](protocol-v2-command.md) - Deprecated: start and stream runs with POST /threads/{thread_id}/runs/stream and rejoin a thread with GET /threads/{thread_id}/stream instead.
+- [Protocol v2 Event Stream (SSE)](protocol-v2-event-stream-sse.md) - Deprecated: start and stream runs with POST /threads/{thread_id}/runs/stream and rejoin a thread with GET /threads/{thread_id}/stream instead.

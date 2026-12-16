@@ -1742,7 +1742,7 @@ See the [Gemini API docs](https://ai.google.dev/gemini-api/docs/thinking) for mo
 
 > [!NOTE]
 >
-> Gemini 3 may raise 4xx errors if thought signatures are not passed back with tool call responses. Upgrade to `langchain-google-genai >= 3.1.0` to ensure this is handled correctly. On the Gemini Developer API, `gemini-2.5-flash` and `gemini-2.5-pro` have the same requirement from December 1, 2026, and need `langchain-google-genai >= 4.5.4`.
+> Gemini 3 may raise 4xx errors if thought signatures are not passed back with tool call responses. On the Gemini Developer API, `gemini-2.5-flash` and `gemini-2.5-pro` have the same requirement from December 1, 2026, and need `langchain-google-genai` 4.5.4 or later.
 
 Signatures appear in `AIMessage` responses:
 

@@ -14,6 +14,10 @@ tags: [reference, langchain, agents, middleware, internal_call_transformer, inte
 
 Return metadata that marks a model call as internal to middleware.
 
+!!! warning "Deprecated"
+    Deprecated since langchain 1.7.0 and will be removed in 1.8.0. Tag the
+    model call's config with `langgraph.constants.TAG_NOSTREAM` instead.
+
 ## Signature
 
 ```python
@@ -28,4 +32,4 @@ A mapping to merge into a model call's `config["metadata"]`.
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langchain/blob/46707462845632924d7f262f80ca8eac9cd3a557/libs/langchain_v1/langchain/agents/middleware/internal_call_transformer.py#L34)
+[View source on GitHub](https://github.com/langchain-ai/langchain/blob/10e49245bf80fac129416d3857e21cc03abd7db8/libs/langchain_v1/langchain/agents/middleware/internal_call_transformer.py#L53)

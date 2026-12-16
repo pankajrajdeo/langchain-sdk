@@ -27,9 +27,8 @@ Summarization middleware.
 ## Methods
 
 - [`default_retry_on()`](https://reference.langchain.com/python/langchain/agents/middleware/summarization/default_retry_on)
-- [`internal_call_metadata()`](https://reference.langchain.com/python/langchain/agents/middleware/summarization/internal_call_metadata)
 - [`init_chat_model()`](https://reference.langchain.com/python/langchain/agents/middleware/summarization/init_chat_model)
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langchain/blob/46707462845632924d7f262f80ca8eac9cd3a557/libs/langchain_v1/langchain/agents/middleware/summarization.py)
+[View source on GitHub](https://github.com/langchain-ai/langchain/blob/10e49245bf80fac129416d3857e21cc03abd7db8/libs/langchain_v1/langchain/agents/middleware/summarization.py)

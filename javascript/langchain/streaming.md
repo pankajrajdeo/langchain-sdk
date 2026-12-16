@@ -657,7 +657,101 @@ for await (const chunk of await agent.stream(
  */
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/1a44de1f-817d-4511-9eaa-912b7c8a0053/r)
+**Vercel AI Gateway**
+
+```ts
+import { ChatOpenAI } from "@langchain/openai";
+import { createAgent, tool } from "langchain";
+import { uuid7 } from "langsmith";
+import { MemorySaver } from "@langchain/langgraph";
+import z from "zod";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const getWeather = tool(
+  async ({ city }) => {
+    return `The weather in ${city} is always sunny!`;
+  },
+  {
+    name: "get_weather",
+    description: "Get weather for a given city.",
+    schema: z.object({
+      city: z.string(),
+    }),
+  },
+);
+
+const agent = createAgent({
+  model: gatewayModel,
+  tools: [getWeather],
+  checkpointer: new MemorySaver(),
+});
+
+const config = { configurable: { thread_id: uuid7() } };
+
+for await (const chunk of await agent.stream(
+  { messages: [{ role: "user", content: "what is the weather in sf" }] },
+  { ...config, streamMode: "updates" },
+)) {
+  const [step, content] = Object.entries(chunk)[0];
+  console.log(`step: ${step}`);
+  console.log(`content: ${JSON.stringify(content, null, 2)}`);
+}
+/**
+ * step: model_request
+ * content: {
+ *   "messages": [
+ *     {
+ *       "kwargs": {
+ *         // ...
+ *         "tool_calls": [
+ *           {
+ *             "name": "get_weather",
+ *             "args": {
+ *               "city": "San Francisco"
+ *             },
+ *             "type": "tool_call",
+ *             "id": "call_0qLS2Jp3MCmaKJ5MAYtr4jJd"
+ *           }
+ *         ],
+ *         // ...
+ *       }
+ *     }
+ *   ]
+ * }
+ * step: tools
+ * content: {
+ *   "messages": [
+ *     {
+ *       "kwargs": {
+ *         "content": "The weather in San Francisco is always sunny!",
+ *         "name": "get_weather",
+ *         // ...
+ *       }
+ *     }
+ *   ]
+ * }
+ * step: model_request
+ * content: {
+ *   "messages": [
+ *     {
+ *       "kwargs": {
+ *         "content": "The latest update says: The weather in San Francisco is always sunny!\n\nIf you'd like real-time details (current temperature, humidity, wind, and today's forecast), I can pull the latest data for you. Want me to fetch that?",
+ *         // ...
+ *       }
+ *     }
+ *   ]
+ * }
+ */
+```
+
+> [card] [View example trace](https://smith.langchain.com/public/f8054cad-cb22-47e9-9111-3cf673daf19c/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -853,7 +947,7 @@ for await (const [token, metadata] of await agent.stream(
 }
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/8d0eb194-4ce1-4fed-bba4-09b321519ddf/r)
+> [card] [View example trace](https://smith.langchain.com/public/e32045f7-a0d4-41a1-a561-77b33de737a2/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -1195,6 +1289,65 @@ for await (const [streamMode, chunk] of await agent.stream(
 
 console.log(structuredResponse);
 ```
+
+**Vercel AI Gateway**
+
+```ts
+import { ChatOpenAI } from "@langchain/openai";
+import { createAgent, toolStrategy } from "langchain";
+import * as z from "zod";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const ContactInfo = z.object({
+  name: z.string().describe("The person's name"),
+  email: z.string().describe("The person's email"),
+});
+
+const agent = createAgent({
+  model: gatewayModel,
+  tools: [],
+  responseFormat: toolStrategy(ContactInfo),
+});
+
+let structuredResponse:
+  | z.infer<typeof ContactInfo>
+  | null
+  | undefined = null;
+
+for await (const [streamMode, chunk] of await agent.stream(
+  {
+    messages: [
+      {
+        role: "user",
+        content: "Extract contact info: Alice Smith, alice@example.com",
+      },
+    ],
+  },
+  { streamMode: ["messages", "values"] },
+)) {
+  if (streamMode === "messages") {
+    const [token] = chunk;
+    for (const toolChunk of token.tool_call_chunks ?? []) {
+      console.log(toolChunk.args ?? "");
+    }
+  } else if (streamMode === "values") {
+    structuredResponse = chunk.structuredResponse;
+  }
+}
+
+console.log(structuredResponse);
+```
+
+> [card] [View example trace](https://smith.langchain.com/public/c5f3075b-45b5-4f1e-9d87-17392f2bf4a8/r)
+>
+> Open a public LangSmith run for this example.
 
 With the [provider strategy](structured-output.md#provider-strategy), read the same field from the final state. This strategy does not use a tool call to return the structured response.
 

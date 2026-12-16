@@ -7,12 +7,12 @@ tags: [index, reference, python, langchain, agents, middleware]
 
 # reference/python/langchain/agents/middleware
 
-31 pages here, 536 pages including subdirectories.
+31 pages here, 538 pages including subdirectories.
 
 ## Directories
 
 - [_execution/](_execution/_index.md) - 30 pages
-- [_redaction/](_redaction/_index.md) - 28 pages
+- [_redaction/](_redaction/_index.md) - 29 pages
 - [_retry/](_retry/_index.md) - 6 pages
 - [_trace_policy/](_trace_policy/_index.md) - 1 page
 - [auto_mode/](auto_mode/_index.md) - 9 pages
@@ -25,17 +25,17 @@ tags: [index, reference, python, langchain, agents, middleware]
 - [model_refusal/](model_refusal/_index.md) - 4 pages
 - [model_retry/](model_retry/_index.md) - 15 pages
 - [model_router/](model_router/_index.md) - 17 pages
-- [pii/](pii/_index.md) - 22 pages
+- [pii/](pii/_index.md) - 26 pages
 - [provider_tool_search/](provider_tool_search/_index.md) - 7 pages
 - [shell_tool/](shell_tool/_index.md) - 33 pages
-- [summarization/](summarization/_index.md) - 25 pages
+- [summarization/](summarization/_index.md) - 24 pages
 - [todo/](todo/_index.md) - 19 pages
 - [tool_call_limit/](tool_call_limit/_index.md) - 20 pages
-- [tool_emulator/](tool_emulator/_index.md) - 8 pages
+- [tool_emulator/](tool_emulator/_index.md) - 7 pages
 - [tool_error/](tool_error/_index.md) - 9 pages
 - [tool_retry/](tool_retry/_index.md) - 15 pages
 - [tool_search/](tool_search/_index.md) - 31 pages
-- [tool_selection/](tool_selection/_index.md) - 19 pages
+- [tool_selection/](tool_selection/_index.md) - 18 pages
 - [types/](types/_index.md) - 74 pages
 
 ## Files

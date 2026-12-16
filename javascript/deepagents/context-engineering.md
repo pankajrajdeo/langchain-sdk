@@ -152,6 +152,27 @@ const agent = await createDeepAgent({
 });
 ```
 
+**Vercel AI Gateway**
+
+```ts
+import { ChatOpenAI } from "@langchain/openai";
+import { createDeepAgent } from "deepagents";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const agent = await createDeepAgent({
+  model: gatewayModel,
+  systemPrompt: `You are a research assistant specializing in scientific literature.
+  Always cite sources. Use subagents for parallel research on different topics.`,
+});
+```
+
 The `systemPrompt` parameter is static which means it does not change per invocation.
 For some use cases you may want a dynamic prompt: for example, to tell the model "You have admin access" vs "You have read-only access," or to inject user preferences like "User prefers concise responses" from [long-term memory](#long-term-memory).
 If your prompt depends on context or `runtime.store`, use `dynamicSystemPromptMiddleware` to build context-aware instructions.
@@ -245,6 +266,26 @@ const agent = await createDeepAgent({
 });
 ```
 
+**Vercel AI Gateway**
+
+```ts
+import { ChatOpenAI } from "@langchain/openai";
+import { createDeepAgent } from "deepagents";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const agent = await createDeepAgent({
+  model: gatewayModel,
+  memory: ["/project/AGENTS.md", "~/.deepagents/preferences.md"],
+});
+```
+
 Unlike skills, memory is always injected—there is no progressive disclosure. Keep memory minimal to avoid context overload; use [skills](skills.md) for detailed workflows and domain-specific content. See [Memory](customization.md#memory) for configuration details.
 
 To generate a repository wiki that coding agents discover through `AGENTS.md`, see [OpenWiki](../../openwiki/overview.md).
@@ -330,6 +371,26 @@ const agent = await createDeepAgent({
 });
 ```
 
+**Vercel AI Gateway**
+
+```ts
+import { ChatOpenAI } from "@langchain/openai";
+import { createDeepAgent } from "deepagents";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const agent = await createDeepAgent({
+  model: gatewayModel,
+  skills: ["/skills/research/", "/skills/web-search/"],
+});
+```
+
 Keep each skill focused on a single workflow or domain; broad or overlapping skills dilute relevance and bloat context when loaded. Within a skill, keep the main content concise and move detailed reference material to separate files that are referenced in the skill file. Put always-relevant conventions in [memory](#memory). See [Skills](skills.md) for authoring and configuration.
 
 ### Tool prompts
@@ -377,7 +438,7 @@ order status. Always filter by the provided status.`,
 );
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/87c7fe2e-32d1-4fbd-8c81-a040d923ff8d/r)
+> [card] [View example trace](https://smith.langchain.com/public/233fff34-935d-4713-a1cc-73c5f27835e3/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -673,6 +734,52 @@ const result = await agent.invoke(
 );
 ```
 
+**Vercel AI Gateway**
+
+```ts
+import { ChatOpenAI } from "@langchain/openai";
+import { createDeepAgent } from "deepagents";
+import { tool } from "langchain";
+import type { ToolRuntime } from "@langchain/core/tools";
+import * as z from "zod";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const contextSchema = z.object({
+  userId: z.string(),
+  apiKey: z.string(),
+});
+
+const fetchUserData = tool(
+  async (input, runtime: ToolRuntime<unknown, typeof contextSchema>) => {
+    const userId = runtime.context?.userId;
+    return `Data for user ${userId}: ${input.query}`;
+  },
+  {
+    name: "fetch_user_data",
+    description: "Fetch data for the current user",
+    schema: z.object({ query: z.string() }),
+  },
+);
+
+const agent = await createDeepAgent({
+  model: gatewayModel,
+  tools: [fetchUserData],
+  contextSchema,
+});
+
+const result = await agent.invoke(
+  { messages: [{ role: "user", content: "Get my recent activity" }] },
+  { context: { userId: "user-123", apiKey: "sk-..." } },
+);
+```
+
 Runtime context **propagates to all subagents**. When a subagent runs, it receives the same runtime context as the parent. See [Subagents](subagents.md#context-management) for per-subagent context (namespaced keys).
 
 ## Custom state schema
@@ -829,7 +936,7 @@ Subagents solve the **context bloat problem**. When the main agent uses tools wi
    };
 ```
 
-   > [card] [View example trace](https://smith.langchain.com/public/36e07bad-8a27-4129-a085-ae93b6bf2a06/r)
+   > [card] [View example trace](https://smith.langchain.com/public/b41d8101-cd05-46ff-9fa5-1c7a6e1095d7/r)
    >
    > Open a public LangSmith run for this example.
 
@@ -1007,7 +1114,39 @@ const agent = await createDeepAgent({
 });
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/a68730ca-9cf4-4a75-889d-ecc8f125f508/r)
+**Vercel AI Gateway**
+
+```ts
+import { ChatOpenAI } from "@langchain/openai";
+import {
+  CompositeBackend,
+  createDeepAgent,
+  StateBackend,
+  StoreBackend,
+} from "deepagents";
+import { InMemoryStore } from "@langchain/langgraph";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const agent = await createDeepAgent({
+  model: gatewayModel,
+  store: new InMemoryStore(),
+  backend: new CompositeBackend(new StateBackend(), {
+    "/memories/": new StoreBackend({
+      namespace: () => ["memories"],
+    }),
+  }),
+  systemPrompt: `When users tell you their preferences, save them to /memories/user_preferences.txt so you remember them in future conversations.`,
+});
+```
+
+> [card] [View example trace](https://smith.langchain.com/public/379c1130-1b93-43f2-9098-c839479f374d/r)
 >
 > Open a public LangSmith run for this example.
 

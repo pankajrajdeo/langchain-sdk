@@ -34,7 +34,7 @@ appropriate permissions for the dataset.
 
 ## OpenAPI
 
-**/langsmith/langsmith-platform-openapi.json delete /datasets/{dataset_id}/experiment-view-overrides/{id}**
+**/langsmith/langsmith-platform-openapi.json delete /api/v1/platform/datasets/{dataset_id}/experiment-view-overrides/{id}**
 
 ````yaml
 openapi: 3.1.0
@@ -202,7 +202,7 @@ tags:
   - name: user-groups
   - name: users
 paths:
-  /datasets/{dataset_id}/experiment-view-overrides/{id}:
+  /api/v1/platform/datasets/{dataset_id}/experiment-view-overrides/{id}:
     delete:
       tags:
         - experiment-view-overrides
@@ -252,17 +252,7 @@ paths:
         '204':
           description: Successfully deleted experiment view override (no content returned)
         '400':
-          description: >-
-            Invalid ID format" example({"error":"invalid experiment view
-            override ID format"})
-          content:
-            application/json:
-              schema:
-                type: object
-                additionalProperties:
-                  type: string
-        '401':
-          description: Unauthorized access" example({"error":"Unauthorized"})
+          description: Invalid ID format
           content:
             application/json:
               schema:
@@ -270,17 +260,7 @@ paths:
                 additionalProperties:
                   type: string
         '404':
-          description: >-
-            Override not found" example({"error":"experiment view override not
-            found"})
-          content:
-            application/json:
-              schema:
-                type: object
-                additionalProperties:
-                  type: string
-        '500':
-          description: Internal server error" example({"error":"internal server error"})
+          description: Override not found
           content:
             application/json:
               schema:

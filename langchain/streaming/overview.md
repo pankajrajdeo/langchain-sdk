@@ -265,7 +265,45 @@ for chunk in agent.stream(  # [!code highlight]
             print(f"content: {data['messages'][-1].content_blocks}")
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/d03fd07d-595e-403a-9ac0-9aed4b9d5e6d/r)
+**Vercel AI Gateway**
+
+```python
+import os
+
+from langchain_openai import ChatOpenAI
+from langchain.agents import create_agent
+from langchain_core.utils.uuid import uuid7
+from langgraph.checkpoint.memory import InMemorySaver
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+def get_weather(city: str) -> str:
+    """Get weather for a given city."""
+    return f"It's always sunny in {city}!"
+
+agent = create_agent(
+    model=gateway_model,
+    tools=[get_weather],
+    checkpointer=InMemorySaver()
+)
+config = {"configurable": {"thread_id": str(uuid7())}}
+for chunk in agent.stream(  # [!code highlight]
+    {"messages": [{"role": "user", "content": "What is the weather in SF?"}]},
+    config=config,
+    stream_mode="updates",
+    version="v2",  # [!code highlight]
+):
+    if chunk["type"] == "updates":  # [!code highlight]
+        for step, data in chunk["data"].items():  # [!code highlight]
+            print(f"step: {step}")
+            print(f"content: {data['messages'][-1].content_blocks}")
+```
+
+> [card] [View example trace](https://smith.langchain.com/public/e8df27e5-4ab1-4755-aa81-0aa98c6cc185/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -533,7 +571,7 @@ for chunk in agent.stream(
         print(text[0]["text"], end="")
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/bd79ab0d-e2eb-4775-838a-7404d3c8a453/r)
+> [card] [View example trace](https://smith.langchain.com/public/9cfa7a90-17ef-4d08-a147-074b48230295/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -861,6 +899,63 @@ for chunk in agent.stream(
 
 print(structured_response)
 ```
+
+**Vercel AI Gateway**
+
+```python
+import os
+
+from langchain_openai import ChatOpenAI
+from langchain.agents import create_agent
+from langchain.agents.structured_output import ToolStrategy
+from langchain.messages import AIMessageChunk
+from pydantic import BaseModel, Field
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+class ContactInfo(BaseModel):
+    """Contact information for a person."""
+
+    name: str = Field(description="The person's name")
+    email: str = Field(description="The person's email")
+
+agent = create_agent(
+    model=gateway_model,
+    tools=[],
+    response_format=ToolStrategy(ContactInfo),
+)
+
+structured_response = None
+for chunk in agent.stream(
+    {
+        "messages": [
+            {
+                "role": "user",
+                "content": "Extract contact info: Alice Smith, alice@example.com",
+            }
+        ]
+    },
+    stream_mode=["messages", "values"],
+    version="v2",
+):
+    if chunk["type"] == "messages":
+        token, _metadata = chunk["data"]
+        if isinstance(token, AIMessageChunk):
+            for tool_chunk in token.tool_call_chunks or []:
+                print(tool_chunk.get("args") or "")
+    elif chunk["type"] == "values":
+        structured_response = chunk["data"].get("structured_response")
+
+print(structured_response)
+```
+
+> [card] [View example trace](https://smith.langchain.com/public/8dd3fd60-0068-4fff-ab35-ebbb2ec7c7ed/r)
+>
+> Open a public LangSmith run for this example.
 
 With the [provider strategy](../structured-output.md#provider-strategy), read the same field from the final state. This strategy does not use a tool call to return the structured response.
 

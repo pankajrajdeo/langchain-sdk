@@ -340,7 +340,7 @@ ai_msg.tool_calls
 
 > [!NOTE]
 >
-> Strict tool use requires `langchain-anthropic>=1.1.0`. See the [Claude docs](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use) for supported models.
+> See the [Claude docs](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use) for supported models.
 
 Anthropic supports opt-in [strict schema adherence to tool calls](https://platform.claude.com/docs/en/build-with-claude/structured-outputs). This guarantees that tool names and arguments are validated and correctly typed through constrained decoding.
 
@@ -543,7 +543,7 @@ Complete args: {'title': 'Artificial Intelligence: An Overview', 'content': '# A
 
 > [!NOTE]
 >
-> Programmatic tool calling requires `langchain-anthropic>=1.3.0`. See the [Claude docs](https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling) for supported models.
+> See the [Claude docs](https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling) for supported models.
 
 Tools can be configured to be callable from Claude's [code execution](#code-execution) environment, reducing latency and token consumption in contexts involving large data processing or multi-tool workflows.
 
@@ -1711,8 +1711,6 @@ Clear tool results from the context to reduce token usage while preserving the c
 
 > [!NOTE]
 >
-> **Context management is supported since `langchain-anthropic>=0.3.21`**
->
 > You must specify the `context-management-2025-06-27` beta header to apply context management to your model calls.
 
 ```python
@@ -1736,7 +1734,6 @@ Claude Opus 4.6 and later support automatic [server-side compaction](https://pla
 > **Automatic compaction requirements:**
 >
 > * Claude Opus 4.6 or later
-> * `langchain-anthropic>=1.3.0`
 > * `compact-2026-01-12` beta header
 
 ```python
@@ -1765,7 +1762,7 @@ When a compaction event is triggered, `ChatAnthropic` will return [compaction bl
 
 > [!NOTE]
 >
-> Structured output requires `langchain-anthropic>=1.1.0`. See the [Claude docs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) for supported models.
+> See the [Claude docs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) for supported models.
 
 Anthropic supports a native [structured output feature](https://platform.claude.com/docs/en/build-with-claude/structured-outputs), which guarantees that its responses adhere to a given schema.
 
@@ -2021,9 +2018,7 @@ Claude can use a server-side [code execution tool](https://platform.claude.com/d
 
 > [!NOTE]
 >
-> Anthropic's `2025-08-25` code execution tools are supported since `langchain-anthropic>=1.0.3`.
->
-> The legacy [`2025-05-22`](https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool#upgrade-to-latest-tool-version) tool is supported since `langchain-anthropic>=0.3.14`.
+> LangChain supports Anthropic's `2025-08-25` code execution tools and the legacy [`2025-05-22`](https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool#upgrade-to-latest-tool-version) tool.
 
 > [!NOTE]
 >
@@ -2355,10 +2350,6 @@ Claude supports client-side [computer use](https://platform.claude.com/docs/en/a
 ### Remote MCP
 
 Claude can use a server-side [MCP connector tool](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector) for model-generated calls to remote MCP servers.
-
-> [!NOTE]
->
-> **Remote MCP is supported since `langchain-anthropic>=0.3.14`**
 
 > [tab] Anthropic type
 >
@@ -2701,10 +2692,6 @@ Claude can use a server-side [web fetching tool](https://platform.claude.com/doc
 
 Claude can use a server-side [web search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool) to run searches and ground its responses with citations.
 
-> [!NOTE]
->
-> **Web search tool is supported since `langchain-anthropic>=0.3.13`**
-
 > [tab] Anthropic type
 >
 ```python
@@ -2767,10 +2754,6 @@ Claude can use a server-side [web search tool](https://platform.claude.com/docs/
 ### Memory tool
 
 Claude supports a memory tool for client-side storage and retrieval of context across conversational threads. See the [memory tool documentation](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool) for details.
-
-> [!NOTE]
->
-> **Anthropic's built-in memory tool is supported since `langchain-anthropic>=0.3.21`**
 
 > [tab] Anthropic type
 >

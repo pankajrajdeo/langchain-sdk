@@ -473,6 +473,7 @@ components:
         - update_bulk_export_destination
         - delete_bulk_export_destination
         - update_ttl_settings
+        - update_workspace_pat_access_policy
         - update_usage_limit
         - delete_usage_limit
         - create_model_price_map
@@ -751,6 +752,7 @@ components:
         - login
         - send_sso_email_confirmation
         - confirm_sso_user_email
+        - provision_sso_user
         - execute_custom_code
         - generate_dataset
         - evaluate_experiment
@@ -1529,6 +1531,13 @@ components:
           description: >-
             Agent the request was refused for because it is disabled, or whose
             access token named another agent than the API key.
+        sso_provisioning:
+          anyOf:
+            - $ref: '#/components/schemas/AuditLogSSOProvisioning'
+            - type: 'null'
+          description: >-
+            Memberships SSO just-in-time provisioning created at the user's
+            sign-in. The user is the actor.
       type: object
       title: AuditLogEnrichments
       description: Non-indexed request metadata stored in the enrichments JSONB column.
@@ -1691,6 +1700,39 @@ components:
       description: >-
         Agent a request was refused or flagged for, and how the request named
         it.
+    AuditLogSSOProvisioning:
+      properties:
+        method:
+          type: string
+          enum:
+            - saml
+            - oidc
+            - self_hosted_oidc
+          title: Method
+          description: >-
+            How the user signed in: SAML SSO, an organization's OIDC SSO, or a
+            self-hosted instance's OIDC SSO.
+        organization_role_id:
+          type: string
+          title: Organization Role Id
+          description: >-
+            Role of the created organization membership, set when the user was
+            not already a member.
+        workspace_role_id:
+          type: string
+          title: Workspace Role Id
+          description: Role of the created workspace memberships.
+        workspace_ids:
+          items:
+            type: string
+          type: array
+          title: Workspace Ids
+          description: Workspaces the user was added to.
+      type: object
+      required:
+        - method
+      title: AuditLogSSOProvisioning
+      description: Memberships SSO just-in-time provisioning created at the user's sign-in.
     AuditLogAgentAccessTokenTrigger:
       properties:
         kind:

@@ -206,6 +206,36 @@ agent.invoke(
 )
 ```
 
+**Vercel AI Gateway**
+
+```python
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import create_deep_agent
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+def get_weather(city: str) -> str:
+    """Get weather for a given city."""
+    return f"It's always sunny in {city}!"
+
+agent = create_deep_agent(
+    model=gateway_model,
+    tools=[get_weather],
+    system_prompt="You are a helpful assistant",
+)
+
+# Run the agent
+agent.invoke(
+    {"messages": [{"role": "user", "content": "what is the weather in sf"}]}
+)
+```
+
 > [card] [View example trace](https://smith.langchain.com/public/32322acb-318b-40e0-98e6-4d2703087de0/r)
 >
 > Open a public LangSmith run for this example.
@@ -435,7 +465,7 @@ For Anthropic and Amazon Bedrock models, `create_deep_agent` automatically appli
 
 Prompt caching is enabled by default when the model is a `ChatAnthropic` instance, such as one created from an `anthropic:` model string, or a Bedrock model (Claude or Nova). No configuration is required.
 
-A `langsmith:anthropic/...` model string for [LLM Gateway](langsmith/llm-gateway.md) creates a `ChatOpenAI` instance, so this caching does not apply. To keep it, use an `anthropic:` model string with the gateway's [`LANGSMITH_GATEWAY` environment variable](langsmith/llm-gateway-direct-model-access.md#configure-langchain-and-deep-agents). For other options, see [Use prompt caching](langsmith/llm-gateway-api-formats.md#use-prompt-caching).
+With `deepagents>=0.7.50` and `langchain-openai>=1.8.10`, Deep Agents also enables prompt caching for `langsmith:anthropic/...` models, which call the [LLM Gateway](langsmith/llm-gateway.md) Responses endpoint at `https://gateway.smith.langchain.com`. For older versions and other gateway hosts, see [Use prompt caching](langsmith/llm-gateway-api-formats.md#use-prompt-caching).
 
 For other providers, see [Middleware integrations](integrations/middleware.md) for available provider-specific caching middleware.
 
@@ -540,6 +570,27 @@ from langchain.agents.middleware import TodoListMiddleware
 
 agent = create_deep_agent(
     model="ollama:north-mini-code-1.0",
+    middleware=[TodoListMiddleware()],
+)
+```
+
+**Vercel AI Gateway**
+
+```python
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import create_deep_agent
+from langchain.agents.middleware import TodoListMiddleware
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+agent = create_deep_agent(
+    model=gateway_model,
     middleware=[TodoListMiddleware()],
 )
 ```

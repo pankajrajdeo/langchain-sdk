@@ -7,11 +7,11 @@ tags: [index, reference, python, langchain, agents, middleware, redaction]
 
 # reference/python/langchain/agents/middleware/_redaction
 
-14 pages here, 28 pages including subdirectories.
+14 pages here, 29 pages including subdirectories.
 
 ## Directories
 
-- [PIIDetectionError/](PIIDetectionError/_index.md) - 2 pages
+- [PIIDetectionError/](PIIDetectionError/_index.md) - 3 pages
 - [PIIMatch/](PIIMatch/_index.md) - 4 pages
 - [RedactionRule/](RedactionRule/_index.md) - 4 pages
 - [ResolvedRedactionRule/](ResolvedRedactionRule/_index.md) - 4 pages

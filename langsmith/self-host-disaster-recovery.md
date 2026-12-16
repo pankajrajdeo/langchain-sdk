@@ -26,7 +26,7 @@ This page describes how to plan, configure, and operate disaster recovery (DR) f
 
 > [!NOTE]
 >
-> **Shared responsibility.** For self-hosted deployments you are responsible for backups, replication, restore testing, and recovery procedures for every component, including LangSmith pods and all backing data stores. LangChain is responsible only for the LangSmith software itself. For the equivalent SaaS responsibilities, see the [Shared responsibility model](shared-responsibility-model.md).
+> **Shared responsibility.** For self-hosted deployments you are responsible for backups, replication, restore testing, and recovery procedures for every component, including LangSmith pods and all backing data stores. LangChain is responsible only for the LangSmith software itself. For the full division of duties, see the [self-hosted shared responsibility model](self-hosted-shared-responsibility.md).
 
 > [!TIP]
 >
@@ -301,7 +301,7 @@ A backup is only as good as the last successful restore. Schedule the following 
 
 * [Recovery admin login for self-hosted SSO](self-host-sso-recovery.md)
 * [Scalability and resilience](scalability-and-resilience.md)
-* [Shared responsibility model](shared-responsibility-model.md)
+* [Self-hosted shared responsibility model](self-hosted-shared-responsibility.md)
 * [Connect external Postgres](self-host-external-postgres.md)
 * [Connect external ClickHouse](self-host-external-clickhouse.md)
 * [Connect external Redis](self-host-external-redis.md)

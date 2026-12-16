@@ -134,10 +134,6 @@ Gemini supports a range of tools that are executed server-side.
 
 ### Google search
 
-> [!NOTE]
->
-> **Requires `langchain-google-vertexai>=2.0.11`**
-
 Gemini can execute a Google search and use the results to [ground its responses](https://ai.google.dev/gemini-api/docs/grounding):
 
 ```python
@@ -149,10 +145,6 @@ response = llm.invoke("What is today's news?")
 ```
 
 ### Code execution
-
-> [!NOTE]
->
-> **Requires `langchain-google-vertexai>=2.0.25`**
 
 Gemini can [generate and execute Python code](https://ai.google.dev/gemini-api/docs/code-execution):
 

@@ -930,6 +930,18 @@ components:
       properties:
         bucket:
           type: string
+        location:
+          description: >-
+            Location sends the mount's requests to the regional endpoint
+            https://storage.<location>.rep.googleapis.com instead of the global
+            storage.googleapis.com. Set it to the bucket's region, such as
+            europe-west1 or asia-southeast1: a regional endpoint serves only
+            buckets in its location, and is faster for a bucket far from the
+            sandbox. Leave it unset for a multi-region (US, EU, ASIA) or
+            dual-region bucket.
+          type: string
+          maxLength: 63
+          pattern: ^[a-z][a-z0-9-]*[a-z0-9]$
         prefix:
           type: string
     sandboxapi.GitMountSpec:

@@ -418,6 +418,7 @@ Core types for building middleware:
 - [`value`](https://reference.langchain.com/python/langchain/agents/middleware/_redaction/PIIMatch/value)
 - [`start`](https://reference.langchain.com/python/langchain/agents/middleware/_redaction/PIIMatch/start)
 - [`end`](https://reference.langchain.com/python/langchain/agents/middleware/_redaction/PIIMatch/end)
+- [`is_retryable`](https://reference.langchain.com/python/langchain/agents/middleware/_redaction/PIIDetectionError/is_retryable)
 - [`pii_type`](https://reference.langchain.com/python/langchain/agents/middleware/_redaction/PIIDetectionError/pii_type)
 - [`matches`](https://reference.langchain.com/python/langchain/agents/middleware/_redaction/PIIDetectionError/matches)
 - [`Detector`](https://reference.langchain.com/python/langchain/agents/middleware/_redaction/Detector)

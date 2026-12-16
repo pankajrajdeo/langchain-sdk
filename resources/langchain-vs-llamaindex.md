@@ -113,13 +113,11 @@ Infrastructure-level APM tracing can tell you a request failed; LangSmith traces
 
 LangSmith [Insights](../langsmith/insights.md) analyzes traces to surface common usage patterns, agent behaviors, and failure modes, and the analysis can be generated on demand or run on a schedule.
 
-[Chat](../langsmith/chat.md), LangSmith's embedded AI debugging assistant, reads across traces to answer questions in natural language. A developer asks LangSmith Chat a question in natural language ("Why did the agent enter this loop?" or "Did the model hallucinate in step 3?"), and Chat replaces hours of manual trace inspection with a targeted root-cause analysis.
-
 LangSmith’s evaluation layer closes the loop on improving agents. For [LLM evals](https://www.langchain.com/resources/llm-evals), the scoring approach is usually not the limiting factor. The bigger constraint is the workflow that turns production failures into reproducible test cases. [LangSmith Evaluation](https://www.langchain.com/langsmith/evaluation) supports offline evals on curated datasets and online evals on production traffic, scored by [LLM-as-judge](https://www.langchain.com/resources/llm-as-a-judge), code-based, or pairwise evaluators. Align Evals then calibrates judges against human corrections so the evaluators better match your team’s judgment over time. Teams that want a managed judge to start from can use [LangChain Tuned Evaluators](../langsmith/tuned-evaluators.md), beginning with Perceived Error.
 
 [Annotation Queues](../langsmith/annotation-queues.md) are where that judgment enters the agent engineering loop. They give labelers, SMEs, product managers, and domain experts a structured place to review traces, correct outputs, and turn those corrections into datasets that catch regressions. AI agents work best when they reflect the knowledge and judgment your team has built over time. A production trace that surfaced a failure becomes a reproducible test case in one step, then joins the dataset that catches regressions in the next deployment.
 
-[LangSmith Engine](https://www.langchain.com/langsmith/engine) brings this all together. Engine is an agent for agent engineering. It analyzes production traces, groups related failures, and recommends fixes so your team can improve agent quality faster.
+[LangSmith Engine](https://www.langchain.com/langsmith/engine) brings this all together. Engine is a persistent agent for agent engineering. It continuously analyzes production traces to find improvement opportunities based on your goals, common failure patterns, and natural language inquiries. It groups related findings together, provides recommended changes, and monitors for regressions so your team can improve agent quality faster.
 
 ![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a38af27efe357a4496438a0_LangSmith%20Engine.png)
 

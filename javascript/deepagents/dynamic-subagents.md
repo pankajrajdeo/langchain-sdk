@@ -153,6 +153,32 @@ const agent = createDeepAgent({
 });
 ```
 
+**Vercel AI Gateway**
+
+```ts
+import { ChatOpenAI } from "@langchain/openai";
+import { createDeepAgent } from "deepagents";
+import { createCodeInterpreterMiddleware } from "@langchain/quickjs";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const agent = createDeepAgent({
+  model: gatewayModel,
+  subagents: [{
+    name: "reviewer",
+    description: "Reviews code for security issues, citing lines and severity",
+    systemPrompt: "You are a security-focused code reviewer. Report issues with line numbers and severity.",
+  }],
+  middleware: [createCodeInterpreterMiddleware()],
+});
+```
+
 For install steps and interpreter setup, see [Interpreters](interpreters.md#quickstart).
 
 For specialized work, configure custom [subagents](subagents.md) with their own names, descriptions, and system prompts. The subagents' names and descriptions serve as information for the agent to evaluate which role to reach for.
@@ -437,6 +463,44 @@ graph LR
 > });
 ```
 >
+**Vercel AI Gateway**
+
+```ts
+> import { ChatOpenAI } from "@langchain/openai";
+> import { createDeepAgent } from "deepagents";
+> import { createCodeInterpreterMiddleware } from "@langchain/quickjs";
+>
+> const gatewayModel = new ChatOpenAI({
+>   model: "anthropic/claude-sonnet-5",
+>   apiKey: process.env.AI_GATEWAY_API_KEY,
+>   configuration: {
+>     baseURL: "https://ai-gateway.vercel.sh/v1",
+>   },
+> });
+>
+> const agent = createDeepAgent({
+>   model: gatewayModel,
+>   subagents: [
+>     {
+>       name: "bug-fixer",
+>       description: "Investigates bug reports and provides reproduction steps",
+>       systemPrompt: "You are a bug triage specialist. Investigate each bug report and provide clear reproduction steps.",
+>     },
+>     {
+>       name: "feature-analyst",
+>       description: "Evaluates feature requests for feasibility and effort",
+>       systemPrompt: "You are a product analyst. Evaluate each feature request for technical feasibility, estimated effort, and potential impact.",
+>     },
+>     {
+>       name: "support-agent",
+>       description: "Answers user questions based on documentation",
+>       systemPrompt: "You are a support specialist. Answer user questions clearly based on the available documentation.",
+>     },
+>   ],
+>   middleware: [createCodeInterpreterMiddleware()],
+> });
+```
+>
 > **What the agent writes**
 >
 ```ts
@@ -589,6 +653,32 @@ Discovering files from interpreter code requires [programmatic tool calling (PTC
 >
 > const agent = createDeepAgent({
 >   model: "ollama:north-mini-code-1.0",
+>   subagents: [{
+>     name: "reviewer",
+>     description: "Reviews code for security issues, citing lines and severity",
+>     systemPrompt: "You are a security-focused code reviewer. Read the file carefully and report any authentication or authorization issues with line numbers and severity.",
+>   }],
+>   middleware: [createCodeInterpreterMiddleware({ ptc: ["glob"] })],
+> });
+```
+>
+**Vercel AI Gateway**
+
+```ts
+> import { ChatOpenAI } from "@langchain/openai";
+> import { createDeepAgent } from "deepagents";
+> import { createCodeInterpreterMiddleware } from "@langchain/quickjs";
+>
+> const gatewayModel = new ChatOpenAI({
+>   model: "anthropic/claude-sonnet-5",
+>   apiKey: process.env.AI_GATEWAY_API_KEY,
+>   configuration: {
+>     baseURL: "https://ai-gateway.vercel.sh/v1",
+>   },
+> });
+>
+> const agent = createDeepAgent({
+>   model: gatewayModel,
 >   subagents: [{
 >     name: "reviewer",
 >     description: "Reviews code for security issues, citing lines and severity",
@@ -812,6 +902,39 @@ graph LR
 > });
 ```
 >
+**Vercel AI Gateway**
+
+```ts
+> import { ChatOpenAI } from "@langchain/openai";
+> import { createDeepAgent } from "deepagents";
+> import { createCodeInterpreterMiddleware } from "@langchain/quickjs";
+>
+> const gatewayModel = new ChatOpenAI({
+>   model: "anthropic/claude-sonnet-5",
+>   apiKey: process.env.AI_GATEWAY_API_KEY,
+>   configuration: {
+>     baseURL: "https://ai-gateway.vercel.sh/v1",
+>   },
+> });
+>
+> const agent = createDeepAgent({
+>   model: gatewayModel,
+>   subagents: [
+>     {
+>       name: "reviewer",
+>       description: "Finds potential security vulnerabilities in code",
+>       systemPrompt: "You are a security auditor. Find potential vulnerabilities and report each with file, line, and description.",
+>     },
+>     {
+>       name: "verifier",
+>       description: "Independently verifies whether a reported vulnerability is real",
+>       systemPrompt: "You are a security verification specialist. Given a reported vulnerability, independently verify whether it is exploitable. Be skeptical. Only confirm real issues.",
+>     },
+>   ],
+>   middleware: [createCodeInterpreterMiddleware()],
+> });
+```
+>
 > **What the agent writes**
 >
 ```ts
@@ -968,6 +1091,32 @@ graph LR
 >
 > const agent = createDeepAgent({
 >   model: "ollama:north-mini-code-1.0",
+>   subagents: [{
+>     name: "architect",
+>     description: "Proposes a database schema design with tradeoff analysis",
+>     systemPrompt: "You are a database architect. Propose a schema design for the given requirements. Include tradeoffs, migration considerations, and a clear rationale.",
+>   }],
+>   middleware: [createCodeInterpreterMiddleware()],
+> });
+```
+>
+**Vercel AI Gateway**
+
+```ts
+> import { ChatOpenAI } from "@langchain/openai";
+> import { createDeepAgent } from "deepagents";
+> import { createCodeInterpreterMiddleware } from "@langchain/quickjs";
+>
+> const gatewayModel = new ChatOpenAI({
+>   model: "anthropic/claude-sonnet-5",
+>   apiKey: process.env.AI_GATEWAY_API_KEY,
+>   configuration: {
+>     baseURL: "https://ai-gateway.vercel.sh/v1",
+>   },
+> });
+>
+> const agent = createDeepAgent({
+>   model: gatewayModel,
 >   subagents: [{
 >     name: "architect",
 >     description: "Proposes a database schema design with tradeoff analysis",
@@ -1185,6 +1334,39 @@ graph LR
 > });
 ```
 >
+**Vercel AI Gateway**
+
+```ts
+> import { ChatOpenAI } from "@langchain/openai";
+> import { createDeepAgent } from "deepagents";
+> import { createCodeInterpreterMiddleware } from "@langchain/quickjs";
+>
+> const gatewayModel = new ChatOpenAI({
+>   model: "anthropic/claude-sonnet-5",
+>   apiKey: process.env.AI_GATEWAY_API_KEY,
+>   configuration: {
+>     baseURL: "https://ai-gateway.vercel.sh/v1",
+>   },
+> });
+>
+> const agent = createDeepAgent({
+>   model: gatewayModel,
+>   subagents: [
+>     {
+>       name: "writer",
+>       description: "Rewrites a function with a focus on readability and clarity",
+>       systemPrompt: "You are an expert programmer focused on clean code. Rewrite the given function to maximize readability. Explain your choices.",
+>     },
+>     {
+>       name: "judge",
+>       description: "Compares two code implementations and picks the more readable one",
+>       systemPrompt: "You are a code quality judge. Compare two implementations and pick the more readable one. Justify your choice with specific criteria.",
+>     },
+>   ],
+>   middleware: [createCodeInterpreterMiddleware()],
+> });
+```
+>
 > **What the agent writes**
 >
 ```ts
@@ -1347,6 +1529,32 @@ graph LR
 > });
 ```
 >
+**Vercel AI Gateway**
+
+```ts
+> import { ChatOpenAI } from "@langchain/openai";
+> import { createDeepAgent } from "deepagents";
+> import { createCodeInterpreterMiddleware } from "@langchain/quickjs";
+>
+> const gatewayModel = new ChatOpenAI({
+>   model: "anthropic/claude-sonnet-5",
+>   apiKey: process.env.AI_GATEWAY_API_KEY,
+>   configuration: {
+>     baseURL: "https://ai-gateway.vercel.sh/v1",
+>   },
+> });
+>
+> const agent = createDeepAgent({
+>   model: gatewayModel,
+>   subagents: [{
+>     name: "analyzer",
+>     description: "Analyzes code for unused exports, functions, and dead code paths",
+>     systemPrompt: "You are a code analyst specializing in dead code detection. Find unused exports, unreachable functions, and orphaned modules. Report each with file path and evidence.",
+>   }],
+>   middleware: [createCodeInterpreterMiddleware()],
+> });
+```
+>
 > **What the agent writes**
 >
 ```ts
@@ -1461,6 +1669,28 @@ import { createCodeInterpreterMiddleware } from "@langchain/quickjs";
 
 const agent = createDeepAgent({
   model: "ollama:north-mini-code-1.0",
+  subagents: [{ name: "reviewer", description: "Reviews code", systemPrompt: "Review code." }],
+  middleware: [createCodeInterpreterMiddleware({ subagents: false })],
+});
+```
+
+**Vercel AI Gateway**
+
+```ts
+import { ChatOpenAI } from "@langchain/openai";
+import { createDeepAgent } from "deepagents";
+import { createCodeInterpreterMiddleware } from "@langchain/quickjs";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const agent = createDeepAgent({
+  model: gatewayModel,
   subagents: [{ name: "reviewer", description: "Reviews code", systemPrompt: "Review code." }],
   middleware: [createCodeInterpreterMiddleware({ subagents: false })],
 });

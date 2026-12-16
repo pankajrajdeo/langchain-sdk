@@ -20,4 +20,4 @@ StateT_contra = TypeVar('StateT_contra', bound=AgentState[Any], contravariant=Tr
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langchain/blob/46707462845632924d7f262f80ca8eac9cd3a557/libs/langchain_v1/langchain/agents/middleware/types.py#L380)
+[View source on GitHub](https://github.com/langchain-ai/langchain/blob/10e49245bf80fac129416d3857e21cc03abd7db8/libs/langchain_v1/langchain/agents/middleware/types.py#L380)

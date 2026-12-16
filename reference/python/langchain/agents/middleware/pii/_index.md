@@ -7,11 +7,11 @@ tags: [index, reference, python, langchain, agents, middleware, pii]
 
 # reference/python/langchain/agents/middleware/pii
 
-8 pages here, 22 pages including subdirectories.
+8 pages here, 26 pages including subdirectories.
 
 ## Directories
 
-- [PIIMiddleware/](PIIMiddleware/_index.md) - 12 pages
+- [PIIMiddleware/](PIIMiddleware/_index.md) - 16 pages
 - [_PIIStreamTransformer/](_PIIStreamTransformer/_index.md) - 2 pages
 
 ## Files

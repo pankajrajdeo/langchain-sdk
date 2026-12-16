@@ -19,13 +19,11 @@ For `version="v1"` / `"v2"`, yields `StreamEvent` dicts (see
 `ChatModelStream` exposing typed projections (`.text`,
 `.reasoning`, `.tool_calls`, `.output`).
 
-!!! warning "Deprecated v3 streaming API"
+!!! warning "Beta"
 
-    `version="v3"` is deprecated. Use `stream()` / `astream()` or
-    `astream_events(version="v2")` instead. The v2 API remains supported.
-
-    This deprecation is documentation-only. Calls still emit
-    `LangChainBetaWarning`, not `LangChainDeprecationWarning`.
+    `version="v3"` is in beta. The protocol shape, return type,
+    and surface area may change in future releases. Calling it
+    emits a `LangChainBetaWarning` at runtime.
 
 !!! note "v3 always produces v1-shaped content"
 
@@ -70,4 +68,4 @@ For `version="v3"`, a `ChatModelStream` with typed
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langchain/blob/4ff349f6f030ec4b6aefb0813f65077980d0b283/libs/core/langchain_core/language_models/chat_models.py#L1462)
+[View source on GitHub](https://github.com/langchain-ai/langchain/blob/7f785342578c8a3b0353fdf2fa25438c57c8f84c/libs/core/langchain_core/language_models/chat_models.py#L1462)

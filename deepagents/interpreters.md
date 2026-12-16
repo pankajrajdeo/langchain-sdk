@@ -166,6 +166,27 @@ agent = create_deep_agent(
 )
 ```
 
+**Vercel AI Gateway**
+
+```python
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import create_deep_agent
+from langchain_quickjs import CodeInterpreterMiddleware
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+agent = create_deep_agent(
+    model=gateway_model,
+    middleware=[CodeInterpreterMiddleware()],
+)
+```
+
 ## How interpreters work
 
 The middleware adds an `eval` tool to the agent. When useful, the agent writes JavaScript and calls `eval`; you do not call the interpreter directly. The tool runs code in a QuickJS context whose variables can persist between `eval` calls, depending on the persistence `mode`. It captures `console.log`, `console.warn`, and `console.error`, and returns the result of the last expression.
@@ -303,6 +324,27 @@ agent = create_deep_agent(
 )
 ```
 
+**Vercel AI Gateway**
+
+```python
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import create_deep_agent
+from langchain_quickjs import CodeInterpreterMiddleware
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+agent = create_deep_agent(
+    model=gateway_model,
+    middleware=[CodeInterpreterMiddleware(ptc=["web_search"])],
+)
+```
+
 After PTC is enabled, the agent can call the allowlisted tool from interpreter code. This example searches several topics in parallel and combines the results before returning to the model:
 
 ```ts
@@ -411,6 +453,27 @@ from langchain_quickjs import CodeInterpreterMiddleware
 
 agent = create_deep_agent(
     model="ollama:north-mini-code-1.0",
+    middleware=[CodeInterpreterMiddleware(fs=True)],
+)
+```
+
+**Vercel AI Gateway**
+
+```python
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import create_deep_agent
+from langchain_quickjs import CodeInterpreterMiddleware
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+agent = create_deep_agent(
+    model=gateway_model,
     middleware=[CodeInterpreterMiddleware(fs=True)],
 )
 ```
@@ -606,6 +669,31 @@ agent = create_deep_agent(
 )
 ```
 
+**Vercel AI Gateway**
+
+```python
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import create_deep_agent
+from langchain_quickjs import CodeInterpreterMiddleware
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+agent = create_deep_agent(
+    model=gateway_model,
+    middleware=[
+        CodeInterpreterMiddleware(
+            mode="thread",  # Default
+        )
+    ],
+)
+```
+
 Because interpreter snapshots are stored in graph state, a [checkpointer](../langgraph/checkpointers.md) also captures them in checkpoint history. Add one when you need durable threads or [time travel](../langgraph/use-time-travel.md):
 
 **Google**
@@ -701,6 +789,29 @@ from langgraph.checkpoint.memory import MemorySaver
 
 agent = create_deep_agent(
     model="ollama:north-mini-code-1.0",
+    checkpointer=MemorySaver(),
+    middleware=[CodeInterpreterMiddleware(mode="thread")],
+)
+```
+
+**Vercel AI Gateway**
+
+```python
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import create_deep_agent
+from langchain_quickjs import CodeInterpreterMiddleware
+from langgraph.checkpoint.memory import MemorySaver
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+agent = create_deep_agent(
+    model=gateway_model,
     checkpointer=MemorySaver(),
     middleware=[CodeInterpreterMiddleware(mode="thread")],
 )

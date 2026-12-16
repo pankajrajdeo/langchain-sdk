@@ -26,7 +26,7 @@ agent:
 >
 > Self-hosted LangSmith is an add-on to the Enterprise plan designed for LangChain's largest, most security-conscious customers. For more details, refer to [Pricing](https://www.langchain.com/pricing). [Contact our sales team](https://www.langchain.com/contact-sales) if you want a license key to trial LangSmith in your environment.
 
-Self-hosted LangSmith runs the LangSmith platform in your own infrastructure so that trace and operational data stay in your environment. The base installation includes [observability](observability.md), [evaluation](evaluation.md), [prompt engineering](prompt-context-hub.md#prompts), [Insights](insights.md), and [Engine chat](ask-engine.md). You can add [Sandboxes](sandboxes.md), [Engine recommendations and fixes](engine.md), [Fleet](fleet/index.md), [LLM Gateway](llm-gateway.md), and [Agent Server hosting](deploy-to-self-hosted-overview.md) when your use case requires them.
+Self-hosted LangSmith runs the LangSmith platform in your own infrastructure so that trace and operational data stay in your environment. For what LangChain provides and what you own, see the [self-hosted shared responsibility model](self-hosted-shared-responsibility.md). The base installation includes [observability](observability.md), [evaluation](evaluation.md), [prompt engineering](prompt-context-hub.md#prompts), [Insights](insights.md), and [Engine chat](ask-engine.md). You can add [Sandboxes](sandboxes.md), [Engine recommendations and fixes](engine.md), [Fleet](fleet/index.md), [LLM Gateway](llm-gateway.md), and [Agent Server hosting](deploy-to-self-hosted-overview.md) when your use case requires them.
 
 ## Features
 

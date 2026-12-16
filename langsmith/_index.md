@@ -1,13 +1,13 @@
 ---
 title: "langsmith"
-description: "Index of 585 pages and 6 subdirectories under langsmith."
+description: "Index of 586 pages and 6 subdirectories under langsmith."
 category: "index"
 tags: [index, langsmith]
 ---
 
 # langsmith
 
-585 pages here, 1463 pages including subdirectories.
+586 pages here, 1466 pages including subdirectories.
 
 ## Directories
 
@@ -15,7 +15,7 @@ tags: [index, langsmith]
 - [fleet/](fleet/_index.md) - 25 pages
 - [javascript/](javascript/_index.md) - 41 pages
 - [python/](python/_index.md) - 68 pages
-- [smith-api/](smith-api/_index.md) - 637 pages
+- [smith-api/](smith-api/_index.md) - 639 pages
 - [tool-gateway-api/](tool-gateway-api/_index.md) - 33 pages
 
 ## Files
@@ -483,6 +483,7 @@ tags: [index, langsmith]
 - [Deployment namespaces for self-hosted Agent Server](self-hosted-deployment-namespaces.md) - Configure per-workspace Kubernetes namespaces for self-hosted LangSmith Agent Server deployments using the Helm chart, UI, and control plane API.
 - [Install Mission Control](self-hosted-mission-control.md) - Install Mission Control, an in-cluster console for monitoring, configuring, and operating self-hosted LangSmith on Kubernetes.
 - [Self-hosted platform features](self-hosted-platform-features.md) - Self-hosted-only platform features for LangSmith Agent Server, including custom databases, listeners, and resource customization.
+- [Self-hosted shared responsibility model](self-hosted-shared-responsibility.md) - How LangChain and your organization divide responsibility for a self-hosted LangSmith deployment across software, infrastructure, security, and operations.
 - [Self-hosted LangSmith](self-hosted.md) - Run LangSmith in your own Kubernetes cluster. Compare default features such as Insights and Engine chat with optional features such as Sandboxes and Fleet.
 - [How to add semantic search to your agent deployment](semantic-search.md) - Semantic search lets your agent recall stored memories and documents by meaning rather than exact wording. For example, a query for "UI preferences" surfaces a memory written as "user prefers dark...
 - [A2A endpoint in Agent Server](server-a2a.md) - Use the A2A protocol to enable agent-to-agent communication with distributed tracing in LangSmith.
@@ -497,7 +498,7 @@ tags: [index, langsmith]
 - [How to set up an application with requirements.txt](setup-app-requirements-txt.md) - An application must be configured with a configuration file in order to be deployed to LangSmith (or to be self-hosted). This how-to guide discusses the basic steps to set up an application for...
 - [How to set up a JavaScript application](setup-javascript.md) - An application must be configured with a configuration file in order to be deployed to LangSmith (or to be self-hosted). This how-to guide discusses the basic steps to set up a JavaScript application...
 - [How to set up an application with pyproject.toml](setup-pyproject.md) - An application must be configured with a configuration file in order to be deployed to LangSmith (or to be self-hosted). This how-to guide discusses the basic steps to set up an application for...
-- [LangSmith shared responsibility model](shared-responsibility-model.md) - Overview of how LangChain and customers share security responsibilities for the LangSmith platform.
+- [Cloud shared responsibility model](shared-responsibility-model.md) - How LangChain and your organization share security responsibilities for LangSmith Cloud, the multi-tenant SaaS deployment.
 - [LangSmith skills](skills.md) - Install LangChain Skills so your coding agent can trace, evaluate, and monitor agents in LangSmith.
 - [LangSmith API reference](smith-api-ref.md) - The LangSmith REST API provides programmatic access to tracing, datasets, experiments, annotations, and other LangSmith platform features.
 - [Get health info](smith-api.md) - Get health information about the current deployment of LangSmith.

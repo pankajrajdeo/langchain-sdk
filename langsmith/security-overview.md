@@ -24,7 +24,11 @@ agent:
 
 LangSmith is the platform for testing, deploying, monitoring, and improving your agents. Securing your agents covers who can reach your organization, what happens to their traces, and which models and tools they can use. LangChain backs the platform with a SOC 2 Type II attestation and ISO/IEC 27001 and 42001 certifications.
 
-LangChain and your organization share responsibility for securing LangSmith. The [shared responsibility model](shared-responsibility-model.md) sets out who owns each duty, and the [BYOC shared responsibility model](byoc-shared-responsibility.md) does the same for Bring Your Own Cloud. For a reviewer's account of where LangSmith data lives and who can reach it, start with the LangSmith Security Overview in the [LangChain Trust Center](https://trust.langchain.com/resources).
+LangChain and your organization share responsibility for securing LangSmith, and the split depends on your [deployment model](#deployment-models). The shared responsibility models for [Cloud](shared-responsibility-model.md), [BYOC](byoc-shared-responsibility.md), and [self-hosted](self-hosted-shared-responsibility.md) define who owns each duty.
+
+> [!TIP]
+>
+> For a reviewer's account of where LangSmith data lives and who can reach it, start with the LangSmith Security Overview in the [LangChain Trust Center](https://trust.langchain.com/resources).
 
 ## Compliance and certifications
 
@@ -188,8 +192,9 @@ Use this checklist when you roll out LangSmith to your organization. SSO, custom
 
 ## See also
 
-* [Shared responsibility model](shared-responsibility-model.md)
+* [Cloud shared responsibility model](shared-responsibility-model.md)
 * [BYOC shared responsibility model](byoc-shared-responsibility.md)
+* [Self-hosted shared responsibility model](self-hosted-shared-responsibility.md)
 * [Scalability and resilience](scalability-and-resilience.md)
 * [LangChain Trust Center](https://trust.langchain.com)
 

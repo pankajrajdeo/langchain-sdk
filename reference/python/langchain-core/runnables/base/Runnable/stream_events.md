@@ -19,11 +19,6 @@ that implement the v3 streaming protocol (`BaseChatModel`, `CompiledGraph`)
 override this method. All other versions and base-class calls raise
 `NotImplementedError`.
 
-!!! warning "Deprecated v3 streaming API"
-
-    `version="v3"` is deprecated. Use `stream()` or
-    `astream_events(version="v2")` instead.
-
 ## Signature
 
 ```python
@@ -60,4 +55,4 @@ stream_events(
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langchain/blob/4ff349f6f030ec4b6aefb0813f65077980d0b283/libs/core/langchain_core/runnables/base.py#L1763)
+[View source on GitHub](https://github.com/langchain-ai/langchain/blob/7f785342578c8a3b0353fdf2fa25438c57c8f84c/libs/core/langchain_core/runnables/base.py#L1765)

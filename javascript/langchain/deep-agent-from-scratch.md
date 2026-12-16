@@ -125,6 +125,12 @@ export BASETEN_API_KEY=...
 export OLLAMA_API_KEY=...
 ```
 
+**Vercel AI Gateway**
+
+```bash
+export AI_GATEWAY_API_KEY=...
+```
+
 ## Build the agent
 
 ## Create the minimal agent
@@ -206,6 +212,26 @@ import { createAgent } from "langchain";
 
 let agent = createAgent({
   model: "ollama:north-mini-code-1.0",
+  tools: [],
+});
+```
+
+**Vercel AI Gateway**
+
+```ts
+import { ChatOpenAI } from "@langchain/openai";
+import { createAgent } from "langchain";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+let agent = createAgent({
+  model: gatewayModel,
   tools: [],
 });
 ```
@@ -361,6 +387,26 @@ const backend = new LangSmithSandbox({ sandbox });
 
 agent = createAgent({
   model: "ollama:north-mini-code-1.0",
+  tools: [],
+  middleware: [createFilesystemMiddleware({ backend })],
+});
+```
+
+**Vercel AI Gateway**
+
+```ts
+import { createFilesystemMiddleware, LangSmithSandbox } from "deepagents";
+import { SandboxClient } from "langsmith/sandbox";
+
+const client = new SandboxClient();
+const sandbox = await client.createSandbox({
+  name: "langchain-docs",
+  snapshotName: "docs-test-ci",
+});
+const backend = new LangSmithSandbox({ sandbox });
+
+agent = createAgent({
+  model: gatewayModel,
   tools: [],
   middleware: [createFilesystemMiddleware({ backend })],
 });
@@ -563,6 +609,26 @@ agent = createAgent({
 });
 ```
 
+**Vercel AI Gateway**
+
+```ts
+import { createSummarizationMiddleware } from "deepagents";
+
+let model = gatewayModel;
+
+agent = createAgent({
+  model,
+  tools: [],
+  middleware: [
+    createFilesystemMiddleware({ backend }),
+    createSummarizationMiddleware({
+      model,
+      backend,
+    }),
+  ],
+});
+```
+
 Run a multi-turn session to see summarization in action. After the initial analysis, ask follow-up questions that trigger more file reads or script runs. In LangSmith, look for a summarization step before later model calls. For more information, [Context engineering](context-engineering.md).
 
 ## Add skills
@@ -743,6 +809,24 @@ agent = createAgent({
 import { createSkillsMiddleware } from "deepagents";
 
 model = "ollama:north-mini-code-1.0";
+
+agent = createAgent({
+  model,
+  tools: [],
+  middleware: [
+    createFilesystemMiddleware({ backend }),
+    createSummarizationMiddleware({ model, backend }),
+    createSkillsMiddleware({ backend, sources: ["/skills/"] }),
+  ],
+});
+```
+
+**Vercel AI Gateway**
+
+```ts
+import { createSkillsMiddleware } from "deepagents";
+
+model = gatewayModel;
 
 agent = createAgent({
   model,
@@ -982,6 +1066,41 @@ import { todoListMiddleware } from "langchain";
 import { createSubAgentMiddleware, type SubAgent } from "deepagents";
 
 model = "ollama:north-mini-code-1.0";
+
+const visualizer: SubAgent = {
+  name: "visualizer",
+  description:
+    "Generates charts and visualizations from data files in the sandbox.",
+  systemPrompt:
+    "You are a data visualization specialist. Write Python scripts using matplotlib and seaborn. Save all figures as PNG files.",
+  tools: [],
+  model,
+};
+
+agent = createAgent({
+  model,
+  tools: [],
+  middleware: [
+    createFilesystemMiddleware({ backend }),
+    createSummarizationMiddleware({ model, backend }),
+    createSkillsMiddleware({ backend, sources: ["/skills/"] }),
+    todoListMiddleware(),
+    createSubAgentMiddleware({
+      defaultModel: model,
+      defaultTools: [],
+      subagents: [visualizer],
+    }),
+  ],
+});
+```
+
+**Vercel AI Gateway**
+
+```ts
+import { todoListMiddleware } from "langchain";
+import { createSubAgentMiddleware, type SubAgent } from "deepagents";
+
+model = gatewayModel;
 
 const visualizer: SubAgent = {
   name: "visualizer",

@@ -880,7 +880,7 @@ Below, we show some common ways you can use tool calling.
 > > Most models supporting tool calling enable parallel tool calls by default.
 > > Some (including [OpenAI](../integrations/chat/openai.md) and [Anthropic](../integrations/chat/anthropic.md)) allow you to disable this feature. To do this, set `parallel_tool_calls=False`:
 > >
-> > ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> > ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > > model.bind_tools([get_weather], parallel_tool_calls=False)
 > > ```
 
@@ -1137,10 +1137,6 @@ LangChain detects refusals from OpenAI, Anthropic, and Gemini models. For agents
 ## Advanced topics
 
 ### Model profiles
-
-> [!NOTE]
->
-> Model profiles require `langchain>=1.1`.
 
 LangChain chat models can expose a dictionary of supported features and capabilities through a `profile` attribute:
 
@@ -1471,6 +1467,8 @@ You can configure a custom base URL for providers that implement the OpenAI Chat
 >
 > * [OpenRouter via `ChatOpenRouter`](../integrations/chat/openrouter.md) (`langchain-openrouter`)
 > * [LiteLLM via `ChatLiteLLM` / `ChatLiteLLMRouter`](../integrations/chat.md) (`langchain-litellm`)
+>
+> Vercel AI Gateway has no dedicated integration. To connect through `ChatOpenAI`, see [Vercel AI Gateway](../integrations/chat/vercel-ai-gateway.md).
 
 > [accordion] Custom base URL
 >

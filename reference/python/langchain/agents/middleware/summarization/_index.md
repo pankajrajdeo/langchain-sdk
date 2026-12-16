@@ -1,13 +1,13 @@
 ---
 title: "reference/python/langchain/agents/middleware/summarization"
-description: "Index of 13 pages and 2 subdirectories under reference/python/langchain/agents/middleware/summarization."
+description: "Index of 12 pages and 2 subdirectories under reference/python/langchain/agents/middleware/summarization."
 category: "index"
 tags: [index, reference, python, langchain, agents, middleware, summarization]
 ---
 
 # reference/python/langchain/agents/middleware/summarization
 
-13 pages here, 25 pages including subdirectories.
+12 pages here, 24 pages including subdirectories.
 
 ## Directories
 
@@ -27,5 +27,4 @@ tags: [index, reference, python, langchain, agents, middleware, summarization]
 - [TriggerClause](TriggerClause.md) - Dictionary-based trigger specification for AND conditions.
 - [default_retry_on](default_retry_on.md) - Return whether an exception should be retried by default.
 - [init_chat_model](init_chat_model.md) - Initialize a chat model from any supported provider using a unified interface.
-- [internal_call_metadata](internal_call_metadata.md) - Return metadata that marks a model call as internal to middleware.
 - [logger](logger.md) - View source on GitHub

@@ -216,8 +216,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/ProblemDetails'
           description: >-
-            Insufficient permission, PAT creation is disabled, or the
-            organization blocks API keys from creating other API keys.
+            Insufficient permission, PAT creation is disabled, the requested
+            default workspace or every workspace the user belongs to blocks
+            personal access tokens, or the organization blocks API keys from
+            creating other API keys.
         '422':
           description: Validation Error
           content:

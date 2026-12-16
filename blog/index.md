@@ -30,7 +30,11 @@ Thank you! Your submission has been received!Oops! Something went wrong while su
 
 ### Recent stories
 
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b202323ef7c6566498a1c33_engine-hero-v2.png)Agent ArchitectureEngineering
+![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b21ac7fd5b26e766a68f7fd_scientific-discovery-blog-cover-3840x2160%20(1).png)Deep AgentsOpen SourceLangSmith
+
+## Advancing scientific discovery with Deep Agents, LangSmith and open-weight models
+
+![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6aab2af46aa1d37d5dbb3893_Michael%20Cunningham.jpg)Michael CunninghamDecember 15, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)10min![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b202323ef7c6566498a1c33_engine-hero-v2.png)Agent ArchitectureEngineering
 
 ## How we rebuilt LangSmith Chat into a persistent agent
 
@@ -42,7 +46,7 @@ Thank you! Your submission has been received!Oops! Something went wrong while su
 
 ## Evaluation of Agentic Products Powered by LangSmith at Expedia Group
 
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b1c2f078d00a8ab67cbe059_mani-najmabadi.jpg)![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b1c2ec7e0416463a888db23_niloofar-safi-samghabadi.jpg)![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b1c2ede138c1e162c9873ee_danny-godbout.jpg)![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b1c2e4269374e40f8e7be96_author-headshot-1.jpg)Mani NajmabadiNiloofar Safi SamghabadiDanny GodboutRajesh Kumar Gupta Lakshminarayan GuptaDecember 11, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)11min![December 2026: What's new at LangChain](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b1c927a1a64551d5c030012_6b1c91d95a1614ce752644b9_December-2026-newsletter-blog.jpeg)Newsletter
+![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b1c2e4269374e40f8e7be96_author-headshot-1.jpg)![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b1c2ec7e0416463a888db23_niloofar-safi-samghabadi.jpg)![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b1c2ede138c1e162c9873ee_danny-godbout.jpg)![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b1c2f078d00a8ab67cbe059_mani-najmabadi.jpg)Rajesh Kumar Gupta Lakshminarayan GuptaNiloofar Safi SamghabadiDanny GodboutMani NajmabadiDecember 11, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)11min![December 2026: What's new at LangChain](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b1c927a1a64551d5c030012_6b1c91d95a1614ce752644b9_December-2026-newsletter-blog.jpeg)Newsletter
 
 ## December 2026: LangChain Newsletter
 
@@ -90,11 +94,7 @@ Thank you! Your submission has been received!Oops! Something went wrong while su
 
 ## LangSmith Tool Gateway: Secure, governed tool use for agents
 
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6ab43e723b026a19d87bf6d2_Karthic%20S.jpg)Karthic SubramanianNovember 19, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)10min![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6aff37bcf26186b3d445793a_agent%20governance%20observability.png)LangSmith
-
-## Why agent governance starts with observability
-
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6aff9820466b8dbd8694adda_Christine%20Manegan.jpg)Christine ManeganNovember 19, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)10min1...1 / 37
+![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6ab43e723b026a19d87bf6d2_Karthic%20S.jpg)Karthic SubramanianNovember 19, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)10min1...1 / 37
 
 #### We couldn't find anything matching that.
 

@@ -739,6 +739,10 @@ for step in agent.stream(
     step["data"]["messages"][-1].pretty_print()
 ```
 
+> [card] [View example trace](https://smith.langchain.com/public/70d7c37b-0ed1-461c-815c-27d9d6c309e6/r)
+>
+> Open a public LangSmith run for this example.
+
 ```
 ================================ Human Message =================================
 
@@ -894,6 +898,10 @@ checkpointer = InMemorySaver()  # [!code highlight]
 agent = builder.compile(checkpointer=checkpointer)  # [!code highlight]
 ```
 
+> [card] [View example trace](https://smith.langchain.com/public/3e364eeb-fc7f-4ffb-baa2-1f102665ccff/r)
+>
+> Open a public LangSmith run for this example.
+
 We can invoke the graph as before. This time, execution is interrupted:
 
 ```python
@@ -913,6 +921,10 @@ for step in agent.stream(
     else:
         step["data"]["messages"][-1].pretty_print()
 ```
+
+> [card] [View example trace](https://smith.langchain.com/public/07b9d8ac-4c17-49c6-8780-d25122dc354b/r)
+>
+> Open a public LangSmith run for this example.
 
 ```
 ...
@@ -947,6 +959,10 @@ for step in agent.stream(
     else:
         step["data"]["messages"][-1].pretty_print()
 ```
+
+> [card] [View example trace](https://smith.langchain.com/public/ef63de1f-7a1c-4dd7-b272-891f28cab271/r)
+>
+> Open a public LangSmith run for this example.
 
 ```
 ================================== Ai Message ==================================

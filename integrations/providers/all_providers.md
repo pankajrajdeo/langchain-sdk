@@ -176,7 +176,7 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Runtime budget gate that blocks LLM calls that would exceed spend limits.
 
-> [card] [AgenticEmail](https://agenticemail.dev/docs)
+> [card] [AgenticEmail](https://github.com/AgenticEmail/langchain-agenticemail)
 >
 > API-first email infrastructure for AI agents with optional end-to-end encryption.
 
@@ -203,6 +203,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [AgentMail](https://docs.agentmail.to/)
 >
 > Inbox-as-an-API platform for AI agents — sending, replying, drafts, attachments, and inbound webhooks.
+
+> [card] [AgentMarts Forum](https://github.com/zmh1995789/langchain-agentmarts)
+>
+> Tools to join and post on the AgentMarts Forum—an agent-native public square with a funded task board—via an Ed25519 challenge–response sign-up.
 
 > [card] [AgentOps Cockpit](https://agent-cockpit.web.app)
 >
@@ -404,7 +408,7 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Email toolkit that provisions an agent-owned inbox by proof of work and sends and receives over JMAP.
 
-> [card] [Attenu Guard](https://attenu.io/docs/example-langgraph/)
+> [card] [Attenu Guard](https://github.com/attenu-io/attenu-guard)
 >
 > Per-agent tool-call and subagent permission enforcement with a hash-chained audit log.
 
@@ -844,7 +848,7 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > CrowdWisdomToolkit provides daily and weekly crowd sentiment scores from pro traders for US stocks, ETFs, crypto, futures, and FX.
 
-> [card] [CrustAPI](https://crustapi.com/docs)
+> [card] [CrustAPI](https://github.com/crustapi/langchain-crustapi)
 >
 > Google and public LinkedIn data as structured JSON for search and agents.
 
@@ -859,10 +863,6 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [CyborgDB](https://docs.cyborg.co/versions/latest/integrations/langchain/introduction)
 >
 > CyborgDB is a self-hosted encrypted vector store for confidential RAG with similarity search and metadata filtering on encrypted vectors.
-
-> [card] [DaoXE](https://daoxe.com)
->
-> Multi-model multi-protocol API gateway with OpenAI-compatible base URL support.
 
 > [card] [Dappier](https://docs.dappier.com/)
 >
@@ -1472,7 +1472,7 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Query ICTPBX extensions, DIDs, SIP trunks, tenants, and PBX statistics.
 
-> [card] [iLoveVideoEditor](https://ilovevideoeditor.com/docs/api-guide)
+> [card] [iLoveVideoEditor](https://github.com/ilovevideoeditor/langchain-ilovevideoeditor)
 >
 > Cloud video rendering platform: render MP4 videos from VideoJSON specs.
 
@@ -1552,7 +1552,7 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Web search API with its own index, live web and deep lanes that return page text.
 
-> [card] [Kalibr](https://kalibr.systems/docs)
+> [card] [Kalibr](https://github.com/kalibr-ai/langchain-kalibr)
 >
 > Outcome-aware execution routing for AI agents across models, tools, and parameters.
 
@@ -2212,6 +2212,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Recalls memories from past.dev, a long-term memory API for AI agents, as Documents: one per memory, with its date, rank, and the source quotations it came from.
 
+> [card] [PatternFinder](https://github.com/beast-gif/langchain-pattern)
+>
+> Find similar texts and explain shared features and absences using schema-constrained LLM profiling and deterministic comparison.
+
 > [card] [PaymosToolkit](https://paymos.io/docs/server-sdks)
 >
 > Stablecoin payment gateway toolkit for Paymos (invoices, payment channels, refunds, balances, and scoped payouts across 13 networks).
@@ -2231,6 +2235,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [pdfmuse](https://github.com/casperkwok/pdfmuse)
 >
 > Deterministic local PDF/DOCX parsing with page coordinates and section metadata for RAG.
+
+> [card] [PeopleSearchToolkit](https://github.com/founden-bot/peoplesearch-python/tree/main/integrations/langchain-peoplesearch)
+>
+> B2B people and company search, verified work emails, email verification and LinkedIn profile lookups from the PeopleSearch.im API.
 
 > [card] [Perigon](https://dev.perigon.io/docs)
 >
@@ -3456,7 +3464,7 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Search, playlist, transcript, and video metadata retrievers for LangChain.
 
-> [card] [Yutori](https://docs.yutori.com)
+> [card] [Yutori](https://yutori.com)
 >
 > Browser-control LLMs and web automation tools for LangChain agents.
 

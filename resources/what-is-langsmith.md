@@ -44,8 +44,7 @@ The table below maps LangChain’s main products and LangSmith capabilities to t
 | [LangSmith Observability](https://www.langchain.com/langsmith/observability) | Monitor | Tracing and production monitoring | You need to inspect model calls, retrieved context, tool use, latency, feedback, and evaluator scores. |
 | [Annotation Queues](../langsmith/annotation-queues.md) | Monitor | Human review workflows | Domain experts need to review traces, correct outputs, and create feedback or dataset examples. |
 | [Insights](../langsmith/insights.md) | Monitor | Usage and failure analysis | You need recurring usage patterns and failure modes surfaced across many traces. |
-| [LangSmith Chat](../langsmith/chat.md) | Test, Monitor | Interactive trace and experiment analysis | Developers need to investigate long traces, conversation threads, experiments, or prompts. |
-| [LangSmith Engine](https://www.langchain.com/langsmith/engine) | Monitor → Build and Test | Agent improvement | You need production failures clustered and diagnosed, with proposed fixes and new eval coverage. |
+| [LangSmith Engine](https://www.langchain.com/langsmith/engine) | Monitor, Build, Test | Agent improvement | You need to investigate your agent's performance, find improvement opportunities, and generate proposed fixes and new eval coverage. |
 | [SmithDB](https://www.langchain.com/blog/introducing-smithdb) | Test, Monitor | Agent observability data layer | Large, nested, multimodal traces need fast ingestion, filtering, and search. |
 
 The lifecycle begins with the Build stage, where teams choose the framework and workflow, then configure the tools, permissions, and instructions the agent will use.

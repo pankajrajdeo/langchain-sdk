@@ -1,13 +1,13 @@
 ---
 title: "reference/python/deepagents/middleware/skills"
-description: "Index of 18 pages and 4 subdirectories under reference/python/deepagents/middleware/skills."
+description: "Index of 19 pages and 4 subdirectories under reference/python/deepagents/middleware/skills."
 category: "index"
 tags: [index, reference, python, deepagents, middleware, skills]
 ---
 
 # reference/python/deepagents/middleware/skills
 
-18 pages here, 46 pages including subdirectories.
+19 pages here, 47 pages including subdirectories.
 
 ## Directories
 
@@ -35,4 +35,5 @@ tags: [index, reference, python, deepagents, middleware, skills]
 - [disclose_tools](disclose_tools.md) - Return request disclosing disclosure's tools.
 - [disclosed_skill_tool_names](disclosed_skill_tool_names.md) - Return the names of the skill tools disclosed to the latest model call.
 - [logger](logger.md) - View source on GitHub
+- [supports_execution](supports_execution.md) - Check if a backend supports command execution.
 - [to_posix_path](to_posix_path.md) - Normalize backslash separators to forward slashes for PurePosixPath use.

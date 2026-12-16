@@ -21,7 +21,10 @@ results.
 A `StreamEvent` is a dictionary with the following schema:
 
 - `event`: Event names are of the format:
-    `on_[runnable_type]_(start|stream|end)`.
+    `on_[runnable_type]_(start|stream|end|error)`. In v2, a run that raises
+    ends with `error` instead of `end`, with the exception in
+    `data["error"]`. That includes exceptions used for control flow, such
+    as an interrupt or a cancellation.
 - `name`: The name of the `Runnable` that generated the event.
 - `run_id`: Randomly generated ID associated with the given execution of the
     `Runnable` that emitted the event. A child `Runnable` that gets invoked as
@@ -199,7 +202,7 @@ astream_events(
 |------|------|----------|-------------|
 | `input` | `Any` | Yes | The input to the `Runnable`. |
 | `config` | `RunnableConfig \| None` | No | The config to use for the `Runnable`. (default: `None`) |
-| `version` | `Literal['v1', 'v2', 'v3']` | No | The version of the schema to use. One of `'v1'`, `'v2'`, or `'v3'`.  Most callers should use `'v2'` (the default), which yields `StreamEvent` dicts and supports custom events.  `'v3'` selects the typed, content-block-centric streaming protocol and is only supported on `Runnable` subclasses that implement it (currently `BaseChatModel` and `langgraph.CompiledGraph`); on a generic `Runnable` it raises `NotImplementedError`. The `'v3'` API is deprecated; use `astream()` or `astream_events(version="v2")` instead. See the subclass override (e.g. `BaseChatModel.astream_events`) for the v3 return shape.  `'v1'` is retained for backwards compatibility and will be deprecated in `0.4.0`. Custom events are only surfaced in `'v2'` / `'v3'`. (default: `'v2'`) |
+| `version` | `Literal['v1', 'v2', 'v3']` | No | The version of the schema to use. One of `'v1'`, `'v2'`, or `'v3'`.  Most callers should use `'v2'` (the default), which yields `StreamEvent` dicts and supports custom events.  `'v3'` selects the typed, content-block-centric streaming protocol and is only supported on `Runnable` subclasses that implement it (currently `BaseChatModel` and `langgraph.CompiledGraph`); on a generic `Runnable` it raises `NotImplementedError`. The `'v3'` API is in beta and may change. See the subclass override (e.g. `BaseChatModel.astream_events`) for the v3 return shape.  `'v1'` is retained for backwards compatibility and will be deprecated in `0.4.0`. Custom events are only surfaced in `'v2'` / `'v3'`. (default: `'v2'`) |
 | `include_names` | `Sequence[str] \| None` | No | Only include events from `Runnable` objects with matching names. (default: `None`) |
 | `include_types` | `Sequence[str] \| None` | No | Only include events from `Runnable` objects with matching types. (default: `None`) |
 | `include_tags` | `Sequence[str] \| None` | No | Only include events from `Runnable` objects with matching tags. (default: `None`) |
@@ -210,4 +213,4 @@ astream_events(
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langchain/blob/4ff349f6f030ec4b6aefb0813f65077980d0b283/libs/core/langchain_core/runnables/base.py#L1431)
+[View source on GitHub](https://github.com/langchain-ai/langchain/blob/7f785342578c8a3b0353fdf2fa25438c57c8f84c/libs/core/langchain_core/runnables/base.py#L1431)

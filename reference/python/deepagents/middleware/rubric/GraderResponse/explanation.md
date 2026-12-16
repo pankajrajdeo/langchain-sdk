@@ -20,4 +20,4 @@ explanation: str = Field(description='One or two sentence verdict summary that w
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/fcd20d61f2fee5c66257378e66e52e8aac9a3de8/libs/deepagents/deepagents/middleware/rubric.py#L323)
+[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/189ccb850c82c66cf11f2f3e5c781bbe3ac25f6b/libs/deepagents/deepagents/middleware/rubric.py#L323)

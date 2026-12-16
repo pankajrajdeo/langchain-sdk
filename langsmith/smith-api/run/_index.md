@@ -1,18 +1,19 @@
 ---
 title: "langsmith/smith-api/run"
-description: "Index of 24 pages and 0 subdirectories under langsmith/smith-api/run."
+description: "Index of 25 pages and 0 subdirectories under langsmith/smith-api/run."
 category: "index"
 tags: [index, langsmith, smith-api, run]
 ---
 
 # langsmith/smith-api/run
 
-24 pages here.
+25 pages here.
 
 ## Files
 
 - [Create decision model rule](create-decision-model-rule.md) - Create a decision-model evaluator (Jev, SemIf or OpenAI Decisions) from its prompt and questions, and attach it to a project or dataset. Each question's key becomes a feedback key.
 - [Create rule](create-rule.md) - Create a new run rule.
+- [Create trajectory model rule](create-trajectory-model-rule.md) - Create a raven-1 trajectory model evaluator from its questions, and attach it to a project to evaluate each thread's trajectory once the thread goes idle. Each question's key becomes a feedback key...
 - [Delete rule](delete-rule.md) - Delete a run rule.
 - [Delete runs abac](delete-runs-abac.md) - Delete specific runs by trace IDs.
 - [Delete runs](delete-runs.md) - DELETE with body payload — removes the runs identified by the request payload.

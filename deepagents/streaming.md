@@ -266,6 +266,48 @@ for chunk in agent.stream(
         print(chunk["data"])
 ```
 
+**Vercel AI Gateway**
+
+```python
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import create_deep_agent
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+agent = create_deep_agent(
+    model=gateway_model,
+    system_prompt="You are a helpful research assistant",
+    subagents=[
+        {
+            "name": "researcher",
+            "description": "Researches a topic in depth",
+            "system_prompt": "You are a thorough researcher.",
+        },
+    ],
+)
+
+for chunk in agent.stream(
+    {"messages": [{"role": "user", "content": "Research quantum computing advances"}]},
+    stream_mode="updates",
+    subgraphs=True,  # [!code highlight]
+    version="v2",  # [!code highlight]
+):
+    if chunk["type"] == "updates":
+        if chunk["ns"]:
+            # Subagent event - namespace identifies the source
+            print(f"[subagent: {chunk['ns']}]")
+        else:
+            # Main agent event
+            print("[main agent]")
+        print(chunk["data"])
+```
+
 ## Namespaces
 
 When `subgraphs` is enabled, each streaming event includes a **namespace** that identifies which agent produced it. The namespace is a path of node names and task IDs that represents the agent hierarchy.
@@ -638,6 +680,65 @@ from deepagents import create_deep_agent
 
 agent = create_deep_agent(
     model="ollama:north-mini-code-1.0",
+    system_prompt=(
+        "You are a project coordinator with no research knowledge. "
+        "For every user request, you must call the task() tool with "
+        "subagent_type set to researcher. Never answer research questions yourself. "
+        "Keep your final response to one sentence."
+    ),
+    subagents=[
+        {
+            "name": "researcher",
+            "description": "Researches topics thoroughly",
+            "system_prompt": (
+                "You are a thorough researcher. Research the given topic "
+                "and provide a concise summary in 2-3 sentences."
+            ),
+        },
+    ],
+)
+
+for chunk in agent.stream(
+    {"messages": [{"role": "user", "content": "Write a short summary about AI safety"}]},
+    stream_mode="updates",
+    subgraphs=True,
+    version="v2",
+):
+    if chunk["type"] == "updates":
+        # Main agent updates (empty namespace)
+        if not chunk["ns"]:
+            for node_name, data in chunk["data"].items():
+                if node_name == "tools":
+                    # Subagent results returned to main agent
+                    for msg in data.get("messages", []):
+                        if msg.type == "tool":
+                            print(f"\nSubagent complete: {msg.name}")
+                            print(f"  Result: {str(msg.content)[:200]}...")
+                else:
+                    print(f"[main agent] step: {node_name}")
+
+        # Subagent updates (non-empty namespace)
+        else:
+            for node_name, data in chunk["data"].items():
+                print(f"  [{chunk['ns'][0]}] step: {node_name}")
+```
+
+**Vercel AI Gateway**
+
+```python
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import create_deep_agent
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+agent = create_deep_agent(
+    model=gateway_model,
     system_prompt=(
         "You are a project coordinator with no research knowledge. "
         "For every user request, you must call the task() tool with "
@@ -1252,6 +1353,82 @@ for chunk in agent.stream(
             print("[main]", chunk["data"])
 ```
 
+**Vercel AI Gateway**
+
+```python
+import os
+
+from langchain_openai import ChatOpenAI
+import time
+from langchain.tools import tool
+from langgraph.config import get_stream_writer
+from deepagents import create_deep_agent
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+@tool
+def analyze_data(topic: str) -> str:
+    """Run a data analysis on a given topic.
+
+    This tool performs the actual analysis and emits progress updates.
+    You MUST call this tool for any analysis request.
+    """
+    writer = get_stream_writer()
+
+    writer({"status": "starting", "topic": topic, "progress": 0})
+    time.sleep(0.5)
+
+    writer({"status": "analyzing", "progress": 50})
+    time.sleep(0.5)
+
+    writer({"status": "complete", "progress": 100})
+    return (
+        f'Analysis of "{topic}": Customer sentiment is 85% positive, '
+        "driven by product quality and support response times."
+    )
+
+agent = create_deep_agent(
+    model=gateway_model,
+    system_prompt=(
+        "You are a coordinator. For any analysis request, you MUST delegate "
+        "to the analyst subagent using the task tool. Never try to answer directly. "
+        "After receiving the result, summarize it in one sentence."
+    ),
+    subagents=[
+        {
+            "name": "analyst",
+            "description": "Performs data analysis with real-time progress tracking",
+            "system_prompt": (
+                "You are a data analyst. You MUST call the analyze_data tool "
+                "for every analysis request. Do not use any other tools. "
+                "After the analysis completes, report the result."
+            ),
+            "tools": [analyze_data],
+        },
+    ],
+)
+
+custom_event_count = 0
+for chunk in agent.stream(
+    {"messages": [{"role": "user", "content": "Analyze customer satisfaction trends"}]},
+    stream_mode="custom",
+    subgraphs=True,
+    version="v2",
+):
+    if chunk["type"] == "custom":
+        custom_event_count += 1
+        is_subagent = any(s.startswith("tools:") for s in chunk["ns"])
+        if is_subagent:
+            subagent_ns = next(s for s in chunk["ns"] if s.startswith("tools:"))
+            print(f"[{subagent_ns}]", chunk["data"])
+        else:
+            print("[main]", chunk["data"])
+```
+
 ```shell
 [tools:<task_id>] {'status': 'starting', 'topic': 'customer satisfaction trends', 'progress': 0}
 [tools:<task_id>] {'status': 'analyzing', 'progress': 50}
@@ -1436,7 +1613,7 @@ for namespace, mode, data in agent.stream(
     print(data)
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/a034e641-1d54-4a33-90e2-77551893e9b6/r)
+> [card] [View example trace](https://smith.langchain.com/public/3c46edbe-0157-4c2e-9e21-25a0fb3cd1dd/r)
 >
 > Open a public LangSmith run for this example.
 

@@ -42,10 +42,6 @@ pip install -U langchain-aws
 uv add langchain-aws
 ```
 
-> [!NOTE]
->
-> `AmazonS3Vectors` requires `langchain-aws>=0.2.31`.
-
 ### Create a vector bucket
 
 You must create an S3 vector bucket before using this store. The vector index is created for you on first write unless you pass `create_index_if_not_exist=False`.

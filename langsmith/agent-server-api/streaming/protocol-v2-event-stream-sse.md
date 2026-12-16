@@ -1,6 +1,6 @@
 ---
 title: "Protocol v2 Event Stream (SSE)"
-description: "Open a connection-scoped SSE event stream for a thread. The request body is a ProtocolEventStreamRequest carrying channel and namespace filters; the server replies with Content-Type..."
+description: "Deprecated: start and stream runs with POST /threads/{thread_id}/runs/stream and rejoin a thread with GET /threads/{thread_id}/stream instead."
 source: "https://docs.langchain.com/langsmith/agent-server-api/streaming/protocol-v2-event-stream-sse"
 category: "docs"
 tags: [docs, langsmith, agent-server-api, streaming, protocol-v2-event-stream-sse]
@@ -20,7 +20,9 @@ agent:
 
 # Protocol v2 Event Stream (SSE)
 
-> Open a connection-scoped SSE event stream for a thread. The request body is a `ProtocolEventStreamRequest` carrying channel and namespace filters; the server replies with `Content-Type: text/event-stream` and pushes matching `ProtocolEvent` frames for the lifetime of the connection. Closing the connection unsubscribes — no state is persisted server-side.
+> Deprecated: start and stream runs with `POST /threads/{thread_id}/runs/stream` and rejoin a thread with `GET /threads/{thread_id}/stream` instead.
+
+Open a connection-scoped SSE event stream for a thread. The request body is a `ProtocolEventStreamRequest` carrying channel and namespace filters; the server replies with `Content-Type: text/event-stream` and pushes matching `ProtocolEvent` frames for the lifetime of the connection. Closing the connection unsubscribes — no state is persisted server-side.
 
 Reconnect: clients pass the last `seq` they received as `since` in the body. Buffered events with `seq > since` are replayed before the stream goes live. The endpoint is POST-only, so browser-native `EventSource` auto-resume (`Last-Event-ID`) does not apply — clients drive resume explicitly via the body.
 
@@ -79,6 +81,10 @@ paths:
         - Streaming
       summary: Protocol v2 Event Stream (SSE)
       description: >-
+        Deprecated: start and stream runs with `POST
+        /threads/{thread_id}/runs/stream` and rejoin a thread with `GET
+        /threads/{thread_id}/stream` instead.
+
         Open a connection-scoped SSE event stream for a thread. The request body
         is a `ProtocolEventStreamRequest` carrying channel and namespace
         filters; the server replies with `Content-Type: text/event-stream` and
@@ -151,6 +157,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+      deprecated: true
 components:
   schemas:
     ProtocolEventStreamRequest:

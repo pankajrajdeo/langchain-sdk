@@ -793,13 +793,13 @@ Below, we show some common ways you can use tool calling.
 > >
 > > [OpenAI](../integrations/chat/openai.md) allows you to disable this feature. Pass `parallel_tool_calls: false` when invoking (this call option is OpenAI-specific in TypeScript; Anthropic does not accept it):
 > >
-> > ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> > ```ts theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > > await model.bindTools([getWeather]).invoke(messages, {
 > >   parallel_tool_calls: false,
 > > });
 > > ```
 > >
-> > > [card] [View example trace](https://smith.langchain.com/public/e36dae90-a465-4e65-9401-f3a9991b7d8e/r)
+> > > [card] [View example trace](https://smith.langchain.com/public/15dcda0e-185a-423a-a0ee-ccd4fc52620d/r)
 > > >
 > > > Open a public LangSmith run for this example.
 
@@ -1055,10 +1055,6 @@ LangChain detects refusals from OpenAI, Anthropic, and Gemini (`@langchain/googl
 
 ### Model profiles
 
-> [!NOTE]
->
-> Model profiles require `langchain>=1.1`.
-
 LangChain chat models can expose a dictionary of supported features and capabilities through a `profile` property:
 
 ```typescript
@@ -1225,6 +1221,8 @@ You can configure a custom base URL for providers that implement the OpenAI Chat
 >
 > * [OpenRouter via `ChatOpenRouter`](../integrations/chat/openrouter.md) (`langchain-openrouter`)
 > * [LiteLLM via `ChatLiteLLM` / `ChatLiteLLMRouter`](../integrations/chat.md) (`langchain-litellm`)
+>
+> Vercel AI Gateway has no dedicated integration. To connect through `ChatOpenAI`, see [Vercel AI Gateway](../integrations/chat/vercel-ai-gateway.md).
 
 > [accordion] Custom base URL
 >

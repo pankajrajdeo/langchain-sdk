@@ -10,13 +10,15 @@ tags: [blog, polly-langsmith-ga]
 
 # Polly is generally available everywhere you work in LangSmith
 
+**Note: As of December 2026, Polly is now part of **[**LangSmith Engine**](../langsmith/ask-engine.md)
+
 Debugging agents is different from debugging anything else you've built. Traces run hundreds of steps deep, prompts span thousands of lines, and when something goes wrong, the context that caused it is buried somewhere in the middle.
 
 We built Polly to be the AI assistant that can read a 300-step trace, spot the failure, and tell you exactly what happened. Today, Polly is generally available for LangSmith users.
 
 ## What changed
 
-Previously, Polly lived in a handful of places in LangSmith (trace pages, thread views, and the playground). We’ve now expanded the surface area of what Polly can do.
+Previously, Polly lived in [a handful of places in LangSmith](https://www.langchain.com/blog/introducing-polly-your-ai-agent-engineer) (trace pages, thread views, and the playground). We’ve now expanded the surface area of what Polly can do.
 
 Here’s what’s different today:
 

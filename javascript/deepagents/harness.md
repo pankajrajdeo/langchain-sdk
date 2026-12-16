@@ -85,7 +85,7 @@ console.log(
 );
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/e142a1f5-9c7b-4b5e-bb74-a308351bf61c/r)
+> [card] [View example trace](https://smith.langchain.com/public/2cfc8282-17c9-46b8-8637-b86037285cfa/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -277,7 +277,7 @@ For Anthropic and Amazon Bedrock models, `create_deep_agent` automatically appli
 
 Prompt caching is enabled by default when the model is a `ChatAnthropic` instance, such as one created from an `anthropic:` model string, or a Bedrock model (Claude or Nova). No configuration is required.
 
-A `langsmith:anthropic/...` model string for [LLM Gateway](../../langsmith/llm-gateway.md) creates a `ChatOpenAI` instance, so this caching does not apply. To keep it, use an `anthropic:` model string with the gateway's [`LANGSMITH_GATEWAY` environment variable](../../langsmith/llm-gateway-direct-model-access.md#configure-langchain-and-deep-agents). For other options, see [Use prompt caching](../../langsmith/llm-gateway-api-formats.md#use-prompt-caching).
+A `langsmith:anthropic/...` model string uses `ChatOpenAI`, so the `ChatAnthropic` caching middleware does not apply. See [Use prompt caching](../../langsmith/llm-gateway-api-formats.md#use-prompt-caching) for manual configuration.
 
 For other providers, see [Middleware integrations](../integrations/middleware.md) for available provider-specific caching middleware.
 
@@ -382,6 +382,27 @@ import { todoListMiddleware } from "langchain";
 
 const agent = await createDeepAgent({
   model: "ollama:north-mini-code-1.0",
+  middleware: [todoListMiddleware()],
+});
+```
+
+**Vercel AI Gateway**
+
+```ts
+import { ChatOpenAI } from "@langchain/openai";
+import { createDeepAgent } from "deepagents";
+import { todoListMiddleware } from "langchain";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const agent = await createDeepAgent({
+  model: gatewayModel,
   middleware: [todoListMiddleware()],
 });
 ```

@@ -51,7 +51,7 @@ Both the dataset and override must exist and be accessible by the authenticated 
 
 ## OpenAPI
 
-**/langsmith/langsmith-platform-openapi.json patch /datasets/{dataset_id}/experiment-view-overrides/{id}**
+**/langsmith/langsmith-platform-openapi.json patch /api/v1/platform/datasets/{dataset_id}/experiment-view-overrides/{id}**
 
 ````yaml
 openapi: 3.1.0
@@ -219,7 +219,7 @@ tags:
   - name: user-groups
   - name: users
 paths:
-  /datasets/{dataset_id}/experiment-view-overrides/{id}:
+  /api/v1/platform/datasets/{dataset_id}/experiment-view-overrides/{id}:
     patch:
       tags:
         - experiment-view-overrides
@@ -311,17 +311,7 @@ paths:
                 $ref: >-
                   #/components/schemas/experiment_view_overrides.ExperimentViewOverride
         '400':
-          description: >-
-            Invalid request data" example({"error":"invalid experiment view
-            override ID format"})
-          content:
-            application/json:
-              schema:
-                type: object
-                additionalProperties:
-                  type: string
-        '401':
-          description: Unauthorized access" example({"error":"Unauthorized"})
+          description: Invalid request data
           content:
             application/json:
               schema:
@@ -329,9 +319,7 @@ paths:
                 additionalProperties:
                   type: string
         '404':
-          description: >-
-            Override not found" example({"error":"experiment view override not
-            found"})
+          description: Override not found
           content:
             application/json:
               schema:
@@ -339,17 +327,7 @@ paths:
                 additionalProperties:
                   type: string
         '422':
-          description: >-
-            Validation error" example({"error":"'precision' must be between 1
-            and 6 for column at index 0"})
-          content:
-            application/json:
-              schema:
-                type: object
-                additionalProperties:
-                  type: string
-        '500':
-          description: Internal server error" example({"error":"internal server error"})
+          description: Validation error
           content:
             application/json:
               schema:

@@ -161,7 +161,7 @@ const result = await agent.invoke(
 );
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/2144b534-cb85-4109-aa1e-52358bdfb095/r)
+> [card] [View example trace](https://smith.langchain.com/public/670e39b8-bd6a-4b01-ab02-a0c2f4a19b00/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -496,7 +496,7 @@ const result = await agent.invoke(
 );
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/3e72a7c9-d3be-4537-a210-3b4d5ec80ffb/r)
+> [card] [View example trace](https://smith.langchain.com/public/c1dd7857-3675-4aa9-8476-84e80d7567ec/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -597,7 +597,7 @@ Deep Agents supports different backends depending on how you want to store and m
 > );
 ```
 >
-> > [card] [View example trace](https://smith.langchain.com/public/aa8d270b-82e6-4da6-8823-d963015b2ddd/r)
+> > [card] [View example trace](https://smith.langchain.com/public/857b4962-20ca-49e7-b3e5-5aa4125cec88/r)
 > >
 > > Open a public LangSmith run for this example.
 
@@ -643,7 +643,7 @@ Deep Agents supports different backends depending on how you want to store and m
 > );
 ```
 >
-> > [card] [View example trace](https://smith.langchain.com/public/37e1c3ec-4fb6-481d-a758-253b6d44fc8f/r)
+> > [card] [View example trace](https://smith.langchain.com/public/b6031a3c-e794-483b-a87d-547fc0093879/r)
 > >
 > > Open a public LangSmith run for this example.
 
@@ -688,7 +688,7 @@ Deep Agents supports different backends depending on how you want to store and m
 > );
 ```
 >
-> > [card] [View example trace](https://smith.langchain.com/public/3d6cdf6b-cbce-4862-84f9-6c89a8b18960/r)
+> > [card] [View example trace](https://smith.langchain.com/public/8de146e6-9119-4b68-a396-6ee20d3786ce/r)
 > >
 > > Open a public LangSmith run for this example.
 
@@ -1163,6 +1163,47 @@ const store = new InMemoryStore(); // Good for local dev; omit for LangSmith Age
 
 const agent = createDeepAgent({
   model: "ollama:north-mini-code-1.0",
+  backend: new CompositeBackend(new StateBackend(), {
+    "/skills/": new StoreBackend({
+      namespace: (rt) => ["curated-skills", rt.context.orgId],
+    }),
+  }),
+  skills: ["/skills/"],
+  permissions: [
+    {
+      operations: ["write"],
+      paths: ["/skills/**"],
+      mode: "deny",
+    },
+  ],
+  store,
+});
+```
+
+**Vercel AI Gateway**
+
+```ts
+import { ChatOpenAI } from "@langchain/openai";
+import { InMemoryStore } from "@langchain/langgraph";
+import {
+  createDeepAgent,
+  CompositeBackend,
+  StateBackend,
+  StoreBackend,
+} from "deepagents";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const store = new InMemoryStore(); // Good for local dev; omit for LangSmith Agent Server
+
+const agent = createDeepAgent({
+  model: gatewayModel,
   backend: new CompositeBackend(new StateBackend(), {
     "/skills/": new StoreBackend({
       namespace: (rt) => ["curated-skills", rt.context.orgId],
@@ -2276,7 +2317,156 @@ main().catch((err) => {
 });
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/64017c55-a795-4794-967f-81f121028962/r)
+**Vercel AI Gateway**
+
+```ts
+import { ChatOpenAI } from "@langchain/openai";
+import { readFile, readdir } from "node:fs/promises";
+import { join, posix, relative, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+import { createMiddleware } from "langchain";
+import {
+  CompositeBackend,
+  createDeepAgent,
+  type FileData,
+  LangSmithSandbox,
+  StoreBackend,
+} from "deepagents";
+import { InMemoryStore } from "@langchain/langgraph";
+import { SandboxClient } from "langsmith/sandbox";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+/** Identical skill bundles for every user: one shared store namespace. */
+const SKILLS_SHARED_NAMESPACE = ["skills", "builtin"] as const;
+
+function createFileData(content: string): FileData {
+  const now = new Date().toISOString();
+  return {
+    content: content.split("\n"),
+    created_at: now,
+    modified_at: now,
+  };
+}
+
+function normalizeSkillsStoreKey(key: string): string {
+  const k = String(key);
+  if (k.includes("..") || /[*?]/.test(k)) {
+    throw new Error(`Invalid key: ${key}`);
+  }
+  return k.startsWith("/") ? k : `/${k}`;
+}
+
+async function walkFiles(dir: string): Promise<string[]> {
+  const entries = await readdir(dir, { withFileTypes: true });
+  const files: string[] = [];
+  for (const entry of entries) {
+    const fullPath = join(dir, entry.name);
+    if (entry.isDirectory()) {
+      files.push(...(await walkFiles(fullPath)));
+    } else if (entry.isFile()) {
+      files.push(fullPath);
+    }
+  }
+  return files.sort((a, b) => a.localeCompare(b));
+}
+
+/** Load canonical skill files from disk into the shared store namespace (run once at deploy).
+ *  You can retrieve skills from any source (local filesystem, remote URL, etc.).
+ */
+async function seedSkillStore(store: InMemoryStore) {
+  const moduleDir = resolve(fileURLToPath(new URL(".", import.meta.url)));
+  const skillsDir = resolve(moduleDir, "skills");
+  const filePaths = await walkFiles(skillsDir);
+  for (const filePath of filePaths) {
+    const rel = relative(skillsDir, filePath);
+    // StoreBackend keys are paths *relative to the routed backend root*.
+    // CompositeBackend strips the route prefix (`/skills/`) before delegating,
+    // so store keys should look like "/<skillname>/SKILL.md".
+    const key = `/${posix.normalize(rel.split("\\").join("/"))}`;
+    const content = await readFile(filePath, "utf8");
+    await store.put([...SKILLS_SHARED_NAMESPACE], key, createFileData(content));
+  }
+}
+
+/** Copy shared skill files from the store into the sandbox before each agent run. */
+// Call the sandbox directly. CompositeBackend routes /skills/ to StoreBackend,
+// so uploadFiles on the composite would write back to the store instead of
+// seeding the container for script execution.
+function createSkillSandboxSyncMiddleware(sandbox: LangSmithSandbox) {
+  return createMiddleware({
+    name: "SkillSandboxSyncMiddleware",
+    beforeAgent: async (state, runtime) => {
+      const store = (runtime as any).store;
+      if (!store) {
+        throw new Error(
+          "Store is required for syncing skills into the sandbox. " +
+            "Pass `store` to createDeepAgent and ensure your runtime provides it.",
+        );
+      }
+
+      const encoder = new TextEncoder();
+      const files: Array<[string, Uint8Array]> = [];
+
+      for (const item of await store.search([...SKILLS_SHARED_NAMESPACE])) {
+        const normalized = normalizeSkillsStoreKey(String(item.key));
+        const data = item.value as FileData;
+        files.push([
+          `/skills${normalized}`,
+          encoder.encode(data.content.join("\n")),
+        ]);
+      }
+
+      if (files.length > 0) await sandbox.uploadFiles(files);
+
+      return state;
+    },
+  });
+}
+
+async function main() {
+  const store = new InMemoryStore();
+  await seedSkillStore(store);
+
+  const client = new SandboxClient();
+  const lsSandbox = await client.createSandbox();
+
+  const sandboxBackend = new LangSmithSandbox({ sandbox: lsSandbox });
+  const backend = new CompositeBackend(sandboxBackend, {
+    "/skills/": new StoreBackend({
+      store,
+      namespace: () => [...SKILLS_SHARED_NAMESPACE],
+    } as any),
+  });
+
+  try {
+    const agent = await createDeepAgent({
+      model: gatewayModel,
+      backend,
+      skills: ["/skills/"],
+      store,
+      middleware: [createSkillSandboxSyncMiddleware(sandboxBackend)],
+    });
+
+  } finally {
+    await client.deleteSandbox(lsSandbox.name);
+  }
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exitCode = 1;
+});
+```
+
+> [card] [View example trace](https://smith.langchain.com/public/134f906e-6c5a-49bf-8790-9814b3abb065/r)
 >
 > Open a public LangSmith run for this example.
 

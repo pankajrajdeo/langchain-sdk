@@ -24,6 +24,16 @@ agent:
 
 [Self-hosted LangSmith](self-hosted.md) is an add-on to the Enterprise plan designed for our largest, most security-conscious customers. For more details, refer to [Pricing](https://www.langchain.com/pricing). [Contact our sales team](https://www.langchain.com/contact-sales) if you want a license key to trial LangSmith in your environment.
 
+**2026-12-15**
+
+## langsmith-0.17.82
+
+**LangSmith version:** `0.17.2026121400`
+
+* This release packages the same LangSmith application version as langsmith-0.17.81. Refer to the [langsmith-0.17.81](#langsmith-0-17-81) release notes below.
+
+**Download the Helm chart:** [`langsmith-0.17.82.tgz`](https://github.com/langchain-ai/helm/releases/download/langsmith-0.17.82/langsmith-0.17.82.tgz)
+
 **2026-12-14**
 
 ## langsmith-0.18.28
@@ -39,6 +49,8 @@ agent:
 **Sandbox runtime chart, for Sandboxes in a separate cluster:** [`langsmith-sandbox-0.18.22.tgz`](https://github.com/langchain-ai/helm/releases/download/langsmith-sandbox-0.18.22/langsmith-sandbox-0.18.22.tgz)
 
 **2026-12-14**
+
+<a id="langsmith-0-17-81"></a>
 
 ## langsmith-0.17.81
 

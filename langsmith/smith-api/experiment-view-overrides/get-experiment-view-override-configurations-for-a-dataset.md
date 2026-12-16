@@ -33,7 +33,7 @@ The response includes all column overrides with their display settings:
 
 ## OpenAPI
 
-**/langsmith/langsmith-platform-openapi.json get /datasets/{dataset_id}/experiment-view-overrides**
+**/langsmith/langsmith-platform-openapi.json get /api/v1/platform/datasets/{dataset_id}/experiment-view-overrides**
 
 ````yaml
 openapi: 3.1.0
@@ -201,7 +201,7 @@ tags:
   - name: user-groups
   - name: users
 paths:
-  /datasets/{dataset_id}/experiment-view-overrides:
+  /api/v1/platform/datasets/{dataset_id}/experiment-view-overrides:
     get:
       tags:
         - experiment-view-overrides
@@ -248,17 +248,7 @@ paths:
                   $ref: >-
                     #/components/schemas/experiment_view_overrides.ExperimentViewOverride
         '400':
-          description: >-
-            Invalid dataset ID format" example({"error":"invalid dataset ID
-            format"})
-          content:
-            application/json:
-              schema:
-                type: object
-                additionalProperties:
-                  type: string
-        '401':
-          description: Unauthorized access" example({"error":"Unauthorized"})
+          description: Invalid dataset ID format
           content:
             application/json:
               schema:
@@ -266,17 +256,7 @@ paths:
                 additionalProperties:
                   type: string
         '404':
-          description: >-
-            Dataset not found or not accessible" example({"error":"dataset not
-            found or not accessible"})
-          content:
-            application/json:
-              schema:
-                type: object
-                additionalProperties:
-                  type: string
-        '500':
-          description: Internal server error" example({"error":"internal server error"})
+          description: Dataset not found or not accessible
           content:
             application/json:
               schema:

@@ -10,6 +10,8 @@ tags: [blog, introducing-polly-your-ai-agent-engineer]
 
 # Introducing Polly: Your AI Agent Engineer
 
+**Note: As of December 2026, Polly is now part of **[**LangSmith Engine**](../langsmith/ask-engine.md)
+
 Today, we're launching **Polly:** an AI-powered assistant built directly into LangSmith that helps you debug, analyze, and improve your agents.
 
 And yes, we see the irony: we're adding an agent to a product for building agents.
@@ -89,7 +91,7 @@ Setting up tracing in LangSmith takes just a few minutes - [follow this guide](h
 
 ## Get started with Polly
 
-Polly can already analyze traces, debug conversations, and engineer prompts. But overtime we will teach it how to analyze experiments, optimize prompts, and more.
+Polly can already analyze traces, debug conversations, and engineer prompts. Since then, we’ve [taught it how to analyze experiments](https://www.langchain.com/blog/polly-langsmith-ga) and write evaluators.
 
 **Ready to get started with Polly?**
 

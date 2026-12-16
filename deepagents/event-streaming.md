@@ -54,7 +54,7 @@ for subagent in stream.subagents:
     subagent_names.append(subagent.name)
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/2ad4d97a-41c6-4391-9ee8-9828111bf02a/r)
+> [card] [View example trace](https://smith.langchain.com/public/cf4695ec-867a-4a6f-b340-85d41cc7f723/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -100,7 +100,7 @@ for subagent in stream.subagents:
         print(f"{subagent.name}: failed")
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/76c89066-4b57-4288-adb0-f10983c7583d/r)
+> [card] [View example trace](https://smith.langchain.com/public/1af24da6-43bb-4d86-bf5e-40ca14a07887/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -121,7 +121,7 @@ for subagent in stream.subagents:
         print(f"[{subagent.name}]", message.text)
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/8ea3e22d-ee46-4acd-82ca-b55b57ef8881/r)
+> [card] [View example trace](https://smith.langchain.com/public/b4217787-9ea4-4112-847a-65667e7bfd69/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -150,7 +150,7 @@ for subagent in stream.subagents:
             print(call.error)
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/d65072b7-39c2-4605-a330-f3b0045413ab/r)
+> [card] [View example trace](https://smith.langchain.com/public/5336648d-43f9-4087-b4d6-32a62d7caa31/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -176,7 +176,7 @@ for subagent in stream.subagents:
     subagent_names.append(subagent.name)
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/1012b660-dd0e-4a39-a9c6-ae9328e1a9d1/r)
+> [card] [View example trace](https://smith.langchain.com/public/25fd6f52-95db-4e9c-a2b2-9778218b2528/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -216,7 +216,7 @@ for name, item in stream.interleave("messages", "subagents"):
             print(f"[{item.name}]", message.text)
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/302e181f-4726-4449-9478-d2541d419be2/r)
+> [card] [View example trace](https://smith.langchain.com/public/6207f9e9-4ee1-430d-8fad-089a9de54ecc/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -243,7 +243,7 @@ for event in stream:
         text_deltas.append(block["text"])
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/8565aeb8-cdcf-493f-aa01-632d228fb6c8/r)
+> [card] [View example trace](https://smith.langchain.com/public/d3340e9f-6b36-44d1-91d8-9d48d2dd93ee/r)
 >
 > Open a public LangSmith run for this example.
 

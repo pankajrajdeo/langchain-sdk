@@ -724,6 +724,10 @@ for await (const step of stream) {
 }
 ```
 
+> [card] [View example trace](https://smith.langchain.com/public/df73af4d-6e26-476e-bfa7-34b27678c173/r)
+>
+> Open a public LangSmith run for this example.
+
 ```
 ================================ Human Message =================================
 
@@ -906,6 +910,10 @@ if (state.next.length > 0) {
 }
 ```
 
+> [card] [View example trace](https://smith.langchain.com/public/361e7626-db52-4081-ae31-e78f6eec44ad/r)
+>
+> Open a public LangSmith run for this example.
+
 ```
 ...
 
@@ -935,6 +943,10 @@ for await (const step of resumeStream) {
   }
 }
 ```
+
+> [card] [View example trace](https://smith.langchain.com/public/5a598cbf-72c1-4187-b4b5-ba2f0b6ed85e/r)
+>
+> Open a public LangSmith run for this example.
 
 ```
 ================================== Ai Message ==================================

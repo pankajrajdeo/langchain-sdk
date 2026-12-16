@@ -213,11 +213,11 @@ paths:
           name: view
           in: query
           schema:
-            default: FULL
-            type: string
             enum:
               - FULL
               - SUMMARY
+            type: string
+            default: FULL
             title: View
       responses:
         '200':
@@ -305,6 +305,8 @@ components:
           type: string
         created_at:
           type: string
+        custom_domain:
+          $ref: '#/components/schemas/data_planes.DataPlaneCustomDomain'
         firewall:
           $ref: '#/components/schemas/data_planes.DataPlaneFirewallSettings'
         fleet_oidc:
@@ -349,6 +351,28 @@ components:
         item_type:
           type: string
         run_id:
+          type: string
+    data_planes.DataPlaneCustomDomain:
+      type: object
+      properties:
+        certificate_secret_id:
+          description: |-
+            CertificateSecretID is the Secret Manager secret with the customer's
+            certificate.
+          type: string
+        dns_records:
+          description: >-
+            DNSRecords are the records to add in the hostname's DNS zone. Each
+            appears
+
+            once its value is known, so the list fills in during provisioning.
+
+            Omitted when the data plane's live state cannot be read.
+          type: array
+          items:
+            $ref: '#/components/schemas/data_planes.DataPlaneDNSRecord'
+        hostname:
+          description: Hostname is the customer hostname, such as langsmith.example.com.
           type: string
     data_planes.DataPlaneFirewallSettings:
       type: object
@@ -606,6 +630,23 @@ components:
         id:
           type: string
         name:
+          type: string
+    data_planes.DataPlaneDNSRecord:
+      type: object
+      properties:
+        name:
+          description: Name is the record's fully qualified name.
+          type: string
+        type:
+          description: 'Type is the record type: A or CNAME.'
+          type: string
+          enum:
+            - A
+            - CNAME
+        value:
+          description: >-
+            Value is the IP address of an A record, or the target of a CNAME
+            record.
           type: string
     data_planes.DataPlaneBYOIAMSettings:
       type: object

@@ -124,7 +124,7 @@ Select the tab for UI or SDK workflows:
 >
 > 1. Add the following code to a `create_prompt` file:
 >
->    ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+>    ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 >    from langsmith import Client
 >    from langchain_core.prompts import ChatPromptTemplate
 >
@@ -138,7 +138,7 @@ Select the tab for UI or SDK workflows:
 >    client.push_prompt("prompt-quickstart", object=prompt)
 >    ```
 >
->    ```ts TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+>    ```ts TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 >    import { Client } from "langsmith";
 >    import { ChatPromptTemplate } from "@langchain/core/prompts";
 >
@@ -176,7 +176,7 @@ Select the tab for UI or SDK workflows:
 >
 > 1. Add the following to a `test_prompt` file:
 >
->    ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+>    ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 >    from langsmith import Client
 >    from openai import OpenAI
 >    from langchain_core.messages import convert_to_openai_messages
@@ -196,7 +196,7 @@ Select the tab for UI or SDK workflows:
 >    )
 >    ```
 >
->    ```ts TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+>    ```ts TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 >    import { OpenAI } from "openai";
 >    import { pull } from "langchain/hub"
 >    import { convertPromptToOpenAI } from "@langchain/openai";
@@ -230,7 +230,7 @@ Select the tab for UI or SDK workflows:
 >
 >    Copy the following code to an `iterate_prompt` file:
 >
->    ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+>    ```python Python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 >    from langsmith import Client
 >    from langchain_core.prompts import ChatPromptTemplate
 >
@@ -244,7 +244,7 @@ Select the tab for UI or SDK workflows:
 >    client.push_prompt("prompt-quickstart", object=new_prompt)
 >    ```
 >
->    ```ts TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}} theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+>    ```ts TypeScript theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 >    import { Client } from "langsmith";
 >    import { ChatPromptTemplate } from "@langchain/core/prompts";
 >

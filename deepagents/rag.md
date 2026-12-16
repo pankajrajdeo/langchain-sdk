@@ -225,7 +225,40 @@ result = baseline_agent.invoke(
 print(result["messages"][-1].text)
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/336e11e6-9055-453f-8bfa-6c8e35da8075/r)
+**Vercel AI Gateway**
+
+```python
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import create_deep_agent
+from langchain.messages import HumanMessage
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+EXAMPLE_QUERY = "How do I stream intermediate tool results from a subagent?"
+
+baseline_agent = create_deep_agent(
+    model=gateway_model,
+    tools=[],
+    system_prompt=(
+        "You are a helpful LangChain documentation assistant. "
+        "Answer questions about LangChain APIs and patterns."
+    ),
+)
+
+result = baseline_agent.invoke(
+    {"messages": [HumanMessage(content=EXAMPLE_QUERY)]}
+)
+
+print(result["messages"][-1].text)
+```
+
+> [card] [View example trace](https://smith.langchain.com/public/2cfc75f0-0b35-4c97-8167-8c6625a8d365/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -1508,7 +1541,7 @@ if __name__ == "__main__":
             print(msg.text)
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/271a39b5-4e81-4f82-a034-d5f3817a2393/r)
+> [card] [View example trace](https://smith.langchain.com/public/ef5886ba-170f-4ce3-9933-d25f1bda4cdb/r)
 >
 > Open a public LangSmith run for this example.
 

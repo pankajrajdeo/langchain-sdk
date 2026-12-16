@@ -20,6 +20,12 @@ invocation receives a fresh instance. Factories are merged with the
 at graph compile time, after the `ToolCallTransformer` and before any
 user-supplied entries.
 
+!!! warning "Deprecated"
+    Deprecated since langchain 1.7.0 and will be removed in 2.0.0. Stream
+    transformers only apply to event streaming (`stream_events(version="v3")`),
+    which is deprecated. To stream custom data, write it with
+    `get_stream_writer()` and read it with `stream_mode="custom"`.
+
 ## Signature
 
 ```python
@@ -28,4 +34,4 @@ transformers: Sequence[TransformerFactory] = ()
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langchain/blob/46707462845632924d7f262f80ca8eac9cd3a557/libs/langchain_v1/langchain/agents/middleware/types.py#L415)
+[View source on GitHub](https://github.com/langchain-ai/langchain/blob/10e49245bf80fac129416d3857e21cc03abd7db8/libs/langchain_v1/langchain/agents/middleware/types.py#L415)

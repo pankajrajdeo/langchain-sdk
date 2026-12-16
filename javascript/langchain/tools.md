@@ -161,7 +161,7 @@ result = await agent.invoke(
 console.log(result.messages.at(-1)?.content);
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/dd7e574f-9891-414b-a8b2-3231a49e5c36/r)
+> [card] [View example trace](https://smith.langchain.com/public/17a54504-1282-4073-82cd-882ed389a95f/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -369,7 +369,7 @@ const getWeather = tool(({ city }) => `It is currently sunny in ${city}.`, {
 });
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/8fea3d05-a187-47e3-b14f-94cb50cf7110/r)
+> [card] [View example trace](https://smith.langchain.com/public/89edb295-0267-428e-98c9-b2d2a0bd976c/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -403,7 +403,7 @@ const getWeatherData = tool(
 );
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/cae61e88-68ed-4fde-bd8b-a739006a76d0/r)
+> [card] [View example trace](https://smith.langchain.com/public/3c23dfb3-d48f-4568-b854-d561fcb133ce/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -479,7 +479,7 @@ const setLanguage = tool(
 );
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/236bd038-a34a-4ea4-b20d-87eb37ce4d31/r)
+> [card] [View example trace](https://smith.langchain.com/public/d5d540b3-39a6-414f-b7f3-b0a6dc67e1ec/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -526,7 +526,7 @@ const result = await agent.invoke({
 // "Order 12345 is shipped and will arrive in 2 days."
 ```
 
-> [card] [View example trace](https://smith.langchain.com/public/cfd0757b-3577-4f19-8fef-3d0732a58de6/r)
+> [card] [View example trace](https://smith.langchain.com/public/cb7112a8-a9eb-4dba-bc84-ea871c4f3ecd/r)
 >
 > Open a public LangSmith run for this example.
 
@@ -731,6 +731,41 @@ const handleToolErrors = createMiddleware({
 
 const agent = createAgent({
   model: "ollama:north-mini-code-1.0",
+  tools: [],
+  middleware: [handleToolErrors],
+});
+```
+
+**Vercel AI Gateway**
+
+```ts
+import { ChatOpenAI } from "@langchain/openai";
+import { createAgent, createMiddleware, ToolMessage } from "langchain";
+
+const gatewayModel = new ChatOpenAI({
+  model: "anthropic/claude-sonnet-5",
+  apiKey: process.env.AI_GATEWAY_API_KEY,
+  configuration: {
+    baseURL: "https://ai-gateway.vercel.sh/v1",
+  },
+});
+
+const handleToolErrors = createMiddleware({
+  name: "HandleToolErrors",
+  wrapToolCall: async (request, handler) => {
+    try {
+      return await handler(request);
+    } catch (error) {
+      return new ToolMessage({
+        content: `Tool error: Please check your input and try again. (${error})`,
+        tool_call_id: request.toolCall.id!,
+      });
+    }
+  },
+});
+
+const agent = createAgent({
+  model: gatewayModel,
   tools: [],
   middleware: [handleToolErrors],
 });

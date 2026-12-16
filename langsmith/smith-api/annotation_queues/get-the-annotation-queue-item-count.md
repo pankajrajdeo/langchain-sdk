@@ -246,6 +246,13 @@ paths:
             format: date-time
             type: string
             title: Max Start Time
+        - description: Only items added by this automation rule
+          name: source_rule_id
+          in: query
+          schema:
+            format: uuid
+            type: string
+            title: Source Rule Id
         - description: >-
             Count only completed items whose reviewers disagreed on at least one
             rubric key. Returns 501 unless multi-reviewer queues are on for the
@@ -253,9 +260,9 @@ paths:
           name: agreement
           in: query
           schema:
-            type: string
             enum:
               - disagreed
+            type: string
             title: Agreement
         - description: >-
             true: count only completed items with a disagreed rubric key that

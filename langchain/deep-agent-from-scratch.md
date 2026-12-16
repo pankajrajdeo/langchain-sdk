@@ -125,6 +125,12 @@ export BASETEN_API_KEY=...
 export OLLAMA_API_KEY=...
 ```
 
+**Vercel AI Gateway**
+
+```bash
+export AI_GATEWAY_API_KEY=...
+```
+
 ## Build the agent
 
 ## Create the minimal agent
@@ -187,6 +193,23 @@ agent = create_agent(model="baseten:zai-org/GLM-5.2", tools=[])
 from langchain.agents import create_agent
 
 agent = create_agent(model="ollama:north-mini-code-1.0", tools=[])
+```
+
+**Vercel AI Gateway**
+
+```python
+import os
+
+from langchain_openai import ChatOpenAI
+from langchain.agents import create_agent
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+agent = create_agent(model=gateway_model, tools=[])
 ```
 
 This runs, but the agent has no filesystem and no way to execute code. If you ask it to analyze a CSV, it can only guess from the prompt. The next steps add real file access and code execution.
@@ -333,6 +356,34 @@ backend = LangSmithSandbox(sandbox=sandbox)
 
 agent = create_agent(
     model="ollama:north-mini-code-1.0",
+    tools=[],
+    middleware=[FilesystemMiddleware(backend=backend)],
+)
+```
+
+**Vercel AI Gateway**
+
+```python
+import os
+
+from langchain_openai import ChatOpenAI
+from langchain.agents import create_agent
+from deepagents.backends.langsmith import LangSmithSandbox
+from deepagents.middleware import FilesystemMiddleware
+from langsmith.sandbox import SandboxClient
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+client = SandboxClient()
+sandbox = client.create_sandbox(name="langchain-docs", snapshot_name="docs-test-ci")
+backend = LangSmithSandbox(sandbox=sandbox)
+
+agent = create_agent(
+    model=gateway_model,
     tools=[],
     middleware=[FilesystemMiddleware(backend=backend)],
 )
@@ -519,6 +570,32 @@ agent = create_agent(
 )
 ```
 
+**Vercel AI Gateway**
+
+```python
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents.middleware import FilesystemMiddleware, SummarizationMiddleware
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+model = gateway_model
+
+agent = create_agent(
+    model=model,
+    tools=[],
+    middleware=[
+        FilesystemMiddleware(backend=backend),
+        SummarizationMiddleware(model=model, backend=backend),
+    ],
+)
+```
+
 Run a multi-turn session to see summarization in action. After the initial analysis, ask follow-up questions that trigger more file reads or script runs. In LangSmith, look for a summarization step before later model calls. For more information, [Context engineering](context-engineering.md).
 
 ## Add skills
@@ -685,6 +762,33 @@ agent = create_agent(
 from deepagents.middleware import FilesystemMiddleware, SkillsMiddleware, SummarizationMiddleware
 
 model = "ollama:north-mini-code-1.0"
+
+agent = create_agent(
+    model=model,
+    tools=[],
+    middleware=[
+        FilesystemMiddleware(backend=backend),
+        SummarizationMiddleware(model=model, backend=backend),
+        SkillsMiddleware(backend=backend, sources=["/skills/"]),
+    ],
+)
+```
+
+**Vercel AI Gateway**
+
+```python
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents.middleware import FilesystemMiddleware, SkillsMiddleware, SummarizationMiddleware
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+model = gateway_model
 
 agent = create_agent(
     model=model,
@@ -930,6 +1034,50 @@ from deepagents.middleware import (
 from langchain.agents.middleware import TodoListMiddleware
 
 model = "ollama:north-mini-code-1.0"
+
+visualizer: SubAgent = {
+    "name": "visualizer",
+    "description": "Generates charts and visualizations from data files in the sandbox.",
+    "system_prompt": "You are a data visualization specialist. Write Python scripts using matplotlib and seaborn. Save all figures as PNG files.",
+    "tools": [],
+    "model": model,
+}
+
+agent = create_agent(
+    model=model,
+    tools=[],
+    middleware=[
+        FilesystemMiddleware(backend=backend),
+        SummarizationMiddleware(model=model, backend=backend),
+        SkillsMiddleware(backend=backend, sources=["/skills/"]),
+        TodoListMiddleware(),
+        SubAgentMiddleware(backend=backend, subagents=[visualizer]),
+    ],
+)
+```
+
+**Vercel AI Gateway**
+
+```python
+import os
+
+from langchain_openai import ChatOpenAI
+from deepagents import SubAgent
+from deepagents.middleware import (
+    FilesystemMiddleware,
+    SkillsMiddleware,
+    SubAgentMiddleware,
+    SummarizationMiddleware,
+)
+from langchain.agents.middleware import TodoListMiddleware
+
+gateway_model = ChatOpenAI(
+    model="anthropic/claude-sonnet-5",
+    base_url="https://ai-gateway.vercel.sh/v1",
+    api_key=os.environ["AI_GATEWAY_API_KEY"],
+)
+
+model = gateway_model
 
 visualizer: SubAgent = {
     "name": "visualizer",

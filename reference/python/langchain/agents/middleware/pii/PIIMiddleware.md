@@ -42,6 +42,17 @@ Strategy Selection Guide:
 | `mask`   | No                  | Human readability, customer service UIs |
 | `hash`   | Yes (pseudonymous)  | Analytics, debugging                    |
 
+Every `PIIMiddleware`, including one that only checks input, wraps the agent's
+model and tool calls. As a result:
+
+- A tool-less agent gets a `tools` node.
+- A tool-less agent whose model returns a tool call gets an error `ToolMessage` and
+    calls the model again instead of ending.
+- `create_agent` skips its check for unknown tools added by middleware: instead of a
+    `ValueError`, such a tool is offered to the model and calling it gives an error
+    `ToolMessage`.
+- Traces show `PIIMiddleware[...]` wrapper spans.
+
 ## Signature
 
 ```python
@@ -100,8 +111,8 @@ agent = create_agent(
 | `strategy` | `Literal['block', 'redact', 'mask', 'hash']` | No | How to handle detected PII.  Options:  * `block`: Raise `PIIDetectionError` when PII is detected * `redact`: Replace with `[REDACTED_TYPE]` placeholders * `mask`: Partially mask PII (show last few characters) * `hash`: Replace with deterministic hash (format: `<type_hash:digest>`) (default: `'redact'`) |
 | `detector` | `Callable[[str], list[PIIMatch]] \| str \| None` | No | Custom detector function or regex pattern.  * If `Callable`: Function that takes content string and returns     list of `PIIMatch` objects * If `str`: Regex pattern to match PII * If `None`: Uses built-in detector for the `pii_type` (default: `None`) |
 | `apply_to_input` | `bool` | No | Whether to check user messages before model call. (default: `True`) |
-| `apply_to_output` | `bool` | No | Whether to check AI messages after model call.  When `True`, a stream transformer is also installed so that every wire surface of an agent run is redacted in flight:  * Streamed AI text deltas (`content-block-delta` of type   `text-delta`) * Streamed tool-call arguments (`content-block-delta`   of type `tool-call-delta`, or `block-delta` with   `tool_call_chunk` / `server_tool_call_chunk` fields,   plus the finalized `tool_call` content block on   `content-block-finish`) * Tool execution events on the `tools` channel   (`tool-started.input`, `tool-output-delta`,   `tool-finished.output`, `tool-error.message`) * State snapshots on the `values` channel — message   lists are walked and each message's `.content` is   redacted on a fresh copy (state itself stays intact   for `before_model` / `after_model` to act on   independently)  State-level redaction via `after_model` (and `before_model` with `apply_to_tool_results`) remains the canonical enforcer; the streaming transformer ensures consumers reading `astream_events(version="v3")` or `run.messages` / `run.tool_calls` / `run.values` never see PII on the wire. (default: `False`) |
-| `apply_to_tool_results` | `bool` | No | Whether to check tool result messages after tool execution. (default: `False`) |
+| `apply_to_output` | `bool` | No | Whether to check AI messages after model call.  The reply is checked before it is written to state or streamed. Model calls made under this middleware, including those of middleware listed after it, are tagged `nostream`, so their tokens are not streamed: the reply arrives as one message. Tool-call arguments and reasoning are not checked and stay as the model wrote them. `astream_events` v1/v2 and tracing still see the raw reply; `stream_events(version="v3")` redacts its own wire. (default: `False`) |
+| `apply_to_tool_results` | `bool` | No | Whether to check tool result messages after tool execution.  Each result is checked before it is written to state or streamed, including the `ToolMessage`s in a `Command` or list the tool returns. The tool runs as a copy tagged `nostream`, so its calls do not appear in the `tools` stream mode. The copy is shallow, so an attribute the tool reassigns on itself is not kept and a lazily created private client is rebuilt on every call; a tool that a later middleware swaps in is not tagged. (default: `False`) |
 
 ## Extends
 
@@ -148,7 +159,11 @@ __init__(
 - [`abefore_model()`](https://reference.langchain.com/python/langchain/agents/middleware/pii/PIIMiddleware/abefore_model)
 - [`after_model()`](https://reference.langchain.com/python/langchain/agents/middleware/pii/PIIMiddleware/after_model)
 - [`aafter_model()`](https://reference.langchain.com/python/langchain/agents/middleware/pii/PIIMiddleware/aafter_model)
+- [`wrap_model_call()`](https://reference.langchain.com/python/langchain/agents/middleware/pii/PIIMiddleware/wrap_model_call)
+- [`awrap_model_call()`](https://reference.langchain.com/python/langchain/agents/middleware/pii/PIIMiddleware/awrap_model_call)
+- [`wrap_tool_call()`](https://reference.langchain.com/python/langchain/agents/middleware/pii/PIIMiddleware/wrap_tool_call)
+- [`awrap_tool_call()`](https://reference.langchain.com/python/langchain/agents/middleware/pii/PIIMiddleware/awrap_tool_call)
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langchain/blob/46707462845632924d7f262f80ca8eac9cd3a557/libs/langchain_v1/langchain/agents/middleware/pii.py#L513)
+[View source on GitHub](https://github.com/langchain-ai/langchain/blob/10e49245bf80fac129416d3857e21cc03abd7db8/libs/langchain_v1/langchain/agents/middleware/pii.py#L558)

@@ -284,7 +284,9 @@ components:
         created_at:
           type: string
         created_by:
-          type: string
+          anyOf:
+            - type: string
+            - type: 'null'
         current_spend:
           description: |-
             CurrentSpend is the list of spends recorded for each of the
@@ -315,7 +317,9 @@ components:
           items:
             $ref: '#/components/schemas/gateway_policies.RateLimitUsage'
         description:
-          type: string
+          anyOf:
+            - type: string
+            - type: 'null'
         enabled:
           type: boolean
         id:
@@ -337,7 +341,9 @@ components:
             row.
 
             Delete on the parent cascade-soft-deletes children still attached.
-          type: string
+          anyOf:
+            - type: string
+            - type: 'null'
         policy_type:
           type: string
         priority:
