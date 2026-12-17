@@ -336,6 +336,7 @@ The following table shows tools that generate video, image, or audio assets:
 | [`Synmerco`](https://synmerco.com/docs) | [  ![Downloads per month](https://static.pepy.tech/badge/synmerco-langchain/month)](https://pypi.org/project/synmerco-langchain/) |
 | [`viaSocket`](https://github.com/Walkover-Web-Solution/viasocket-apps/tree/main/python#langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/viasocket/month)](https://pypi.org/project/viasocket/) |
 | [`WebciteToolkit`](https://github.com/strategyconnect/langchain-webcite#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-webcite/month)](https://pypi.org/project/langchain-webcite/) |
+| [`AmpUp Memory tools`](https://github.com/A79-ai/ampup-memory/tree/main/clients/sdk/python#langchain-retriever-and-tools) | [  ![Downloads per month](https://static.pepy.tech/badge/ampup-memory/month)](https://pypi.org/project/ampup-memory/) |
 | [`AdapterSpotLabelReader`](https://adapterspot.com/en/api/langchain/) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-adapterspot/month)](https://pypi.org/project/langchain-adapterspot/) |
 | [`AlionToolkit`](https://github.com/alion-io/alion-sdk/tree/main/langchain#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-alion/month)](https://pypi.org/project/langchain-alion/) |
 | [`Ampersend`](https://docs.ampersend.ai) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-ampersend/month)](https://pypi.org/project/langchain-ampersend/) |
@@ -702,6 +703,7 @@ The following table shows tools that generate video, image, or audio assets:
 | [`agentsvc`](https://agentsvc.io/docs/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/agentsvc/month)](https://pypi.org/project/agentsvc/) |
 | [`Toolstem`](https://toolstem.com) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-toolstem/month)](https://pypi.org/project/langchain-toolstem/) |
 | [`VeriflyEmailVerifier`](https://verifly.email/docs) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-verifly/month)](https://pypi.org/project/langchain-verifly/) |
+| [`ScrapeIt`](https://docs.scrapeit.io/products/ai-frameworks#langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-scrapeit/month)](https://pypi.org/project/langchain-scrapeit/) |
 | [`MinnsDBMemory`](https://github.com/Minns-ai/langgraph-minnsdb#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/langgraph-minnsdb/month)](https://pypi.org/project/langgraph-minnsdb/) |
 | [`TempGuru`](https://tempguru.co/ai-agents) | [  ![Downloads per month](https://static.pepy.tech/badge/tempguru/month)](https://pypi.org/project/tempguru/) |
 | [`Hlido`](https://hlido.eu/docs/) | [  ![Downloads per month](https://static.pepy.tech/badge/hlido-trust/month)](https://pypi.org/project/hlido-trust/) |

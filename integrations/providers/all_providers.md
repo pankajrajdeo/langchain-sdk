@@ -288,6 +288,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Payment infrastructure for AI agent services via x402 protocol.
 
+> [card] [AmpUp Memory tools](https://github.com/A79-ai/ampup-memory/tree/main/clients/sdk/python#langchain-retriever-and-tools)
+>
+> search\_memory and remember\_memory tools for AmpUp Memory, a shared team memory that agents read and write.
+
 > [card] [Anchor Browser](https://docs.anchorbrowser.io/)
 >
 > Browser automation and web scraping tools.
@@ -671,6 +675,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [ChatStraitly](https://github.com/Straitly-ai/langchain-straitly#readme)
 >
 > Straitly is an AI gateway: one OpenAI-compatible API key for 150+ models including Claude, GPT, Gemini, Grok and DeepSeek.
+
+> [card] [ChatVerda](https://github.com/verda-cloud/langchain-verda/blob/main/README.md)
+>
+> Chat models hosted on Verda Inference, including Kimi K3.1 Pro, DeepSeek V4.1 Flash, and GLM 5.4, via an OpenAI-compatible API.
 
 > [card] [ChopperCompressor](https://github.com/wiiiktor/chopper_demo/tree/main/integrations/chopper-rag)
 >
@@ -2675,6 +2683,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [ScrapeGraph](https://github.com/ScrapeGraphAI/langchain-scrapegraph)
 >
 > AI-powered web scraping framework.
+
+> [card] [ScrapeIt](https://docs.scrapeit.io/products/ai-frameworks#langchain)
+>
+> Scrape pages as Markdown, crawl websites and search Google with the ScrapeIt API.
 
 > [card] [Scrapeless](https://docs.scrapeless.com/en/integrations/langchain/)
 >

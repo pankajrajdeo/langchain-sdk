@@ -22,7 +22,7 @@ agent:
 
 > Evaluate production traces in LangSmith with a decision model as the judge and record each typed answer as feedback.
 
-[Online evaluations](evaluation-concepts.md#online-evaluations) provide real-time feedback on your production traces. An online evaluator can use a decision model as the judge in place of an LLM. To use an LLM as the judge, see [Set up LLM-as-a-judge online evaluators](online-evaluations-llm-as-judge.md).
+[Online evaluations](evaluation-concepts.md#online-evaluations) provide real-time feedback on your production traces. An online evaluator can use an LLM, a decision model, or a trajectory model as the judge. This page covers decision models. For the others, see [Set up LLM-as-a-judge online evaluators](online-evaluations-llm-as-judge.md) and [Set up trajectory model online evaluators](online-evaluations-trajectory-model.md).
 
 > [!NOTE]
 >

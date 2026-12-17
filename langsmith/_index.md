@@ -1,13 +1,13 @@
 ---
 title: "langsmith"
-description: "Index of 586 pages and 6 subdirectories under langsmith."
+description: "Index of 590 pages and 6 subdirectories under langsmith."
 category: "index"
 tags: [index, langsmith]
 ---
 
 # langsmith
 
-586 pages here, 1471 pages including subdirectories.
+590 pages here, 1475 pages including subdirectories.
 
 ## Directories
 
@@ -20,7 +20,7 @@ tags: [index, langsmith]
 
 ## Files
 
-- [Attribute-based access control](abac.md) - Grant or restrict access to LangSmith resources based on resource tags and root run metadata, using access policies that build on role-based access control.
+- [Attribute-based access control](abac.md) - Grant or restrict access to LangSmith resources based on resource tags, root run metadata, and root run owners, using access policies that build on role-based access control.
 - [Access the current run (span) within a traced function](access-current-span.md) - In some cases you will want to access the current run (span) within a traced function. This can be useful for extracting UUIDs, tags, or other information from the current run.
 - [Connect an authentication provider](add-auth-server.md) - In the last tutorial, you added resource authorization to give users private conversations. However, you are still using hard-coded tokens for authentication, which is not secure. Now you'll replace...
 - [Human-in-the-loop using server API](add-human-in-the-loop.md) - To review, edit, and approve tool calls in an agent or workflow, use LangGraph's human-in-the-loop features.
@@ -341,6 +341,8 @@ tags: [index, langsmith]
 - [Set up decision model online evaluators](online-evaluations-decision-models.md) - Evaluate production traces in LangSmith with a decision model as the judge and record each typed answer as feedback.
 - [Set up LLM-as-a-judge online evaluators](online-evaluations-llm-as-judge.md) - Online evaluations provide real-time feedback on your production traces. This is useful to monitor the performance of your application continuously—to identify issues, measure improvements, and...
 - [Set up multi-turn online evaluators](online-evaluations-multi-turn.md) - Multi-turn online evaluators allow you to evaluate entire conversations between a human and an agent, not just individual exchanges. They measure end-to-end interaction quality across all turns in a...
+- [raven-1 security](online-evaluations-trajectory-model-security.md) - How raven-1 handles evaluation data and how to control its use in LangSmith.
+- [Set up trajectory model online evaluators](online-evaluations-trajectory-model.md) - Evaluate agent trajectories in LangSmith with raven-1, a trajectory model that answers typed questions with evidence quoted from the trajectory.
 - [Set up LLM-as-a-judge online evaluators](online-evaluations.md) - Online evaluations provide real-time feedback on your production traces. This is useful to monitor the performance of your application continuously—to identify issues, measure improvements, and...
 - [Document API authentication in OpenAPI](openapi-security.md) - This guide shows how to customize the OpenAPI security schema for your LangSmith API documentation. A well-documented security schema helps API consumers understand how to authenticate with your API...
 - [Run evals with openevals package](openevals.md) - Run evaluations using the open-source openevals and agentevals packages with LangSmith.
@@ -453,7 +455,7 @@ tags: [index, langsmith]
 - [Enable SmithDB on self-hosted LangSmith](self-host-smithdb.md) - Run SmithDB alongside ClickHouse on a self-hosted LangSmith Kubernetes installation.
 - [Recovery admin login for self-hosted SSO](self-host-sso-recovery.md) - Configure a local password login that lets an organization admin sign in to self-hosted LangSmith when the SSO identity provider is unavailable or misconfigured.
 - [Set up SSO with OAuth2.0 and OIDC](self-host-sso.md) - Configure SSO for self-hosted LangSmith with an OAuth2.0 or OIDC identity provider such as Microsoft Entra ID, Google Workspace, or Okta.
-- [Operational telemetry metrics reference](self-host-telemetry-metrics.md) - Every operational metric that self-hosted LangSmith sends to LangChain, the attributes kept with each one, and how to turn metrics off.
+- [Operational telemetry metrics reference](self-host-telemetry-metrics.md) - Review which operational metrics LangChain retains from self-hosted LangSmith, what they reveal, and how to control exports.
 - [AWS Terraform architecture](self-host-terraform-aws-architecture.md) - Platform layers, services, IRSA roles, networking, and module dependencies for LangSmith self-hosted on AWS EKS.
 - [Deploy LangSmith on AWS with Terraform](self-host-terraform-aws-deploy.md) - End-to-end walkthrough for provisioning LangSmith self-hosted on AWS EKS using the LangChain Terraform modules.
 - [AWS Terraform quick reference](self-host-terraform-aws-quick-reference.md) - Make targets, Terraform commands, kubectl, AWS CLI, and Helm operations for LangSmith self-hosted on AWS EKS.
@@ -481,7 +483,7 @@ tags: [index, langsmith]
 - [Self-hosted LangSmith changelog](self-hosted-changelog.md) - Subscribe: Our changelog includes an RSS feed that can integrate with Slack, email, Discord bots like Readybot or RSS Feeds to Discord Bot, and other subscription tools.
 - [Configure per-deployment identities and SecretProviderClasses](self-hosted-deployment-identities.md) - Create a Kubernetes ServiceAccount and a Secrets Store CSI SecretProviderClass for each self-hosted LangSmith deployment, so each agent gets its own cloud identity and mounted secrets.
 - [Deployment namespaces for self-hosted Agent Server](self-hosted-deployment-namespaces.md) - Configure per-workspace Kubernetes namespaces for self-hosted LangSmith Agent Server deployments using the Helm chart, UI, and control plane API.
-- [Install Mission Control](self-hosted-mission-control.md) - Install Mission Control, an in-cluster console for monitoring, configuring, and operating self-hosted LangSmith on Kubernetes.
+- [Mission Control](self-hosted-mission-control.md) - Install and use Mission Control, an in-cluster console for installing, upgrading, and monitoring self-hosted LangSmith on Kubernetes.
 - [Self-hosted platform features](self-hosted-platform-features.md) - Self-hosted-only platform features for LangSmith Agent Server, including custom databases, listeners, and resource customization.
 - [Self-hosted shared responsibility model](self-hosted-shared-responsibility.md) - How LangChain and your organization divide responsibility for a self-hosted LangSmith deployment across software, infrastructure, security, and operations.
 - [Self-hosted LangSmith](self-hosted.md) - Run LangSmith in your own Kubernetes cluster. Compare default features such as Insights and Engine chat with optional features such as Sandboxes and Fleet.
@@ -580,6 +582,8 @@ tags: [index, langsmith]
 - [Trace Visual Studio Code Copilot Chat sessions](trace-with-vscode-copilot.md) - Capture VS Code Copilot Chat agent interactions, LLM calls, tool executions, and token usage in LangSmith via OpenTelemetry.
 - [Trace without setting environment variables](trace-without-env-vars.md) - The following environment variables allow you to configure tracing enabled, the API endpoint, the API key, and the tracing destination:
 - [How to evaluate your agent with trajectory evaluations](trajectory-evals.md) - Many agent behaviors only emerge when using a real LLM, such as which tool the agent decides to call, how it formats responses, or whether a prompt modification affects the entire execution...
+- [Use raven-1 on LLM Gateway](trajectory-model-llm-gateway.md) - Call raven-1, LangChain's trajectory model, through the LangSmith LLM Gateway with your LangSmith API key, and send trajectories in any format it accepts.
+- [Use raven-1 on OpenRouter](trajectory-model-openrouter.md) - Call raven-1, LangChain's trajectory model, through OpenRouter's Decisions API with an OpenRouter API key and no LangSmith account.
 - [Trajectory view integrations](trajectory-view-integrations.md) - Frameworks and SDKs that render in the LangSmith Trajectory view and the metadata each one sets.
 - [Studio troubleshooting](troubleshooting-studio.md) - Safari blocks plain-HTTP traffic on localhost. When running Studio with langgraph dev, you may see "Failed to load assistants" errors.
 - [Troubleshoot variable caching](troubleshooting-variable-caching.md) - If you're not seeing traces in your agent environment or notice traces logged to the wrong agent, environment, or workspace, the issue might be due to LangSmith's default environment variable...

@@ -30,6 +30,10 @@ agent:
 
 Upgrading to v0.18 moves your existing tracing projects to agents and environments, and changes how SCIM and SSO Groups Sync resolve custom roles. Before you upgrade, read [What changes in LangSmith v0.18](self-host-agent-migration.md) and [Upgrade from v17 to v18](#upgrade-from-v17-to-v18).
 
+> [!TIP]
+>
+> If you installed LangSmith with [Mission Control](self-hosted-mission-control.md) and have not handed the release over to Helm, or you run Mission Control in [manage mode](self-hosted-mission-control.md#manage-existing-langsmith) with [deploy permissions](self-hosted-mission-control.md#turn-on-deploy-permissions) turned on against an existing install, upgrade from the **License & upgrades** page in the console instead. It upgrades one release line at a time and checks that LangSmith is healthy between steps. See [Upgrade LangSmith and change its license](self-hosted-mission-control.md#upgrade-langsmith-and-change-its-license).
+
 If you don't have the repo added, run the following command to add it:
 
 ```bash

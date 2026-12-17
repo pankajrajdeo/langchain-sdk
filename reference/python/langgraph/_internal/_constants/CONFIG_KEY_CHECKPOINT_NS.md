@@ -20,4 +20,4 @@ CONFIG_KEY_CHECKPOINT_NS = sys.intern('checkpoint_ns')
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langgraph/blob/288f4046d72b2af31b1c5a9b3b8f5ce6a97ed0db/libs/langgraph/langgraph/_internal/_constants.py#L65)
+[View source on GitHub](https://github.com/langchain-ai/langgraph/blob/7e673f6171dc7550f0b357f24ac5dcb645ed4c62/libs/langgraph/langgraph/_internal/_constants.py#L65)

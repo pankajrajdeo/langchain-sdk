@@ -44,7 +44,7 @@ tags: [index, reference, python, langchain, agents, middleware]
 - [after_model](after_model.md) - Check AI messages for PII after model invocation.
 - [auto_mode](auto_mode.md) - Tool-risk middleware driven by a decision model.
 - [before_agent](before_agent.md) - Logic to run before the agent execution starts.
-- [before_model](before_model.md) - Process messages before model invocation, potentially triggering summarization.
+- [before_model](before_model.md) - Check user messages and tool results for PII before model invocation.
 - [configure_trace_policy](configure_trace_policy.md) - Set the process-wide default TracePolicy for agent middleware hook spans.
 - [context_editing](context_editing.md) - Context editing middleware.
 - [dynamic_prompt](dynamic_prompt.md) - Decorator used to dynamically generate system prompts for the model.
@@ -69,5 +69,5 @@ tags: [index, reference, python, langchain, agents, middleware]
 - [tool_search](tool_search.md) - Client-side tool search: the model searches a catalog and loads what it finds.
 - [tool_selection](tool_selection.md) - LLM-based tool selector middleware.
 - [types](types.md) - Types for middleware and agents.
-- [wrap_model_call](wrap_model_call.md) - Defer tools before invoking the model.
-- [wrap_tool_call](wrap_tool_call.md) - Intercept tool execution and retry on failure.
+- [wrap_model_call](wrap_model_call.md) - Check AI messages before they are streamed or written to state.
+- [wrap_tool_call](wrap_tool_call.md) - Check a tool result before it is streamed or written to state.

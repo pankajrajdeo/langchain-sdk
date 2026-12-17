@@ -92,6 +92,8 @@ Follow [Self-host LangSmith on Kubernetes](kubernetes.md) from start to finish. 
 
 Before you start, review the [minimum versions for self-hosting dependencies](self-host-dependency-versions.md). To provision the cluster, datastores, and Helm release together, use [Deploy with Terraform](self-host-terraform.md) instead of the Helm-only guide.
 
+To install through a guided console instead of editing Helm values yourself, use [Mission Control](self-hosted-mission-control.md#install-langsmith-with-the-guided-install). Its guided install has its own version and storage requirements, so check them before you start.
+
 **2. (Optional) Add features**
 
 After the base platform is running, enable the optional features your use case requires from the [Features](#features) table. See [Configure additional self-hosted features](self-host-additional-features.md). Skip this step if the base installation covers your use case.

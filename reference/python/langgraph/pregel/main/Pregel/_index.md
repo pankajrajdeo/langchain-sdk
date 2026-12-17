@@ -53,7 +53,7 @@ tags: [index, reference, python, langgraph, pregel, main, pregel]
 - [nodes](nodes.md) - View source on GitHub
 - [output_channels](output_channels.md) - View source on GitHub
 - [retry_policy](retry_policy.md) - Retry policies to use when running tasks. Empty set disables retries.
-- [step_timeout](step_timeout.md) - Maximum time to wait for a step to complete, in seconds.
+- [step_timeout](step_timeout.md) - Maximum time for a step to complete, in seconds.
 - [store](store.md) - Memory store to use for SharedValues.
 - [stream](stream.md) - Stream graph steps for a single input.
 - [stream_channels](stream_channels.md) - Channels to stream, defaults to all channels not in reserved channels

@@ -1,13 +1,13 @@
 ---
 title: "blog"
-description: "Index of 580 pages and 0 subdirectories under blog."
+description: "Index of 582 pages and 0 subdirectories under blog."
 category: "index"
 tags: [index, blog]
 ---
 
 # blog
 
-580 pages here.
+582 pages here.
 
 ## Files
 
@@ -275,6 +275,7 @@ tags: [index, blog]
 - [How we built Agent Builder’s memory system](how-we-built-agent-builders-memory.md) - Learn how Agent Builder’s memory system enhances agent capabilities. We cover the motivation, technical implementation, lessons learned, and what’s next.
 - [How we built LangChain’s GTM Agent](how-we-built-langchains-gtm-agent.md) - Learn how we built a GTM agent that increased lead conversion by 250% while saving each sales rep 40 hours per month
 - [How We Built LangSmith Engine, Our Agent for Improving Agents](how-we-built-langsmith-engine-our-agent-for-improving-agents.md) - A technical look at LangSmith Engine: how it analyzes traces at scale, turns recurring failures into actionable issues, and proposes evaluators and fixes.
+- [How we built raven-1 to evaluate million-token agent trajectories](how-we-built-raven-1-million-token-trajectories.md) - How raven-1 pairs a 70M-parameter projection model with a pruned mixture-of-experts decision model to evaluate trajectories of up to 5M tokens at low cost.
 - [How We Deployed our Multi-Agent Flow to LangGraph Cloud](how-we-deployed-our-multi-agent-flow-to-langgraph-cloud-2.md) - Read this guest blog post on how to create a LangGraph multi-agent flow via React &amp; LangGraph Cloud.
 - [How We Made Coding Agent Spend Predictable](how-we-made-coding-agent-spend-predictable.md) - Learn how LangChain uses LangSmith LLM Gateway to track coding agent spend in real time, set budgets by team and user, and prevent runaway AI costs.
 - [How We Optimized Browser Use for Deep Agents](how-we-optimized-browser-use-for-deep-agents.md) - We compared seven browser toolsets for Deep Agents, picked Stagehand from Browserbase, and tuned it with LangSmith traces and evals. Here&#39;s what we learned.
@@ -485,6 +486,7 @@ tags: [index, blog]
 - [Qdrant x LangChain: Endgame Performance](qdrant-x-langchain-endgame-performance.md) - Qdrant and LangChain deliver production-ready RAG performance with async support, optimized resource usage, and scalable vector search for LLM apps.
 - [Query Construction](query-construction.md) - Learn query construction to convert natural language into structured queries for SQL, vector databases, and knowledge graphs. Templates and cookbooks included.
 - [Query Transformations](query-transformations.md) - Learn query transformation techniques using LLMs to improve RAG retrieval accuracy. Explore rewrite-retrieve-read, step-back prompting &amp; more.
+- [raven-1: a model for evaluating agent trajectories](raven-1-evaluating-agent-trajectories.md) - raven-1 evaluates agent trajectories spanning millions of tokens at 90% of Opus 5.5&#39;s accuracy for 450x less, and points to the evidence behind each answer.
 - [Benchmarking Single Agent Performance](react-agent-benchmarking.md) - We explore how increasing the number of instructions and tools available to a single ReAct agent affects its performance, benchmarking models like claude-3.5-sonnet, gpt-4o, o1, and o3-mini across...
 - [RealChar x LangSmith: Using Open Source tools to create an AI companion](realchar-x-langsmith-ai-companions.md) - Learn how RealChar built an open-source AI companion platform using LangSmith for monitoring, observability, and evaluation at production scale.
 - [Rebuff: Detecting Prompt Injection Attacks](rebuff.md) - Protect your LLM applications from prompt injection attacks with Rebuff. Learn how to defend against malicious inputs and data exfiltration.

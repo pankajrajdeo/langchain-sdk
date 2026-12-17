@@ -382,6 +382,8 @@ After completing this guide, your LangSmith instance should be running, but it m
 
 5. Optional: Add Sandboxes, Engine, Fleet, or Agent Server hosting. Follow only the setup guides your use case requires in [Configure additional self-hosted features](self-host-additional-features.md).
 
+6. Optional: Monitor the instance with [Mission Control](self-hosted-mission-control.md), an in-cluster console for health, diagnostics, preflight checks, and alerts. To also upgrade this instance and change its license key from the console, install it in [manage mode](self-hosted-mission-control.md#manage-existing-langsmith) and [turn on its deploy permissions](self-hosted-mission-control.md#turn-on-deploy-permissions). To watch the instance without giving Mission Control write access to your cluster, use [observability mode](self-hosted-mission-control.md#watch-langsmith-in-observability-mode).
+
 ***
 
 [Connect these docs](../use-these-docs.md) to your agent of choice via MCP for real-time answers.

@@ -1,0 +1,82 @@
+---
+title: "raven-1 security"
+description: "How raven-1 handles evaluation data and how to control its use in LangSmith."
+source: "https://docs.langchain.com/langsmith/online-evaluations-trajectory-model-security"
+category: "docs"
+tags: [docs, langsmith, online-evaluations-trajectory-model-security]
+---
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://docs.langchain.com/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
+# raven-1 security
+
+> How raven-1 handles evaluation data and how to control its use in LangSmith.
+
+This page explains how raven-1 handles evaluation data and what you can control in LangSmith.
+
+> [!NOTE]
+>
+> Last reviewed December 15, 2026.
+
+## Is raven-1 on by default?
+
+raven-1 is off by default, both for LangSmith evaluators and for direct calls through the LangSmith LLM Gateway. To enable it, an [organization admin](rbac.md#organization-admin) must [turn on raven-1](online-evaluations-trajectory-model.md#turn-on-raven-1) and accept its data processing terms.
+
+## What does raven-1 store, and where?
+
+raven-1 processes content in memory, and its inference code does not write that content to disk, queues, or persistent storage. raven-1's inference service does not log request content. Its logs record only metadata, such as request sizes, counts, timings, and error types. If you call raven-1 directly through the [LLM Gateway](trajectory-model-llm-gateway.md), gateway traces in your workspace store request content only when a data policy turns on [Store trace content](llm-gateway-data-policy.md#store-trace-content).
+
+LangSmith saves evaluator answers as feedback in your workspace. Feedback evidence uses references to the trace rather than copies of quoted text. If you [enable evaluator tracing](evaluators.md#trace-evaluator-runs), LangSmith also stores evaluator inputs and outputs in traces in your workspace. [Extended retention for evaluated traces](evaluators.md#manage-evaluator-trace-retention) is on by default when you create an evaluator in the UI.
+
+## What data does raven-1 use?
+
+For an evaluation, LangSmith sends your evaluator's questions and the thread's trajectory to the inference service, including any images, audio, and files in the trajectory's messages. raven-1 currently answers from text.
+
+## Where is my data processed?
+
+raven-1 runs inference only in the United States. If your organization uses a LangSmith region outside the US, data sent to raven-1 leaves that region and is processed in the US. An organization admin accepts US processing when they [turn on raven-1](online-evaluations-trajectory-model.md#turn-on-raven-1).
+
+## Is my data used to train models?
+
+LangChain does not use data sent to raven-1, or raven-1's answers, to train or fine-tune models.
+
+## Who processes raven-1 data?
+
+Modal Labs runs raven-1 inference in the United States. See the [LangChain subprocessor list](https://trust.langchain.com/subprocessors).
+
+## How do I keep sensitive data out of raven-1, or turn it off?
+
+Leave sensitive content out of the data you submit for evaluation, for example by [masking trace inputs and outputs](mask-inputs-outputs.md) before sending them to LangSmith. To pause your organization's raven-1 evaluators, an [organization admin](rbac.md#organization-admin) can [turn off raven-1](online-evaluations-trajectory-model.md#turn-on-raven-1).
+
+## What compliance coverage applies to raven-1?
+
+You use raven-1 through LangSmith, which is covered by LangChain's SOC 2 Type II attestation and ISO/IEC 27001 certification. See [Security overview](security-overview.md). raven-1 itself is zero data retention (ZDR). Its inference service does not store the content it processes, as described in [What does raven-1 store, and where?](#what-does-raven-1-store-and-where).
+
+raven-1 is in [beta](release-stages.md#beta). For audit reports and other compliance documents, see the [LangChain Trust Center](https://trust.langchain.com/).
+
+## See also
+
+* [Trajectory model evaluators](online-evaluations-trajectory-model.md)
+* [Release stages](release-stages.md)
+* [Prevent logging of sensitive data in traces](mask-inputs-outputs.md)
+* [LangChain Trust Center](https://trust.langchain.com/)
+
+## Contact
+
+For security questions about raven-1, email [trust@langchain.dev](mailto:trust@langchain.dev).
+
+***
+
+[Connect these docs](../use-these-docs.md) to your agent of choice via MCP for real-time answers.
+
+[Edit this page on GitHub](https://github.com/langchain-ai/docs/edit/main/src/langsmith/online-evaluations-trajectory-model-security.mdx) or [file an issue](https://github.com/langchain-ai/docs/issues/new/choose).
