@@ -181,9 +181,9 @@ paths:
               type: object
               properties:
                 file:
-                  description: PNG or JPEG image
                   type: string
                   format: binary
+                  description: PNG or JPEG image
               required:
                 - file
       responses:

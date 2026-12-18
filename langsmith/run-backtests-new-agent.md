@@ -147,7 +147,7 @@ The first step is to generate a dataset based on the production *inputs*. Then c
 
 ### Select runs to backtest on
 
-You can select the runs to backtest on using the `filter` argument of `list_runs`. The `filter` argument uses the LangSmith [trace query syntax](trace-query-syntax.md) to select runs.
+Use the legacy `list_runs` method for this recipe. The `convert_runs_to_test` helper takes the run objects returned by that method. Pass a [legacy function-style filter](trace-query-syntax.md#filter-query-language) to select the source runs.
 
 ```python
 import asyncio

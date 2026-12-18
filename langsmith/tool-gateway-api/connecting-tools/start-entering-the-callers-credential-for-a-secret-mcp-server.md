@@ -244,8 +244,8 @@ paths:
                 $ref: '#/components/schemas/ToolGatewayProblem'
         '403':
           description: >-
-            Tool Gateway isn't enabled for your organization, or you lack the
-            required permission.
+            Tool Gateway isn't enabled for your organization, the server is
+            turned off, or you lack the required permission.
           content:
             application/json:
               schema:

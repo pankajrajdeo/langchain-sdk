@@ -1548,7 +1548,7 @@ from langchain.agents.middleware import AgentMiddleware, AgentState
 
 from langgraph.runtime import Runtime
 from langgraph.store.memory import InMemoryStore
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
 # Identical skill bundles for every user: one shared store namespace.
 SKILLS_SHARED_NAMESPACE = ("skills", "builtin")
@@ -1596,8 +1596,8 @@ async def main() -> None:
     store = InMemoryStore()
     await seed_skill_store(store)
 
-    client = SandboxClient()
-    ls_sandbox = client.create_sandbox()
+    sandboxes = Sandboxes()
+    ls_sandbox = sandboxes.create_sandbox()
     sandbox_backend = LangSmithSandbox(sandbox=ls_sandbox)
 
     backend = CompositeBackend(
@@ -1620,7 +1620,7 @@ async def main() -> None:
         )
 
     finally:
-        client.delete_sandbox(ls_sandbox.name)
+        sandboxes.delete_sandbox(ls_sandbox.name)
 
 if __name__ == "__main__":
     asyncio.run(main())
@@ -1641,7 +1641,7 @@ from langchain.agents.middleware import AgentMiddleware, AgentState
 
 from langgraph.runtime import Runtime
 from langgraph.store.memory import InMemoryStore
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
 # Identical skill bundles for every user: one shared store namespace.
 SKILLS_SHARED_NAMESPACE = ("skills", "builtin")
@@ -1689,8 +1689,8 @@ async def main() -> None:
     store = InMemoryStore()
     await seed_skill_store(store)
 
-    client = SandboxClient()
-    ls_sandbox = client.create_sandbox()
+    sandboxes = Sandboxes()
+    ls_sandbox = sandboxes.create_sandbox()
     sandbox_backend = LangSmithSandbox(sandbox=ls_sandbox)
 
     backend = CompositeBackend(
@@ -1713,7 +1713,7 @@ async def main() -> None:
         )
 
     finally:
-        client.delete_sandbox(ls_sandbox.name)
+        sandboxes.delete_sandbox(ls_sandbox.name)
 
 if __name__ == "__main__":
     asyncio.run(main())
@@ -1734,7 +1734,7 @@ from langchain.agents.middleware import AgentMiddleware, AgentState
 
 from langgraph.runtime import Runtime
 from langgraph.store.memory import InMemoryStore
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
 # Identical skill bundles for every user: one shared store namespace.
 SKILLS_SHARED_NAMESPACE = ("skills", "builtin")
@@ -1782,8 +1782,8 @@ async def main() -> None:
     store = InMemoryStore()
     await seed_skill_store(store)
 
-    client = SandboxClient()
-    ls_sandbox = client.create_sandbox()
+    sandboxes = Sandboxes()
+    ls_sandbox = sandboxes.create_sandbox()
     sandbox_backend = LangSmithSandbox(sandbox=ls_sandbox)
 
     backend = CompositeBackend(
@@ -1806,7 +1806,7 @@ async def main() -> None:
         )
 
     finally:
-        client.delete_sandbox(ls_sandbox.name)
+        sandboxes.delete_sandbox(ls_sandbox.name)
 
 if __name__ == "__main__":
     asyncio.run(main())
@@ -1827,7 +1827,7 @@ from langchain.agents.middleware import AgentMiddleware, AgentState
 
 from langgraph.runtime import Runtime
 from langgraph.store.memory import InMemoryStore
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
 # Identical skill bundles for every user: one shared store namespace.
 SKILLS_SHARED_NAMESPACE = ("skills", "builtin")
@@ -1875,8 +1875,8 @@ async def main() -> None:
     store = InMemoryStore()
     await seed_skill_store(store)
 
-    client = SandboxClient()
-    ls_sandbox = client.create_sandbox()
+    sandboxes = Sandboxes()
+    ls_sandbox = sandboxes.create_sandbox()
     sandbox_backend = LangSmithSandbox(sandbox=ls_sandbox)
 
     backend = CompositeBackend(
@@ -1899,7 +1899,7 @@ async def main() -> None:
         )
 
     finally:
-        client.delete_sandbox(ls_sandbox.name)
+        sandboxes.delete_sandbox(ls_sandbox.name)
 
 if __name__ == "__main__":
     asyncio.run(main())
@@ -1920,7 +1920,7 @@ from langchain.agents.middleware import AgentMiddleware, AgentState
 
 from langgraph.runtime import Runtime
 from langgraph.store.memory import InMemoryStore
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
 # Identical skill bundles for every user: one shared store namespace.
 SKILLS_SHARED_NAMESPACE = ("skills", "builtin")
@@ -1968,8 +1968,8 @@ async def main() -> None:
     store = InMemoryStore()
     await seed_skill_store(store)
 
-    client = SandboxClient()
-    ls_sandbox = client.create_sandbox()
+    sandboxes = Sandboxes()
+    ls_sandbox = sandboxes.create_sandbox()
     sandbox_backend = LangSmithSandbox(sandbox=ls_sandbox)
 
     backend = CompositeBackend(
@@ -1992,7 +1992,7 @@ async def main() -> None:
         )
 
     finally:
-        client.delete_sandbox(ls_sandbox.name)
+        sandboxes.delete_sandbox(ls_sandbox.name)
 
 if __name__ == "__main__":
     asyncio.run(main())
@@ -2013,7 +2013,7 @@ from langchain.agents.middleware import AgentMiddleware, AgentState
 
 from langgraph.runtime import Runtime
 from langgraph.store.memory import InMemoryStore
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
 # Identical skill bundles for every user: one shared store namespace.
 SKILLS_SHARED_NAMESPACE = ("skills", "builtin")
@@ -2061,8 +2061,8 @@ async def main() -> None:
     store = InMemoryStore()
     await seed_skill_store(store)
 
-    client = SandboxClient()
-    ls_sandbox = client.create_sandbox()
+    sandboxes = Sandboxes()
+    ls_sandbox = sandboxes.create_sandbox()
     sandbox_backend = LangSmithSandbox(sandbox=ls_sandbox)
 
     backend = CompositeBackend(
@@ -2085,7 +2085,7 @@ async def main() -> None:
         )
 
     finally:
-        client.delete_sandbox(ls_sandbox.name)
+        sandboxes.delete_sandbox(ls_sandbox.name)
 
 if __name__ == "__main__":
     asyncio.run(main())
@@ -2106,7 +2106,7 @@ from langchain.agents.middleware import AgentMiddleware, AgentState
 
 from langgraph.runtime import Runtime
 from langgraph.store.memory import InMemoryStore
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
 # Identical skill bundles for every user: one shared store namespace.
 SKILLS_SHARED_NAMESPACE = ("skills", "builtin")
@@ -2154,8 +2154,8 @@ async def main() -> None:
     store = InMemoryStore()
     await seed_skill_store(store)
 
-    client = SandboxClient()
-    ls_sandbox = client.create_sandbox()
+    sandboxes = Sandboxes()
+    ls_sandbox = sandboxes.create_sandbox()
     sandbox_backend = LangSmithSandbox(sandbox=ls_sandbox)
 
     backend = CompositeBackend(
@@ -2178,7 +2178,7 @@ async def main() -> None:
         )
 
     finally:
-        client.delete_sandbox(ls_sandbox.name)
+        sandboxes.delete_sandbox(ls_sandbox.name)
 
 if __name__ == "__main__":
     asyncio.run(main())
@@ -2202,7 +2202,7 @@ from langchain.agents.middleware import AgentMiddleware, AgentState
 
 from langgraph.runtime import Runtime
 from langgraph.store.memory import InMemoryStore
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
 gateway_model = ChatOpenAI(
     model="anthropic/claude-sonnet-5",
@@ -2256,8 +2256,8 @@ async def main() -> None:
     store = InMemoryStore()
     await seed_skill_store(store)
 
-    client = SandboxClient()
-    ls_sandbox = client.create_sandbox()
+    sandboxes = Sandboxes()
+    ls_sandbox = sandboxes.create_sandbox()
     sandbox_backend = LangSmithSandbox(sandbox=ls_sandbox)
 
     backend = CompositeBackend(
@@ -2280,7 +2280,7 @@ async def main() -> None:
         )
 
     finally:
-        client.delete_sandbox(ls_sandbox.name)
+        sandboxes.delete_sandbox(ls_sandbox.name)
 
 if __name__ == "__main__":
     asyncio.run(main())

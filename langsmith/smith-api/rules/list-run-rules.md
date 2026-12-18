@@ -253,10 +253,10 @@ paths:
           style: form
           explode: true
           schema:
+            type: array
             items:
               type: string
               format: uuid
-            type: array
             title: Id
         - description: Linked evaluator UUID
           name: evaluator_id
@@ -271,10 +271,10 @@ paths:
           style: form
           explode: true
           schema:
+            type: array
             items:
               type: string
               format: uuid
-            type: array
             title: Tag Value Id
         - description: Include backfill progress
           name: include_backfill_progress
@@ -471,6 +471,17 @@ components:
           type: string
           format: uuid
         dataset_name:
+          type: string
+        disabled_reason:
+          description: >-
+            DisabledReason says why LangSmith turned the rule off.
+            "invalid_filter" means the
+
+            rule's filter uses syntax that is no longer supported; update the
+            filter and
+
+            enable the rule again. Absent when the rule is enabled or was turned
+            off by a user.
           type: string
         display_name:
           type: string

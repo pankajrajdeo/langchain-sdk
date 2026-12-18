@@ -333,14 +333,14 @@ components:
             LocalhostAlias is the sandbox's localhost as the browser sees it:
             open
 
-            http://<localhost_alias>:<port> in a window to reach a server
+            `http://<localhost_alias>:<port>` in a window to reach a server
             listening
 
             on that port in the sandbox, whether bound to localhost or to all
 
             interfaces (any port but 80 and 443). While this is the only sandbox
 
-            sharing its localhost, http://localhost:<port> works too. Pages on
+            sharing its localhost, `http://localhost:<port>` works too. Pages on
             other
 
             sites can navigate to a plain-HTTP server there but cannot fetch

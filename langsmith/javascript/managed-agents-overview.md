@@ -44,7 +44,7 @@ Either path produces a regular [agent](../agent-registry.md#agent). Its traces, 
 
 > [!TIP]
 >
-> The [`langchain-managed-deep-agents`](https://github.com/langchain-ai/langchain-skills/tree/main/skills/langchain-managed-deep-agents) skill helps your coding agent build, test, and deploy Managed Agents with the mda CLI. To install it, see [LangSmith skills](../skills.md).
+> The [`langchain-managed-agents`](https://github.com/langchain-ai/langchain-skills/tree/main/skills/langchain-managed-agents) skill helps your coding agent build, test, and deploy Managed Agents with the mda CLI. To install it, see [LangSmith skills](../skills.md).
 
 ## Get started with Studio
 

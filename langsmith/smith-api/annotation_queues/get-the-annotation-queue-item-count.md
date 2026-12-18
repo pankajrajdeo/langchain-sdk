@@ -236,22 +236,22 @@ paths:
           name: min_start_time
           in: query
           schema:
-            format: date-time
             type: string
+            format: date-time
             title: Min Start Time
         - description: Trace started at or before this time
           name: max_start_time
           in: query
           schema:
-            format: date-time
             type: string
+            format: date-time
             title: Max Start Time
         - description: Only items added by this automation rule
           name: source_rule_id
           in: query
           schema:
-            format: uuid
             type: string
+            format: uuid
             title: Source Rule Id
         - description: >-
             Count only completed items whose reviewers disagreed on at least one

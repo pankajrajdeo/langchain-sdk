@@ -216,6 +216,10 @@ To learn why to host LangGraph on Microsoft Foundry, read the [hosting blog post
 >
 > Persist Deep Agents workspace files in Azure Blob Storage.
 
+> [card] [Azure Files](azure_ai.md#azure-files)
+>
+> Give every Deep Agent a persistent filesystem with Azure Files.
+
 ### Retrievers
 
 > [card] [Azure AI Search](../retrievers/azure_ai_search.md)

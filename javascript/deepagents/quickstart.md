@@ -50,7 +50,7 @@ Check for a supported provider API key (for example `GOOGLE_API_KEY`, `OPENAI_AP
 Follow the quickstart steps in order:
 
 1. Create the internet search tool (prefer the provider built-in search tool when the chosen model supports it; otherwise use Tavily).
-2. Call `create_deep_agent` with the search tool, a `provider:model` string (or initialized model) from the guide, and the research system prompt shown on the page.
+2. Call `create_deep_agent` (`createDeepAgent` in TypeScript) with the search tool, a `provider:model` string (or initialized model) from the guide, and the research system prompt shown on the page.
 3. For optional LangSmith tracing, follow [https://docs.langchain.com/langsmith/create-an-agent](../../langsmith/create-an-agent.md) to register an agent. Ask the user to set `LANGSMITH_AGENT_ID`, `LANGSMITH_AGENT_ENVIRONMENT`, `LANGSMITH_TRACING=true`, and `LANGSMITH_API_KEY` themselves.
 4. Run the agent on a sample research query from the guide and print the final response.
 
@@ -218,7 +218,7 @@ pnpm add deepagents langchain @langchain/core
 
 ## Step 3: Create a search tool
 
-Google, OpenAI, and Anthropic offer built-in web search tools that run server-side: no extra package or API key needed. Pass a provider tool dict directly to `create_deep_agent`.
+Google, OpenAI, and Anthropic offer built-in web search tools that run server-side: no extra package or API key needed. Pass a provider tool object directly to `createDeepAgent`.
 
 > [tab] Provider search (recommended)
 >
@@ -303,7 +303,7 @@ Google, OpenAI, and Anthropic offer built-in web search tools that run server-si
 
 ## Step 4: Create a deep agent
 
-Pass your search tool and model to `create_deep_agent`. Pass a `model` string in `provider:model` format, or an [initialized model instance](models.md#configure-model-parameters). See [supported models](models.md#supported-models) for all providers and [suggested models](models.md#suggested-models) for tested recommendations.
+Pass your search tool and model to `createDeepAgent`. Pass a `model` string in `provider:model` format, or an [initialized model instance](models.md#configure-model-parameters). See [supported models](models.md#supported-models) for all providers and [suggested models](models.md#suggested-models) for tested recommendations.
 
 **Google**
 

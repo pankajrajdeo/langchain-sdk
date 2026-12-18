@@ -33,31 +33,37 @@ agent:
 A bring-your-own-key gateway call normally targets a model with a provider-prefixed ID such as `openai/gpt-5.4-mini`. When the model ID is `custom/<name>`, the gateway reads the following from the saved configuration instead:
 
 * **Provider and model**: The gateway sends the configuration's model name upstream, replacing the `custom/<name>` value in the request body.
-* **API key secret**: The gateway authenticates to the provider with the workspace secret named in the configuration.
-* **Connection settings**: The base URL, the OpenAI provider API (Chat Completions or Responses), the Vertex AI project and location, and the **Preferred Bedrock Endpoint** for Amazon Bedrock, where the provider uses them. Only the gateway reads the Bedrock endpoint setting.
+* **Provider credentials**: The gateway reads the secrets named in the configuration from the workspace or organization, depending on the configuration's scope.
+* **Connection settings**: The base URL, the provider API selected for OpenAI or Azure, the Vertex AI project and location, and the **Preferred Bedrock Endpoint** for Amazon Bedrock, where the provider uses them. Only the gateway reads the Bedrock endpoint setting.
 
-The gateway ignores generation parameters saved on the configuration, such as temperature, top P, and max output tokens. Pass these in each API request instead.
+For chat requests, the gateway uses the saved output token limit and reasoning effort as defaults if the request omits those settings. Pass other generation settings, such as temperature and top P, in each request. The gateway ignores their saved values.
 
 Workspace admins create configurations under **Settings** > **Model configurations**, and organization admins create [organization-scoped configurations](model-configurations.md#organization-scoped-model-configurations). For the steps, see [Create a configuration](model-configurations.md#create-a-configuration).
 
-## Choose a configuration type
+## Check provider support
 
-The gateway can call configurations for these providers:
+The gateway can call configurations for the following providers. A configuration for any other provider returns an error.
 
 * **Custom endpoints**: OpenAI-compatible, Anthropic-compatible, and [TypeSafe-compatible](compatible-decision-model-provider.md) endpoints.
-* **Built-in providers**: Anthropic, Amazon Bedrock, Fireworks, Gemini Enterprise Agent Platform, Google Gemini, OpenAI, TypeSafe, and xAI.
+* **Built-in providers**: Amazon Bedrock, Anthropic, Azure, Databricks, DeepSeek, Fireworks, Gemini Enterprise Agent Platform, Google Gemini, Groq, Mistral, OpenAI, TypeSafe, and xAI.
 
-A configuration for any other provider returns an error. Each custom endpoint type treats its URL differently:
+Some providers need specific settings, or treat saved settings differently, when the gateway calls them:
 
-* **OpenAI-compatible**: the base URL is the API root. The gateway appends the request path, such as `/chat/completions`, without adding `/v1`, so include `/v1` in the base URL if the server expects it.
-* **Anthropic-compatible**: the gateway sends requests to the URL exactly as entered, so enter the full Messages endpoint, such as `https://example.com/v1/messages`. Only Messages requests are supported.
-* **TypeSafe-compatible**: the gateway appends `/v1/systemone` unless you clear **Append /v1/systemone**, in which case it uses the URL exactly as entered.
+| Provider | Gateway behavior and requirements |
+| - | - |
+| OpenAI-compatible | Treats the base URL as the API root and appends the request path, such as `/chat/completions`, without adding `/v1`. Include `/v1` in the base URL if the server expects it. |
+| Anthropic-compatible | Sends requests to the URL exactly as entered, so enter the full Messages endpoint, such as `https://example.com/v1/messages`. Supports Messages requests only. |
+| TypeSafe-compatible | Appends `/v1/systemone` to the URL. If you clear **Append /v1/systemone**, uses the URL exactly as entered. |
+| Azure | Covers Azure OpenAI and Azure AI Foundry. Specify the HTTPS resource endpoint, deployment name, and API key secret. Set **Provider API** to **Messages** for a Foundry deployment that accepts Anthropic Messages, or to **Chat Completion** or **Responses** for deployments that support those APIs. |
+| Databricks | Requires a token-backed configuration; returns an error if OAuth is enabled. Under **Databricks API route**, select **Model Serving endpoints** or **AI Gateway (MLflow API)**, which both use the upstream Chat Completions format. Returns an error for **AI Gateway (native OpenAI API)**. |
+| DeepSeek, Groq, and Mistral | Calls the provider's Chat Completions API with the configuration's API key secret. Ignores a saved base URL. |
+| Claude on Gemini Enterprise Agent Platform (Vertex AI) | Requires Google credentials, the project and location, and the Claude model ID. Calls the upstream Messages API. |
 
 ## Call a configuration through the gateway
 
-Use `custom/<name>` as the model ID in any standard gateway request, replacing `<name>` with the configuration's exact name as shown in **Settings** > **Model configurations**:
+Use `custom/<name>` as the model ID, replacing `<name>` with the configuration's exact name as shown in **Settings** > **Model configurations**. For TypeSafe and TypeSafe-compatible configurations, use the [System One endpoint](llm-gateway-decision-models.md#use-typesafe-jev) (`POST /v1/systemone`), not a chat endpoint.
 
-**Cloud**
+The following example calls a saved chat configuration through the Responses API:
 
 ```bash
 curl https://gateway.smith.langchain.com/v1/responses \
@@ -66,29 +72,22 @@ curl https://gateway.smith.langchain.com/v1/responses \
     -d '{"model":"custom/my-openai-config","input":"Hello!"}'
 ```
 
-**BYOC**
-
-```bash
-curl https://<data_plane_host>/gateway/v1/responses \
-    -H "Authorization: Bearer $LANGSMITH_API_KEY" \
-    -H "Content-Type: application/json" \
-    -d '{"model":"custom/my-openai-config","input":"Hello!"}'
-```
+This example calls the US gateway on LangSmith Cloud. For other regions, BYOC, and self-hosted installations, see [Check availability](llm-gateway-how-it-works.md#check-availability).
 
 The gateway looks up the configuration by name in the API key's workspace, including [organization-scoped configurations](model-configurations.md#organization-scoped-model-configurations), routes the request to the configured provider and endpoint, and returns the response in the [API format](llm-gateway-api-formats.md) the client used. When a workspace configuration and an organization-scoped configuration share a name, the gateway uses the workspace configuration.
 
-The gateway does not check the [Feature Access](model-configurations.md#feature-access) table, so an organization-scoped configuration is callable without enabling it in the workspace. It also ignores [OAuth client credentials](model-configurations.md#oauth-client-credentials) saved on a configuration and authenticates with the configuration's API key secret.
+The gateway does not check the [Feature Access](model-configurations.md#feature-access) table, so an organization-scoped configuration is callable without enabling it in the workspace. It does not use [OAuth client credentials](model-configurations.md#oauth-client-credentials) saved on a configuration.
 
 Saved configurations do not appear in the `GET /v1/models` list, so share configuration names with developers directly.
 
 If a [model access policy](llm-gateway-model-access-policies.md#allow-saved-model-configurations) applies to the request, the policy must allow saved model configurations, or the gateway returns a `403` response.
 
-A saved configuration can also be the primary model or a backup model in a fallback chain. For the steps, including how to give a Playground prompt its own fallback behavior, see [Model fallbacks](llm-gateway-fallbacks.md).
+Model routing supports saved chat configurations, not decision model configurations. Use a saved chat configuration as the primary model or a backup model in a fallback chain. To give a Playground prompt its own fallback behavior, see [Set fallbacks for a prompt](llm-gateway-fallbacks.md#set-fallbacks-for-a-prompt).
 
 ## See also
 
 * [Manage model configurations](model-configurations.md): create, edit, and delete configurations; configure OAuth client credentials; manage organization-scoped configurations.
-* [Model fallbacks](llm-gateway-fallbacks.md): retry failed requests against backup models and configurations.
+* [Model routing](llm-gateway-fallbacks.md): retry failed requests against backup models and configurations.
 * [API formats](llm-gateway-api-formats.md): supported request and response formats, model ID syntax, and translation behavior.
 
 ***

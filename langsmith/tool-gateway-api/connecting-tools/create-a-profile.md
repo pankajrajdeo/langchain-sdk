@@ -170,6 +170,7 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/CreateProfileRequest'
+        description: Profile
       responses:
         '201':
           description: Created

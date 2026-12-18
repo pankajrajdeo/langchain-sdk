@@ -26,7 +26,7 @@ Code evaluators allow you to write an evaluator in Python or JavaScript directly
 
 > [!NOTE]
 >
-> Online evaluators extend trace retention by default. You can [opt out for an individual evaluator](evaluators.md#manage-evaluator-trace-retention) when the agent environment uses base retention. Other actions can still extend those traces. If [extended retention is disabled for the workspace](data-purging-compliance.md#disable-extended-trace-retention), evaluations continue without new retention upgrades, regardless of saved environment defaults.
+> Online evaluators extend trace retention by default. You can [opt out for an individual evaluator](evaluators.md#manage-evaluator-trace-retention) when the agent environment uses base retention. Other actions can still extend those traces. If [extended retention is disabled for the organization or the workspace](data-purging-compliance.md#disable-extended-trace-retention), evaluations continue without new retention upgrades, regardless of saved environment defaults.
 
 > [!TIP]
 >

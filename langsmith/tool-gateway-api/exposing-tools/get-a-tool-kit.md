@@ -284,10 +284,19 @@ components:
           allOf:
             - $ref: '#/components/schemas/ToolKitScope'
         server_count:
-          description: Number of MCP servers and built-ins the selected tools come from.
+          description: >-
+            Number of MCP servers and built-ins the selected tools and linked
+            servers come from.
           type: integer
+        servers:
+          description: Servers and built-ins linked whole. Omitted from list responses.
+          type: array
+          items:
+            $ref: '#/components/schemas/ToolKitLinkedServer'
         tool_count:
-          description: Number of selected tools.
+          description: >-
+            Number of selected tools, not counting tools of servers linked
+            whole.
           type: integer
         tools:
           description: Selected tools. Omitted from list responses.
@@ -359,6 +368,29 @@ components:
       enum:
         - workspace
         - personal
+    ToolKitLinkedServer:
+      description: >-
+        A server or built-in whose every tool is in the tool kit, except
+        excluded ones.
+      type: object
+      properties:
+        builtin_server_key:
+          description: Built-in the tools come from.
+          type: string
+        exclude_tools:
+          description: Tool names left out.
+          type: array
+          items:
+            type: string
+        mcp_name_prefix:
+          description: >-
+            Start of each tool's mcp_name: <mcp_name_prefix>_<tool>. Fixed when
+            the server is linked.
+          type: string
+          example: linear
+        server_id:
+          description: MCP server the tools come from.
+          type: string
     ToolKitTool:
       description: One tool selected in a tool kit.
       type: object

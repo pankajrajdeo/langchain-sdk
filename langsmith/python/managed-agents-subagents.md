@@ -61,7 +61,7 @@ Add subagent definitions to `subagents` in the agent definition. Each one needs 
 > from managed_deepagents import define_deep_agent
 >
 > agent = define_deep_agent(
->     name="research-assistant",
+>     name="persistent-agent",
 >     model="openai:gpt-6.1-sol",
 >     subagents=[
 >         {
@@ -81,7 +81,7 @@ Add subagent definitions to `subagents` in the agent definition. Each one needs 
 > from managed_deepagents import define_deep_agent
 >
 > agent = define_deep_agent(
->     name="research-assistant",
+>     name="persistent-agent",
 >     model="openai:gpt-6.1-sol",
 >     subagents=[
 >         {
@@ -189,7 +189,7 @@ planning = define_mcp(
 
 def agent(runtime: ManagedServerRuntime):
     return define_deep_agent(
-        name="research-assistant",
+        name="persistent-agent",
         model="openai:gpt-5.5",
         mcp=[knowledge, planning],
         subagents=[
@@ -213,7 +213,7 @@ def agent(runtime: ManagedServerRuntime):
 
 An async subagent runs on its own thread while the parent agent keeps working, and reports back automatically when it finishes or pauses. See [Async subagents](../../deepagents/async-subagents.md) for the full lifecycle, [tools](../../deepagents/async-subagents.md#use-the-async-subagent-tools), and [options](../../deepagents/async-subagents.md#configure-async-subagents).
 
-LangSmith Managed Agents builds each async subagent as its own graph in the same deployment (for example, `research-assistant--researcher`). Declare each one directly in `subagents` (or in a [graph factory](managed-agents-agent-definition.md#select-configuration-per-run) that returns the definition directly) with a static `name` and `async` value, because the CLI discovers them at build time without executing your code. Agents served by `mda dev` or a deployment also get an async `general-purpose` subagent and the async task tools automatically.
+LangSmith Managed Agents builds each async subagent as its own graph in the same deployment (for example, `persistent-agent--researcher`). Declare each one directly in `subagents` (or in a [graph factory](managed-agents-agent-definition.md#select-configuration-per-run) that returns the definition directly) with a static `name` and `async` value, because the CLI discovers them at build time without executing your code. Agents served by `mda dev` or a deployment also get an async `general-purpose` subagent and the async task tools automatically.
 
 Do not set `graph_id`, `url`, `headers`, or `runnable` on an `async` subagent; Managed Agents wires the graph itself. `update_strategy`, `notify_parent`, `webhook`, and `mode` pass through to Deep Agents. To call an agent on another deployment as a [remote subagent](../../deepagents/async-subagents.md#http-transport-remote), omit `async` and pass its `graph_id` (its `name` for a Managed Agent) and `url`.
 

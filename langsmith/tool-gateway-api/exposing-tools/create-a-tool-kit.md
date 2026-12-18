@@ -20,7 +20,7 @@ agent:
 
 # Create a tool kit
 
-> Creates a tool kit, a named set of tools served through one MCP endpoint. Requires mcp-servers:invoke, plus mcp-servers:create for a workspace kit (the default), or mcp-servers:create-personal or mcp-servers:create for a personal kit (scope personal). Call as yourself. A workspace kit links only workspace MCP servers and built-ins. A personal kit can also link your personal servers and is visible only to you. Tool definitions are stored as you list them (not built-ins), so users who aren't connected still see the tools; a listing failure doesn't fail the write.
+> Creates a tool kit, a named set of tools served through one MCP endpoint. Requires mcp-servers:invoke, plus mcp-servers:create for a workspace kit (the default), or mcp-servers:create-personal or mcp-servers:create for a personal kit (scope personal). Call as yourself. A workspace kit links only workspace MCP servers and built-ins. A personal kit can also link your personal servers and is visible only to you. Send tools to pick single tools, servers to link every tool of a server (including tools it adds later, less exclude_tools), or both; a tool in both keeps its tools entry. Tool definitions of single tools are stored as you list them (not built-ins), so users who aren't connected still see the tools; a listing failure doesn't fail the write.
 
 ## OpenAPI
 
@@ -165,9 +165,12 @@ paths:
         mcp-servers:create for a personal kit (scope personal). Call as
         yourself. A workspace kit links only workspace MCP servers and
         built-ins. A personal kit can also link your personal servers and is
-        visible only to you. Tool definitions are stored as you list them (not
-        built-ins), so users who aren't connected still see the tools; a listing
-        failure doesn't fail the write.
+        visible only to you. Send tools to pick single tools, servers to link
+        every tool of a server (including tools it adds later, less
+        exclude_tools), or both; a tool in both keeps its tools entry. Tool
+        definitions of single tools are stored as you list them (not built-ins),
+        so users who aren't connected still see the tools; a listing failure
+        doesn't fail the write.
       operationId: createManagedToolsKit
       parameters: []
       requestBody:
@@ -176,6 +179,7 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/CreateToolKitRequest'
+        description: Tool kit
       responses:
         '201':
           description: Created
@@ -268,7 +272,6 @@ components:
       type: object
       required:
         - name
-        - tools
       properties:
         connection_policy:
           description: >-
@@ -309,11 +312,27 @@ components:
             - workspace
           allOf:
             - $ref: '#/components/schemas/ToolKitScope'
+        servers:
+          description: >-
+            Servers and built-ins to link whole, so the tool kit serves every
+            tool
+
+            they list, including tools they add later. A tool also in tools
+            keeps
+
+            that link's name and title.
+          type: array
+          maxItems: 1000
+          items:
+            $ref: '#/components/schemas/ToolKitServerLink'
         tools:
-          description: Tools selected from registered servers or built-in integrations.
+          description: >-
+            Tools selected from registered servers or built-in integrations.
+            Send
+
+            tools, servers, or both.
           type: array
           maxItems: 10000
-          minItems: 1
           items:
             $ref: '#/components/schemas/ToolKitToolLink'
     ToolKit:
@@ -366,10 +385,19 @@ components:
           allOf:
             - $ref: '#/components/schemas/ToolKitScope'
         server_count:
-          description: Number of MCP servers and built-ins the selected tools come from.
+          description: >-
+            Number of MCP servers and built-ins the selected tools and linked
+            servers come from.
           type: integer
+        servers:
+          description: Servers and built-ins linked whole. Omitted from list responses.
+          type: array
+          items:
+            $ref: '#/components/schemas/ToolKitLinkedServer'
         tool_count:
-          description: Number of selected tools.
+          description: >-
+            Number of selected tools, not counting tools of servers linked
+            whole.
           type: integer
         tools:
           description: Selected tools. Omitted from list responses.
@@ -441,6 +469,31 @@ components:
       enum:
         - workspace
         - personal
+    ToolKitServerLink:
+      description: >-
+        Every tool of one registered server or built-in, including tools it adds
+        later. Set exactly one of server_id and builtin_server_key.
+      type: object
+      properties:
+        builtin_server_key:
+          description: LangSmith built-in integration to link.
+          type: string
+          example: parallel
+        exclude_tools:
+          description: Tool names on the source server to leave out, up to 100.
+          type: array
+          maxItems: 100
+          items:
+            type: string
+          example:
+            - delete_issue
+        server_id:
+          description: >-
+            Registered server to link: a workspace server, or, in a personal
+            tool
+
+            kit, one of the caller's personal servers.
+          type: string
     ToolKitToolLink:
       description: >-
         One tool to add to a tool kit, from a registered server or a built-in
@@ -470,6 +523,29 @@ components:
           type: string
           maxLength: 128
           example: list_issues
+    ToolKitLinkedServer:
+      description: >-
+        A server or built-in whose every tool is in the tool kit, except
+        excluded ones.
+      type: object
+      properties:
+        builtin_server_key:
+          description: Built-in the tools come from.
+          type: string
+        exclude_tools:
+          description: Tool names left out.
+          type: array
+          items:
+            type: string
+        mcp_name_prefix:
+          description: >-
+            Start of each tool's mcp_name: <mcp_name_prefix>_<tool>. Fixed when
+            the server is linked.
+          type: string
+          example: linear
+        server_id:
+          description: MCP server the tools come from.
+          type: string
     ToolKitTool:
       description: One tool selected in a tool kit.
       type: object

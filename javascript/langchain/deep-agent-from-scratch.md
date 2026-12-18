@@ -59,9 +59,13 @@ Install the packages for this tutorial:
 npm install deepagents langsmith
 ```
 
+> [!NOTE]
+>
+> The LangSmith sandbox examples on this page require `langsmith>=0.18.0` (Python) or `langsmith>=0.16.0` (TypeScript). To upgrade an existing installation, run `pip install -U langsmith` or `npm install langsmith@latest`. If your code uses `SandboxClient`, see [Migrate from `SandboxClient`](../../langsmith/sandbox-sdk.md#migrate-from-sandboxclient).
+
 **2. Set up LangSmith API keys**
 
-This tutorial uses [`LangSmithSandbox`](https://reference.langchain.com/javascript/deepagents/backends/LangSmithSandbox), which provisions sandboxes through `SandboxClient`. That client authenticates with LangSmith using `LANGSMITH_API_KEY` from your environment, so an API key is required to run the tutorial. Setting up LangSmith also allows you to see traces of what happens when your agent runs.
+This tutorial uses [`LangSmithSandbox`](https://reference.langchain.com/javascript/deepagents/backends/LangSmithSandbox), which wraps a sandbox that you create through the LangSmith client. That client authenticates with LangSmith using `LANGSMITH_API_KEY` from your environment, so an API key is required to run the tutorial. Setting up LangSmith also allows you to see traces of what happens when your agent runs.
 
 1. [Sign up for a free account](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-langchain-deep-agent-from-scratch). You can use Google, GitHub, or email.
 2. [Create an API key](../../langsmith/create-account-api-key.md) in **Settings > API Keys**.
@@ -256,10 +260,10 @@ Replace the agent from the previous step with one that includes [`FilesystemMidd
 
 ```ts
 import { createFilesystemMiddleware, LangSmithSandbox } from "deepagents";
-import { SandboxClient } from "langsmith/sandbox";
+import { Client } from "langsmith";
 
-const client = new SandboxClient();
-const sandbox = await client.createSandbox({
+const { sandboxes } = new Client();
+const sandbox = await sandboxes.createSandbox({
   name: "langchain-docs",
   snapshotName: "docs-test-ci",
 });
@@ -276,10 +280,10 @@ agent = createAgent({
 
 ```ts
 import { createFilesystemMiddleware, LangSmithSandbox } from "deepagents";
-import { SandboxClient } from "langsmith/sandbox";
+import { Client } from "langsmith";
 
-const client = new SandboxClient();
-const sandbox = await client.createSandbox({
+const { sandboxes } = new Client();
+const sandbox = await sandboxes.createSandbox({
   name: "langchain-docs",
   snapshotName: "docs-test-ci",
 });
@@ -296,10 +300,10 @@ agent = createAgent({
 
 ```ts
 import { createFilesystemMiddleware, LangSmithSandbox } from "deepagents";
-import { SandboxClient } from "langsmith/sandbox";
+import { Client } from "langsmith";
 
-const client = new SandboxClient();
-const sandbox = await client.createSandbox({
+const { sandboxes } = new Client();
+const sandbox = await sandboxes.createSandbox({
   name: "langchain-docs",
   snapshotName: "docs-test-ci",
 });
@@ -316,10 +320,10 @@ agent = createAgent({
 
 ```ts
 import { createFilesystemMiddleware, LangSmithSandbox } from "deepagents";
-import { SandboxClient } from "langsmith/sandbox";
+import { Client } from "langsmith";
 
-const client = new SandboxClient();
-const sandbox = await client.createSandbox({
+const { sandboxes } = new Client();
+const sandbox = await sandboxes.createSandbox({
   name: "langchain-docs",
   snapshotName: "docs-test-ci",
 });
@@ -336,10 +340,10 @@ agent = createAgent({
 
 ```ts
 import { createFilesystemMiddleware, LangSmithSandbox } from "deepagents";
-import { SandboxClient } from "langsmith/sandbox";
+import { Client } from "langsmith";
 
-const client = new SandboxClient();
-const sandbox = await client.createSandbox({
+const { sandboxes } = new Client();
+const sandbox = await sandboxes.createSandbox({
   name: "langchain-docs",
   snapshotName: "docs-test-ci",
 });
@@ -356,10 +360,10 @@ agent = createAgent({
 
 ```ts
 import { createFilesystemMiddleware, LangSmithSandbox } from "deepagents";
-import { SandboxClient } from "langsmith/sandbox";
+import { Client } from "langsmith";
 
-const client = new SandboxClient();
-const sandbox = await client.createSandbox({
+const { sandboxes } = new Client();
+const sandbox = await sandboxes.createSandbox({
   name: "langchain-docs",
   snapshotName: "docs-test-ci",
 });
@@ -376,10 +380,10 @@ agent = createAgent({
 
 ```ts
 import { createFilesystemMiddleware, LangSmithSandbox } from "deepagents";
-import { SandboxClient } from "langsmith/sandbox";
+import { Client } from "langsmith";
 
-const client = new SandboxClient();
-const sandbox = await client.createSandbox({
+const { sandboxes } = new Client();
+const sandbox = await sandboxes.createSandbox({
   name: "langchain-docs",
   snapshotName: "docs-test-ci",
 });
@@ -396,10 +400,10 @@ agent = createAgent({
 
 ```ts
 import { createFilesystemMiddleware, LangSmithSandbox } from "deepagents";
-import { SandboxClient } from "langsmith/sandbox";
+import { Client } from "langsmith";
 
-const client = new SandboxClient();
-const sandbox = await client.createSandbox({
+const { sandboxes } = new Client();
+const sandbox = await sandboxes.createSandbox({
   name: "langchain-docs",
   snapshotName: "docs-test-ci",
 });

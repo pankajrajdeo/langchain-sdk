@@ -74,7 +74,7 @@ Start with [LangSmith Managed Agents](../langsmith/python/managed-agents-overvie
 >
 > * Python and `uv`.
 >
-> * An API key for your model provider of choice.
+> * A provider API key only if your model requires one.
 >
 > **1. Create the project**
 >

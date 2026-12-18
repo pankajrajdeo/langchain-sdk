@@ -170,6 +170,7 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/LinkIdentityProviderRequest'
+        description: OIDC connection
       responses:
         '200':
           description: OK

@@ -219,9 +219,9 @@ paths:
           style: form
           explode: false
           schema:
+            type: array
             items:
               type: string
-            type: array
             title: Tag Value Id
         - description: Filter by feedback key
           name: feedback_key
@@ -235,9 +235,9 @@ paths:
           style: form
           explode: false
           schema:
+            type: array
             items:
               type: string
-            type: array
             title: Resource Id
         - description: >-
             Filter to evaluators attached to the agent's environments or tagged
@@ -269,8 +269,8 @@ paths:
           name: limit
           in: query
           schema:
-            default: 100
             type: integer
+            default: 100
             title: Limit
         - description: Offset for pagination
           name: offset
@@ -486,6 +486,16 @@ components:
         dataset_id:
           type: string
         dataset_name:
+          type: string
+        feedback_key_fallback:
+          description: >-
+            The feedback key a scalar-returning code evaluator records under for
+            this
+
+            thread rule (the rule's display name). Set only when the evaluator
+            declares
+
+            no feedback keys.
           type: string
         group_by:
           type: string

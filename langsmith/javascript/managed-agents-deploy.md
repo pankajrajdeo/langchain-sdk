@@ -138,19 +138,19 @@ Set the deployment name explicitly when the directory name is not the name you w
 **npm**
 
 ```bash
-npx mda deploy --name research-assistant
+npx mda deploy --name persistent-agent
 ```
 
 **pnpm**
 
 ```bash
-pnpm exec mda deploy --name research-assistant
+pnpm exec mda deploy --name persistent-agent
 ```
 
 **bun**
 
 ```bash
-bunx mda deploy --name research-assistant
+bunx mda deploy --name persistent-agent
 ```
 
 `mda deploy` creates a Serverless Agent Server by default. Use `--agent-server-type dedicated` when creating a Dedicated Agent Server. The legacy `--deployment-type` spelling remains accepted. If your CLI does not recognize the Agent Server flag, use the legacy spelling or upgrade.

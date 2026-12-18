@@ -413,6 +413,16 @@ components:
           type: string
         dataset_name:
           type: string
+        feedback_key_fallback:
+          description: >-
+            The feedback key a scalar-returning code evaluator records under for
+            this
+
+            thread rule (the rule's display name). Set only when the evaluator
+            declares
+
+            no feedback keys.
+          type: string
         group_by:
           type: string
         id:

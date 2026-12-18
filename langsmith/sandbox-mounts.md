@@ -30,6 +30,10 @@ Mounts are configured through `mount_config` in Python or `mountConfig` in TypeS
 >
 > Sandbox mounts require `langsmith>=0.8.16` for Python or `langsmith>=0.7.10` for TypeScript. Context Hub mounts require `langsmith>=0.11.0` for Python or `langsmith>=0.8.11` for TypeScript.
 
+> [!NOTE]
+>
+> The LangSmith sandbox examples on this page require `langsmith>=0.18.0` (Python) or `langsmith>=0.16.0` (TypeScript). To upgrade an existing installation, run `pip install -U langsmith` or `npm install langsmith@latest`. If your code uses `SandboxClient`, see [Migrate from `SandboxClient`](sandbox-sdk.md#migrate-from-sandboxclient).
+
 > [!WARNING]
 >
 > When using static AWS keys or a GCP service account, store cloud credentials as LangSmith workspace secrets before creating the sandbox. S3 mounts authenticated with an IAM role do not require stored AWS access keys. Do not pass real cloud credentials as sandbox environment variables, command arguments, or files.
@@ -61,14 +65,14 @@ The SDK creates an AWS auth proxy rule from `aws_auth` / `awsAuth`, so the sandb
 
 ```python
 from langsmith.sandbox import (
-    SandboxClient,
+    Sandboxes,
     aws_auth,
     mount_config,
     s3_mount,
     workspace_secret,
 )
 
-client = SandboxClient()
+sandboxes = Sandboxes()
 
 mount_cfg = mount_config(
     auth=[
@@ -90,7 +94,7 @@ mount_cfg = mount_config(
     ],
 )
 
-with client.sandbox(name="s3-mount-sandbox", mount_config=mount_cfg) as sb:
+with sandboxes.sandbox(name="s3-mount-sandbox", mount_config=mount_cfg) as sb:
     result = sb.run("ls /mnt/mounts/customer-data")
     print(result.stdout)
 ```
@@ -98,15 +102,15 @@ with client.sandbox(name="s3-mount-sandbox", mount_config=mount_cfg) as sb:
 **TypeScript**
 
 ```ts
+import { Client } from "langsmith";
 import {
-  SandboxClient,
   awsAuth,
   mountConfig,
   s3Mount,
   workspaceSecret,
 } from "langsmith/sandbox";
 
-const client = new SandboxClient();
+const { sandboxes } = new Client();
 
 const mountCfg = mountConfig({
   auth: [
@@ -128,7 +132,7 @@ const mountCfg = mountConfig({
   ],
 });
 
-const sandbox = await client.createSandbox({
+const sandbox = await sandboxes.createSandbox({
   name: "s3-mount-sandbox",
   mountConfig: mountCfg,
 });
@@ -215,7 +219,7 @@ Pass the same proxy configuration to the mount helper and sandbox creation. The 
 
 ```python
 from langsmith.sandbox import (
-    SandboxClient,
+    Sandboxes,
     aws_auth,
     mount_config,
     proxy_config,
@@ -239,8 +243,8 @@ mount_cfg = mount_config(
     ],
 )
 
-client = SandboxClient()
-sandbox = client.create_sandbox(
+sandboxes = Sandboxes()
+sandbox = sandboxes.create_sandbox(
     name="shared-role-mount-sandbox",
     mount_config=mount_cfg,
     proxy_config=proxy_cfg,
@@ -250,8 +254,8 @@ sandbox = client.create_sandbox(
 **TypeScript**
 
 ```ts
+import { Client } from "langsmith";
 import {
-  SandboxClient,
   awsAuth,
   mountConfig,
   proxyConfig,
@@ -277,8 +281,8 @@ const mountCfg = mountConfig({
   ],
 });
 
-const client = new SandboxClient();
-const sandbox = await client.createSandbox({
+const { sandboxes } = new Client();
+const sandbox = await sandboxes.createSandbox({
   name: "shared-role-mount-sandbox",
   mountConfig: mountCfg,
   proxyConfig: proxyCfg,
@@ -296,7 +300,7 @@ Pass the role in `auth` to serialize it as `mount_config.auth.aws.role_arn`. Do 
 **Python**
 
 ```python
-from langsmith.sandbox import SandboxClient, aws_auth, mount_config, s3_mount
+from langsmith.sandbox import Sandboxes, aws_auth, mount_config, s3_mount
 
 mount_cfg = mount_config(
     auth=[aws_auth(role_arn="arn:aws:iam::123456789012:role/LangSmithSandbox")],
@@ -312,8 +316,8 @@ mount_cfg = mount_config(
     ],
 )
 
-client = SandboxClient()
-sandbox = client.create_sandbox(
+sandboxes = Sandboxes()
+sandbox = sandboxes.create_sandbox(
     name="mount-scoped-role-sandbox",
     mount_config=mount_cfg,
 )
@@ -322,7 +326,8 @@ sandbox = client.create_sandbox(
 **TypeScript**
 
 ```ts
-import { SandboxClient, awsAuth, mountConfig, s3Mount } from "langsmith/sandbox";
+import { Client } from "langsmith";
+import { awsAuth, mountConfig, s3Mount } from "langsmith/sandbox";
 
 const mountCfg = mountConfig({
   auth: [
@@ -340,8 +345,8 @@ const mountCfg = mountConfig({
   ],
 });
 
-const client = new SandboxClient();
-const sandbox = await client.createSandbox({
+const { sandboxes } = new Client();
+const sandbox = await sandboxes.createSandbox({
   name: "mount-scoped-role-sandbox",
   mountConfig: mountCfg,
 });
@@ -409,14 +414,14 @@ With mount-specific credentials, a single `mount_config` resolves to one scope. 
 
 ```python
 from langsmith.sandbox import (
-    SandboxClient,
+    Sandboxes,
     gcp_auth,
     gcs_mount,
     mount_config,
     workspace_secret,
 )
 
-client = SandboxClient()
+sandboxes = Sandboxes()
 
 mount_cfg = mount_config(
     auth=[
@@ -437,7 +442,7 @@ mount_cfg = mount_config(
     ],
 )
 
-with client.sandbox(name="gcs-mount-sandbox", mount_config=mount_cfg) as sb:
+with sandboxes.sandbox(name="gcs-mount-sandbox", mount_config=mount_cfg) as sb:
     result = sb.run("ls /mnt/mounts/eval-datasets")
     print(result.stdout)
 ```
@@ -445,15 +450,15 @@ with client.sandbox(name="gcs-mount-sandbox", mount_config=mount_cfg) as sb:
 **TypeScript**
 
 ```ts
+import { Client } from "langsmith";
 import {
-  SandboxClient,
   gcpAuth,
   gcsMount,
   mountConfig,
   workspaceSecret,
 } from "langsmith/sandbox";
 
-const client = new SandboxClient();
+const { sandboxes } = new Client();
 
 const mountCfg = mountConfig({
   auth: [
@@ -472,7 +477,7 @@ const mountCfg = mountConfig({
   ],
 });
 
-const sandbox = await client.createSandbox({
+const sandbox = await sandboxes.createSandbox({
   name: "gcs-mount-sandbox",
   mountConfig: mountCfg,
 });
@@ -502,9 +507,9 @@ Public Git mounts do not require AWS or GCP auth. Use an HTTPS remote URL and op
 **Python**
 
 ```python
-from langsmith.sandbox import SandboxClient, git_mount, mount_config
+from langsmith.sandbox import Sandboxes, git_mount, mount_config
 
-client = SandboxClient()
+sandboxes = Sandboxes()
 
 mount_cfg = mount_config(
     mounts=[
@@ -518,7 +523,7 @@ mount_cfg = mount_config(
     ],
 )
 
-with client.sandbox(name="git-mount-sandbox", mount_config=mount_cfg) as sb:
+with sandboxes.sandbox(name="git-mount-sandbox", mount_config=mount_cfg) as sb:
     result = sb.run("ls /mnt/mounts/repo")
     print(result.stdout)
 ```
@@ -526,9 +531,10 @@ with client.sandbox(name="git-mount-sandbox", mount_config=mount_cfg) as sb:
 **TypeScript**
 
 ```ts
-import { SandboxClient, gitMount, mountConfig } from "langsmith/sandbox";
+import { Client } from "langsmith";
+import { gitMount, mountConfig } from "langsmith/sandbox";
 
-const client = new SandboxClient();
+const { sandboxes } = new Client();
 
 const mountCfg = mountConfig({
   mounts: [
@@ -542,7 +548,7 @@ const mountCfg = mountConfig({
   ],
 });
 
-const sandbox = await client.createSandbox({
+const sandbox = await sandboxes.createSandbox({
   name: "git-mount-sandbox",
   mountConfig: mountCfg,
 });
@@ -566,9 +572,9 @@ Identify the repo as `owner/repo`. Use `-` as the owner for a repo in the curren
 **Python**
 
 ```python
-from langsmith.sandbox import SandboxClient, context_hub_mount, mount_config
+from langsmith.sandbox import Sandboxes, context_hub_mount, mount_config
 
-client = SandboxClient()
+sandboxes = Sandboxes()
 
 mount_cfg = mount_config(
     mounts=[
@@ -580,7 +586,7 @@ mount_cfg = mount_config(
     ],
 )
 
-with client.sandbox(
+with sandboxes.sandbox(
     name="context-hub-mount-sandbox", mount_config=mount_cfg
 ) as sb:
     result = sb.run("ls /memories")
@@ -590,9 +596,10 @@ with client.sandbox(
 **TypeScript**
 
 ```ts
-import { SandboxClient, contextHubMount, mountConfig } from "langsmith/sandbox";
+import { Client } from "langsmith";
+import { contextHubMount, mountConfig } from "langsmith/sandbox";
 
-const client = new SandboxClient();
+const { sandboxes } = new Client();
 
 const mountCfg = mountConfig({
   mounts: [
@@ -604,7 +611,7 @@ const mountCfg = mountConfig({
   ],
 });
 
-const sandbox = await client.createSandbox({
+const sandbox = await sandboxes.createSandbox({
   name: "context-hub-mount-sandbox",
   mountConfig: mountCfg,
 });

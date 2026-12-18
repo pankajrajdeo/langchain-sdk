@@ -223,11 +223,23 @@ Each item is a lightweight `ThreadTrace`, not a full run. Only the fields listed
 
 An async iterator of `ThreadTrace` objects, sorted by `start_time` ascending.
 
+## Filter thread stats
+
+Use [Query thread stats](smith-api/threads/query-thread-stats.md) to aggregate stats for a tracing project. Set `trace_filter` to `status:error` to match traces whose root run has an error.
+
+> [!NOTE]
+>
+> **Self-hosted LangSmith.** Query thread stats requires LangSmith v0.17 or later. If the deployment queries ClickHouse, set `filter` to `eq(status, "error")` for the same root-run condition.
+
 ## Examples
 
 The snippets below continue the samples above: in Python, run them inside the same `async def main()`, with `client` and `project` already set.
 
 ### Filter threads by run properties
+
+> [!NOTE]
+>
+> **Self-hosted LangSmith using ClickHouse.** Use a [legacy function-style filter](trace-query-syntax.md#filter-query-language). V2 filters return HTTP `501` on these deployments.
 
 Pass a filter expression to narrow results using [LangSmith trace query syntax](trace-query-syntax.md). For example, to surface only threads containing at least one failed run:
 
@@ -236,7 +248,7 @@ Pass a filter expression to narrow results using [LangSmith trace query syntax](
 ```python
 async for thread in client.threads.query(
     project_id=project.session_id,
-    filter='eq(status, "error")',
+    filter='status:error',
 ):
     print(thread.thread_id, thread.last_error)
 ```
@@ -246,7 +258,7 @@ async for thread in client.threads.query(
 ```typescript
 for await (const thread of client.threads.query({
   project_id: project.session_id,
-  filter: 'eq(status, "error")',
+  filter: 'status:error',
 })) {
   console.log(thread.thread_id, thread.last_error);
 }

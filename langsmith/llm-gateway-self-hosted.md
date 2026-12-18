@@ -26,7 +26,7 @@ agent:
 >
 > The LLM Gateway is in [beta](release-stages.md).
 
-The LLM Gateway (the `agent-gateway` service) proxies model calls from agents and coding agents to upstream LLM providers. The gateway applies policies at granular scopes for reliability, spend limits, and redaction of PII and secrets. You can also route your LangSmith deployment's model calls through the gateway.
+The LLM Gateway (the `agent-gateway` service) proxies model calls from agents and coding agents to upstream LLM providers. The gateway applies policies at scopes from the whole organization down to a single API key. You can also route your LangSmith deployment's model calls through the gateway.
 
 This guide enables it on a self-hosted Kubernetes install using the Helm chart. For the SaaS equivalent, see [LLM Gateway](llm-gateway.md).
 
@@ -132,7 +132,7 @@ This mirrors the [Cloud first request guide](llm-gateway-first-request.md) with 
 
 > [!NOTE]
 >
-> Before your first call, [add a provider key](llm-gateway-provider-authentication.md#add-a-provider-key) as a secret in each workspace that calls that provider, grant users a role with the `gateway:invoke` and `workspaces:read` [permissions](organization-workspace-operations.md), and [distribute a workspace-scoped API key](llm-gateway-authentication.md#use-a-workspace-scoped-key). See [Set up the LLM Gateway](llm-gateway-admin-setup.md).
+> Before your first call, [add a provider key](llm-gateway-provider-authentication.md#add-a-provider-key) as a secret in each workspace that calls that provider, grant users a role with the `gateway:invoke` and `workspaces:read` [permissions](llm-gateway-authentication.md#grant-permission-to-call-the-gateway), and [distribute a workspace-scoped API key](llm-gateway-authentication.md#use-a-workspace-scoped-key). On self-hosted LangSmith, the built-in Workspace Editor role does not include `gateway:invoke`, so assign Workspace Editors a custom role with both permissions. See [Set up the LLM Gateway](llm-gateway-admin-setup.md).
 
 **1. Set environment variables**
 
@@ -142,7 +142,7 @@ export LANGSMITH_GATEWAY_BASE_URL="https://<your-hostname>/gateway/v1"
 export LANGSMITH_API_KEY="lsv2_..."
 ```
 
-For LangChain and Deep Agents, the convenience variables work the same way as the SaaS docs describe: they append `/openai/v1` to whatever you set if you're using OpenAI models.
+For [LangChain chat models and Deep Agents](llm-gateway-direct-model-access.md#configure-langchain-and-deep-agents), set `LANGSMITH_GATEWAY` to your gateway URL instead of `true`. Each supported integration appends its own provider path, such as `/openai/v1` for `ChatOpenAI` and `/anthropic` for `ChatAnthropic`. [Deep Agents Code](../deepagents/code/overview.md) also requires `LANGSMITH_GATEWAY_API_KEY`:
 
 ```bash
 export LANGSMITH_GATEWAY="https://<your-hostname>/gateway"
@@ -151,7 +151,7 @@ export LANGSMITH_GATEWAY_API_KEY="$LANGSMITH_API_KEY"
 
 **2. Make a call**
 
-Either header works: `Authorization: Bearer <key>` or `X-Api-Key: <key>`. The examples below use the `Authorization` header.
+The examples below send the API key in the `Authorization` header. For the other accepted headers, see [Send the key](llm-gateway-authentication.md#send-the-key).
 
 **cURL**
 
@@ -219,11 +219,11 @@ A `200` confirms the gateway, API key, and provider secret are all wired correct
 
 **3. View the trace**
 
-In the LangSmith UI, go to the tracing project named `gateway` in the workspace tied to your API key. Every call routed through the gateway appears there with input, output, latency, and token usage, if tracing contents are enabled.
+In the LangSmith UI, go to the tracing project named `gateway` in the workspace tied to your API key. Every call routed through the gateway appears there with latency, token usage, and model information. Inputs and outputs appear only when a [data policy](llm-gateway-data-policy.md#store-trace-content) turns on **Store trace content**.
 
 **4. Set a spend policy (optional)**
 
-Go to **LLM Gateway**, select the **Policies** tab, and click **+ Policy** to create a spend limit that caps spend at the selected scope. On self-hosted Helm chart versions earlier than 0.18.0, select the **Cost Controls** tab instead. Once a request exceeds the cap, the gateway returns a `402` with a message naming the policies that blocked the request:
+Go to **LLM Gateway**, select the **Policies** tab, and click **+ Policy** to create a spend limit that caps spend at the selected scope. On self-hosted Helm chart versions earlier than 0.18.0, select the **Cost Controls** tab instead. Creating policies requires `organization:gateway:manage`, or `organization:manage` on application versions earlier than 0.18.9. Once a request exceeds the cap, the gateway returns a `402` with a message naming the policies that blocked the request:
 
 ```json
 {"type": "error", "error": {"message": "request blocked by gateway policies: R&D Spend Cap"}}
@@ -235,10 +235,11 @@ For the full guide, see [Spend policies](llm-gateway-spend-policies.md).
 
 * **Gateway pod `CrashLoopBackOff` immediately after upgrade**: Check `kubectl logs deploy/langsmith-agent-gateway`.
 * **Model calls fail with connection refused or timeout to `agent-gateway`**: Verify the gateway pod is `Running` and that no NetworkPolicy in your cluster blocks port `8083` between pods in the LangSmith namespace.
+* **Requests return `401`, `403`, or `424`**: The gateway is reachable, and the problem is the API key or the stored provider key. See [Fix authentication errors](llm-gateway-authentication.md#fix-authentication-errors) and [Fix provider credential errors](llm-gateway-provider-authentication.md#fix-provider-credential-errors).
 
 ## Security notes
 
-* The gateway makes outbound HTTP calls to provider LLM endpoints. Any custom provider URLs you configure must be validated against your egress policy; the service uses LangSmith's SSRF-protection library for custom and configured provider URLs. Built-in providers resolve to fixed, provider-owned hostnames and aren't a user-controlled-URL path.
+* The gateway makes outbound HTTP calls to provider LLM endpoints. Validate any custom provider URLs you configure against your egress policy. The service uses LangSmith's SSRF-protection library for custom and configured provider URLs. Built-in providers resolve to fixed, provider-owned hostnames, so they do not take a user-controlled URL.
 * External clients should reach the gateway through the frontend's `/gateway/` path so requests inherit the same TLS termination, auth, and rate limiting as the rest of the LangSmith API. Creating a second Ingress or LoadBalancer directly to port `8083` bypasses those controls.
 * `AGENT_GATEWAY_URL` is derived from the Helm release fullname and the chart's `agentGateway.name`, `agentGateway.service.port`, `namespace`, and `clusterDomain` values. Overriding any of those on an existing install requires a rolling restart of every pod that reads the value.
 

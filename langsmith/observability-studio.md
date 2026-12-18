@@ -170,7 +170,7 @@ Before running an experiment, ensure you have the following:
 
 > [!NOTE]
 >
-> Studio experiments follow the same [data retention](usage-and-billing.md#data-retention) rules as other experiments: runs are created at extended retention by default. If the workspace [disables extended trace retention](data-purging-compliance.md#disable-extended-trace-retention), experiment runs use base retention. For more details, refer to [How retention affects downstream features](usage-and-billing.md#how-retention-affects-downstream-features).
+> Studio experiments follow the same [data retention](usage-and-billing.md#data-retention) rules as other experiments: runs are created at extended retention by default. If the organization or the workspace [disables extended trace retention](data-purging-compliance.md#disable-extended-trace-retention), experiment runs use base retention. For more details, refer to [How retention affects downstream features](usage-and-billing.md#how-retention-affects-downstream-features).
 
 ### Experiment setup
 

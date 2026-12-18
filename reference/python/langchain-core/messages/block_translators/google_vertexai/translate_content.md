@@ -1,6 +1,6 @@
 ---
 title: "translate_content"
-description: "Derive standard content blocks from a message with Google (GenAI) content."
+description: "Derive standard content blocks from a message with Anthropic content."
 source: "https://reference.langchain.com/python/langchain-core/messages/block_translators/google_vertexai/translate_content"
 category: "reference"
 tags: [reference, langchain-core, messages, block_translators, google_vertexai, translate_content]
@@ -10,9 +10,9 @@ tags: [reference, langchain-core, messages, block_translators, google_vertexai, 
 
 > **Function** in `langchain_core`
 
-📖 [View in docs](https://reference.langchain.com/python/langchain-core/messages/block_translators/google_genai/translate_content)
+📖 [View in docs](https://reference.langchain.com/python/langchain-core/messages/block_translators/anthropic/translate_content)
 
-Derive standard content blocks from a message with Google (GenAI) content.
+Derive standard content blocks from a message with Anthropic content.
 
 ## Signature
 
@@ -36,4 +36,4 @@ The derived content blocks.
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langchain/blob/7f785342578c8a3b0353fdf2fa25438c57c8f84c/libs/core/langchain_core/messages/block_translators/google_genai.py#L604)
+[View source on GitHub](https://github.com/langchain-ai/langchain/blob/7f785342578c8a3b0353fdf2fa25438c57c8f84c/libs/core/langchain_core/messages/block_translators/anthropic.py#L543)

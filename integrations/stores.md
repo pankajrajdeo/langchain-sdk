@@ -64,6 +64,7 @@ You can also implement your own custom store by extending the [`BaseStore`](http
 | [`HindsightStore`](https://docs.hindsight.vectorize.io/sdks/integrations/langgraph) | [  ![Downloads per month](https://static.pepy.tech/badge/hindsight-langgraph/month)](https://pypi.org/project/hindsight-langgraph/) |
 | [`OmemStore`](https://infrastructure.omem-cloud.com/docs) | [  ![Downloads per month](https://static.pepy.tech/badge/omem-infrastructure/month)](https://pypi.org/project/omem-infrastructure/) |
 | [`MirabaseStore`](https://github.com/mirabase/mirabase/blob/main/docs/integrations/langgraph.md) | [  ![Downloads per month](https://static.pepy.tech/badge/mirabase-langgraph/month)](https://pypi.org/project/mirabase-langgraph/) |
+| [`OliviaDBStore`](https://docs.olivia-db.com/latest/framework-adapters/) | [  ![Downloads per month](https://static.pepy.tech/badge/oliviadb-langgraph/month)](https://pypi.org/project/oliviadb-langgraph/) |
 | [`MemtomemPipelineStore`](https://github.com/memtomem/memtomem/blob/main/packages/langchain-memtomem/README.md) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-memtomem/month)](https://pypi.org/project/langchain-memtomem/) |
 | [`XNSByteStore`](https://docs.xns.tech) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-xns/month)](https://pypi.org/project/langchain-xns/) |
 | [`BigtableByteStore`](stores/bigtable.md) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-google-bigtable/month)](https://pypi.org/project/langchain-google-bigtable/) |

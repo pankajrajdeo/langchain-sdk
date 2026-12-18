@@ -315,7 +315,7 @@ The backends support the following file system operations:
 | `edit_file` | Perform exact string replacements in files (with global replace mode) |
 | `delete` | Delete a file, or a directory and its contents recursively |
 | `glob` | Find files matching patterns (e.g., `**/*.py`) |
-| `grep` | Search file contents with multiple output modes (files only, content with context, or counts) |
+| `grep` | Search file contents with multiple output modes (files only, content with context, or counts). Supports case-insensitive matching via `ignore_case` (`deepagents>=0.7.47`). |
 | `execute` | Run shell commands in the environment (available with [sandbox backends](sandboxes.md) only) |
 
 > [!NOTE]

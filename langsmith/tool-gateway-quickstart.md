@@ -32,7 +32,7 @@ agent:
 
 You need:
 
-* **A LangSmith [Plus or Enterprise plan](https://www.langchain.com/pricing).**
+* **A LangSmith account on any [plan](https://www.langchain.com/pricing).**
 * **The Workspace Admin [role](rbac.md#workspace-roles).** This quickstart adds servers and a tool kit for the whole workspace, which requires a Workspace Admin. Workspace Editors can add only personal servers and kits. If that applies to you, follow the personal option in the instructions below.
 * **A [personal access token](create-account-api-key.md).** Creating servers and tool kits requires a user credential. A service key does not work for these steps.
 * **Your workspace ID**. Every API request sends it in the `X-Tenant-Id` header.

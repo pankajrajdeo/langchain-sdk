@@ -214,16 +214,16 @@ For example, suppose you have an online evaluator that produces an `answer_usefu
 
 1. Select your agent, go to **Tracing**, and select the environment. On the **Automations** tab, open the webhook rule.
 
-2. Edit the rule's filter to require the feedback key. In the filter builder, add a condition:
-
-```text
-   eq(feedback_key, "answer_usefulness")
-```
-
-   If the rule form shows a search bar instead of the filter builder, enter this query:
+2. Edit the rule's filter to require the feedback key. In the search bar, enter:
 
 ```text
    feedback.answer_usefulness:*
+```
+
+   If the rule form shows the legacy filter builder, use:
+
+```text
+   eq(feedback_key, "answer_usefulness")
 ```
 
 3. Save the rule.

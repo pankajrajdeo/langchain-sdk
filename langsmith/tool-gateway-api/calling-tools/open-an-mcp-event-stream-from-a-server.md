@@ -288,8 +288,8 @@ paths:
                 $ref: '#/components/schemas/ToolGatewayProblem'
         '403':
           description: >-
-            Blocked by a policy, needs approval your client can't show, or
-            access denied.
+            Blocked by a policy, needs approval your client can't show, the
+            server is turned off, or access denied.
           headers:
             MCP-Protocol-Version:
               description: MCP protocol version, when supplied by the upstream server

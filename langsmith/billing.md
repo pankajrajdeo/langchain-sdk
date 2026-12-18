@@ -160,7 +160,7 @@ Besides spend limits, the following settings control how long traces are kept an
 
 You set the default retention tier for each [agent environment](agent-environments.md) separately, choosing base or extended. To set the tier for a whole agent, set it on each environment. To customize the extended duration, use [workspace-level configuration](data-purging-compliance.md#customize-extended-retention-policy) (Enterprise only).
 
-If [extended retention is disabled for the workspace](data-purging-compliance.md#disable-extended-trace-retention), new traces use base retention regardless of saved environment defaults. You cannot change an environment's default from base to extended while the restriction is active.
+If [extended retention is disabled for the organization or the workspace](data-purging-compliance.md#disable-extended-trace-retention), new traces use base retention regardless of saved environment defaults. You cannot change an environment's default from base to extended while the restriction is active.
 
 To change an environment's default retention:
 

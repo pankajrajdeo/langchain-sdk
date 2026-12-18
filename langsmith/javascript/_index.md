@@ -42,7 +42,7 @@ tags: [index, langsmith, javascript]
 - [Persistent Agent template](managed-agents-persistent-agent.md) - An open-source, always-on, goal-oriented agent built on LangSmith Managed Agents with memory, browser use, playbooks, and background subagents.
 - [Build adoptable playbooks](managed-agents-playbooks.md) - Turn shared skills into adoptable recurring workflows with per-user preferences, state, and schedules.
 - [Managed Agents project structure](managed-agents-project-structure.md) - Understand the project layout for LangSmith Managed Agents.
-- [Get started locally](managed-agents-quickstart.md) - Create and deploy your first managed agent with the mda CLI.
+- [Get started locally](managed-agents-quickstart.md) - Create and deploy your first managed agent with the mda CLI: a persistent agent that sends you a daily brief from your calendar and email.
 - [Managed Agents runtime](managed-agents-runtime.md) - Read run context, the verified caller, the thread, and the sandbox from the native runtime types that agent factories, tools, and middleware receive.
 - [Add a sandbox to Managed Agents](managed-agents-sandboxes.md) - Configure an isolated filesystem and shell for a managed agent.
 - [Add schedules to Managed Agents](managed-agents-schedules.md) - Run LangSmith Managed Agents on a schedule so agents act without a user message, with static declarations or runtime tools.

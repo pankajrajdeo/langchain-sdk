@@ -20,7 +20,7 @@ agent:
 
 # Update a tool kit
 
-> Updates the fields you send and returns the tool kit. Requires mcp-servers:invoke, plus mcp-servers:update for a workspace kit, or mcp-servers:create-personal or mcp-servers:create for a personal kit. Call as yourself. Sending tools replaces the selection (an empty array or null removes all) and stores tool definitions as you list them; a listing failure doesn't fail the write. A kit keeps its scope: only a personal kit can link personal servers.
+> Updates the fields you send and returns the tool kit. Requires mcp-servers:invoke, plus mcp-servers:update for a workspace kit, or mcp-servers:create-personal or mcp-servers:create for a personal kit. Call as yourself. Sending tools or servers replaces that selection (an empty array or null removes all); sending tools stores tool definitions as you list them; a listing failure doesn't fail the write. A kit keeps its scope: only a personal kit can link personal servers.
 
 ## OpenAPI
 
@@ -162,10 +162,10 @@ paths:
         Updates the fields you send and returns the tool kit. Requires
         mcp-servers:invoke, plus mcp-servers:update for a workspace kit, or
         mcp-servers:create-personal or mcp-servers:create for a personal kit.
-        Call as yourself. Sending tools replaces the selection (an empty array
-        or null removes all) and stores tool definitions as you list them; a
-        listing failure doesn't fail the write. A kit keeps its scope: only a
-        personal kit can link personal servers.
+        Call as yourself. Sending tools or servers replaces that selection (an
+        empty array or null removes all); sending tools stores tool definitions
+        as you list them; a listing failure doesn't fail the write. A kit keeps
+        its scope: only a personal kit can link personal servers.
       operationId: updateManagedToolsKit
       parameters:
         - description: Tool kit ID
@@ -181,6 +181,7 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/UpdateToolKitRequest'
+        description: Tool kit changes
       responses:
         '200':
           description: OK
@@ -300,6 +301,14 @@ components:
           type: string
           maxLength: 256
           example: Support agent
+        servers:
+          description: >-
+            Replacement whole-server links. Null or an empty array removes them
+            all.
+          type: array
+          maxItems: 1000
+          items:
+            $ref: '#/components/schemas/ToolKitServerLink'
         tools:
           description: >-
             Replacement tool selection. Null or an empty array removes all
@@ -358,10 +367,19 @@ components:
           allOf:
             - $ref: '#/components/schemas/ToolKitScope'
         server_count:
-          description: Number of MCP servers and built-ins the selected tools come from.
+          description: >-
+            Number of MCP servers and built-ins the selected tools and linked
+            servers come from.
           type: integer
+        servers:
+          description: Servers and built-ins linked whole. Omitted from list responses.
+          type: array
+          items:
+            $ref: '#/components/schemas/ToolKitLinkedServer'
         tool_count:
-          description: Number of selected tools.
+          description: >-
+            Number of selected tools, not counting tools of servers linked
+            whole.
           type: integer
         tools:
           description: Selected tools. Omitted from list responses.
@@ -424,6 +442,31 @@ components:
       type: string
       enum:
         - ALLOW_PARTIAL
+    ToolKitServerLink:
+      description: >-
+        Every tool of one registered server or built-in, including tools it adds
+        later. Set exactly one of server_id and builtin_server_key.
+      type: object
+      properties:
+        builtin_server_key:
+          description: LangSmith built-in integration to link.
+          type: string
+          example: parallel
+        exclude_tools:
+          description: Tool names on the source server to leave out, up to 100.
+          type: array
+          maxItems: 100
+          items:
+            type: string
+          example:
+            - delete_issue
+        server_id:
+          description: >-
+            Registered server to link: a workspace server, or, in a personal
+            tool
+
+            kit, one of the caller's personal servers.
+          type: string
     ToolKitToolLink:
       description: >-
         One tool to add to a tool kit, from a registered server or a built-in
@@ -462,6 +505,29 @@ components:
       enum:
         - workspace
         - personal
+    ToolKitLinkedServer:
+      description: >-
+        A server or built-in whose every tool is in the tool kit, except
+        excluded ones.
+      type: object
+      properties:
+        builtin_server_key:
+          description: Built-in the tools come from.
+          type: string
+        exclude_tools:
+          description: Tool names left out.
+          type: array
+          items:
+            type: string
+        mcp_name_prefix:
+          description: >-
+            Start of each tool's mcp_name: <mcp_name_prefix>_<tool>. Fixed when
+            the server is linked.
+          type: string
+          example: linear
+        server_id:
+          description: MCP server the tools come from.
+          type: string
     ToolKitTool:
       description: One tool selected in a tool kit.
       type: object

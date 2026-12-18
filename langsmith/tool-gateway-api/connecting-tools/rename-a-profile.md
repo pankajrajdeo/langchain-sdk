@@ -176,6 +176,7 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/UpdateProfileRequest'
+        description: Profile changes
       responses:
         '200':
           description: OK

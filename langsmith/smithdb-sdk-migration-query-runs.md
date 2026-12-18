@@ -24,6 +24,12 @@ agent:
 
 Run queries are the largest surface area in the migration, so they have their own page. For deprecation dates, minimum SDK versions, evaluation behavior, and the agent prompt that applies to every method, see [Migrate to SmithDB-backed APIs](smithdb-sdk-migration.md).
 
+The **After** examples use v2 filter syntax.
+
+> [!NOTE]
+>
+> **Self-hosted LangSmith using ClickHouse.** For supported filters on this backend, see the [legacy syntax reference](trace-query-syntax.md#filter-query-language).
+
 ## Runs: query
 
 Query runs from a project with optional filtering and field projection. Returns a paginated result set.
@@ -96,7 +102,7 @@ Query runs from a project with optional filtering and field projection. Returns 
 > | `trace_id` | `trace_id` | Unchanged |
 > | `reference_example_id` | `reference_examples` | Now takes a list of UUIDs |
 > | `query` | *(removed)* | No equivalent |
-> | `filter` | `filter` | Syntax unchanged |
+> | `filter` | `filter` | V2 syntax supported on SmithDB-backed deployments |
 > | `trace_filter` | `trace_filter` | Unchanged |
 > | `tree_filter` | `tree_filter` | Unchanged |
 > | `is_root` | `is_root` | Unchanged |
@@ -129,7 +135,7 @@ Query runs from a project with optional filtering and field projection. Returns 
 > | `traceId` | `trace_id` | Renamed to `snake_case` |
 > | `referenceExampleId` | `reference_examples` | Renamed to `snake_case`; now takes a list of UUIDs |
 > | `query` | *(removed)* | No equivalent |
-> | `filter` | `filter` | Syntax unchanged |
+> | `filter` | `filter` | V2 syntax supported on SmithDB-backed deployments |
 > | `traceFilter` | `trace_filter` | Renamed to `snake_case` |
 > | `treeFilter` | `tree_filter` | Renamed to `snake_case` |
 > | `isRoot` | `is_root` | Renamed to `snake_case` |
@@ -159,7 +165,7 @@ Query runs from a project with optional filtering and field projection. Returns 
 > | `trace()` | `traceId()` | Renamed |
 > | `referenceExample()` | `referenceExamples()` | Renamed to plural |
 > | `query()` | *(removed)* | No equivalent |
-> | `filter()` | `filter()` | Syntax unchanged |
+> | `filter()` | `filter()` | V2 syntax supported on SmithDB-backed deployments |
 > | `traceFilter()` | `traceFilter()` | Unchanged |
 > | `treeFilter()` | `treeFilter()` | Unchanged |
 > | `isRoot()` | `isRoot()` | Unchanged |
@@ -219,7 +225,7 @@ Query runs from a project with optional filtering and field projection. Returns 
 > | `trace` | `trace_id` | Renamed |
 > | `reference_example` | `reference_examples` | Renamed to plural; now takes an array of UUIDs |
 > | `query` | *(removed)* | No equivalent |
-> | `filter` | `filter` | Syntax unchanged |
+> | `filter` | `filter` | V2 syntax supported on SmithDB-backed deployments |
 > | `trace_filter` | `trace_filter` | Unchanged |
 > | `tree_filter` | `tree_filter` | Unchanged |
 > | `is_root` | `is_root` | Unchanged |
@@ -2025,9 +2031,9 @@ Requests that exceed a limit return `429 Too Many Requests`. For general rate li
 
 #### Filter by metadata
 
+Use `metadata.user_id:*` to check for the key or `metadata.user_id:u_123` to match a specific value.
+
 > [tab] Python
->
-> The `filter` string syntax is unchanged: `eq(metadata_key, ...)` checks for key presence, combined with `eq(metadata_value, ...)` to match a specific value.
 >
 > > [tab] Before
 > >
@@ -2049,7 +2055,7 @@ Requests that exceed a limit return `429 Too Many Requests`. For general rate li
 > >
 > > async def main():
 > >     client = Client()
-> >     filter_str = 'and(eq(metadata_key, "user_id"), eq(metadata_value, "u_123"))'
+> >     filter_str = 'metadata.user_id:u_123'
 > >     project = await client.aread_project(project_name="default")
 > >     runs = client.runs.query(project_ids=[str(project.id)], filter=filter_str)
 > >
@@ -2058,8 +2064,6 @@ Requests that exceed a limit return `429 Too Many Requests`. For general rate li
 > > ```
 
 > [tab] TypeScript
->
-> The `filter` string syntax is unchanged: `eq(metadata_key, ...)` checks for key presence, combined with `eq(metadata_value, ...)` to match a specific value.
 >
 > > [tab] Before
 > >
@@ -2077,7 +2081,7 @@ Requests that exceed a limit return `429 Too Many Requests`. For general rate li
 > > import { Client } from "langsmith";
 > >
 > > const client = new Client();
-> > const filterStr = 'and(eq(metadata_key, "user_id"), eq(metadata_value, "u_123"))';
+> > const filterStr = 'metadata.user_id:u_123';
 > > const project = await client.readProject({ projectName: "default" });
 > > const runs = client.runs.query({
 > >   project_ids: [project.id],
@@ -2086,8 +2090,6 @@ Requests that exceed a limit return `429 Too Many Requests`. For general rate li
 > > ```
 
 > [tab] Java
->
-> The `.filter(...)` string syntax is unchanged: `eq(metadata_key, ...)` checks for key presence, combined with `eq(metadata_value, ...)` to match a specific value.
 >
 > > [tab] Before
 > >
@@ -2121,15 +2123,13 @@ Requests that exceed a limit return `429 Too Many Requests`. For general rate li
 > > val project = client.sessions().list(
 > >     SessionListParams.builder().name("default").limit(1L).build()
 > > ).items().first()
-> > val filterStr = "and(eq(metadata_key, \"user_id\"), eq(metadata_value, \"u_123\"))"
+> > val filterStr = "metadata.user_id:u_123"
 > > val runs = client.runs().queryV2(
 > >     RunQueryV2Params.builder().addProjectId(project.id()).filter(filterStr).build()
 > > ).items()
 > > ```
 
 > [tab] Go
->
-> The `Filter` string syntax is unchanged: `eq(metadata_key, ...)` checks for key presence, combined with `eq(metadata_value, ...)` to match a specific value.
 >
 > > [tab] Before
 > >
@@ -2178,7 +2178,7 @@ Requests that exceed a limit return `429 Too Many Requests`. For general rate li
 > > })
 > > project := sessions.Items[0]
 > >
-> > filterStr := `and(eq(metadata_key, "user_id"), eq(metadata_value, "u_123"))`
+> > filterStr := `metadata.user_id:u_123`
 > > runs, err := client.Runs.QueryV2(ctx, langsmith.RunQueryV2Params{
 > > 	ProjectIDs: langsmith.F([]string{project.ID}),
 > > 	Filter:     langsmith.F(filterStr),
@@ -2186,8 +2186,6 @@ Requests that exceed a limit return `429 Too Many Requests`. For general rate li
 > > ```
 
 > [tab] cURL
->
-> The `filter` string syntax is unchanged: `eq(metadata_key, ...)` checks for key presence, combined with `eq(metadata_value, ...)` to match a specific value.
 >
 > > [tab] Before
 > >
@@ -2209,7 +2207,7 @@ Requests that exceed a limit return `429 Too Many Requests`. For general rate li
 > > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v2/sessions?name=default&page_size=1" \
 > >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.items[0].id')
 > >
-> > FILTER='and(eq(metadata_key, "user_id"), eq(metadata_value, "u_123"))'
+> > FILTER='metadata.user_id:u_123'
 > >
 > > curl -X POST "https://api.smith.langchain.com/api/v2/runs/query" \
 > >   -H "x-api-key: $LANGSMITH_API_KEY" \
@@ -2219,7 +2217,7 @@ Requests that exceed a limit return `429 Too Many Requests`. For general rate li
 
 #### Complex boolean filters
 
-Nested `and()` / `or()` filter expressions still work. Keep `or()` operands on the same field kind: SmithDB rejects OR across run fields and feedback fields in one expression (for example mixing `status` with `feedback_key`).
+Use `AND`, `OR`, and parentheses to combine v2 conditions. An `OR` group can mix run and feedback fields, as in `feedback.correctness:* OR run_type:retriever`.
 
 > [tab] Python
 >
@@ -2247,8 +2245,7 @@ Nested `and()` / `or()` filter expressions still work. Keep `or()` operands on t
 > > async def main():
 > >     client = Client()
 > >     filter_str = (
-> >         'and(gt(start_time, "2023-07-15T12:34:56Z"),'
-> >         ' or(eq(status, "error"), eq(run_type, "llm")))'
+> >         'start_time:>"2023-07-15T12:34:56Z" AND (status:error OR run_type:llm)'
 > >     )
 > >     project = await client.aread_project(project_name="default")
 > >     runs = client.runs.query(project_ids=[str(project.id)], filter=filter_str)
@@ -2278,8 +2275,7 @@ Nested `and()` / `or()` filter expressions still work. Keep `or()` operands on t
 > >
 > > const client = new Client();
 > > const filterStr =
-> >   'and(gt(start_time, "2023-07-15T12:34:56Z"),' +
-> >   ' or(eq(status, "error"), eq(run_type, "llm")))';
+> >   'start_time:>"2023-07-15T12:34:56Z" AND (status:error OR run_type:llm)';
 > > const project = await client.readProject({ projectName: "default" });
 > > const runs = client.runs.query({
 > >   project_ids: [project.id],
@@ -2322,8 +2318,7 @@ Nested `and()` / `or()` filter expressions still work. Keep `or()` operands on t
 > > val project = client.sessions().list(
 > >     SessionListParams.builder().name("default").limit(1L).build()
 > > ).items().first()
-> > val filterStr = "and(gt(start_time, \"2023-07-15T12:34:56Z\")," +
-> >     " or(eq(status, \"error\"), eq(run_type, \"llm\")))"
+> > val filterStr = "start_time:>\"2023-07-15T12:34:56Z\" AND (status:error OR run_type:llm)"
 > > val runs = client.runs().queryV2(
 > >     RunQueryV2Params.builder().addProjectId(project.id()).filter(filterStr).build()
 > > ).items()
@@ -2378,7 +2373,7 @@ Nested `and()` / `or()` filter expressions still work. Keep `or()` operands on t
 > > })
 > > project := sessions.Items[0]
 > >
-> > filterStr := `and(gt(start_time, "2023-07-15T12:34:56Z"), or(eq(status, "error"), eq(run_type, "llm")))`
+> > filterStr := `start_time:>"2023-07-15T12:34:56Z" AND (status:error OR run_type:llm)`
 > > runs, err := client.Runs.QueryV2(ctx, langsmith.RunQueryV2Params{
 > > 	ProjectIDs: langsmith.F([]string{project.ID}),
 > > 	Filter:     langsmith.F(filterStr),
@@ -2407,7 +2402,7 @@ Nested `and()` / `or()` filter expressions still work. Keep `or()` operands on t
 > > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v2/sessions?name=default&page_size=1" \
 > >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.items[0].id')
 > >
-> > FILTER='and(gt(start_time, "2023-07-15T12:34:56Z"), or(eq(status, "error"), eq(run_type, "llm")))'
+> > FILTER='start_time:>"2023-07-15T12:34:56Z" AND (status:error OR run_type:llm)'
 > >
 > > curl -X POST "https://api.smith.langchain.com/api/v2/runs/query" \
 > >   -H "x-api-key: $LANGSMITH_API_KEY" \
@@ -2417,9 +2412,9 @@ Nested `and()` / `or()` filter expressions still work. Keep `or()` operands on t
 
 #### Scoped filters: filter, trace\_filter, tree\_filter
 
+Use `filter` to match an individual run, `trace_filter` to match the root run, and `tree_filter` to match any run in the trace.
+
 > [tab] Python
->
-> `filter`, `trace_filter`, and `tree_filter` are unchanged. `filter` applies to the matched run, `trace_filter` to the root of its trace, and `tree_filter` to other runs in the trace tree (siblings and children).
 >
 > > [tab] Before
 > >
@@ -2448,9 +2443,9 @@ Nested `and()` / `or()` filter expressions still work. Keep `or()` operands on t
 > >     project = await client.aread_project(project_name="default")
 > >     runs = client.runs.query(
 > >         project_ids=[str(project.id)],
-> >         filter='eq(name, "RetrieveDocs")',
-> >         trace_filter='and(eq(feedback_key, "user_score"), eq(feedback_score, 1))',
-> >         tree_filter='eq(name, "ExpandQuery")',
+> >         filter='name:RetrieveDocs',
+> >         trace_filter='feedback.user_score.score:1',
+> >         tree_filter='name:ExpandQuery',
 > >     )
 > >
 > >
@@ -2458,8 +2453,6 @@ Nested `and()` / `or()` filter expressions still work. Keep `or()` operands on t
 > > ```
 
 > [tab] TypeScript
->
-> `filter`, `trace_filter`, and `tree_filter` are unchanged. `filter` applies to the matched run, `trace_filter` to the root of its trace, and `tree_filter` to other runs in the trace tree (siblings and children).
 >
 > > [tab] Before
 > >
@@ -2484,15 +2477,13 @@ Nested `and()` / `or()` filter expressions still work. Keep `or()` operands on t
 > > const project = await client.readProject({ projectName: "default" });
 > > const runs = client.runs.query({
 > >   project_ids: [project.id],
-> >   filter: 'eq(name, "RetrieveDocs")',
-> >   trace_filter: 'and(eq(feedback_key, "user_score"), eq(feedback_score, 1))',
-> >   tree_filter: 'eq(name, "ExpandQuery")',
+> >   filter: 'name:RetrieveDocs',
+> >   trace_filter: 'feedback.user_score.score:1',
+> >   tree_filter: 'name:ExpandQuery',
 > > });
 > > ```
 
 > [tab] Java
->
-> `.filter()`, `.traceFilter()`, and `.treeFilter()` are unchanged. `filter` applies to the matched run, `traceFilter` to the root of its trace, and `treeFilter` to other runs in the trace tree (siblings and children).
 >
 > > [tab] Before
 > >
@@ -2533,16 +2524,14 @@ Nested `and()` / `or()` filter expressions still work. Keep `or()` operands on t
 > > val runs = client.runs().queryV2(
 > >     RunQueryV2Params.builder()
 > >         .addProjectId(project.id())
-> >         .filter("eq(name, \"RetrieveDocs\")")
-> >         .traceFilter("and(eq(feedback_key, \"user_score\"), eq(feedback_score, 1))")
-> >         .treeFilter("eq(name, \"ExpandQuery\")")
+> >         .filter("name:RetrieveDocs")
+> >         .traceFilter("feedback.user_score.score:1")
+> >         .treeFilter("name:ExpandQuery")
 > >         .build()
 > > ).items()
 > > ```
 
 > [tab] Go
->
-> `Filter`, `TraceFilter`, and `TreeFilter` are unchanged. `Filter` applies to the matched run, `TraceFilter` to the root of its trace, and `TreeFilter` to other runs in the trace tree (siblings and children).
 >
 > > [tab] Before
 > >
@@ -2594,15 +2583,13 @@ Nested `and()` / `or()` filter expressions still work. Keep `or()` operands on t
 > >
 > > runs, err := client.Runs.QueryV2(ctx, langsmith.RunQueryV2Params{
 > > 	ProjectIDs:  langsmith.F([]string{project.ID}),
-> > 	Filter:      langsmith.F(`eq(name, "RetrieveDocs")`),
-> > 	TraceFilter: langsmith.F(`and(eq(feedback_key, "user_score"), eq(feedback_score, 1))`),
-> > 	TreeFilter:  langsmith.F(`eq(name, "ExpandQuery")`),
+> > 	Filter:      langsmith.F(`name:RetrieveDocs`),
+> > 	TraceFilter: langsmith.F(`feedback.user_score.score:1`),
+> > 	TreeFilter:  langsmith.F(`name:ExpandQuery`),
 > > })
 > > ```
 
 > [tab] cURL
->
-> `filter`, `trace_filter`, and `tree_filter` are unchanged. `filter` applies to the matched run, `trace_filter` to the root of its trace, and `tree_filter` to other runs in the trace tree (siblings and children).
 >
 > > [tab] Before
 > >
@@ -2631,9 +2618,9 @@ Nested `and()` / `or()` filter expressions still work. Keep `or()` operands on t
 > > PROJECT_ID=$(curl -s "https://api.smith.langchain.com/api/v2/sessions?name=default&page_size=1" \
 > >   -H "x-api-key: $LANGSMITH_API_KEY" | jq -r '.items[0].id')
 > >
-> > FILTER='eq(name, "RetrieveDocs")'
-> > TRACE_FILTER='and(eq(feedback_key, "user_score"), eq(feedback_score, 1))'
-> > TREE_FILTER='eq(name, "ExpandQuery")'
+> > FILTER='name:RetrieveDocs'
+> > TRACE_FILTER='feedback.user_score.score:1'
+> > TREE_FILTER='name:ExpandQuery'
 > >
 > > curl -X POST "https://api.smith.langchain.com/api/v2/runs/query" \
 > >   -H "x-api-key: $LANGSMITH_API_KEY" \

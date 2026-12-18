@@ -1353,7 +1353,7 @@ import {
   StoreBackend,
 } from "deepagents";
 import { InMemoryStore } from "@langchain/langgraph";
-import { SandboxClient } from "langsmith/sandbox";
+import { Client } from "langsmith";
 
 /** Identical skill bundles for every user: one shared store namespace. */
 const SKILLS_SHARED_NAMESPACE = ["skills", "builtin"] as const;
@@ -1446,8 +1446,8 @@ async function main() {
   const store = new InMemoryStore();
   await seedSkillStore(store);
 
-  const client = new SandboxClient();
-  const lsSandbox = await client.createSandbox();
+  const { sandboxes } = new Client();
+  const lsSandbox = await sandboxes.createSandbox();
 
   const sandboxBackend = new LangSmithSandbox({ sandbox: lsSandbox });
   const backend = new CompositeBackend(sandboxBackend, {
@@ -1467,7 +1467,7 @@ async function main() {
     });
 
   } finally {
-    await client.deleteSandbox(lsSandbox.name);
+    await sandboxes.deleteSandbox(lsSandbox.name);
   }
 }
 
@@ -1493,7 +1493,7 @@ import {
   StoreBackend,
 } from "deepagents";
 import { InMemoryStore } from "@langchain/langgraph";
-import { SandboxClient } from "langsmith/sandbox";
+import { Client } from "langsmith";
 
 /** Identical skill bundles for every user: one shared store namespace. */
 const SKILLS_SHARED_NAMESPACE = ["skills", "builtin"] as const;
@@ -1586,8 +1586,8 @@ async function main() {
   const store = new InMemoryStore();
   await seedSkillStore(store);
 
-  const client = new SandboxClient();
-  const lsSandbox = await client.createSandbox();
+  const { sandboxes } = new Client();
+  const lsSandbox = await sandboxes.createSandbox();
 
   const sandboxBackend = new LangSmithSandbox({ sandbox: lsSandbox });
   const backend = new CompositeBackend(sandboxBackend, {
@@ -1607,7 +1607,7 @@ async function main() {
     });
 
   } finally {
-    await client.deleteSandbox(lsSandbox.name);
+    await sandboxes.deleteSandbox(lsSandbox.name);
   }
 }
 
@@ -1633,7 +1633,7 @@ import {
   StoreBackend,
 } from "deepagents";
 import { InMemoryStore } from "@langchain/langgraph";
-import { SandboxClient } from "langsmith/sandbox";
+import { Client } from "langsmith";
 
 /** Identical skill bundles for every user: one shared store namespace. */
 const SKILLS_SHARED_NAMESPACE = ["skills", "builtin"] as const;
@@ -1726,8 +1726,8 @@ async function main() {
   const store = new InMemoryStore();
   await seedSkillStore(store);
 
-  const client = new SandboxClient();
-  const lsSandbox = await client.createSandbox();
+  const { sandboxes } = new Client();
+  const lsSandbox = await sandboxes.createSandbox();
 
   const sandboxBackend = new LangSmithSandbox({ sandbox: lsSandbox });
   const backend = new CompositeBackend(sandboxBackend, {
@@ -1747,7 +1747,7 @@ async function main() {
     });
 
   } finally {
-    await client.deleteSandbox(lsSandbox.name);
+    await sandboxes.deleteSandbox(lsSandbox.name);
   }
 }
 
@@ -1773,7 +1773,7 @@ import {
   StoreBackend,
 } from "deepagents";
 import { InMemoryStore } from "@langchain/langgraph";
-import { SandboxClient } from "langsmith/sandbox";
+import { Client } from "langsmith";
 
 /** Identical skill bundles for every user: one shared store namespace. */
 const SKILLS_SHARED_NAMESPACE = ["skills", "builtin"] as const;
@@ -1866,8 +1866,8 @@ async function main() {
   const store = new InMemoryStore();
   await seedSkillStore(store);
 
-  const client = new SandboxClient();
-  const lsSandbox = await client.createSandbox();
+  const { sandboxes } = new Client();
+  const lsSandbox = await sandboxes.createSandbox();
 
   const sandboxBackend = new LangSmithSandbox({ sandbox: lsSandbox });
   const backend = new CompositeBackend(sandboxBackend, {
@@ -1887,7 +1887,7 @@ async function main() {
     });
 
   } finally {
-    await client.deleteSandbox(lsSandbox.name);
+    await sandboxes.deleteSandbox(lsSandbox.name);
   }
 }
 
@@ -1913,7 +1913,7 @@ import {
   StoreBackend,
 } from "deepagents";
 import { InMemoryStore } from "@langchain/langgraph";
-import { SandboxClient } from "langsmith/sandbox";
+import { Client } from "langsmith";
 
 /** Identical skill bundles for every user: one shared store namespace. */
 const SKILLS_SHARED_NAMESPACE = ["skills", "builtin"] as const;
@@ -2006,8 +2006,8 @@ async function main() {
   const store = new InMemoryStore();
   await seedSkillStore(store);
 
-  const client = new SandboxClient();
-  const lsSandbox = await client.createSandbox();
+  const { sandboxes } = new Client();
+  const lsSandbox = await sandboxes.createSandbox();
 
   const sandboxBackend = new LangSmithSandbox({ sandbox: lsSandbox });
   const backend = new CompositeBackend(sandboxBackend, {
@@ -2027,7 +2027,7 @@ async function main() {
     });
 
   } finally {
-    await client.deleteSandbox(lsSandbox.name);
+    await sandboxes.deleteSandbox(lsSandbox.name);
   }
 }
 
@@ -2053,7 +2053,7 @@ import {
   StoreBackend,
 } from "deepagents";
 import { InMemoryStore } from "@langchain/langgraph";
-import { SandboxClient } from "langsmith/sandbox";
+import { Client } from "langsmith";
 
 /** Identical skill bundles for every user: one shared store namespace. */
 const SKILLS_SHARED_NAMESPACE = ["skills", "builtin"] as const;
@@ -2146,8 +2146,8 @@ async function main() {
   const store = new InMemoryStore();
   await seedSkillStore(store);
 
-  const client = new SandboxClient();
-  const lsSandbox = await client.createSandbox();
+  const { sandboxes } = new Client();
+  const lsSandbox = await sandboxes.createSandbox();
 
   const sandboxBackend = new LangSmithSandbox({ sandbox: lsSandbox });
   const backend = new CompositeBackend(sandboxBackend, {
@@ -2167,7 +2167,7 @@ async function main() {
     });
 
   } finally {
-    await client.deleteSandbox(lsSandbox.name);
+    await sandboxes.deleteSandbox(lsSandbox.name);
   }
 }
 
@@ -2193,7 +2193,7 @@ import {
   StoreBackend,
 } from "deepagents";
 import { InMemoryStore } from "@langchain/langgraph";
-import { SandboxClient } from "langsmith/sandbox";
+import { Client } from "langsmith";
 
 /** Identical skill bundles for every user: one shared store namespace. */
 const SKILLS_SHARED_NAMESPACE = ["skills", "builtin"] as const;
@@ -2286,8 +2286,8 @@ async function main() {
   const store = new InMemoryStore();
   await seedSkillStore(store);
 
-  const client = new SandboxClient();
-  const lsSandbox = await client.createSandbox();
+  const { sandboxes } = new Client();
+  const lsSandbox = await sandboxes.createSandbox();
 
   const sandboxBackend = new LangSmithSandbox({ sandbox: lsSandbox });
   const backend = new CompositeBackend(sandboxBackend, {
@@ -2307,7 +2307,7 @@ async function main() {
     });
 
   } finally {
-    await client.deleteSandbox(lsSandbox.name);
+    await sandboxes.deleteSandbox(lsSandbox.name);
   }
 }
 
@@ -2334,7 +2334,7 @@ import {
   StoreBackend,
 } from "deepagents";
 import { InMemoryStore } from "@langchain/langgraph";
-import { SandboxClient } from "langsmith/sandbox";
+import { Client } from "langsmith";
 
 const gatewayModel = new ChatOpenAI({
   model: "anthropic/claude-sonnet-5",
@@ -2435,8 +2435,8 @@ async function main() {
   const store = new InMemoryStore();
   await seedSkillStore(store);
 
-  const client = new SandboxClient();
-  const lsSandbox = await client.createSandbox();
+  const { sandboxes } = new Client();
+  const lsSandbox = await sandboxes.createSandbox();
 
   const sandboxBackend = new LangSmithSandbox({ sandbox: lsSandbox });
   const backend = new CompositeBackend(sandboxBackend, {
@@ -2456,7 +2456,7 @@ async function main() {
     });
 
   } finally {
-    await client.deleteSandbox(lsSandbox.name);
+    await sandboxes.deleteSandbox(lsSandbox.name);
   }
 }
 

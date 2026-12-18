@@ -418,6 +418,11 @@ components:
           type: boolean
           title: Is Enabled
           default: true
+        disabled_reason:
+          anyOf:
+            - type: string
+            - type: 'null'
+          title: Disabled Reason
         session_id:
           anyOf:
             - type: string

@@ -1,6 +1,6 @@
 ---
 title: "LLM Gateway"
-description: "Route model calls from your agents through one LangSmith endpoint, with each call traced in LangSmith and governed by your organization's policies."
+description: "Route model calls through LangSmith and manage provider credentials, tracing, and gateway policies."
 source: "https://docs.langchain.com/langsmith/llm-gateway"
 category: "docs"
 tags: [docs, langsmith, llm-gateway]
@@ -20,15 +20,15 @@ agent:
 
 # LLM Gateway
 
-> Route model calls from your agents through one LangSmith endpoint, with each call traced in LangSmith and governed by your organization's policies.
+> Route model calls through LangSmith and manage provider credentials, tracing, and gateway policies.
 
 > [!NOTE]
 >
 > The LLM Gateway is in [beta](release-stages.md).
 
-The LLM Gateway is the control layer between the agents and applications you run and the model providers your workspace has configured. Because the gateway is part of LangSmith, each call it routes becomes a LangSmith trace that records the routing and policy decisions made for it. Your application authenticates with a [LangSmith API key](create-account-api-key.md). The gateway routes each request to the provider named in its model ID, traces the call, and applies your organization's governance policies. [Tool Gateway](tool-gateway.md) applies credentials and policies to the tool calls your agents make to MCP servers.
+The LLM Gateway connects your agents and applications to the model providers your workspace has configured. Your application authenticates with a [LangSmith API key](create-account-api-key.md), and provider keys stay in LangSmith. [Tool Gateway](tool-gateway.md) applies credentials and policies to the tool calls your agents make to MCP servers.
 
-Without the gateway, each application and deployment holds its own provider keys. Reliability, spend, and data controls are set up separately for each provider account. With the gateway, provider keys stay in LangSmith, and [model fallbacks](llm-gateway-fallbacks.md), [spend limits](llm-gateway-spend-policies.md), [rate limits](llm-gateway-rate-limit-policies.md), and [data policies](llm-gateway-data-policy.md) apply to every call in their scope. When a fallback fires or a policy blocks a call, the [trace](llm-gateway-traces.md) shows each attempt and policy check. Moreover, policy violations surface in [LangSmith Engine](engine.md) for triage.
+For [supported requests](llm-gateway-direct-model-access.md), the LLM Gateway applies [model routing](llm-gateway-fallbacks.md), [spend limits](llm-gateway-spend-policies.md), [rate limits](llm-gateway-rate-limit-policies.md), and [data policies](llm-gateway-data-policy.md). When a fallback fires or a policy blocks a call, the [trace](llm-gateway-traces.md) shows the attempts and policy checks. Policy violations surface in [LangSmith Engine](engine.md) for triage.
 
 ## Choose a request format
 

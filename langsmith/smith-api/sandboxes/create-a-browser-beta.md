@@ -430,14 +430,14 @@ components:
             LocalhostAlias is the sandbox's localhost as the browser sees it:
             open
 
-            http://<localhost_alias>:<port> in a window to reach a server
+            `http://<localhost_alias>:<port>` in a window to reach a server
             listening
 
             on that port in the sandbox, whether bound to localhost or to all
 
             interfaces (any port but 80 and 443). While this is the only sandbox
 
-            sharing its localhost, http://localhost:<port> works too. Pages on
+            sharing its localhost, `http://localhost:<port>` works too. Pages on
             other
 
             sites can navigate to a plain-HTTP server there but cannot fetch
@@ -763,7 +763,7 @@ components:
         subject_scope:
           description: >-
             SubjectScope picks the token subject the role trusts: "workspace"
-            (the default) or "tag:<tag value id>", which must be one of the
+            (the default) or `"tag:<tag value id>"`, which must be one of the
             sandbox's tag_value_ids. Only valid with role_arn.
           type: string
           pattern: >-
@@ -771,7 +771,7 @@ components:
         session_tags:
           description: >-
             SessionTags are AWS session tags on the role session, for role
-            policies that scope access with ${aws:PrincipalTag/<key>}. The
+            policies that scope access with `${aws:PrincipalTag/<key>}`. The
             role's trust policy must allow sts:TagSession. At most 50; keys are
             1-128 and values 1-256 letters, numbers, spaces or _.:=+-@ (keys may
             also contain /); keys starting with aws: or langsmith: are reserved.
@@ -847,7 +847,7 @@ components:
         subject_scope:
           description: >-
             SubjectScope picks the token subject the federated credential
-            trusts: "workspace" (the default) or "tag:<tag value id>", which
+            trusts: "workspace" (the default) or `"tag:<tag value id>"`, which
             must be one of the sandbox's tag_value_ids. Only valid with
             tenant_id.
           type: string
@@ -972,7 +972,7 @@ components:
             WorkloadIdentityProvider federates an OIDC token LangSmith signs for
             this workspace through Workload Identity Federation instead of a
             service account key. Use the full resource name:
-            //iam.googleapis.com/projects/<number>/locations/global/workloadIdentityPools/<pool>/providers/<provider>.
+            `//iam.googleapis.com/projects/<number>/locations/global/workloadIdentityPools/<pool>/providers/<provider>`.
             Cannot be changed after creation.
           type: string
           minLength: 1
@@ -984,8 +984,8 @@ components:
         subject_scope:
           description: >-
             SubjectScope picks the token subject the provider trusts:
-            "workspace" (the default) or "tag:<tag value id>", which must be one
-            of the sandbox's tag_value_ids. Only valid with
+            "workspace" (the default) or `"tag:<tag value id>"`, which must be
+            one of the sandbox's tag_value_ids. Only valid with
             workload_identity_provider.
           type: string
           pattern: >-

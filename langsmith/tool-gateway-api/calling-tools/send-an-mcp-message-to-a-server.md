@@ -221,6 +221,24 @@ paths:
                 params:
                   arguments: {}
                   name: list_issues
+            examples:
+              tools/call:
+                summary: Call a tool
+                value:
+                  id: 2
+                  jsonrpc: '2.0'
+                  method: tools/call
+                  params:
+                    arguments: {}
+                    name: list_issues
+              tools/list:
+                summary: List tools
+                value:
+                  id: 1
+                  jsonrpc: '2.0'
+                  method: tools/list
+                  params: {}
+        description: Single MCP message; batches are not supported (POST only)
       responses:
         '200':
           description: Upstream MCP JSON message or SSE stream.
@@ -301,8 +319,8 @@ paths:
                 $ref: '#/components/schemas/ToolGatewayProblem'
         '403':
           description: >-
-            Blocked by a policy, needs approval your client can't show, or
-            access denied.
+            Blocked by a policy, needs approval your client can't show, the
+            server is turned off, or access denied.
           headers:
             MCP-Protocol-Version:
               description: MCP protocol version, when supplied by the upstream server

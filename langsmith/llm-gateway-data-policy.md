@@ -115,7 +115,7 @@ For where gateway traces appear, what metadata they carry, and how trace content
 
 > [!WARNING]
 >
-> Creating and managing policies requires `organization:gateway:manage` permission. Selecting a user group also requires `organization:user-groups:read`; see [User Groups](user-groups.md) for availability and setup.
+> Creating and managing policies requires `organization:gateway:manage` permission. Organization Admins and Organization Operators have it by default. For what each organization role can do, see [Organization roles](rbac.md#organization-roles). Selecting a user group also requires `organization:user-groups:read`; see [User Groups](user-groups.md) for availability and setup.
 
 1. Go to **LLM Gateway** and select the **Policies** tab.
 2. Click **+ Policy**.
@@ -150,9 +150,9 @@ The gateway prepends the disclaimer so the model treats the placeholders as valu
 
 Placeholders follow the format `[SAFE_TO_USE:_<suffix>]`:
 
-* **SAFE\_TO\_USE:** fixed prefix marking the value as a redacted placeholder.
-* **\:** the detected type. Examples: `PERSON`, `LOCATION`, `US_SSN`, `US_PHONE_NUMBER`, `OPENAI_API_KEY`, `GITHUB_PAT`, `LANGSMITH_PERSONAL_TOKEN`.
-* **\<suffix>:** an 8-character tag. A value that appears twice in one request gets the same placeholder both times, and the tags cannot be correlated across requests.
+* `SAFE_TO_USE`: A fixed prefix that marks the value as a redacted placeholder.
+* ``: The detected type, for example `PERSON`, `LOCATION`, `US_SSN`, `US_PHONE_NUMBER`, `OPENAI_API_KEY`, `GITHUB_PAT`, or `LANGSMITH_PERSONAL_TOKEN`.
+* `<suffix>`: An 8-character tag. A value that appears twice in one request gets the same placeholder both times, and the tags cannot be correlated across requests.
 
 The trace in LangSmith shows the redacted version along with metadata indicating that redaction occurred and which categories were detected.
 
@@ -185,10 +185,11 @@ Confirming John Smith's SSN as 123-45-6789. I will process the full refund.
 
 The coverage boundary matters. If your security model requires that sensitive data never reaches any system (not just the LLM provider), make sure you understand which surface the gateway covers and which surfaces require additional controls.
 
-## Next steps
+## See also
 
 * [View LLM Gateway traces](llm-gateway-traces.md): see where gateway traces land and who can read them.
 * [Spend policies](llm-gateway-spend-policies.md): add cost controls alongside data protection.
+* [Model access policies](llm-gateway-model-access-policies.md): control which providers and models each subject can call.
 
 ***
 

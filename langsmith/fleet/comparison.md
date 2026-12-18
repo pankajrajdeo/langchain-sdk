@@ -44,7 +44,7 @@ agent:
 | **Model support** | Three [managed tiers](essentials.md#models) (Fast, Pro, and Max); custom models for enterprise deployments | Claude only | ❓ | Gemini 3 | Curated OpenAI + Anthropic models; bring-your-own via Microsoft Foundry |
 | **Interface** | Web app, Slack app, Teams app, API | Desktop, mobile, Slack, M365 connectors | Web, desktop, browser extensions, Slack, Teams | Web app, Gmail and Chat sidebars | Teams, M365 apps, web, mobile, Windows, Copilot Studio |
 | **Deployment** | Cloud (LangSmith) or self-hosted | Local by default; remote on Anthropic cloud | Cloud (AWS) | Cloud (Google) | Cloud (Microsoft) |
-| **Self-hosting** | ✅ [beta](../enable-self-hosted-fleet.md), [contact our sales team](https://www.langchain.com/contact-sales) for production readiness details | ❌ | ❌ | ❌ | ❌ |
+| **Self-hosting** | ✅ [Enterprise plan](../enable-self-hosted-fleet.md) | ❌ | ❌ | ❌ | ❌ |
 | **Code export** | ✅ [Export to Deep Agents](code.md) | ❌ | ❌ | ❌ | ❌ |
 | **Observability** | LangSmith tracing and evaluations at scale | OpenTelemetry to SIEM | CloudTrail + run logs | Activity tab + audit logs | App Insights + Purview |
 | **Platform license** | Proprietary | Proprietary | Proprietary | Proprietary | Proprietary |
@@ -121,7 +121,7 @@ Of the platforms compared here, only Fleet can work with any OpenAI- or Anthropi
 | Feature | **Fleet** | **Claude Cowork** | **Amazon Quick** | **Google Workspace Studio** | **Microsoft Copilot** |
 | - | - | - | - | - | - |
 | Cloud-hosted | ✅ | ⚠️ | ✅ | ✅ | ✅ |
-| Self-hosted | ✅ [beta](../enable-self-hosted-fleet.md), [contact our sales team](https://www.langchain.com/contact-sales) for production readiness details | ❌ | ❌ | ❌ | ❌ |
+| Self-hosted | ✅ [Enterprise plan](../enable-self-hosted-fleet.md) | ❌ | ❌ | ❌ | ❌ |
 | Custom models | ⚠️ [Enterprise only](essentials.md#custom-models) | ❌ | ❌ | ⚠️ | ⚠️ |
 | Call agents from your app | ✅ [API access](code.md) | ✅ | ⚠️ | ❌ | ✅ |
 | Export to code | ✅ [Export to Deep Agents](code.md) | ❌ | ❌ | ❌ | ❌ |

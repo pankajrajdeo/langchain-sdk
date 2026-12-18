@@ -33,7 +33,7 @@ The LLM Gateway sits between your application and the model providers your works
 The gateway performs these steps for each request to the standard endpoint. The provider keys, permissions, and policies it applies come from [setting up the gateway](llm-gateway-admin-setup.md).
 
 1. **Authenticate and authorize the caller** from the LangSmith API key, including the `gateway:invoke` permission check. For details, see [Authenticate to the LLM Gateway](llm-gateway-authentication.md).
-2. **Resolve the route** from the endpoint and the model ID, including any configured [fallback candidates](llm-gateway-fallbacks.md).
+2. **Resolve the route** from the endpoint and the model ID, including any configured [model route](llm-gateway-fallbacks.md).
 3. **Load the upstream credential**, such as a workspace provider key or a [Gateway Credits](llm-gateway-credits.md) credential. For details, see [Provider authentication](llm-gateway-provider-authentication.md).
 4. **Evaluate pre-request policies.** [Spend](llm-gateway-spend-policies.md), [rate](llm-gateway-rate-limit-policies.md), and [model access](llm-gateway-model-access-policies.md) limits can block the request. [Data protection policies](llm-gateway-data-policy.md) run against the request body and redact it when configured.
 5. **Translate the request** when the selected provider uses a different API format. For details, see [Understand translation behavior](llm-gateway-api-formats.md#understand-translation-behavior).
@@ -49,13 +49,13 @@ The gateway resolves an upstream credential for every call. A workspace can use 
 
 ## Understand workspace scope
 
-A request uses the settings of the workspace that its API key belongs to. Gateway settings differ in scope:
+A request uses the settings of the workspace that its API key belongs to. Each gateway setting has its own scope:
 
-* **Provider keys**: workspace secrets. Each workspace that calls a provider needs its own key.
-* **Fallback chains**: created in one workspace, and they apply to requests from that workspace's API keys. See [Model fallbacks](llm-gateway-fallbacks.md).
-* **Traces**: recorded in the workspace of the API key that made the request.
-* **Model configurations**: workspace or organization scope. Organization-scoped configurations read organization secrets. See [Custom model configurations](llm-gateway-model-configurations.md).
-* **Policies**: each [spend limit](llm-gateway-spend-policies.md), [rate limit](llm-gateway-rate-limit-policies.md), [model access policy](llm-gateway-model-access-policies.md), and [data policy](llm-gateway-data-policy.md) applies to the whole organization, one workspace, one user, or one API key.
+* **Provider keys**: Stored as workspace secrets. Each workspace that calls a provider needs its own copy of the key.
+* **Model routes**: Configured per workspace. A [model route](llm-gateway-fallbacks.md), including a model alias, applies only to requests from API keys in the workspace where you configure it.
+* **Traces**: Recorded in the workspace of the API key that made the request.
+* **Model configurations**: Created in a workspace or for the whole organization. Organization-scoped configurations read provider keys from organization secrets. See [Custom model configurations](llm-gateway-model-configurations.md).
+* **Policies**: Each [spend limit](llm-gateway-spend-policies.md), [rate limit](llm-gateway-rate-limit-policies.md), [model access policy](llm-gateway-model-access-policies.md), and [data policy](llm-gateway-data-policy.md) applies to the whole organization, one workspace, one user, or one API key.
 
 ## Check availability
 

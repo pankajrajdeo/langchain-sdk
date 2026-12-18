@@ -45,7 +45,7 @@ To define the agent, use `define_deep_agent`:
 from managed_deepagents import define_deep_agent
 
 agent = define_deep_agent(
-    name="research-assistant",
+    name="persistent-agent",
     model="openai:gpt-6.1-sol",
 )
 ```
@@ -56,7 +56,7 @@ agent = define_deep_agent(
 from managed_deepagents import define_deep_agent
 
 agent = define_deep_agent(
-    name="research-assistant",
+    name="persistent-agent",
     model="anthropic:claude-sonnet-4-6",
 )
 ```
@@ -67,7 +67,7 @@ agent = define_deep_agent(
 from managed_deepagents import define_deep_agent
 
 agent = define_deep_agent(
-    name="research-assistant",
+    name="persistent-agent",
     model="google_genai:gemini-4-hydrogen",
 )
 ```
@@ -88,7 +88,7 @@ model = AzureAIOpenAIApiChatModel(
 )
 
 agent = define_deep_agent(
-    name="research-assistant",
+    name="persistent-agent",
     model=model,
 )
 ```
@@ -101,7 +101,7 @@ Configure the system prompt, skills, memory, sandbox, identity, channels, and sc
 
 | Parameter | What it does |
 | - | - |
-| `name=` | Required. Pass a static string that starts with a letter and contains only letters, numbers, underscores, or hyphens, such as `"research-assistant"`.  LangSmith Managed Agents uses the name as the agent's graph ID and the default LangSmith deployment name, and clients pass it as `assistant_id` when they call the deployment. You can override the deployment name with `mda deploy --name` without changing the agent definition. |
+| `name=` | Required. Pass a static string that starts with a letter and contains only letters, numbers, underscores, or hyphens, such as `"persistent-agent"`.  LangSmith Managed Agents uses the name as the agent's graph ID and the default LangSmith deployment name, and clients pass it as `assistant_id` when they call the deployment. You can override the deployment name with `mda deploy --name` without changing the agent definition. |
 | `model=` | Set the chat model the agent uses. The simplest option is a `provider:model` string. Add the provider's API key to `.env` so the model works locally and in the deployment.  Pass a LangChain chat model instance instead when you need to configure model parameters in code. For model options and supported providers, see [Models](../../deepagents/models.md).  To connect to LLM Gateway, see [Use LLM Gateway](#use-llm-gateway). |
 | `tools=` | Adds tools the agent can call. Pass tools in the `tools` list so the agent can call application logic or external services.  Define tools in local modules, import them into the agent entry, and add them to the definition. See [Custom tools](managed-agents-tools.md). To add tools from remote MCP servers without importing them into the agent entry, use [MCP connectors](managed-agents-mcp-connectors.md). |
 | `middleware=` | Adds behavior around model calls, tool calls, and the agent lifecycle. Pass middleware in the `middleware` list. Middleware runs in list order. See [Custom middleware](managed-agents-middleware.md). |
@@ -130,7 +130,7 @@ from deepagents.backends import StoreBackend
 from managed_deepagents import define_deep_agent
 
 agent = define_deep_agent(
-    name="research-assistant",
+    name="persistent-agent",
     routes={
         "/documents/": StoreBackend(namespace=lambda _rt: ("documents",)),
     },

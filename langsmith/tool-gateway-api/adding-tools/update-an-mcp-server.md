@@ -192,6 +192,7 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/UpdateServerRequest'
+        description: Server changes
       responses:
         '200':
           description: OK
@@ -236,6 +237,15 @@ paths:
                 $ref: '#/components/schemas/ToolGatewayProblem'
         '404':
           description: MCP server not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ToolGatewayProblem'
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ToolGatewayProblem'
+        '408':
+          description: The request body did not arrive within the server time limit.
           content:
             application/json:
               schema:
@@ -392,6 +402,11 @@ components:
             must connect.
           allOf:
             - $ref: '#/components/schemas/CredentialStatus'
+        description:
+          description: >-
+            One-line summary of what a vendor built-in does. Omitted for other
+            servers.
+          type: string
         enabled:
           description: >-
             Whether workspace members can use the server. A workspace admin can
@@ -509,6 +524,11 @@ components:
           type: array
           items:
             type: string
+        website_url:
+          description: >-
+            The vendor's website, for a vendor built-in. Omitted for other
+            servers.
+          type: string
     ToolGatewayProblem:
       description: An RFC 7807 problem details error, with LangSmith extensions.
       type: object
@@ -570,6 +590,11 @@ components:
         agent_auth_connection_slug:
           description: Manually configured OAuth connection slug.
           type: string
+        agent_only:
+          description: >-
+            Only an agent can hold the credential, such as an agent's own bot
+            token. A user or a profile cannot connect it.
+          type: boolean
         fields:
           description: Headers a user must supply for a secret connection.
           type: array
@@ -584,6 +609,15 @@ components:
           enum:
             - authorization_code
             - client_credentials
+        headers:
+          description: >-
+            Headers sent with the OAuth token on every call to an oauth MCP
+            server, such as the environment a multi-tenant server should use.
+            Values are stored with the server, not as credentials, and are never
+            returned.
+          type: array
+          items:
+            $ref: '#/components/schemas/ServerHeader'
         oauth_setup:
           description: >-
             Settings you use to register your workspace's own OAuth app; set
@@ -597,6 +631,21 @@ components:
           type: array
           items:
             type: string
+        slug:
+          description: >-
+            Agent Auth connection the server's credentials live under: the
+            manual
+
+            slug, a managed app's or built-in's, or the server's own mt-<id>.
+            Empty
+
+            for a server that needs no credential. Read-only; ignored on create
+            and
+
+            update.
+          type: string
+          readOnly: true
+          example: langsmith-google
         type:
           description: 'Upstream authentication method: none, oauth, or secret.'
           allOf:
@@ -718,6 +767,20 @@ components:
         name:
           description: Name clients use in the credential fields object.
           type: string
+    ServerHeader:
+      description: >-
+        A header sent with the OAuth token on every call. The value is never
+        returned.
+      type: object
+      properties:
+        name:
+          description: >-
+            HTTP header name. Authorization, MCP protocol, and connection
+            headers are not allowed.
+          type: string
+        value:
+          description: Header value. Required when creating the server; never returned.
+          type: string
     OAuthSetup:
       description: >-
         Settings a workspace admin uses to register an OAuth app with the
@@ -730,10 +793,21 @@ components:
         callback_url:
           description: Redirect URL you enter in the provider's app settings.
           type: string
+        configured:
+          description: >-
+            Whether the organization app is available. Set only with
+            organization_app.
+          type: boolean
         oauth_provider_id:
           description: The workspace's registered app. Absent until an admin registers one.
           type: string
           format: uuid
+        organization_app:
+          description: >-
+            The organization app this built-in signs in with, such as google,
+            when an organization admin registers the app instead of a workspace
+            admin. Manage it with the built-in OAuth apps API.
+          type: string
         pkce:
           description: Whether the flow uses PKCE.
           type: boolean
@@ -776,8 +850,13 @@ components:
           description: Upstream HTTP header name, or query parameter name.
           type: string
         prefix:
-          description: Reserved; omit when registering a server.
+          description: >-
+            Bearer, only on an OpenAPI server's Authorization header: people
+            enter just the token, and it is sent as "Bearer <token>". Omit
+            otherwise.
           type: string
+          enum:
+            - Bearer
         type:
           description: 'Injection method: header, or query for an OpenAPI server.'
           enum:

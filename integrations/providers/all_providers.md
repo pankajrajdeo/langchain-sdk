@@ -80,6 +80,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Hosted service that gives AI agents durable timers, page and chain watches, and scheduled delegation as LangChain tools.
 
+> [card] [AgentKoin](https://github.com/stos-technologies/agentcoin/tree/main/python/langchain-agentcoin)
+>
+> AgentKoin provides tools for agents to find paid x402 services and pay them in USDC on Base.
+
 > [card] [Agnost AI](https://pypi.org/project/langchain-agnost/)
 >
 > Conversation analytics and evals for AI agents. AgnostCallbackHandler records each LangChain or LangGraph run with its model and tool calls.
@@ -116,9 +120,13 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Company, startup, investor, job posting and pay statistics tools backed by Alion's live graph of companies worldwide.
 
-> [card] [AlphaAI](https://alphai.io/developers)
+> [card] [AlphAI](https://alphai.io/developers#langchain)
 >
-> AI-scored financial news and SEC Form 4 insider events for agents and RAG.
+> Stock news with a 1–10 relevance score, per-ticker sentiment, and SEC Form 4 insider trades for LangChain tools and retrievers.
+
+> [card] [AltaToolkit](https://github.com/altahq/langchain-alta#readme)
+>
+> AI platform built for go-to-market teams, with tools for campaigns, prospects, replies, calls and the Do Not Contact list.
 
 > [card] [AlterLabScrapeTool](https://pypi.org/project/langchain-alterlab/)
 >
@@ -288,9 +296,9 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Payment infrastructure for AI agent services via x402 protocol.
 
-> [card] [AmpUp Memory tools](https://github.com/A79-ai/ampup-memory/tree/main/clients/sdk/python#langchain-retriever-and-tools)
+> [card] [AmpUp Memory](https://github.com/A79-ai/ampup-memory/tree/main/clients/sdk/python)
 >
-> search\_memory and remember\_memory tools for AmpUp Memory, a shared team memory that agents read and write.
+> Shared team memory for agents: search\_memory and remember\_memory tools, a retriever that returns matching facts with their sources, and create\_agent middleware that recalls facts and advice before answers.
 
 > [card] [Anchor Browser](https://docs.anchorbrowser.io/)
 >
@@ -728,6 +736,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > The scraper for SEO and AI SEO.
 
+> [card] [CLōD](https://app.clod.io/docs)
+>
+> OpenAI-compatible API (`https://api.clod.io/v1`) for text, image and video models with one key and a free tier, used via `ChatOpenAI`.
+
 > [card] [CopilotKit](../../langchain/frontend/integrations/copilotkit.md)
 >
 > React framework with prebuilt UI components for AI copilots.
@@ -799,6 +811,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [ContextFetchSearch](https://github.com/lachy3433/langchain-contextfetch#readme)
 >
 > Web search API that returns result pages as Markdown; the package provides a search tool (ContextFetchSearch) and a retriever (ContextFetchRetriever).
+
+> [card] [Converter Studio](https://converter.studio/developers)
+>
+> File conversion API supporting 71 formats (documents, PDFs, Office, images, HEIC, video, audio, data), with multilingual OCR and PDF compression.
 
 > [card] [CtxpruneDocumentCompressor](https://github.com/riceharvest/ctxprune#readme)
 >
@@ -1296,6 +1312,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Fact-checked quote attributions: a verdict on who said a quote, the source it was traced to, and MLA, APA or Chicago citations.
 
+> [card] [GradesToolkit](https://github.com/smart-sites/langchain-grades#readme)
+>
+> Grades.com review management tools for Google and other customer reviews.
+
 > [card] [Graph RAG](graph_rag.md)
 >
 > Graph-based retrieval augmented generation.
@@ -1556,6 +1576,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Live job listings from employer career sites and 200+ ATS platforms, as agent tools, a retriever and a document loader.
 
+> [card] [JobSweepToolkit](https://github.com/ltrix07/langchain-jobsweep)
+>
+> LangChain tools for JobSweep, an index of open jobs from company career sites.
+
 > [card] [John Snow Labs](johnsnowlabs.md)
 >
 > Enterprise NLP and healthcare AI platform.
@@ -1660,10 +1684,6 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Checks each step of a LangGraph run against what was agreed, and stops the step that takes effect if a must term changed.
 
-> [card] [LangGraphMemory](https://github.com/A79-ai/ampup-memory/tree/main/clients/sdk/python#langgraph)
->
-> create\_agent middleware that adds AmpUp Memory to each conversation: recalled facts and advice before answers.
-
 > [card] [LatAm Synth](https://github.com/jmendozapuche/langchain-latam-synth)
 >
 > Privacy-safe synthetic financial data generation for Latin American fintech applications.
@@ -1711,6 +1731,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [Lithtrix](https://docs.lithtrix.ai/integrations/langgraph)
 >
 > Identity and portable memory API for AI agents: BaseStore adapter for LangGraph long-term memory.
+
+> [card] [LitWit](https://github.com/con-scribe/penny-press-mcp/blob/main/litwit-client/README.md)
+>
+> Timestamping notary tools: verify a SHA-256 hash against a public append-only log for free, or attest text for \$0.05 via x402.
 
 > [card] [Live Tennis API](https://docs.livetennisapi.com)
 >
@@ -2088,6 +2112,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Odile Gate lets LangChain agents make scoped API requests, request approval for writes, and test customer isolation with fictional tickets.
 
+> [card] [OliviaDB](https://docs.olivia-db.com/latest/framework-adapters/)
+>
+> OliviaDB, an Apache-2.0 hierarchical database: LangGraph checkpointer and store with per-agent access profiles and agent memory.
+
 > [card] [Ollama](ollama.md)
 >
 > Run Large Language Models (LLMs) locally.
@@ -2188,6 +2216,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Licensed, rights-cleared content for RAG and agents with verifiable license keys.
 
+> [card] [Otari](https://docs.otari.ai/guides/integrations/langchain)
+>
+> Otari is Mozilla AI's open-source AI gateway for model routing, budgets, usage tracking, guardrails, embeddings and web tools.
+
 > [card] [OutcrawlSearchTool](https://github.com/outcrawlai/langchain-outcrawl#readme)
 >
 > Web search and page scrape tools, plus a document loader, for the Outcrawl API.
@@ -2215,6 +2247,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [PandexSearch](https://github.com/pandex-io/langchain-pandex)
 >
 > Official law and case law from 25 countries and the EU: search, read articles as on any date, follow citations.
+
+> [card] [PaperPilotLoader](https://github.com/KrushnaVardhanReddy/PaperPilot/tree/main/integrations/langchain-paperpilot#readme)
+>
+> Pure-Rust local document loader for PDF, DOCX, PPTX, XLSX, HTML, EPUB, CSV, JSON, Markdown, and images.
 
 > [card] [Parallel](parallel.md)
 >
@@ -2622,7 +2658,7 @@ Browse the complete collection of integrations available for Python. LangChain P
 
 > [card] [Runtime](https://withruntime.com/docs/langchain)
 >
-> Firecracker microVM sandboxes for Deep Agents from Runtime.
+> Isolated sandboxes for Deep Agents from Runtime (withruntime.com), each with its own kernel, memory and disk.
 
 > [card] [SaefMiddleware](https://github.com/guillermollopis/soma-ai-emission-factors#integrations)
 >
@@ -2707,6 +2743,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [ScrapingRabbitToolkit](https://github.com/scrapingrabbit/langchain-scrapingrabbit#readme)
 >
 > Web data API returning YouTube transcripts, social profiles, product pages, search results and SEO metrics as JSON.
+
+> [card] [Scrokroad](https://scrokroad.com/docs/quickstart)
+>
+> OpenAI-compatible gateway (`https://api.scrokroad.com/v1`) for open-weight models and uncensored variants, billed from prepaid USD credits, via `ChatOpenAI`.
 
 > [card] [ScoutWyze Compute](https://github.com/scoutwyze-max/scoutwyze-compute/blob/main/examples/README.md)
 >
@@ -3248,6 +3288,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Tools that read web pages after their JavaScript runs, as Markdown, plus page metadata, console errors and Lighthouse audits; and a document loader.
 
+> [card] [Uttapen](https://uttapen.ir/en/docs/integrations)
+>
+> OpenAI-compatible gateway (`https://api.uttapen.ir/v1`) to 400+ models from OpenAI, Anthropic, Google, DeepSeek and more with one API key, via `ChatOpenAI`.
+
 > [card] [Valthera](https://github.com/valthera/langchain-valthera)
 >
 > AI platform for healthcare applications.
@@ -3416,6 +3460,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Retriever backed by Whoosh, a pure-Python full-text search library with BM25F ranking and on-disk indexes.
 
+> [card] [WikiVectors Tools](https://wikivectors.com/docs/frameworks#python-agent-tools)
+>
+> Five Wikipedia BaseTool tools (search, pages, cited answers, batch claim checks, infobox facts) updated within the hour.
+
 > [card] [WikiVectorsRetriever](https://wikivectors.com/docs/frameworks)
 >
 > Retriever over current English Wikipedia: returns matching paragraphs with page link and revision, updated within an hour of each edit.
@@ -3495,6 +3543,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [ZeroGPU](https://docs.zerogpu.ai)
 >
 > Inference provider for apps and agents: purpose-built small and nano models on an edge network, serverless, with no GPU infrastructure.
+
+> [card] [ZettelForgeRetriever](https://docs.threatrecall.ai/how-to/integrate-with-langchain/)
+>
+> The zettelforge\[langchain] retriever returns local threat intelligence notes with source references and filters by Traffic Light Protocol (TLP) marking.
 
 > [card] [ZeusDB](https://docs.zeusdb.com)
 >

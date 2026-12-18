@@ -1,13 +1,13 @@
 ---
 title: "langsmith"
-description: "Index of 590 pages and 6 subdirectories under langsmith."
+description: "Index of 588 pages and 6 subdirectories under langsmith."
 category: "index"
 tags: [index, langsmith]
 ---
 
 # langsmith
 
-590 pages here, 1475 pages including subdirectories.
+588 pages here, 1473 pages including subdirectories.
 
 ## Directories
 
@@ -154,8 +154,8 @@ tags: [index, langsmith]
 - [Monitor and troubleshoot bulk exports](data-export-monitor.md) - Monitor bulk export status, manage running exports, and troubleshoot failures.
 - [Bulk export trace data](data-export.md) - Export LangSmith trace data to an S3-compatible bucket in Parquet format.
 - [LangSmith data plane](data-plane.md) - The data plane consists of your Agent Servers (deployments), their supporting infrastructure, and the listener application that continuously polls for updates from the LangSmith control plane.
-- [Data purging for compliance](data-purging-compliance.md) - This guide covers retention and deletion controls for data stored in LangSmith.
-- [Data storage and privacy](data-storage-and-privacy.md) - This document describes how data is processed in the LangGraph CLI and the Agent Server for both the in-memory server (langgraph dev) and the local Docker server (langgraph up). It also describes...
+- [Data purging for compliance](data-purging-compliance.md) - Set LangSmith trace retention periods, turn off extended retention for an organization or workspace, and delete traces and dataset examples.
+- [Telemetry and local data](data-storage-and-privacy.md) - Learn what the LangGraph CLI, Agent Server, and Studio collect, where Agent Server stores data locally, and how to disable CLI analytics and tracing.
 - [Dataset prebuilt JSON schema types](dataset-json-types.md) - LangSmith recommends that you set a schema on the inputs and outputs of your dataset schemas to ensure data consistency and that your examples are in the right format for downstream processing, like...
 - [Dataset transformations](dataset-transformations.md) - LangSmith allows you to attach transformations to fields in your dataset's schema that apply to your data before it is added to your dataset, whether that be from UI, API, or run rules.
 - [How to define a decision model evaluator](decision-model-evaluator.md) - Set up a LangSmith evaluator that uses a decision model as the judge with questions that each return typed feedback.
@@ -225,7 +225,7 @@ tags: [index, langsmith]
 - [Event streaming API](event-streaming.md) - Stream LangSmith deployments with typed projections for messages, state, tool calls, subgraphs, and custom transformers.
 - [Example data format](example-data-format.md) - Before diving into this content, it might be helpful to read the following:
 - [Experiment configuration](experiment-configuration.md) - LangSmith supports several configuration options for experiments:
-- [Export LangSmith telemetry to your observability backend](export-backend.md) - Collect logs, metrics, and traces from a self-hosted LangSmith deployment on Kubernetes and export them to your observability collector or backend.
+- [Export LangSmith telemetry to your observability backend](export-backend.md) - Collect metrics, logs, and traces from self-hosted LangSmith on Kubernetes and send them to your monitoring backend with OpenTelemetry.
 - [Query traces using the SDK](export-traces.md) - The recommended way to query runs (the span data in LangSmith traces) is to use the runs.query method in the SDK or the POST /api/v2/runs/query endpoint in the API. LangSmith stores traces in a...
 - [Frequently asked questions](faq.md) - Answers to common questions about self-hosting LangSmith, SSO, SCIM, and deploying LangGraph applications with LangSmith.
 - [Feedback data format](feedback-data-format.md) - Before diving into this content, it might be helpful to read the following:
@@ -257,7 +257,6 @@ tags: [index, langsmith]
 - [Self-host LangSmith on Kubernetes](kubernetes.md) - Install self-hosted LangSmith and its dependencies in a Kubernetes cluster with Helm, including Insights and Engine chat.
 - [How to evaluate a runnable](langchain-runnable.md) - langchain: Python and JS/TS Runnable: Python and JS/TS
 - [LangSmith CLI](langsmith-cli.md) - Query and manage agent traces, runs, datasets, evaluators, experiments, insights, and threads from the terminal or a coding agent
-- [Configure your collector for LangSmith telemetry](langsmith-collector.md) - The various services in a LangSmith deployment emit telemetry data in the form of logs, metrics, and traces. You may already have telemetry collectors set up in your Kubernetes cluster, or would like...
 - [LangSmith-managed ClickHouse](langsmith-managed-clickhouse.md) - Please read the LangSmith architectural overview and guide on connecting to external ClickHouse before proceeding with this guide.
 - [LangSmith MCP Server](langsmith-mcp-server.md) - Use the Model Context Protocol (MCP) server to let language models fetch conversation history, prompts, runs, datasets, experiments, and billing from LangSmith.
 - [LangSmith Remote MCP](langsmith-remote-mcp.md) - Connect MCP-compatible clients to LangSmith over OAuth, or authenticate programmatic clients with a LangSmith API key.
@@ -274,9 +273,9 @@ tags: [index, langsmith]
 - [Gateway Credits](llm-gateway-credits.md) - Use Gateway Credits to access models without a provider key, just authenticate with LangSmith.
 - [Manage model configurations](llm-gateway-custom-providers.md) - Manage model configurations and control their availability across LangSmith features.
 - [Data policies](llm-gateway-data-policy.md) - Create data policies that redact sensitive data and control trace content in the LLM Gateway.
-- [Decision models](llm-gateway-decision-models.md) - Call TypeSafe and OpenAI decision models through the LangSmith LLM Gateway using the System One API or the OpenAI Decisions API.
+- [Decision models](llm-gateway-decision-models.md) - Call TypeSafe, OpenAI, and Gemini decision APIs through the LangSmith LLM Gateway.
 - [Direct model access](llm-gateway-direct-model-access.md) - Access provider APIs directly through provider-specific LLM Gateway paths without using the gateway standardization layer.
-- [Model fallbacks](llm-gateway-fallbacks.md) - Automatically retry a request against backup models when the primary model rate-limits, errors, or returns another configured status code.
+- [Model routing](llm-gateway-fallbacks.md) - Define model aliases, distribute requests across weighted models, and retry failed requests against backup models in the LLM Gateway.
 - [Send your first LLM Gateway request](llm-gateway-first-request.md) - Send your first request through the LLM Gateway from the Simulator, call the gateway from your code, and view the request's trace.
 - [Header-based policies](llm-gateway-header-policies.md) - Scope gateway spend caps, rate limits, and model access by a custom request header, such as a customer, tenant, or cost center identifier, without issuing a separate API key for each value.
 - [How the LLM Gateway works](llm-gateway-how-it-works.md) - Understand what the LLM Gateway does to each request, how upstream credentials are resolved, and where the gateway is available.
@@ -290,7 +289,7 @@ tags: [index, langsmith]
 - [Enable the LLM Gateway](llm-gateway-self-hosted.md) - Enable the agent-gateway service on a self-hosted LangSmith install using the Helm chart, then make your first gateway call.
 - [Spend policies](llm-gateway-spend-policies.md) - Set cost limits on LLM usage across your organization and prevent runaway spend before it reaches providers.
 - [View LLM Gateway traces](llm-gateway-traces.md) - Find LLM Gateway traces, read their policy and cost metadata, triage policy violations in LangSmith Engine, and control who can see gateway traces.
-- [LLM Gateway](llm-gateway.md) - Route model calls from your agents through one LangSmith endpoint, with each call traced in LangSmith and governed by your organization's policies.
+- [LLM Gateway](llm-gateway.md) - Route model calls through LangSmith and manage provider credentials, tracing, and gateway policies.
 - [Local development & testing](local-dev-testing.md) - Compare langgraph dev and langgraph up for local development and production-like testing of Agent Server applications.
 - [How to run an evaluation locally (Python only)](local.md) - Sometimes it is helpful to run an evaluation locally without uploading any results to LangSmith. For example, if you're quickly iterating on a prompt and want to smoke test it on a few examples, or...
 - [Log LLM calls](log-llm-trace.md) - When you call an LLM directly, outside of LangChain or a LangSmith supported integration, you need to provide specific metadata so that LangSmith can display token counts, calculate costs, and let...
@@ -310,7 +309,6 @@ tags: [index, langsmith]
 - [Manage a trace](manage-trace.md) - Share traces publicly, and view server logs from the Details view in LangSmith.
 - [Manage LangSmith with Terraform](manage-with-terraform.md) - Use the official LangSmith Terraform provider to manage workspaces, access controls, resource tags, evaluators, run rules, and alert rules as code.
 - [Deploy the open-source design agent](managed-agents-design-agent.md) - Deploy Content Studio, an open-source design agent, to Slack as a LangSmith Managed Agents project.
-- [Get started locally](managed-agents-quickstart.md) - Create and deploy your first managed agent with the mda CLI.
 - [Connect a Managed Agent to Slack](managed-deep-agents-channels-slack.md) - Start LangSmith Managed Agents runs from Slack messages and send responses to Slack conversations.
 - [Connect Managed Agents to channels](managed-deep-agents-channels.md) - Connect LangSmith Managed Agents to external messaging services that can start runs and receive responses.
 - [Add memory to Managed Agents](managed-deep-agents-memory.md) - Opt in to durable agent, assistant, and user memory layers for a managed agent.
@@ -328,12 +326,11 @@ tags: [index, langsmith]
 - [Include multimodal content in a prompt](multimodal-content.md) - Some applications are based around multimodal content, like a chatbot that can answer questions about a PDF or image. In these cases, you'll want to include multimodal content in your prompt and test...
 - [Test multi-turn conversations](multiple-messages.md) - This how-to guide walks you through the various ways you can set up the Playground for multi-turn conversations, which will allow you to test different tool configurations and system prompts against...
 - [How to return multiple scores in one evaluator](multiple-scores.md) - Sometimes it is useful for a custom evaluator or summary evaluator to return multiple metrics. For example, if you have multiple metrics being generated by an LLM judge, you can save time and money...
-- [Navigate agents](navigate-agents.md) - How the agent switcher moves between the agent list and a single agent, which sections need an agent, and what the agent Overview shows.
+- [Navigate agents](navigate-agents.md) - Find your workspace and agent in the LangSmith header, switch between agents, and open an agent's Overview.
 - [Troubleshoot trace nesting](nest-traces.md) - When tracing with the LangSmith SDK, LangGraph, and LangChain, tracing should automatically propagate the correct context so that code executed within a parent trace will be rendered in the expected...
 - [Observability concepts](observability-concepts.md) - How LangSmith structures observability data as runs, traces, threads, and trajectories, and how to send traces.
 - [Trace an agent](observability-llm-tutorial.md) - Add LangSmith observability to an agent across prototyping, beta testing, and production.
 - [Tracing quickstart](observability-quickstart.md) - Add LangSmith tracing to an agent in minutes.
-- [Deploy an observability stack for your LangSmith deployment](observability-stack.md) - Deprecated: The LangSmith Observability Helm chart is deprecated. We no longer maintain or provide support for it. The documentation below is preserved for reference only.
 - [Observability in Studio](observability-studio.md) - LangSmith Studio provides tools to inspect, debug, and improve your app beyond execution. By working with traces, datasets, and prompts, you can see how your application behaves in detail, measure...
 - [LangSmith Observability](observability.md) - Instrument your LLM application, investigate traces, and monitor performance in production with LangSmith.
 - [Set up online code evaluators](online-evaluations-code.md) - Online evaluations provide real-time feedback on your production traces. This is useful to continuously monitor the performance of your application: identify issues, measure improvements, and ensure...
@@ -397,7 +394,7 @@ tags: [index, langsmith]
 - [Sandbox snapshots](sandbox-templates.md) - Build and capture reusable filesystem images for sandboxes.
 - [Sandbox snapshots](sandbox-warm-pools.md) - Build and capture reusable filesystem images for sandboxes.
 - [LangSmith Sandboxes](sandboxes.md) - Use LangSmith managed sandboxes to safely execute code and interact with the filesystem in isolated environments.
-- [Scalability & resilience](scalability-and-resilience.md) - LangSmith is designed to scale horizontally with your workload. Each instance of the service is stateless, and keeps no resources in memory. The service is designed to gracefully handle new instances...
+- [Scalability & resilience](scalability-and-resilience.md) - Learn how Agent Server scales its API servers and queue workers horizontally and recovers from shutdowns, crashes, and Postgres or Redis outages.
 - [Delete workspaces](script-delete-a-workspace.md) - Deleting a workspace is supported natively in LangSmith Self-Hosted v0.10. View instructions for deleting a workspace.
 - [Delete organizations](script-delete-an-organization.md) - Delete an organization and all of its data from a self-hosted LangSmith instance with the LangSmith API.
 - [Delete traces](script-delete-traces.md) - The LangSmith UI does not currently support the deletion of an individual trace. This, however, can be accomplished by directly removing the trace from all materialized views in ClickHouse (except...
@@ -424,7 +421,7 @@ tags: [index, langsmith]
 - [Configure Insights and Engine chat on self-hosted LangSmith](self-host-insights-chat.md) - Configure encryption keys and model access for Insights and Engine chat on self-hosted LangSmith, disable either feature, or upgrade a legacy configuration.
 - [Built-in observability](self-host-instance-health.md) - Monitor a self-hosted LangSmith installation from the built-in Instance settings page, which is available to instance admins.
 - [Mirror images for your LangSmith installation](self-host-mirroring-images.md) - Mirror LangSmith container images to a private registry and configure your self-hosted Helm installation to pull from it.
-- [Monitor self-hosted LangSmith with Datadog or Grafana](self-host-observability-dashboards.md) - Import tabbed SmithDB and Sandbox dashboards into your own monitoring instance and configure component telemetry collection.
+- [Monitor self-hosted LangSmith with Datadog or Grafana](self-host-observability-dashboards.md) - Import dashboards for API health, ingestion, automation rules, SmithDB, and Sandboxes into Datadog or Grafana with Prometheus.
 - [View trace counts across your organization](self-host-organization-charts.md) - This feature is available on Helm chart versions 0.9.5 and later.
 - [Use environment variables for model providers](self-host-playground-environment-settings.md) - Set model provider credentials and options as environment variables on the Playground service in self-hosted LangSmith, including Gemini Enterprise Agent Platform and AWS IRSA.
 - [Set up a build machine on a restricted network](self-host-restricted-network-build.md) - Configure pip, uv, Python, and the LangGraph CLI to pull every package, interpreter, and image from an internal registry, then build a Python or JavaScript Agent Server image with no public internet...
@@ -519,6 +516,7 @@ tags: [index, langsmith]
 - [LangSmith Studio](studio.md) - Prerequisites
 - [How to define a summary evaluator](summary.md) - Some metrics can only be defined on the entire experiment level as opposed to the individual runs of the experiment. For example, you may want to compute the overall pass rate or f1 score of your...
 - [User Groups](teams.md) - Put organization members into user groups, then give each user group a role and access policies in the workspaces it can access.
+- [Telemetry and local data](telemetry-and-local-data.md) - Learn what the LangGraph CLI, Agent Server, and Studio collect, where Agent Server stores data locally, and how to disable CLI analytics and tracing.
 - [Test from the Playground](test-from-playground.md) - Test prompts and model configurations over datasets in the LangSmith Playground without writing code.
 - [Test a ReAct agent with Pytest/Vitest and LangSmith](test-react-agent-pytest.md) - This tutorial will show you how to use LangSmith's integrations with popular testing tools (Pytest, Vitest, and Jest) to evaluate your LLM application. We will create a ReAct agent that answers...
 - [Configure threads](threads.md) - Many LLM applications have a chatbot-like interface in which the user and the LLM application engage in a multi-turn conversation. In order to track these conversations, you can use threads in...

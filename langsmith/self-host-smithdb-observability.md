@@ -124,7 +124,7 @@ smithdb:
       value: "warn,smithdb_query=debug,vortex=warn"
 ```
 
-Confirm the collector is reachable from the LangSmith namespace, apply the chart, then confirm telemetry arrives. To set up or tune a collector, see [Configure your collector for LangSmith telemetry](langsmith-collector.md).
+Confirm the collector is reachable from the LangSmith namespace, apply the chart, then confirm telemetry arrives. For setup instructions, see [Configure your collector](export-backend.md#configure-your-collector).
 
 ## See also
 

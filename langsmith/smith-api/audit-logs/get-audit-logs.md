@@ -412,6 +412,8 @@ components:
         - upsert_github_app_configuration
         - update_github_app_configuration
         - delete_github_app_configuration
+        - upsert_builtin_oauth_app
+        - delete_builtin_oauth_app
         - upsert_gitlab_connection
         - delete_gitlab_connection
         - set_tenant_handle

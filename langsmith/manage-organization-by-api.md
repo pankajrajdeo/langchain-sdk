@@ -116,7 +116,7 @@ You can update these settings under the **Settings > Shared** tab for a workspac
 These settings are only editable via API:
 
 * [Disable/enable PAT creation](smith-api/orgs/update-current-organization-info.md) (for self-hosted, available in Helm chart version 0.11.25+)
-  * Use `pat_creation_disabled` to disable PAT creation for the entire organization.
+  * Use `pat_creation_disabled` to disable PAT creation for the entire organization. To restrict where existing tokens can authenticate instead, see [Control PAT access by workspace](administration-overview.md#control-pat-access-by-workspace).
   * See the [admin guide](administration-overview.md#organization-roles) for information about the Organization Viewer role, which cannot create PATs.
   * For self-hosted deployments, you can also [globally disable PAT creation](self-host-user-management.md#disabling-personal-access-token-creation) across all organizations using an environment variable.
 

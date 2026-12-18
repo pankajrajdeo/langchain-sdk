@@ -38,31 +38,35 @@ pip install langsmith deepagents
 uv add langsmith deepagents
 ```
 
+> [!NOTE]
+>
+> The LangSmith sandbox examples on this page require `langsmith>=0.18.0` (Python) or `langsmith>=0.16.0` (TypeScript). To upgrade an existing installation, run `pip install -U langsmith` or `npm install langsmith@latest`. If your code uses `SandboxClient`, see [Migrate from `SandboxClient`](../../langsmith/sandbox-sdk.md#migrate-from-sandboxclient).
+
 ## Set your API key
 
 ```bash
 export LANGSMITH_API_KEY="<your-api-key>"
 ```
 
-`SandboxClient()` reads this key from the environment, so no further configuration is required.
+`Sandboxes()` reads this key from the environment, so no further configuration is required.
 
 ## Create a sandbox backend
 
-Create a LangSmith sandbox with `SandboxClient`, then wrap it in [LangSmithSandbox](https://reference.langchain.com/python/deepagents/backends/langsmith/LangSmithSandbox) to run it as a [Deep Agents backend](../../deepagents/backends.md).
+Create a LangSmith sandbox with `Sandboxes`, then wrap it in [LangSmithSandbox](https://reference.langchain.com/python/deepagents/backends/langsmith/LangSmithSandbox) to run it as a [Deep Agents backend](../../deepagents/backends.md).
 
 ```python
 from deepagents.backends.langsmith import LangSmithSandbox
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
-client = SandboxClient()
-ls_sandbox = client.create_sandbox()
+sandboxes = Sandboxes()
+ls_sandbox = sandboxes.create_sandbox()
 backend = LangSmithSandbox(sandbox=ls_sandbox)
 
 result = backend.execute("echo hello")
 print(result.output)
 
 # Delete the sandbox when you are done (see Clean up)
-client.delete_sandbox(ls_sandbox.name)
+sandboxes.delete_sandbox(ls_sandbox.name)
 ```
 
 ## Use with Deep Agents
@@ -73,10 +77,10 @@ Pass the backend to [create\_deep\_agent](https://reference.langchain.com/python
 from deepagents import create_deep_agent
 from deepagents.backends.langsmith import LangSmithSandbox
 from langchain_anthropic import ChatAnthropic
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
-client = SandboxClient()
-ls_sandbox = client.create_sandbox()
+sandboxes = Sandboxes()
+ls_sandbox = sandboxes.create_sandbox()
 backend = LangSmithSandbox(sandbox=ls_sandbox)
 
 agent = create_deep_agent(
@@ -95,7 +99,7 @@ try:
     )
     print(result["messages"][-1].content_blocks)
 finally:
-    client.delete_sandbox(ls_sandbox.name)
+    sandboxes.delete_sandbox(ls_sandbox.name)
 ```
 
 ## Clean up
@@ -103,7 +107,7 @@ finally:
 Delete sandboxes when you are done, since they consume resources until deleted.
 
 ```python
-client.delete_sandbox(ls_sandbox.name)
+sandboxes.delete_sandbox(ls_sandbox.name)
 ```
 
 You can also manage sandbox resources from the [LangSmith UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-python-integrations-sandboxes-langsmith) under **Sandboxes**.

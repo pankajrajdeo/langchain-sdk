@@ -24,6 +24,14 @@ The [LangSmith SDK](https://reference.langchain.com/python/langsmith/) and [REST
 
 For runnable end-to-end examples that combine these filters with the SDK, refer to [Query traces using the SDK](export-traces.md).
 
+## V2 filter syntax
+
+Use v2 syntax in `filter`, `trace_filter`, and `tree_filter`. For example, `run_type:llm` matches LLM runs. See the [syntax reference](filter-traces.md#query-syntax) and [SDK examples](export-traces.md#use-filter-query-language).
+
+> [!NOTE]
+>
+> **Self-hosted LangSmith using ClickHouse.** Use [legacy function-style syntax](#filter-query-language), such as `eq(run_type, "llm")`. [Query runs](smith-api/runs/query-runs.md) returns HTTP `501` for v2 filters on ClickHouse. For setup and version requirements, see [SmithDB feature availability](self-host-smithdb-features.md#check-whether-queries-use-smithdb) and [Migrate to SmithDB-backed APIs](smithdb-sdk-migration.md).
+
 ## Filter arguments
 
 | Keys | Description |
@@ -36,7 +44,7 @@ For runnable end-to-end examples that combine these filters with the SDK, refer 
 | `parent_run_id` | Fetch runs that are children of a given run. This is useful for fetching runs grouped together using the context manager or for fetching an agent trajectory. |
 | `error` | Fetch runs that errored or did not error. |
 | `run_ids` | Fetch runs with a given list of run ids. Note: **This will ignore all other filtering arguments.** |
-| `filter` | Fetch runs that match a given structured filter statement. For more details, refer to the [filter query language](#filter-query-language) section. |
+| `filter` | Fetch runs that match a given structured filter statement. For more details, refer to [v2 filter syntax](#v2-filter-syntax). |
 | `trace_filter` | Filter applied to the root run of the trace. Use with `filter` to narrow by attributes of the root run. |
 | `tree_filter` | Filter applied to any run in the trace tree (root, sibling, or child). Use with `filter` to narrow by attributes of any run within a trace. |
 | `is_root` | Only return root runs. |
@@ -48,7 +56,7 @@ For runnable end-to-end examples that combine these filters with the SDK, refer 
 
 ## Filter query language
 
-LangSmith supports filtering capabilities with a filter query language to permit complex filtering operations when fetching runs. This is especially useful when querying traces programmatically via the SDK or API. For example, in [evaluation](evaluation.md) pipelines, monitoring scripts, or agentic workflows that inspect prior [traces](observability-concepts.md#traces).
+The following sections document the legacy function-style filter syntax. This is especially useful when querying traces programmatically via the SDK or API. For example, in [evaluation](evaluation.md) pipelines, monitoring scripts, or agentic workflows that inspect prior [traces](observability-concepts.md#traces).
 
 ### Comparators
 
@@ -98,7 +106,7 @@ or(eq(status, "error"), and(eq(feedback_key, "score"), lt(feedback_score, 0.5)))
 | `id` | string (UUID) | Run ID |
 | `name` | string | Name of the run |
 | `run_type` | string | One of `llm`, `chain`, `tool`, `retriever`, `embedding`, `prompt`, `parser` |
-| `status` | string | `"success"`, `"error"`, or `"pending"`. Use this to filter errored vs. successful runs. |
+| `status` | string | `"success"`, `"error"`, `"cancelled"`, `"interrupted"`, or `"pending"`. Use this to filter errored vs. successful runs. See [Run status](ls-metadata-parameters.md#run-status-cancelled-and-interrupted). |
 | `start_time` | ISO 8601 string | e.g. `"2024-01-15T00:00:00Z"` |
 | `end_time` | ISO 8601 string | |
 | `latency` | duration string or number | Seconds, e.g. `"5s"`, `"1.5s"`, or `1.5`. Only the `s` suffix is supported. |
@@ -146,7 +154,7 @@ and(eq(metadata_key, "env"), notlike(metadata_value, "%staging%"))
 
 ## Quick reference examples
 
-The following examples show the filter string only. Pass the string as the `filter`, `trace_filter`, or `tree_filter` argument in `client.runs.query()` or the `POST /api/v2/runs/query` API endpoint.
+The following examples use legacy function-style filters. Pass the string as the `filter`, `trace_filter`, or `tree_filter` argument in `client.runs.query()` or the `POST /api/v2/runs/query` API endpoint.
 
 > [!TIP]
 >

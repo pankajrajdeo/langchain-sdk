@@ -865,9 +865,9 @@ components:
         location:
           description: >-
             Location sends the mount's requests to the regional endpoint
-            https://storage.<location>.rep.googleapis.com instead of the global
-            storage.googleapis.com. Set it to the bucket's region, such as
-            europe-west1 or asia-southeast1: a regional endpoint serves only
+            `https://storage.<location>.rep.googleapis.com` instead of the
+            global storage.googleapis.com. Set it to the bucket's region, such
+            as europe-west1 or asia-southeast1: a regional endpoint serves only
             buckets in its location, and is faster for a bucket far from the
             sandbox. Leave it unset for a multi-region (US, EU, ASIA) or
             dual-region bucket.
@@ -1173,7 +1173,7 @@ components:
         subject_scope:
           description: >-
             SubjectScope picks the token subject the role trusts: "workspace"
-            (the default) or "tag:<tag value id>", which must be one of the
+            (the default) or `"tag:<tag value id>"`, which must be one of the
             sandbox's tag_value_ids. Only valid with role_arn.
           type: string
           pattern: >-
@@ -1181,7 +1181,7 @@ components:
         session_tags:
           description: >-
             SessionTags are AWS session tags on the role session, for role
-            policies that scope access with ${aws:PrincipalTag/<key>}. The
+            policies that scope access with `${aws:PrincipalTag/<key>}`. The
             role's trust policy must allow sts:TagSession. At most 50; keys are
             1-128 and values 1-256 letters, numbers, spaces or _.:=+-@ (keys may
             also contain /); keys starting with aws: or langsmith: are reserved.
@@ -1257,7 +1257,7 @@ components:
         subject_scope:
           description: >-
             SubjectScope picks the token subject the federated credential
-            trusts: "workspace" (the default) or "tag:<tag value id>", which
+            trusts: "workspace" (the default) or `"tag:<tag value id>"`, which
             must be one of the sandbox's tag_value_ids. Only valid with
             tenant_id.
           type: string
@@ -1382,7 +1382,7 @@ components:
             WorkloadIdentityProvider federates an OIDC token LangSmith signs for
             this workspace through Workload Identity Federation instead of a
             service account key. Use the full resource name:
-            //iam.googleapis.com/projects/<number>/locations/global/workloadIdentityPools/<pool>/providers/<provider>.
+            `//iam.googleapis.com/projects/<number>/locations/global/workloadIdentityPools/<pool>/providers/<provider>`.
             Cannot be changed after creation.
           type: string
           minLength: 1
@@ -1394,8 +1394,8 @@ components:
         subject_scope:
           description: >-
             SubjectScope picks the token subject the provider trusts:
-            "workspace" (the default) or "tag:<tag value id>", which must be one
-            of the sandbox's tag_value_ids. Only valid with
+            "workspace" (the default) or `"tag:<tag value id>"`, which must be
+            one of the sandbox's tag_value_ids. Only valid with
             workload_identity_provider.
           type: string
           pattern: >-
@@ -1459,7 +1459,7 @@ components:
         subject_scope:
           description: >-
             SubjectScope picks the token subject the role trusts: "workspace"
-            (the default) or "tag:<tag value id>", which must be one of the
+            (the default) or `"tag:<tag value id>"`, which must be one of the
             sandbox's tag_value_ids. Only valid with role_arn.
           type: string
           pattern: >-
@@ -1521,7 +1521,7 @@ components:
         subject_scope:
           description: >-
             SubjectScope picks the token subject the federated credential
-            trusts: "workspace" (the default) or "tag:<tag value id>", which
+            trusts: "workspace" (the default) or `"tag:<tag value id>"`, which
             must be one of the sandbox's tag_value_ids. Only valid with
             tenant_id.
           type: string
@@ -1596,7 +1596,7 @@ components:
             WorkloadIdentityProvider federates an OIDC token LangSmith signs for
             this workspace through Workload Identity Federation instead of a
             service account key:
-            //iam.googleapis.com/projects/<number>/locations/global/workloadIdentityPools/<pool>/providers/<provider>.
+            `//iam.googleapis.com/projects/<number>/locations/global/workloadIdentityPools/<pool>/providers/<provider>`.
             Mutually exclusive with service_account_json. Cannot be changed
             after creation.
           type: string
@@ -1610,8 +1610,8 @@ components:
         subject_scope:
           description: >-
             SubjectScope picks the token subject the provider trusts:
-            "workspace" (the default) or "tag:<tag value id>", which must be one
-            of the sandbox's tag_value_ids. Only valid with
+            "workspace" (the default) or `"tag:<tag value id>"`, which must be
+            one of the sandbox's tag_value_ids. Only valid with
             workload_identity_provider.
           type: string
           pattern: >-

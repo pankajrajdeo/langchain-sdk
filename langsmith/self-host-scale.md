@@ -209,7 +209,7 @@ Common usage that puts load on the read path:
 
 * Users on the frontend looking at agent environments or individual traces
 * Scripts used to query for trace info
-* Hitting either the `/runs/query` or `/runs/<run-id>` api endpoints
+* Calling the run query or retrieval APIs. On SmithDB-backed deployments, use [Query runs](smith-api/runs/query-runs.md) or [Get a single run](smith-api/runs/get-a-single-run.md). The sizing examples below refer to the legacy `/runs/query` and `/runs/<run-id>` routes.
 
 Services that play a large role in querying traces:
 

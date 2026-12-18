@@ -34,7 +34,7 @@ The LLM Gateway records every request it routes, so you can monitor what your ag
 
 All three tabs require:
 
-* The `runs:read-stats` and `projects:read` [permissions](rbac.md) in the workspace
+* The `runs:read-stats` and `projects:read` [permissions](rbac.md) in the workspace.
 * A Plus or Enterprise [plan](https://docs.langchain.com/langsmith/pricing-plans.md).
 
 In addition, the **Monitoring** tab requires `charts:read`. The **Alerts** tab requires `runs:read` on the `gateway` project.
@@ -51,8 +51,8 @@ The **Usage** tab shows how much LLM cost a workspace has accrued through the ga
 
 Within the Usage tab, select **Breakdown by** to group spend by one of the following dimensions:
 
-* **User Group**: Attributes spend to the [user groups](user-groups.md) of the user associated with the personal access token that invoked the gateway. A user in several groups counts toward each of them, so user group totals can add up to more than total spend.
-* **User**: Attributes spend to the user associated with the personal access token that invoked the gateway. Requests made with a workspace or organization-scoped service key appear as **Unaffiliated with any user**.
+* **User Group**: Attributes spend to the [user groups](user-groups.md) of the user associated with the [personal access token](llm-gateway-authentication.md#choose-a-key-type) that invoked the gateway. A user in several groups counts toward each of them, so user group totals can add up to more than total spend.
+* **User**: Attributes spend to the user associated with the personal access token that invoked the gateway. Requests made with a [service key](llm-gateway-authentication.md#choose-a-key-type) appear as **Unaffiliated with any user**.
 * **API key**: Attributes spend to the LangSmith API key that invoked the gateway.
 * **Model**: Attributes spend to the model used for the request.
 * **Model Provider**: Attributes spend to the provider that served the request, such as OpenAI or Anthropic.
@@ -100,7 +100,7 @@ To drill down, select a row to open a detailed view of that entity. Select a dim
 
 A chargeback bills LLM costs back to the customer, tenant, or cost center that incurred them. Because every request routes through the gateway, the **Usage** tab can split spend along the same lines you bill against. Choose the dimension that matches who you charge:
 
-* **Cost Centers, such as departments, internal groups, or products**: Give each group its own [service key](llm-gateway-authentication.md#choose-a-key-type), then break down by **API key**. Alternatively, have each group's applications send a header such as `X-Gateway-Cost-Center`, then break down by **Custom Dimension**. If your cost centers match your [user groups](user-groups.md) and each user belongs to only one group, break down by **User Group**.
+* **Cost centers, such as departments, internal groups, or products**: Give each group its own service key, then break down by **API key**. Alternatively, have each group's applications send a header such as `X-Gateway-Cost-Center`, then break down by **Custom Dimension**. If your cost centers match your [user groups](user-groups.md) and each user belongs to only one group, break down by **User Group**.
 * **End customers of your application**: Have your backend send a header such as `X-Gateway-Customer-Id` on each request it makes for a customer, then break down by **Custom Dimension**. To also cap each customer's spend, see [Cap spend per end customer](llm-gateway-header-policies.md#cap-spend-per-end-customer).
 * **Individual users**: Have each user call the gateway with their own personal access token, then break down by **User**.
 * **Custom dimensions**: To bill against any other attribute, such as environment, have your applications send its value in an `X-Gateway-*` header, then break down by **Custom Dimension**.

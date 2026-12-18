@@ -30,7 +30,7 @@ This page walks an admin through preparing the [LLM Gateway](llm-gateway.md) for
 
 > [!TIP]
 >
-> This page is for admins preparing the gateway for other users. To try the gateway yourself first, go to [Send your first LLM Gateway request](llm-gateway-first-request.md). The Simulator prompts for a missing provider key as you go.
+> This page is for admins preparing the gateway for other users. To try the gateway yourself first, go to [Send your first LLM Gateway request](llm-gateway-first-request.md).
 
 ## Enable the gateway on self-hosted LangSmith
 
@@ -50,11 +50,11 @@ For the steps and the secret name each provider uses, see [Add a provider key](l
 
 An API key needs the `gateway:invoke` and `workspaces:read` permissions to call the gateway. On plans without workspace roles, every user has both, so skip this section.
 
-On the Enterprise plan, as an [Organization Admin](rbac.md#organization-admin), give each user who calls the gateway a role that includes both permissions. For which built-in roles include them and how to create a custom role, see [Grant permission to call the gateway](llm-gateway-authentication.md#grant-permission-to-call-the-gateway).
+On the Enterprise plan, an [Organization Admin](rbac.md#organization-admin) assigns each user who calls the gateway a role that includes both permissions. For which built-in roles include them and how to create a custom role, see [Grant permission to call the gateway](llm-gateway-authentication.md#grant-permission-to-call-the-gateway).
 
 ## Decide how developers get API keys
 
-Each request authenticates with a workspace-scoped LangSmith API key. Developers can create their own personal access token (PAT), which carries their role, or the Simulator creates one for them. For shared agents or a company-wide rollout through mobile device management (MDM), you can create service keys instead.
+Requests from code authenticate with a workspace-scoped LangSmith API key. Developers can create their own personal access token (PAT), which carries their role, or create one in the Simulator if prompted. For shared agents or a company-wide rollout through mobile device management (MDM), you can create service keys instead.
 
 The key type also determines how the **Usage** tab can attribute spend. Requests made with a personal access token count toward a user, while requests made with a service key count only toward the key. If you plan to charge back LLM costs, see [Attribute spend for chargebacks](llm-gateway-monitoring.md#attribute-spend-for-chargebacks) before you issue keys.
 
@@ -64,15 +64,23 @@ For key types and scoping, see [Choose a key type](llm-gateway-authentication.md
 
 Creating policies requires the `organization:gateway:manage` permission, which Organization Admins and Organization Operators have by default. On self-hosted LangSmith earlier than application version 0.18.9 (Helm chart versions before 0.18.0-rc.22), it requires `organization:manage` instead.
 
-Available policies include:
+Available policies:
 
-* **[Spend limits](llm-gateway-spend-policies.md)**: Hard caps at the organization, user group, workspace, API key, or user level. Your organization may already have a default limit on the **Policies** tab.
-* **[Rate limits](llm-gateway-rate-limit-policies.md)**: Request or token limits in a time window.
-* **[Model access](llm-gateway-model-access-policies.md)**: Which models users can call.
-* **[Header-based policies](llm-gateway-header-policies.md)**: Spend caps, rate limits, and model access scoped by a custom request header, such as a customer, tenant, or cost center identifier.
-* **[Data policies](llm-gateway-data-policy.md)**: Detect and redact PII and secrets before they reach the model, and control whether request and response bodies are traced.
+| Policy | What it controls |
+| - | - |
+| [Spend limits](llm-gateway-spend-policies.md) | Hard caps at the organization, user group, workspace, API key, or user level. Your organization may already have a default limit on the **Policies** tab. |
+| [Rate limits](llm-gateway-rate-limit-policies.md) | Request or token limits in a time window. |
+| [Model access](llm-gateway-model-access-policies.md) | Which models users can call. |
+| [Header-based policies](llm-gateway-header-policies.md) | Spend caps, rate limits, and model access scoped by a custom request header, such as a customer, tenant, or cost center identifier. |
+| [Data policies](llm-gateway-data-policy.md) | PII and secret detection and redaction before requests reach the model, and whether request and response bodies are traced. |
 
 On the Enterprise plan, creating, updating, and deleting policies is recorded in [audit logs](audit-logs.md).
+
+## Optional: Configure model routing
+
+A model route controls which models serve requests for a model ID in a workspace. Use a route to retry failed requests against backup models, split traffic across models, or give applications a model alias to call. Creating a route requires `organization:gateway:manage`.
+
+For setup steps, which routing strategies your organization has, and how to test a route, see [Model routing](llm-gateway-fallbacks.md).
 
 ## Send a test request
 

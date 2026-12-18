@@ -231,8 +231,8 @@ paths:
           name: sort_by
           in: query
           schema:
-            default: display_name
             type: string
+            default: display_name
             enum:
               - display_name
               - created_at
@@ -241,8 +241,8 @@ paths:
           name: sort_order
           in: query
           schema:
-            default: asc
             type: string
+            default: asc
             enum:
               - asc
               - desc

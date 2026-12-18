@@ -40,6 +40,8 @@ Navigate to the [**Settings** page](https://smith.langchain.com/settings) and se
 
 **2. Configure the key type**
 
+For PATs, you can select a **Default Workspace**, which LangSmith uses when a request omits the `X-Tenant-Id` header. You cannot choose a workspace that [blocks PATs](administration-overview.md#control-pat-access-by-workspace). If you leave it empty, LangSmith selects a workspace you belong to that allows PATs. If none allows PATs, you cannot create a PAT in the organization.
+
 For service keys, choose **Full Organization** or **Specific Workspaces**. For **Specific Workspaces**, select the workspaces and choose the organization role: **Organization Viewer** (the default) or **Organization Restricted**. **Full Organization** keys can use built-in organization roles and, on Enterprise plans, custom organization roles, subject to [role assignment restrictions](rbac.md#restrict-roles). A custom organization role does not itself grant access to workspace resources.
 
 [Enterprise](https://docs.langchain.com/langsmith/pricing-plans.md) users can also [assign specific workspace roles](administration-overview.md#workspace-roles) to service keys, which adjusts their permissions independently of any user.

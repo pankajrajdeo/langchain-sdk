@@ -724,6 +724,10 @@ Set to `false` to disable LangSmith agent tracing. An explicit `false` overrides
 
 Let the agent proactively save learnings to memory. Set to a falsy value (or empty) to keep loading memory while stopping unprompted auto-saving; explicit saves still work. Overrides `[memory].auto_save`. See [Automatic memory](memory-and-skills.md#automatic-memory).
 
+**DEEPAGENTS\_CODE\_MCP\_STARTUP\_TIMEOUT** `number` (default: 30)
+
+Maximum time, in seconds, for one MCP server to connect and list its tools. Accepts values from `1` through `600` and overrides `[mcp].startup_timeout` in user config. Invalid values fall through to the next configuration source. A per-server `startupTimeout` in `.mcp.json` overrides this value. See [Set startup timeouts](mcp-tools.md#set-startup-timeouts).
+
 **DEEPAGENTS\_CODE\_MCP\_TOOL\_TIMEOUT** `number` (default: 120)
 
 Maximum duration of an MCP tool call, in seconds. Accepts values from `1` through `900` and overrides `[mcp].tool_timeout` in user config. Invalid values fall through to the next configuration source. A timeout does not guarantee server-side cancellation, so retries can duplicate work.
@@ -739,6 +743,10 @@ Select the user profile and trust root instead of the default `~/.deepagents`. A
 **DEEPAGENTS\_CODE\_ONBOARDING** `string`
 
 Override the first-run onboarding flow. Set to a truthy value to force it open on every startup; set to a falsy value to suppress it entirely (useful for CI and provisioned machines). Leave unset for the default first-run behavior.
+
+**DEEPAGENTS\_CODE\_OPENAI\_PROMPT\_CACHE\_KEY** `string` (default: true)
+
+Set to `0`, `false`, `no`, `off`, or an empty value to stop Deep Agents Code from adding its own `prompt_cache_key` to OpenAI-provider requests. Overrides `[models].openai_prompt_cache_key` in user config. See [Disable the OpenAI prompt cache key](config-file.md#disable-the-openai-prompt-cache-key).
 
 **DEEPAGENTS\_CODE\_PRICES\_AUTO\_UPDATE** `string` (default: true)
 

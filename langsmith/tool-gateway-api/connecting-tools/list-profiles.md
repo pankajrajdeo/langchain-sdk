@@ -167,10 +167,10 @@ paths:
           name: page_size
           in: query
           schema:
-            default: 20
-            maximum: 100
             minimum: 1
             type: integer
+            default: 20
+            maximum: 100
             title: Page Size
         - description: Opaque pagination cursor
           name: cursor

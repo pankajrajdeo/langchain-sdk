@@ -245,8 +245,8 @@ paths:
           name: page_size
           in: query
           schema:
-            default: 20
             type: integer
+            default: 20
             title: Page Size
         - description: Opaque pagination cursor
           name: cursor
@@ -269,8 +269,8 @@ paths:
           name: min_start_time
           in: query
           schema:
-            format: date-time
             type: string
+            format: date-time
             title: Min Start Time
         - description: >-
             Only items whose trace start time is at or before this timestamp.
@@ -278,15 +278,15 @@ paths:
           name: max_start_time
           in: query
           schema:
-            format: date-time
             type: string
+            format: date-time
             title: Max Start Time
         - description: Only items added by this automation rule
           name: source_rule_id
           in: query
           schema:
-            format: uuid
             type: string
+            format: uuid
             title: Source Rule Id
         - description: >-
             Pagination direction. backward without a cursor starts from the end
@@ -294,8 +294,8 @@ paths:
           name: direction
           in: query
           schema:
-            default: forward
             type: string
+            default: forward
             enum:
               - forward
               - backward

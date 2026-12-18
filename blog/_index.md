@@ -1,13 +1,13 @@
 ---
 title: "blog"
-description: "Index of 582 pages and 0 subdirectories under blog."
+description: "Index of 583 pages and 0 subdirectories under blog."
 category: "index"
 tags: [index, blog]
 ---
 
 # blog
 
-582 pages here.
+583 pages here.
 
 ## Files
 
@@ -70,6 +70,7 @@ tags: [index, blog]
 - [Browser Use in Managed Deep Agents](browser-use-in-managed-deep-agents.md) - Managed Deep Agents now runs a browser for your agent, with tools tuned for context-efficient browser use and a handoff so you can sign in yourself.
 - [Building an auditable VC research agent with the Perplexity Agent API and LangGraph](build-an-auditable-vc-research-agent-with-the-perplexity-agent-api-langgraph-and-langsmith.md) - Build a VC research agent that drafts a cited investment memo in about 90 seconds for $0.40, using the Perplexity Agent API, LangGraph, and LangSmith evals.
 - [Building a 100x Cheaper Trace Judge with Fireworks](building-a-100x-cheaper-trace-judge-with-fireworks.md) - LangChain and Fireworks fine-tuned an open model to mine perceived error signals from production traces, matching frontier model performance at a fraction of the cost.
+- [Building a CLI for coding agents](building-a-cli-for-coding-agents.md) - Coding agents now send most of the LangSmith CLI&#39;s traffic. We rebuilt it around what an agent needs, and on debugging tasks it now uses 30–78% fewer tokens than the raw API.
 - [Building a company due diligence agent with Deep Agents, LangSmith and Parallel](building-a-company-due-diligence-agent-with-deep-agents-langsmith-and-parallel.md) - A cookbook for automating company due diligence: Deep Agents orchestrates five research subagents and Parallel&#39;s Task API returns cited, sourced findings.
 - [Building a Harness with Jev](building-a-harness-with-jev.md) - What is Jev? Learn how TypeSafe AI’s System One model makes fast, structured decisions, where it fits in the agent loop, and how to use Jev with LangChain
 - [How We Build Agent Environments &amp; Tasks](building-agent-environments-and-tasks.md) - How we create synthetic agent environments and tasks: a spec generation step, a spec-to-task step, and a world spec that holds shared knowledge.

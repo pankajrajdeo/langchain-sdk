@@ -104,15 +104,13 @@ The `start_time` is inclusive and `end_time` is exclusive. The export will inclu
 
 Save the `id` from the response to monitor the export's progress.
 
-You can optionally add a `filter` expression to narrow the set of runs exported. Refer to the [filter query language](trace-query-syntax.md#filter-query-language) and [examples](export-traces.md#use-filter-query-language) for syntax. Not setting the `filter` field will export all runs.
-
-On exports that read from SmithDB, `filter` also accepts the [search bar query syntax](filter-traces.md#query-syntax), for example `run_type:llm AND status:error`. The filter matches individual runs, like the **Single run** scope.
+Use [v2 query syntax](filter-traces.md#query-syntax) in `filter` to select runs to export. For example, `run_type:llm AND status:error` matches LLM runs with an error. Omit `filter` to export all runs in the time window.
 
 LangSmith checks the filter when you create the export and rejects an invalid one with a `400` error. Filters can be at most 5,000 characters long.
 
 > [!NOTE]
 >
-> Search bar syntax in bulk export filters is available on LangSmith Cloud and on self-hosted LangSmith with [SmithDB](self-host-smithdb-features.md), Helm version `0.18.0-rc.50` or later (application version `0.18.19rc1` or later). Other installations accept only the [filter query language](trace-query-syntax.md#filter-query-language).
+> **Self-hosted LangSmith.** V2 filters require [SmithDB](self-host-smithdb-features.md) and Helm version `0.18.0-rc.50` or later (application version `0.18.19rc1` or later). On ClickHouse or older installations, use [legacy function-style syntax](trace-query-syntax.md#filter-query-language), such as `and(eq(run_type, "llm"), eq(status, "error"))`.
 
 > [!NOTE]
 >
@@ -279,7 +277,7 @@ By default, bulk exports include the following fields for each run:
 | `run_type` | Type of run (e.g., "chain", "llm", "tool") |
 | `start_time` | Start timestamp (UTC) |
 | `end_time` | End timestamp (UTC) |
-| `status` | Run status (e.g., "success", "error") |
+| `status` | Run status (e.g., "success", "error", "cancelled", "interrupted") |
 | `is_root` | Whether this is a root-level run |
 | `dotted_order` | Hierarchical ordering string |
 | `trace_tier` | Trace tier/retention level |

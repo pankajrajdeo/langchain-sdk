@@ -1422,6 +1422,7 @@ Each type carries an `is_retryable` attribute that [retry middleware](middleware
 > * [`ModelConnectionError`](https://reference.langchain.com/python/langchain-core/exceptions/ModelConnectionError) — provider cannot be reached (retryable)
 > * [`ModelTimeoutError`](https://reference.langchain.com/python/langchain-core/exceptions/ModelTimeoutError) — request times out (retryable)
 > * [`ContextOverflowError`](https://reference.langchain.com/python/langchain-core/exceptions/ContextOverflowError) — input exceeds the model context limit (not retryable)
+> * [`IncompleteStreamError`](https://reference.langchain.com/python/langchain-core/exceptions/IncompleteStreamError) — a streamed response ends without a finish reason, so it may be cut off (retryable). See [Incomplete streams](messages.md#incomplete-streams).
 
 ### Rate limiting
 

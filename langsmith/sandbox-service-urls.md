@@ -26,16 +26,20 @@ Service URLs let you access an HTTP service running inside a sandbox (a REST API
 
 ![Service URLs view](https://mintcdn.com/langchain-5e9cc07a/JxIMPFSEbdqv0n3F/images/langsmith/sandboxes/sb-service-feature.png?fit=max\&auto=format\&n=JxIMPFSEbdqv0n3F\&q=85\&s=17f16908ceed5efff1dcf8620e7aea4a)
 
+> [!NOTE]
+>
+> The LangSmith sandbox examples on this page require `langsmith>=0.18.0` (Python) or `langsmith>=0.16.0` (TypeScript). To upgrade an existing installation, run `pip install -U langsmith` or `npm install langsmith@latest`. If your code uses `SandboxClient`, see [Migrate from `SandboxClient`](sandbox-sdk.md#migrate-from-sandboxclient).
+
 ## Quick start
 
 Start an HTTP server inside a sandbox, then get a URL to access it:
 
 ```python
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
-client = SandboxClient()
+sandboxes = Sandboxes()
 
-with client.sandbox() as sb:
+with sandboxes.sandbox() as sb:
     handle = sb.run("python -m http.server 8000", timeout=0, wait=False)
 
     svc = sb.service(port=8000)
@@ -71,13 +75,13 @@ Anyone with the link can access the service, even without a LangSmith account. A
 
 ### Get a service URL
 
-Call `service()` on a sandbox instance or on the client directly:
+Call `service()` on a sandbox instance or on `sandboxes` directly:
 
 ```python
 svc = sb.service(port=3000)
 
-# Or from the client, by sandbox name
-svc = client.service("my-sandbox", port=3000)
+# Or from sandboxes, by sandbox name
+svc = sandboxes.service("my-sandbox", port=3000)
 
 # Customize token lifetime (default: 10 minutes, max: 24 hours)
 svc = sb.service(port=3000, expires_in_seconds=3600)
@@ -153,11 +157,11 @@ Response:
 ## Example: serve a FastAPI app
 
 ```python
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
-client = SandboxClient()
+sandboxes = Sandboxes()
 
-with client.sandbox() as sb:
+with sandboxes.sandbox() as sb:
     sb.write("/app/main.py", """
 from fastapi import FastAPI
 

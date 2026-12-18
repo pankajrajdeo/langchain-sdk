@@ -254,7 +254,7 @@ There are several ways to populate a single-run queue with items:
 
 Adding runs or threads to a queue by hand does not change trace retention. Each trace keeps the retention configured for its project unless another action extends it.
 
-Automation rules work differently: the **Extend Data Retention** toggle is [on by default](rules.md#configure-retention-for-rule-actions) for the **Add to Annotation Queue** action. A run rule upgrades the whole trace that contains each matched run, and a thread rule upgrades every trace in the matched thread. If the workspace [disables extended trace retention](data-purging-compliance.md#disable-extended-trace-retention), rules still add items to the queue without upgrading traces. For the full retention model, see [data retention auto-upgrades](usage-and-billing.md#data-retention-auto-upgrades).
+Automation rules work differently: the **Extend Data Retention** toggle is [on by default](rules.md#configure-retention-for-rule-actions) for the **Add to Annotation Queue** action. A run rule upgrades the whole trace that contains each matched run, and a thread rule upgrades every trace in the matched thread. If the organization or the workspace [disables extended trace retention](data-purging-compliance.md#disable-extended-trace-retention), rules still add items to the queue without upgrading traces. For the full retention model, see [data retention auto-upgrades](usage-and-billing.md#data-retention-auto-upgrades).
 
 ### Review a single-run queue
 

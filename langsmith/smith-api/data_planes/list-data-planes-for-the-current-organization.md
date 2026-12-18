@@ -213,8 +213,8 @@ paths:
           name: view
           in: query
           schema:
-            default: FULL
             type: string
+            default: FULL
             enum:
               - FULL
               - SUMMARY

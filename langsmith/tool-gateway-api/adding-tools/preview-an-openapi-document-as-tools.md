@@ -173,6 +173,7 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/OpenAPIPreviewRequest'
+        description: Document
       responses:
         '200':
           description: OK
@@ -207,6 +208,15 @@ paths:
           description: >-
             Tool Gateway or OpenAPI servers aren't enabled for your
             organization, or you lack the required permission.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ToolGatewayProblem'
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ToolGatewayProblem'
+        '408':
+          description: The request body did not arrive within the server time limit.
           content:
             application/json:
               schema:

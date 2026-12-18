@@ -28,6 +28,10 @@ You can also capture a snapshot from a running sandbox. Install packages, write 
 
 ![Sandboxes snapshots page](https://mintcdn.com/langchain-5e9cc07a/5nd3ca6haxRbnJZj/images/langsmith/sandboxes/sb-snapshots.png?fit=max\&auto=format\&n=5nd3ca6haxRbnJZj\&q=85\&s=6f56db23342150d156d0c6d783a1ead7)
 
+> [!NOTE]
+>
+> The LangSmith sandbox examples on this page require `langsmith>=0.18.0` (Python) or `langsmith>=0.16.0` (TypeScript). To upgrade an existing installation, run `pip install -U langsmith` or `npm install langsmith@latest`. If your code uses `SandboxClient`, see [Migrate from `SandboxClient`](sandbox-sdk.md#migrate-from-sandboxclient).
+
 ## Understand system snapshots
 
 When you create a sandbox without selecting a snapshot, LangSmith uses the built-in `system/default:latest` snapshot. The current default starts from the `ubuntu:26.04` container image and includes the tools listed below. Older self-hosted releases can contain a different Ubuntu version and package set.
@@ -140,11 +144,11 @@ Build a snapshot by pointing at any container image. The call blocks until the s
 **Python**
 
 ```python
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
-client = SandboxClient()
+sandboxes = Sandboxes()
 
-snapshot = client.create_snapshot(
+snapshot = sandboxes.create_snapshot(
     "python",
     docker_image="python:3.12-slim",
     fs_capacity_bytes=1 * 1024**3,  # 1 GiB
@@ -156,11 +160,11 @@ print(snapshot.id)
 **TypeScript**
 
 ```ts
-import { SandboxClient } from "langsmith/sandbox";
+import { Client } from "langsmith";
 
-const client = new SandboxClient();
+const { sandboxes } = new Client();
 
-const snapshot = await client.createSnapshot(
+const snapshot = await sandboxes.createSnapshot(
   "python",
   "python:3.12-slim",
   1_073_741_824, // 1 GiB
@@ -178,7 +182,7 @@ The container image must include a build for that architecture, as multi-platfor
 **Python**
 
 ```python
-snapshot = client.create_snapshot(
+snapshot = sandboxes.create_snapshot(
     "python-arm64",
     docker_image="python:3.12-slim",
     fs_capacity_bytes=1 * 1024**3,  # 1 GiB
@@ -189,7 +193,7 @@ snapshot = client.create_snapshot(
 **TypeScript**
 
 ```ts
-const snapshot = await client.createSnapshot(
+const snapshot = await sandboxes.createSnapshot(
   "python-arm64",
   "python:3.12-slim",
   1_073_741_824, // 1 GiB
@@ -238,14 +242,14 @@ Username and password authentication works with all supported private registry p
 ```python
 import os
 
-registry = client.registries.create(
+registry = sandboxes.registries.create(
     name="internal",
     url="registry.example.com",
     username="me",
     password=os.environ["REGISTRY_PASSWORD"],
 )
 
-snapshot = client.create_snapshot(
+snapshot = sandboxes.create_snapshot(
     "internal-python",
     docker_image="registry.example.com/internal/python:3.12",
     fs_capacity_bytes=2 * 1024**3,
@@ -257,14 +261,14 @@ snapshot = client.create_snapshot(
 **TypeScript**
 
 ```ts
-const registry = await client.registries.create({
+const registry = await sandboxes.registries.create({
   name: "internal",
   url: "registry.example.com",
   username: "me",
   password: process.env.REGISTRY_PASSWORD,
 });
 
-const snapshot = await client.createSnapshot(
+const snapshot = await sandboxes.createSnapshot(
   "internal-python",
   "registry.example.com/internal/python:3.12",
   2_147_483_648,
@@ -275,7 +279,7 @@ const snapshot = await client.createSnapshot(
 );
 ```
 
-List, inspect, update, and delete registries with `client.registries.list()`, `client.registries.retrieve(name)`, `client.registries.update(name, ...)`, and `client.registries.delete(name)`.
+List, inspect, update, and delete registries with `sandboxes.registries.list()`, `sandboxes.registries.retrieve(name)`, `sandboxes.registries.update(name, ...)`, and `sandboxes.registries.delete(name)`.
 
 #### Authenticate to ECR with an AWS IAM role
 
@@ -373,11 +377,11 @@ The call blocks until the snapshot is ready (default timeout is 60 seconds; rais
 **Python**
 
 ```python
-from langsmith.sandbox import SandboxClient
+from langsmith.sandbox import Sandboxes
 
-client = SandboxClient()
+sandboxes = Sandboxes()
 
-snapshot = client.create_snapshot_from_dockerfile(
+snapshot = sandboxes.create_snapshot_from_dockerfile(
     "my-app",
     dockerfile="Dockerfile",
     fs_capacity_bytes=2 * 1024**3,  # 2 GiB
@@ -390,11 +394,11 @@ print(snapshot.id)
 **TypeScript**
 
 ```ts
-import { SandboxClient } from "langsmith/sandbox";
+import { Client } from "langsmith";
 
-const client = new SandboxClient();
+const { sandboxes } = new Client();
 
-const snapshot = await client.createSnapshotFromDockerfile(
+const snapshot = await sandboxes.createSnapshotFromDockerfile(
   "my-app",
   "Dockerfile",
   2_147_483_648, // 2 GiB
@@ -417,7 +421,7 @@ Pass `build_args` / `buildArgs` to set Docker `ARG` values, and `target` to stop
 **Python**
 
 ```python
-snapshot = client.create_snapshot_from_dockerfile(
+snapshot = sandboxes.create_snapshot_from_dockerfile(
     "my-app",
     dockerfile="Dockerfile",
     fs_capacity_bytes=2 * 1024**3,
@@ -429,7 +433,7 @@ snapshot = client.create_snapshot_from_dockerfile(
 **TypeScript**
 
 ```ts
-const snapshot = await client.createSnapshotFromDockerfile(
+const snapshot = await sandboxes.createSnapshotFromDockerfile(
   "my-app",
   "Dockerfile",
   2_147_483_648,
@@ -447,7 +451,7 @@ Pass a callback to `on_build_log` / `onBuildLog` to receive the build's stdout a
 **Python**
 
 ```python
-snapshot = client.create_snapshot_from_dockerfile(
+snapshot = sandboxes.create_snapshot_from_dockerfile(
     "my-app",
     dockerfile="Dockerfile",
     fs_capacity_bytes=2 * 1024**3,
@@ -458,7 +462,7 @@ snapshot = client.create_snapshot_from_dockerfile(
 **TypeScript**
 
 ```ts
-const snapshot = await client.createSnapshotFromDockerfile(
+const snapshot = await sandboxes.createSnapshotFromDockerfile(
   "my-app",
   "Dockerfile",
   2_147_483_648,
@@ -473,7 +477,7 @@ const snapshot = await client.createSnapshotFromDockerfile(
 **Python**
 
 ```python
-snapshot = client.create_snapshot_from_dockerfile(
+snapshot = sandboxes.create_snapshot_from_dockerfile(
     "my-app",
     dockerfile="Dockerfile",
     fs_capacity_bytes=2 * 1024**3,
@@ -486,7 +490,7 @@ snapshot = client.create_snapshot_from_dockerfile(
 **TypeScript**
 
 ```ts
-const snapshot = await client.createSnapshotFromDockerfile(
+const snapshot = await sandboxes.createSnapshotFromDockerfile(
   "my-app",
   "Dockerfile",
   2_147_483_648,
@@ -500,7 +504,7 @@ const snapshot = await client.createSnapshotFromDockerfile(
 
 > [!TIP]
 >
-> Both the sync `SandboxClient` and the `AsyncSandboxClient` expose this method with the same arguments—`await client.create_snapshot_from_dockerfile(...)` on the async client.
+> Both the sync `Sandboxes` and the async `client.sandboxes` expose this method with the same arguments—`await client.sandboxes.create_snapshot_from_dockerfile(...)` on the async interface.
 
 ## Capture a snapshot from a running sandbox
 
@@ -509,7 +513,7 @@ Start a sandbox from an existing snapshot, install packages or prepare data, the
 **Python**
 
 ```python
-sb = client.create_sandbox(snapshot_id=base_snapshot_id, name="setup-box")
+sb = sandboxes.create_sandbox(snapshot_id=base_snapshot_id, name="setup-box")
 sb.run("pip install numpy pandas scikit-learn", timeout=180)
 sb.write("/opt/config.yaml", "model: gpt-5\n")
 
@@ -520,7 +524,7 @@ print(snapshot.id, snapshot.source_sandbox_id)
 sb.delete()
 
 # Boot fresh sandboxes pre-loaded with those dependencies
-with client.sandbox(snapshot_id=snapshot.id) as sb:
+with sandboxes.sandbox(snapshot_id=snapshot.id) as sb:
     sb.run("python -c 'import numpy; print(numpy.__version__)'")
     assert sb.read("/opt/config.yaml") == b"model: gpt-5\n"
 ```
@@ -528,7 +532,7 @@ with client.sandbox(snapshot_id=snapshot.id) as sb:
 **TypeScript**
 
 ```ts
-const running = await client.createSandbox(baseSnapshotId, { name: "setup-box" });
+const running = await sandboxes.createSandbox(baseSnapshotId, { name: "setup-box" });
 await running.run("pip install numpy pandas scikit-learn", { timeout: 180 });
 await running.write("/opt/config.yaml", "model: gpt-5\n");
 
@@ -537,7 +541,7 @@ console.log(snapshot.id, snapshot.source_sandbox_id);
 
 await running.delete();
 
-const sandbox = await client.createSandbox(snapshot.id);
+const sandbox = await sandboxes.createSandbox(snapshot.id);
 try {
   await sandbox.run("python -c 'import numpy; print(numpy.__version__)'");
   const cfg = await sandbox.read("/opt/config.yaml");
@@ -558,13 +562,13 @@ try {
 **Python**
 
 ```python
-> sb = client.create_sandbox(snapshot_name="ml-ready")
+> sb = sandboxes.create_sandbox(snapshot_name="ml-ready")
 ```
 >
 **TypeScript**
 
 ```ts
-> const sb = await client.createSandbox({ snapshotName: "ml-ready" });
+> const sb = await sandboxes.createSandbox({ snapshotName: "ml-ready" });
 ```
 >
 > Pass at most one of `snapshot_id` / `snapshot_name` (or `snapshotId` / `snapshotName` in TypeScript). Omit both to use `system/default:latest`.
@@ -634,28 +638,28 @@ Capturing memory from a **stopped** sandbox only works when that sandbox was cre
 
 ```python
 # List all snapshots in the workspace
-snapshots = client.list_snapshots()
+snapshots = sandboxes.list_snapshots()
 for s in snapshots:
     print(s.id, s.name, s.status)
 
 # Fetch a single snapshot by ID
-snapshot = client.get_snapshot("550e8400-e29b-41d4-a716-446655440000")
+snapshot = sandboxes.get_snapshot("550e8400-e29b-41d4-a716-446655440000")
 
 # Delete a snapshot (fails if any sandbox still references it)
-client.delete_snapshot(snapshot.id)
+sandboxes.delete_snapshot(snapshot.id)
 ```
 
 **TypeScript**
 
 ```ts
-const snapshots = await client.listSnapshots();
+const snapshots = await sandboxes.listSnapshots();
 for (const s of snapshots) {
   console.log(s.id, s.name, s.status);
 }
 
-const snapshot = await client.getSnapshot("550e8400-e29b-41d4-a716-446655440000");
+const snapshot = await sandboxes.getSnapshot("550e8400-e29b-41d4-a716-446655440000");
 
-await client.deleteSnapshot(snapshot.id);
+await sandboxes.deleteSnapshot(snapshot.id);
 ```
 
 > [!NOTE]
@@ -665,13 +669,13 @@ await client.deleteSnapshot(snapshot.id);
 **Python**
 
 ```python
-> page = client.list_snapshots(name_contains="ml", limit=100)
+> page = sandboxes.list_snapshots(name_contains="ml", limit=100)
 ```
 >
 **TypeScript**
 
 ```ts
-> const page = await client.listSnapshots({ nameContains: "ml", limit: 100 });
+> const page = await sandboxes.listSnapshots({ nameContains: "ml", limit: 100 });
 ```
 
 ## Stopped sandboxes
@@ -681,7 +685,7 @@ A stopped sandbox keeps its filesystem, and the next request wakes it automatica
 **Python**
 
 ```python
-sb = client.create_sandbox(snapshot_id=snapshot.id, name="my-vm")
+sb = sandboxes.create_sandbox(snapshot_id=snapshot.id, name="my-vm")
 sb.run("echo 'hello' > /tmp/state.txt")
 
 # Stop early to release resources. The idle timeout does this for you.
@@ -695,7 +699,7 @@ assert result.stdout.strip() == "hello"
 **TypeScript**
 
 ```ts
-const sb = await client.createSandbox(snapshot.id, { name: "my-vm" });
+const sb = await sandboxes.createSandbox(snapshot.id, { name: "my-vm" });
 await sb.run("echo 'hello' > /tmp/state.txt");
 
 await sb.stop();

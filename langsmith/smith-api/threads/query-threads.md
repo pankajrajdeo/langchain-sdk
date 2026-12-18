@@ -511,6 +511,12 @@ components:
           type: string
           format: uuid
           example: 018e4c7e-a9fb-7ef0-a5b6-6ea3a82e9327
+        last_end_time:
+          description: >-
+            `last_end_time` is the latest recorded trace end time in the thread
+            (RFC3339 date-time).
+          type: string
+          format: date-time
         last_error:
           description: >-
             `last_error` is a short error summary from the most recent failing

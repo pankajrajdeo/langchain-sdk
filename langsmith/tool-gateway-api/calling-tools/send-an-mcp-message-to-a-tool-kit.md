@@ -229,6 +229,24 @@ paths:
                 params:
                   arguments: {}
                   name: linear_list_issues
+            examples:
+              tools/call:
+                summary: Call a tool
+                value:
+                  id: 2
+                  jsonrpc: '2.0'
+                  method: tools/call
+                  params:
+                    arguments: {}
+                    name: linear_list_issues
+              tools/list:
+                summary: List tools
+                value:
+                  id: 1
+                  jsonrpc: '2.0'
+                  method: tools/list
+                  params: {}
+        description: One MCP JSON-RPC message
       responses:
         '200':
           description: JSON-RPC response.

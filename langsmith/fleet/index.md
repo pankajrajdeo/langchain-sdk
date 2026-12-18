@@ -90,7 +90,7 @@ Fleet uses the following approach to AI:
 
 > [!NOTE]
 >
-> **Self-hosting for Fleet is available in [beta](../release-stages.md).** For more information, see [Enable Fleet](../enable-self-hosted-fleet.md).
+> **Fleet is available on self-hosted LangSmith** with an Enterprise plan. For setup, see [Enable Fleet](../enable-self-hosted-fleet.md).
 
 ***
 

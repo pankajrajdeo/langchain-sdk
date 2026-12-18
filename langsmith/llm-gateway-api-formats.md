@@ -46,7 +46,7 @@ On LangSmith Cloud in the US region, each format uses the following base URL and
 
 ## Understand translation behavior
 
-The endpoint determines the format your application sends and receives. The model ID determines the upstream provider.
+The endpoint determines the format your application sends and receives. The model ID selects an upstream provider or a configured route.
 
 * When the provider supports the selected format natively, the gateway preserves that format.
 * Otherwise, the gateway translates the request into a format supported by the provider and translates the response back, including streaming responses.
@@ -113,11 +113,12 @@ For the full request and response schemas, see the [OpenAI Chat Completions API]
 
 ## Choose a model ID
 
-The model ID selects the provider and the credential that pays for the call. Model IDs work the same way in every format:
+The model ID selects a model or route. Model IDs work the same way in every format:
 
 * **Your own provider key**: `<provider>/<model>`, such as `openai/gpt-5.4-mini` or `azure/<deployment-name>`. The gateway calls the provider with the [provider key](llm-gateway-provider-authentication.md) stored in your workspace.
 * **Gateway Credits**: a hosted model slug, such as `moonshotai/kimi-k3`. [Gateway Credits](llm-gateway-credits.md) bill LangChain-hosted models to your LangSmith account, with no provider key required.
 * **Saved model configuration**: `custom/<name>`. The gateway uses the provider, model, and credentials from the saved [model configuration](llm-gateway-model-configurations.md).
+* **Model alias**: `alias/<name>`. The gateway selects a model using the workspace's [alias route](llm-gateway-fallbacks.md#use-a-model-alias).
 
 ### List models
 
@@ -140,13 +141,13 @@ curl https://gateway.smith.langchain.com/v1/models \
 }
 ```
 
-Pass an ID exactly as shown. The list omits providers without a configured provider key and models that your [model access policies](llm-gateway-model-access-policies.md) block. Saved model configurations do not appear in the list.
+Pass an ID exactly as shown. The list omits providers without a configured provider key and models that your [model access policies](llm-gateway-model-access-policies.md) block. The list includes model aliases in your workspace, but not saved model configurations.
 
 ## Read response metadata
 
 The gateway adds an `X-LangSmith-Gateway-Metadata` header to its responses. The header is a JSON object that describes how the gateway handled the request, such as the provider and model it called and whether a policy blocked the request. It contains no credentials or prompt and response content.
 
-To tell a gateway decision from a provider error, read two fields: `outcome` says how the request ended, such as `success`, `blocked`, or `upstream_error`, and `error_source` says whether a failure came from the caller (`request`), the provider (`upstream`), or the gateway (`internal`). When a [fallback chain](llm-gateway-fallbacks.md#investigate-fallback-attempts) runs, the header also lists each attempt.
+To tell a gateway decision from a provider error, read two fields: `outcome` says how the request ended, such as `success`, `blocked`, or `upstream_error`, and `error_source` says whether a failure came from the caller (`request`), the provider (`upstream`), or the gateway (`internal`). When a [model route](llm-gateway-fallbacks.md#investigate-fallback-attempts) runs, the header also lists each attempt.
 
 LangChain chat models in Python (`langchain-openai>=1.6.7` or `langchain-anthropic>=1.7.5`) attach the header to the model's run, so with [tracing](observability.md) on, the same details appear in the run's **Gateway** section.
 
@@ -169,7 +170,7 @@ To tell whether the gateway or the provider returned an error, read the `outcome
 * [Send your first LLM Gateway request](llm-gateway-first-request.md): make your first request and view its trace.
 * [How the gateway works](llm-gateway-how-it-works.md): what happens to each request, and which hostname to use in each region and on BYOC.
 * [Direct model access](llm-gateway-direct-model-access.md): bypass format translation and use provider-native APIs.
-* [Model fallbacks](llm-gateway-fallbacks.md): retry requests against backup models.
+* [Model routing](llm-gateway-fallbacks.md): define aliases, split traffic, and retry requests against backup models.
 
 ***
 

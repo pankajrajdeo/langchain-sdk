@@ -44,7 +44,7 @@ Either path produces a regular [agent](../langsmith/agent-registry.md#agent). It
 
 > [!TIP]
 >
-> The [`langchain-managed-deep-agents`](https://github.com/langchain-ai/langchain-skills/tree/main/skills/langchain-managed-deep-agents) skill helps your coding agent build, test, and deploy Managed Agents with the mda CLI. To install it, see [LangSmith skills](../langsmith/skills.md).
+> The [`langchain-managed-agents`](https://github.com/langchain-ai/langchain-skills/tree/main/skills/langchain-managed-agents) skill helps your coding agent build, test, and deploy Managed Agents with the mda CLI. To install it, see [LangSmith skills](../langsmith/skills.md).
 
 ## Get started with Studio
 
@@ -67,7 +67,7 @@ A code-defined managed agent is a project folder that contains the business logi
 > from tools.search import internet_search
 >
 > agent = define_deep_agent(
->     name="research-assistant",
+>     name="persistent-agent",
 >     model="openai:gpt-6.1-sol",
 >     tools=[internet_search],
 >     middleware=[log_tool_calls],

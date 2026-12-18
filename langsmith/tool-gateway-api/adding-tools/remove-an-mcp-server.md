@@ -1,6 +1,6 @@
 ---
 title: "Remove an MCP server"
-description: "Deletes an MCP server and its credential setup; shared OAuth connections are kept. Requires mcp-servers:delete for a workspace server. Call as yourself. Only the user who registered a personal server..."
+description: "Deletes an MCP server and its credential setup; shared OAuth connections are kept. Requires mcp-servers:delete for a workspace server. Call as yourself, or with a workspace API key that names no..."
 source: "https://docs.langchain.com/langsmith/tool-gateway-api/adding-tools/remove-an-mcp-server"
 category: "docs"
 tags: [docs, langsmith, tool-gateway-api, adding-tools, remove-an-mcp-server]
@@ -20,7 +20,7 @@ agent:
 
 # Remove an MCP server
 
-> Deletes an MCP server and its credential setup; shared OAuth connections are kept. Requires mcp-servers:delete for a workspace server. Call as yourself. Only the user who registered a personal server can delete it.
+> Deletes an MCP server and its credential setup; shared OAuth connections are kept. Requires mcp-servers:delete for a workspace server. Call as yourself, or with a workspace API key that names no user. Only the user who registered a personal server can delete it.
 
 ## OpenAPI
 
@@ -161,7 +161,8 @@ paths:
       description: >-
         Deletes an MCP server and its credential setup; shared OAuth connections
         are kept. Requires mcp-servers:delete for a workspace server. Call as
-        yourself. Only the user who registered a personal server can delete it.
+        yourself, or with a workspace API key that names no user. Only the user
+        who registered a personal server can delete it.
       operationId: deleteManagedToolsServer
       parameters:
         - description: Server ID

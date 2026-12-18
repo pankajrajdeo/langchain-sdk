@@ -26,9 +26,9 @@ agent:
 >
 > The LLM Gateway is in [beta](release-stages.md).
 
-The [LLM Gateway](llm-gateway.md) calls models across providers through one endpoint, authenticated with one [LangSmith API key](create-account-api-key.md). Instead of copying each provider's key into every app, your code uses one key and switches providers by changing the model ID, while LangSmith traces every call and applies your organization's spend limits.
+The [LLM Gateway](llm-gateway.md) calls models across providers through one endpoint. In your code, use one [LangSmith API key](create-account-api-key.md) and change the model ID to switch providers. The gateway traces model calls and applies your organization's [policies](llm-gateway-admin-setup.md#optional-set-policies).
 
-On this page, you send a request from the Simulator in the LangSmith UI and from your code. Then, view its trace in LangSmith.
+Follow the steps on this page to send a request from the Simulator in the LangSmith UI, send the same request from your code, and view its trace in LangSmith.
 
 > [!TIP]
 >
@@ -38,27 +38,25 @@ On this page, you send a request from the Simulator in the LangSmith UI and from
 
 ## Before you begin
 
-You need:
+Before you send your first request, make sure you have the following:
 
 * **Membership in a LangSmith organization on a paid plan.** On the Developer plan, the Simulator offers only LangChain-hosted models, which bill [Gateway Credits](llm-gateway-credits.md) instead of using a provider key.
 * **An API key for a model provider**, unless your workspace already has one. The Simulator shows which providers are already set up.
+* **A workspace-scoped LangSmith API key**, to call the gateway from your code. The workspace determines which provider keys and policies apply. A [personal access token (PAT)](llm-gateway-authentication.md#choose-a-key-type) uses its default workspace. A service key must be scoped to a single workspace. For details, see [Use a workspace-scoped key](llm-gateway-authentication.md#use-a-workspace-scoped-key).
 
 ## Run a request in the Simulator
 
 The Simulator sends a sample request through the gateway from your browser, so you can confirm your keys and model work before you change any code.
 
-The gateway uses two keys:
-
-* Your provider key stays in LangSmith as a [workspace secret](llm-gateway-provider-authentication.md#add-a-provider-key). The gateway uses it to call the provider.
-* Your gateway key is a LangSmith API key, starting with `lsv2_`, that your code sends to the gateway.
+The Simulator can authenticate requests with your signed-in LangSmith session. If it prompts for a gateway key, use a workspace-scoped LangSmith API key. Your provider key stays in LangSmith as a [workspace secret](llm-gateway-provider-authentication.md#add-a-provider-key).
 
 To run a request:
 
 1. In [LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-llm-gateway-first-request), go to **LLM Gateway** and select the **Simulator** tab.
-2. Under **Model routing**, select a model. **Needs key** on a model tile means your workspace has no key for that provider yet.
-3. Click **Run request**. If a key is missing, the Simulator prompts you for it before it sends the request.
+2. Under **Model routing**, select a model.
+3. Click **Run request**. If the provider key is missing and you can manage workspace secrets, the Simulator prompts you to add it before sending the request. If you do not have that permission, ask a workspace admin to add the key before you can run the request.
 
-The response appears below the request. If the request fails, note the error, and see [Troubleshoot](#troubleshoot).
+The response appears below the request. If the request fails, note the error, and see [Troubleshooting](#troubleshooting).
 
 ## Send a request from your code
 
@@ -76,7 +74,7 @@ To send a request:
    export LANGSMITH_GATEWAY_BASE_URL="https://gateway.smith.langchain.com/v1"
 ```
 
-   This is the US gateway. For another region, replace the hostname with your [regional gateway](llm-gateway-how-it-works.md#use-a-regional-gateway). On [BYOC](llm-gateway-how-it-works.md#use-a-byoc-data-plane), use your data plane URL followed by `/gateway/v1`. On [self-hosted LangSmith](llm-gateway-self-hosted.md#make-your-first-call), use your LangSmith URL followed by `/gateway/v1`.
+   The example uses the US gateway. For another region, replace the hostname with your [regional gateway](llm-gateway-how-it-works.md#use-a-regional-gateway). On [BYOC](llm-gateway-how-it-works.md#use-a-byoc-data-plane), use your data plane URL followed by `/gateway/v1`. On [self-hosted LangSmith](llm-gateway-self-hosted.md#make-your-first-call), use your LangSmith URL followed by `/gateway/v1`.
 
 2. [List the models](llm-gateway-api-formats.md#list-models) you can call:
 
@@ -100,7 +98,7 @@ To send a request:
 
 > [!TIP]
 >
-> This request uses the Chat Completions [API format](llm-gateway-api-formats.md). For the same request in Python or TypeScript, or in the Anthropic Messages or Responses format, select the format and language in the Simulator, then click the copy icon. The copied code already uses your deployment's gateway URL.
+> This request uses the Chat Completions [API format](llm-gateway-api-formats.md). For the same request in Python or TypeScript, or in the Anthropic Messages or Responses format, select the format and language in the Simulator, then click the copy icon. The copied code uses your deployment's gateway URL, but it does not use your browser session. Set `LANGSMITH_API_KEY` before running it.
 
 [LangChain](../langchain/overview.md) chat models and [Deep Agents](../deepagents/overview.md) need no code changes. Set `LANGSMITH_GATEWAY` to `true` alongside `LANGSMITH_API_KEY`, and every supported chat model in the process calls the gateway in its provider's native API format. For details, see [Direct model access](llm-gateway-direct-model-access.md#configure-langchain-and-deep-agents).
 
@@ -108,7 +106,7 @@ To send a request:
 
 In the Simulator, click **View trace** next to the response. Requests from your code appear in the same **Traces** tab of **LLM Gateway**. By default, a trace records metadata such as token counts and cost. For more information, see [View LLM Gateway traces](llm-gateway-traces.md).
 
-## Troubleshoot
+## Troubleshooting
 
 For `401` and `403` errors, see [Fix authentication errors](llm-gateway-authentication.md#fix-authentication-errors). For `424` errors, see [Fix provider credential errors](llm-gateway-provider-authentication.md#fix-provider-credential-errors).
 
@@ -124,7 +122,7 @@ The Simulator signals missing permissions without an error code:
 Now that you can send requests through the gateway, explore its other capabilities:
 
 * [Set a spend limit](llm-gateway-spend-policies.md): cap spend by organization, workspace, API key, or user.
-* [Add model fallbacks](llm-gateway-fallbacks.md): retry failed requests on backup models, and test the chain in the Simulator.
+* [Configure model routing](llm-gateway-fallbacks.md): set up backup models in the **Model Routing** tab.
 * [API formats](llm-gateway-api-formats.md): send Chat Completions, Messages, or Responses requests.
 * [Set up coding agents](llm-gateway-coding-agents.md): route Claude Code, Codex, Gemini CLI, or Deep Agents Code through the gateway.
 * [Gateway Credits](llm-gateway-credits.md): call LangChain-hosted models without a provider key.

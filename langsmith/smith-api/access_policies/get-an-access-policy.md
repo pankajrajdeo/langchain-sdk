@@ -720,9 +720,11 @@ components:
       enum:
         - resource_tag_key
         - root_run_metadata
+        - root_run_ls_user_id
       x-enum-varnames:
         - AbacAttributeNameResourceTagKey
         - AbacAttributeNameRootRunMetadata
+        - AbacAttributeNameRootRunLSUserID
     authz_internal.AbacOperator:
       type: string
       enum:
