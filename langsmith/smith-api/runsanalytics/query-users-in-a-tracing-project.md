@@ -297,13 +297,12 @@ components:
             a LangSmith filter expression evaluated
 
             against each root run; users with no matching root run are not
-            returned. For example: eq(status, "error").
+            returned. For example: status:error.
 
-            See
-            https://docs.langchain.com/langsmith/trace-query-syntax#filter-query-language
+            See https://docs.langchain.com/langsmith/filter-traces#query-syntax
             for syntax.
           type: string
-          example: eq(status, "error")
+          example: status:error
         max_start_time:
           description: >-
             MaxStartTime is an exclusive upper bound on root start time;

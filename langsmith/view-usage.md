@@ -28,10 +28,10 @@ LangSmith provides several views into your [organization's](administration-overv
 
 | View | Where to find it | Who can see it | Plan availability |
 | - | - | - | - |
-| [Usage graph](#usage-graph) | **Enterprise**: Settings > Usage > Usage graph **Self-serve**: Settings > Billing > Usage graph | All org members | All plans |
-| [Granular usage](#granular-usage) | **Enterprise**: Settings > Usage > Granular usage **Self-serve**: Settings > Billing > Granular usage | All org members | All plans |
-| [Contract usage](#contract-usage) | **Enterprise**: Settings > Usage > Contract usage **Self-serve**: Settings > Billing > Contract usage | Members with `organization:billing:read` (Organization Admin and Operator by default) | Enterprise only |
-| [Invoices](#invoices) | Settings > Billing > Invoices | All org members | Self-serve Cloud only |
+| [Usage graph](#usage-graph) | Settings > Organization > Usage Dashboard > Monthly Usage | All org members | All plans |
+| [Granular usage](#granular-usage) | Settings > Organization > Usage Dashboard > Granular Usage | All org members | All plans |
+| [Contract usage](#contract-usage) | Settings > Organization > Contract Usage (Enterprise) or Credit Usage (self-serve) | Members with `organization:billing:read` (Organization Admin and Operator by default) | Enterprise, and self-serve Cloud with prepaid Gateway Credits |
+| [Invoices](#invoices) | Settings > Organization > Invoices | All org members | Self-serve Cloud only |
 | [Evaluator spend](evaluator-spend.md) | Evaluators page, evaluator detail | All workspace members | Tracked weekly, resetting at Monday 12AM UTC, separate from the monthly billing period below |
 | [LLM Gateway spend](llm-gateway-monitoring.md) | LLM Gateway > Usage | Workspace members with `runs:read-stats` and `projects:read` | Plus and Enterprise |
 
@@ -39,7 +39,7 @@ LangSmith provides several views into your [organization's](administration-overv
 
 The usage graph shows aggregate trace consumption for your [organization](administration-overview.md#organizations), broken down by [workspace](administration-overview.md#workspaces). It covers the current billing period and does not show spend—for spend, refer to the invoice.
 
-Navigate to **Settings** > **Billing and Usage** > **Usage Graph**.
+Navigate to **Settings** > **Organization** > **Usage Dashboard**, and select the **Monthly Usage** tab.
 
 ### Billable metrics
 
@@ -59,9 +59,9 @@ For more details on trace retention tiers, refer to [Data retention](usage-and-b
 
 ## Contract usage
 
-Enterprise customers with prepaid commitments can view how much of their contract has been consumed.
+Contract usage shows how much of a prepaid commitment your organization has consumed. Enterprise organizations see it as **Contract Usage**. Self-serve Cloud organizations that bought prepaid [Gateway Credits](llm-gateway-credits.md) see the same view as **Credit Usage**.
 
-Navigate to **Settings** > **Usage Configuration** > **Contract Usage**.
+Navigate to **Settings** > **Organization** > **Contract Usage** on Enterprise, or **Settings** > **Organization** > **Credit Usage** on self-serve plans.
 
 This view shows:
 
@@ -72,7 +72,7 @@ This view shows:
 
 > [!NOTE]
 >
-> Contract usage requires the [`organization:billing:read` permission](organization-workspace-operations.md) and is only available to Enterprise customers with prepaid commitments.
+> Contract usage requires the [`organization:billing:read` permission](organization-workspace-operations.md). It appears only for organizations with an Enterprise contract or prepaid Gateway Credits.
 
 > [!NOTE]
 >
@@ -86,7 +86,7 @@ This view shows:
 
 Invoices are available on **self-serve Cloud plans only**. Enterprise Cloud organizations have a separate usage view for tracking spend.
 
-Navigate to **Settings** > **Billing and Usage** > **Invoices** to see how your usage translates to spend. The first invoice shown is a draft of your current month's invoice, reflecting your running spend to date.
+Navigate to **Settings** > **Organization** > **Invoices** to see how your usage translates to spend. The first invoice shown is a draft of your current month's invoice, reflecting your running spend to date.
 
 ## Granular usage
 
@@ -96,7 +96,7 @@ Granular usage gives trace counts broken down by a dimension you choose (workspa
 >
 > Granular usage attributes trace counts, which determine your LangSmith trace charges. It does not attribute model spend. To charge back model spend for requests routed through the LLM Gateway, see [Attribute spend for chargebacks](llm-gateway-monitoring.md#attribute-spend-for-chargebacks). For model costs recorded on other traces, see [Cost tracking](cost-tracking.md).
 
-Navigate to **Settings** > **Billing and Usage** > **Granular Usage**, or use the [granular usage API](granular-usage.md).
+Navigate to **Settings** > **Organization** > **Usage Dashboard**, and select the **Granular Usage** tab, or use the [granular usage API](granular-usage.md).
 
 ### What "traces" means here
 
@@ -115,18 +115,20 @@ Self-hosted LangSmith has a different set of usage views available compared to [
 | **Feature** | **Self-hosted availability** |
 | - | - |
 | Granular usage (trace attribution) | Available. For version requirements, see [Granular billable usage](granular-usage.md). |
-| Usage graph (aggregate traces) | Available. For version requirements, see [Aggregate usage on Self-hosted](#aggregate-usage-on-self-hosted). |
+| Usage graph (aggregate traces) | Available with an online license. See [Aggregate usage on Self-hosted](#aggregate-usage-on-self-hosted). |
 | Contract usage | Available unless running in offline (air-gapped) mode. See [Billing telemetry](self-host-egress.md#billing-telemetry). |
 | Invoices and payment management | Not available (billing is handled outside LangSmith) |
 
 ### Aggregate usage on Self-hosted
 
-The usage graph is available on Self-hosted running Helm chart 0.9.5 or later. LangSmith automatically generates and syncs organization usage charts, available under **Settings** > **Usage and billing** > **Usage graph**:
+The usage graph is available on Self-hosted running Helm chart 0.9.5 or later with an online license. LangSmith automatically generates and syncs organization usage charts, available under **Settings** > **Organization** > **Usage Dashboard** > **Monthly Usage**:
 
 * **Usage by Workspace**: trace counts (root runs) per workspace
 * **Organization Usage**: total trace counts across the organization
 
 Charts refresh every 5 minutes to include new workspaces and are not editable.
+
+Installations with an offline (air-gapped) license do not show the usage graph, because it reads data from `beacon.langchain.com`. For details, see [Billing telemetry](self-host-egress.md#billing-telemetry). Use [Granular usage](#granular-usage) to view usage recorded in your installation instead.
 
 For programmatic access to trace counts, see [View trace counts across your organization](self-host-organization-charts.md).
 

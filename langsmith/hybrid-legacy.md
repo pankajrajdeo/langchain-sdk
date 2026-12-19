@@ -1,5 +1,5 @@
 ---
-title: "Setup guide (legacy)"
+title: "Hybrid (legacy)"
 description: "Legacy hybrid deployment model with a LangChain-managed control plane and a self-managed data plane."
 source: "https://docs.langchain.com/langsmith/hybrid-legacy"
 category: "docs"
@@ -18,7 +18,7 @@ agent:
 > Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-# Setup guide (legacy)
+# Hybrid (legacy)
 
 > Legacy hybrid deployment model with a LangChain-managed control plane and a self-managed data plane.
 

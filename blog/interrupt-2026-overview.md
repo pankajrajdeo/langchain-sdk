@@ -11,5 +11,5 @@ tags: [blog, interrupt-2026-overview]
 # Everything we shipped at Interrupt
 
 - **Accelerating the agent development lifecycle.** LangSmith Engine watches your production traces, clusters failures, and opens PRs with fixes so you can spend time reviewing improvements, not hunting for them.
-- **Managing the infrastructure so you don't have to.** Managed Deep Agents, SmithDB (up to 15x faster on core LangSmith workloads), and Sandboxes GA give teams a path from local prototype to production without stitching together the runtime layer themselves.
+- **Managing the infrastructure so you don't have to.** LangSmith Managed Agents, SmithDB (up to 15x faster on core LangSmith workloads), and Sandboxes GA give teams a path from local prototype to production without stitching together the runtime layer themselves.
 - **Observability and governance ship together now.** Messages View makes multi-turn traces readable at a glance, Context Hub versions the instructions and policies your agents follow, and LLM Gateway enforces spend limits and redacts PII before requests leave your environment.

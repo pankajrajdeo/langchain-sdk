@@ -22,7 +22,7 @@ agent:
 
 > Call raven-1, LangChain's trajectory model, through OpenRouter's Decisions API with an OpenRouter API key and no LangSmith account.
 
-**raven-1** is LangChain's trajectory model. Given an agent [trajectory](observability-concepts.md#trajectories) and typed questions, it returns an answer to each question, with evidence quoted from the trajectory. You can call raven-1 on [OpenRouter](https://openrouter.ai) with an OpenRouter API key, without a LangSmith account. raven-1 accepts the [LangSmith trajectory format](#langsmith-trajectory-format) and four other formats: OpenAI Chat Completions, OpenAI Responses, Anthropic Messages, and ATIF.
+**raven-1** is LangChain's trajectory model. Given an agent [trajectory](observability-concepts.md#trajectories) and typed questions, it returns an answer to each question, with evidence quoted from the trajectory. You can call raven-1 on [OpenRouter](https://openrouter.ai/langchain/raven-1) with an OpenRouter API key, without a LangSmith account. raven-1 accepts the [LangSmith trajectory format](#langsmith-trajectory-format) and four other formats: OpenAI Chat Completions, OpenAI Responses, Anthropic Messages, and ATIF.
 
 To call raven-1 with your LangSmith account instead, see [Use raven-1 on LLM Gateway](trajectory-model-llm-gateway.md). To evaluate threads stored in LangSmith without writing code, see [trajectory model evaluators](online-evaluations-trajectory-model.md).
 
@@ -323,8 +323,12 @@ The error's `detail` starts with the acceptance rule for every format, then list
 
 * **Questions**: 1 to 10 per request, and at most 500 tokens per question, including its instructions and criteria. Requests past either limit are rejected with a 422.
 * **Trajectory length**: Up to 5 million tokens, within the request size limit. raven-1 answers from the passages most relevant to your questions.
-* **Request size**: 40 MB. Larger requests are rejected with a 413.
+* **Request size**: 40 MB. OpenRouter may enforce a lower limit.
 * **Model**: An unknown `model` value is rejected.
+
+## Pricing
+
+Check the [raven-1 model listing on OpenRouter](https://openrouter.ai/langchain/raven-1) for current pricing and availability. For how OpenRouter bills usage, see [OpenRouter pricing](https://openrouter.ai/pricing).
 
 ## Data handling
 

@@ -14,6 +14,6 @@ tags: [blog, design-agent]
 - **Give the agent a designer’s computer.** Every Slack thread gets its own sandbox where the agent keeps the project between turns, works across a video engine, image tools, and a shared canvas, and inspects its own renders.
 - **Delete rules when the model improves.** Rules that make up for a model’s weaknesses expire, so keep the design principles and remove the workarounds as models get better.
 - **Long-running agents need multiplayer UX.** Big jobs run for hours on async subagents, so the Slack thread shows the plan, live progress, and an approval before anything ships, and anyone on the team can steer the agent mid-run.
-- **You can fork it.** The open-source repo has the full harness, and Managed Deep Agents deploys it to your team’s Slack.
+- **You can fork it.** The open-source repo has the full harness, and LangSmith Managed Agents deploys it to your team’s Slack.
 
 ‍

@@ -131,7 +131,7 @@ Drilling down on these [event sources](https://www.langchain.com/blog/what-weve-
 
 > 📖 [GTM Agent](https://www.youtube.com/watch?v=ID6SE3eY3PY) runs a weekly job, set by its developers, that compacts each rep's saved style and writing preferences so it gets better at writing on their behalf over time.
 
-1. **Agent schedules:** These triggers are configured by the agent: it uses a tool to [schedule its own runs](../langsmith/python/managed-deep-agents-schedules.md) to keep making progress toward its goal, and adjusts them in response to feedback, like changing the frequency of a report. When the agent sets these on its own initiative, it's being proactive, which we cover below.
+1. **Agent schedules:** These triggers are configured by the agent: it uses a tool to [schedule its own runs](../langsmith/python/managed-agents-schedules.md) to keep making progress toward its goal, and adjusts them in response to feedback, like changing the frequency of a report. When the agent sets these on its own initiative, it's being proactive, which we cover below.
 
 > 📖 [Harmonic](https://www.langchain.com/blog/customers-harmonic), a startup discovery platform for venture capitalists, builds self-scheduling into its research agent, [Scout](https://harmonic.ai/scout). An investor describes a recurring job in plain language, like "every Monday, show me the deals our competitors made last week," and Scout [schedules itself](https://support.harmonic.ai/en/articles/15861097-schedule-a-scout) to run it on that cadence and deliver the corresponding report.
 
@@ -223,7 +223,7 @@ One way to picture the split is a **doctor and a hospital**. Your agent's **harn
 
 Even the best doctor cannot run a practice out of their head. The hospital's operations handle everything else: a front desk to check patients in and book follow-ups, a triage board that puts urgent cases ahead of routine checkups, medical records that preserve every step across outages or a three-day wait for approval, and monitors so anyone can check on the case. Those operations are the agent's **runtime**.
 
-A hospital also gives its doctors the equipment and facilities to do the work, from stethoscopes and X-ray machines to an operating room. For an agent, that's its **environment**: the sandboxes, connections, and filesystems it works with. Together, the runtime and the environment make up the **infrastructure**. A hospital runs all of it under one roof, and [LangSmith Managed Agents](../langsmith/python/managed-deep-agents-overview.md) plays that role for persistent agents, bundling the harness and the infrastructure into one product. We cover each layer below, starting with the harness.
+A hospital also gives its doctors the equipment and facilities to do the work, from stethoscopes and X-ray machines to an operating room. For an agent, that's its **environment**: the sandboxes, connections, and filesystems it works with. Together, the runtime and the environment make up the **infrastructure**. A hospital runs all of it under one roof, and [LangSmith Managed Agents](../langsmith/python/managed-agents-overview.md) plays that role for persistent agents, bundling the harness and the infrastructure into one product. We cover each layer below, starting with the harness.
 
 ![Hospital analogy: the doctor maps to Deep Agents (harness), hospital operations to Agent Server (runtime), medical equipment to the agent environment, and the hospital to LangSmith Managed Agents](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b18355352dc5912e68b0359_fig-runtime-analogy-v10.png)
 
@@ -318,7 +318,7 @@ For a persistent agent, streaming has to be decoupled from execution. Someone mi
 
 Deep Agents and Agent Server provide a harness that manages context and the runtime that keeps the agent available, durable, and steerable, with schedules, memory, and a way into the places people work.
 
-[LangSmith Managed Agents](../langsmith/python/managed-deep-agents-overview.md) tightly bundles the Deep Agents harness and the Agent Server runtime into one product, along with the higher-level building blocks persistent agents need out of the box.
+[LangSmith Managed Agents](../langsmith/python/managed-agents-overview.md) tightly bundles the Deep Agents harness and the Agent Server runtime into one product, along with the higher-level building blocks persistent agents need out of the box.
 
 In the hospital analogy, Managed Agents is the hospital itself. Along with the doctor and the hospital's operations, it supplies the equipment and facilities, like an operating room: a safe, isolated space for tests and high-risk procedures. For an agent, that's its environment: the sandboxes, connections, and filesystems it works with.
 
@@ -332,13 +332,13 @@ Combining the harness and the infrastructure in one product also unlocks capabil
 
 A persistent agent needs to live where your team already works. Wiring an agent into a messaging app normally means writing a lot of glue code: verifying incoming webhooks, mapping each conversation to the right agent thread, identifying who sent each message, and routing replies back to the right place.
 
-A [channel](../langsmith/python/managed-deep-agents-channels.md) handles all of that for you, either through a prebuilt integration like Slack or a custom channel for any service that sends webhooks. Messages automatically start or continue the right thread, replies go back to the same conversation, and if the same person sends a follow-up while the agent is still working, it steers the active run at its next model call while messages from teammates wait their turn.
+A [channel](../langsmith/python/managed-agents-channels.md) handles all of that for you, either through a prebuilt integration like Slack or a custom channel for any service that sends webhooks. Messages automatically start or continue the right thread, replies go back to the same conversation, and if the same person sends a follow-up while the agent is still working, it steers the active run at its next model call while messages from teammates wait their turn.
 
 #### Connections
 
 When an entire team shares one persistent agent, giving every user the same API key breaks down fast: either everyone sees each other's private data, or you have to build an entire OAuth backend (callback routes, token storage, refresh logic, and sign-in screens) just to act on each person's behalf.
 
-A [connection](../langsmith/python/managed-deep-agents-connections.md) handles that for you. It links your agent to external services like GitHub, Notion, or remote MCP servers while keeping credentials in LangSmith instead of your codebase. Each connection can be:
+A [connection](../langsmith/python/managed-agents-connections.md) handles that for you. It links your agent to external services like GitHub, Notion, or remote MCP servers while keeping credentials in LangSmith instead of your codebase. Each connection can be:
 
 - **Agent-owned:** one shared key or service account for team-wide tools
 - **User-owned:** automatically using the credentials of whoever triggered the run, so Alice only sees Alice's docs and Bob only sees Bob's
@@ -347,18 +347,18 @@ For OAuth services, Managed Agents runs the whole sign-in round-trip automatical
 
 #### Schedules and self-scheduling tools
 
-An always-on agent needs both predictable routines and the ability to follow up on its own work. Managed Agents builds on Agent Server's scheduling API so you can declare fixed recurring [schedules](../langsmith/python/managed-deep-agents-schedules.md) right inside your project folder (like a weekday morning digest or a nightly cleanup) and have them provisioned automatically on deploy.
+An always-on agent needs both predictable routines and the ability to follow up on its own work. Managed Agents builds on Agent Server's scheduling API so you can declare fixed recurring [schedules](../langsmith/python/managed-agents-schedules.md) right inside your project folder (like a weekday morning digest or a nightly cleanup) and have them provisioned automatically on deploy.
 
 It also exposes a runtime scheduling API (`runtime.schedules`) that you can wrap in tools, letting the agent create its own one-time or recurring schedules mid-conversation for reminders or progress check-ins. Because Managed Agents connects schedules with channels and caller identity, a schedule created from a Slack thread automatically inherits both, running in that person's context and posting its follow-up right back into the same conversation when it fires.
 
 #### Managed memory
 
-Because the runtime knows who is calling on every run, Managed Agents lets you opt into durable, [Context Hub](../langsmith/use-the-context-hub.md)-backed [memory](../langsmith/python/managed-deep-agents-memory.md) across two independent layers:
+Because the runtime knows who is calling on every run, Managed Agents lets you opt into durable, [Context Hub](../langsmith/use-the-context-hub.md)-backed [memory](../langsmith/python/managed-agents-memory.md) across two independent layers:
 
 - **Agent memory** for team-wide conventions everyone benefits from
 - **User memory** scoped to each user so personal preferences never bleed across teammates
 
-LangSmith Context Hub provides version-controlled, environment-aware management of the instructions and skills your agents use in production. Pair user memory with a nightly schedule and your agent can run [dreaming](../langsmith/python/managed-deep-agents-dreaming.md) over each person's recent traces to learn from previous interactions.
+LangSmith Context Hub provides version-controlled, environment-aware management of the instructions and skills your agents use in production. Pair user memory with a nightly schedule and your agent can run [dreaming](../langsmith/python/managed-agents-dreaming.md) over each person's recent traces to learn from previous interactions.
 
 #### Sandboxes
 
@@ -372,7 +372,7 @@ Keeping them separate means a sandbox crash never wipes the agent's durable stat
 
 [LangSmith Sandboxes](../langsmith/sandboxes.md) spin up these isolated environments on demand and sleep through idle periods so you are not paying for compute while an agent waits between runs. They boot quickly from saved [snapshots](../langsmith/sandbox-snapshots.md) (reusable images with your packages and tools already installed), and an [auth proxy](../langsmith/sandbox-auth-proxy.md) injects credentials onto outbound requests from outside the sandbox so agent-written code can never read or leak your API keys.
 
-In Managed Agents, [adding a sandbox](../langsmith/python/managed-deep-agents-sandboxes.md) takes a `sandbox/` folder in your project, and each thread gets its own LangSmith Sandbox, cloned from a snapshot that is built from your setup script on deploy.
+In Managed Agents, [adding a sandbox](../langsmith/python/managed-agents-sandboxes.md) takes a `sandbox/` folder in your project, and each thread gets its own LangSmith Sandbox, cloned from a snapshot that is built from your setup script on deploy.
 
 ![Agent-written code runs in an isolated sandbox seeded from a snapshot, with a credential proxy adding credentials to outbound requests](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b179de1e04c9af91892211e_6b179c412be67ed434c38e00_persistent-agents-fig-sandbox.png)
 
@@ -385,7 +385,7 @@ You can assemble these layers yourself with Deep Agents and Agent Server. In **M
 - **Learns over time.** Shared agent memory, private per-user memory, and Markdown skills carry learning across runs, and a nightly schedule can run dreaming over recent traces to keep memory up to date.
 - **Multiplayer and multi-surface.** Channels bring the agent into Slack and webhook surfaces with per-person steering, and user-owned connections let an entire team share one agent while respecting each person's own permissions.
 
-You can start building with [Managed Agents](../langsmith/python/managed-deep-agents-overview.md), or deploy our [Persistent Agent template](https://github.com/langchain-samples/Persistent-Agent) in a few clicks.
+You can start building with [Managed Agents](../langsmith/python/managed-agents-overview.md), or deploy our [Persistent Agent template](https://github.com/langchain-samples/Persistent-Agent) in a few clicks.
 
 ## Observed behavior
 
@@ -492,6 +492,6 @@ Making persistent agents reliable in production means treating **designed**, **o
 - Observing its multi-day traces and delayed outcomes tells you whether its evolving memory is driving real progress or quiet drift, and feeds verified fixes back into the harness.
 - Governing it outside the prompt, with scoped identities, isolated credentials, and hard policy boundaries, gives you the confidence to let it act when nobody is watching.
 
-We built [LangSmith](https://www.langchain.com/langsmith) for this entire loop. To start fast, deploy our [Persistent Agent template](https://github.com/langchain-samples/Persistent-Agent) with [Managed Agents](../langsmith/python/managed-deep-agents-overview.md), which bundles the harness, infrastructure, channels, connections, schedules, and memory in one project. If you want full control over every layer, build with [Deep Agents](../deepagents/overview.md) and deploy on [LangSmith Agent Server](../langsmith/agent-server.md).
+We built [LangSmith](https://www.langchain.com/langsmith) for this entire loop. To start fast, deploy our [Persistent Agent template](https://github.com/langchain-samples/Persistent-Agent) with [Managed Agents](../langsmith/python/managed-agents-overview.md), which bundles the harness, infrastructure, channels, connections, schedules, and memory in one project. If you want full control over every layer, build with [Deep Agents](../deepagents/overview.md) and deploy on [LangSmith Agent Server](../langsmith/agent-server.md).
 
 You can try it today with a free one-month trial of LangSmith Plus.

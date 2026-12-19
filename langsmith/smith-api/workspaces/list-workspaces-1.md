@@ -232,20 +232,20 @@ paths:
           in: query
           schema:
             type: string
-            default: display_name
             enum:
               - display_name
               - created_at
+            default: display_name
             title: Sort By
         - description: Sort direction
           name: sort_order
           in: query
           schema:
             type: string
-            default: asc
             enum:
               - asc
               - desc
+            default: asc
             title: Sort Order
       responses:
         '200':

@@ -298,6 +298,13 @@ components:
           $ref: '#/components/schemas/data_planes.DataPlaneFleetOIDCSettings'
         id:
           type: string
+        image_registry:
+          description: >-
+            ImageRegistry is the customer's repository a GCP data plane pulls
+            LangSmith's images from. Omitted when it pulls them from LangSmith's
+            registry.
+          allOf:
+            - $ref: '#/components/schemas/data_planes.DataPlaneImageRegistry'
         ingress:
           $ref: '#/components/schemas/data_planes.DataPlaneIngressSettings'
         maintenance_window:
@@ -622,6 +629,28 @@ components:
         gcp_project_id:
           description: ProjectID is the customer project that hosts the data plane.
           type: string
+        image_registry:
+          description: >-
+            ImageRegistry is an Artifact Registry Docker repository in
+            gcp_project_id
+
+            that LangSmith copies its images into, for the data plane to pull
+            them
+
+            from. The customer creates it. With byoiam_enabled, the customer
+            also
+
+            creates the langsmith-image-mirror service account and gives it
+
+            roles/artifactregistry.writer on the repository; otherwise LangSmith
+
+            grants that. LangSmith never deletes images from it. Until a rollout
+
+            first copies the images, the data plane pulls them from LangSmith's
+
+            registry. Omit it to always pull from LangSmith's registry.
+          allOf:
+            - $ref: '#/components/schemas/data_planes.DataPlaneImageRegistry'
         mtu_bytes:
           description: >-
             MTUBytes is the VPC network's MTU, 1300 to 8896, for example 1440 to
@@ -774,6 +803,21 @@ components:
           type: object
           additionalProperties:
             type: string
+    data_planes.DataPlaneImageRegistry:
+      type: object
+      required:
+        - location
+        - repository_id
+      properties:
+        location:
+          description: Location is the repository's location, such as us-central1.
+          type: string
+        repository_id:
+          description: >-
+            RepositoryID is the repository's ID: 1 to 63 lowercase letters,
+            digits or hyphens, starting with a letter and ending with a letter
+            or digit.
+          type: string
     data_planes.DataPlaneIngressSettings:
       type: object
       properties:

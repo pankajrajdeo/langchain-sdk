@@ -347,13 +347,15 @@ components:
           type: boolean
         openapi:
           description: >-
-            New OpenAPI 3.0 or 3.1 document of an OpenAPI server, as JSON or
-            YAML text or a JSON object, up to 10 MB. Set this or openapi_url.
+            New OpenAPI 3.0 or 3.1 document, or Google API Discovery document,
+            of an OpenAPI server, as JSON or YAML text or a JSON object, up to
+            10 MB, or a JSON document up to 25 MB, the request size limit, cut
+            down to operations. Set this or openapi_url.
           type: string
         openapi_url:
           description: >-
-            HTTPS URL to fetch the new OpenAPI document from. Set this or
-            openapi.
+            HTTPS URL to fetch the new OpenAPI document from, up to 10 MB, or 48
+            MB for a JSON document. Set this or openapi.
           type: string
           example: https://api.example.com/openapi.json
         operations:

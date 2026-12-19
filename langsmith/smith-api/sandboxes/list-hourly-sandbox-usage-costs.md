@@ -258,10 +258,10 @@ paths:
           in: query
           schema:
             type: string
-            default: HOUR
             enum:
               - HOUR
               - RESOURCE
+            default: HOUR
             title: Granularity
         - description: Opaque pagination cursor
           name: cursor

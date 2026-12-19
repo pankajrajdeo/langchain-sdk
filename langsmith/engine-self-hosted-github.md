@@ -424,7 +424,8 @@ Do not change `ENGINE_GITHUB_WEB_BASE_URL` on an existing connected deployment a
 ## See also
 
 * [Connect Engine to your repository](engine-repositories.md): Connect repositories once the GitHub App is configured.
-* [Engine on self-hosted and BYOC](engine-self-hosted.md): Install Engine and choose how it runs its models.
+* [Engine on self-hosted LangSmith](engine-self-hosted.md): Install Engine and choose how it runs its models.
+* [Engine on BYOC](engine-byoc.md): Set up Engine on your data plane.
 * [Engine security](engine-security.md): How Engine handles your data and repository access.
 
 ***

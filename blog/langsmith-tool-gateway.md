@@ -131,7 +131,7 @@ LangSmith Tool Gateway provides an easy, streamlined path to adding a new tool s
 2. **Add a server.** Register an MCP server URL or turn on a built-in.
 3. **Connect your account for each tool.** Sign in once, or save an API key.
 4. **Build a kit.** Pick the tools your agent needs. You get one MCP URL.
-5. **Point your client at the kit URL.** Tool Gateway works with any MCP client, including [LangChain](../langchain/mcp.md), [Deep Agents](../deepagents/overview.md), [Managed Deep Agents](../langsmith/python/managed-deep-agents-overview.md), Claude Code, and Cursor.
+5. **Point your client at the kit URL.** Tool Gateway works with any MCP client, including [LangChain](../langchain/mcp.md), [Deep Agents](../deepagents/overview.md), [LangSmith Managed Agents](../langsmith/python/managed-agents-overview.md), Claude Code, and Cursor.
 
 [Use this quickstart to start today](../langsmith/tool-gateway-quickstart.md)
 

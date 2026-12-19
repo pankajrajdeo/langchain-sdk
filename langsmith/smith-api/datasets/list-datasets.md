@@ -296,10 +296,10 @@ paths:
           in: query
           schema:
             type: string
-            default: desc
             enum:
               - asc
               - desc
+            default: desc
             title: Sort Order
         - description: Maximum number of datasets to return.
           name: page_size

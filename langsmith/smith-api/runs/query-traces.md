@@ -28,8 +28,9 @@ Traces are scanned within a `start_time` window: `min_start_time` defaults to 24
 
 Supports filters (`trace_filter`, `tree_filter`), cursor pagination (`cursor`), and field projection (`selects`).
 
-Use `trace_filter` to match root-run fields and supported trace-wide aggregates. For example, `total_tokens:>100` uses the token total for the entire trace, not just the root run. Use `tree_filter` to require a matching run anywhere in the trace, including the root. If you supply both, both must match. On deployments that support v2 filter syntax, for example, use `status:error` in `trace_filter` and `run_type:tool` in `tree_filter` to find failed traces that contain a tool run.
-On deployments that route queries to the legacy backend, v2 filter expressions return HTTP 501. Use [legacy function-style filters](../../trace-query-syntax.md#filter-query-language) instead.
+Use `trace_filter` to match root-run fields and supported trace-wide aggregates. For example, `total_tokens:>100` uses the token total for the entire trace, not just the root run. Use `tree_filter` to require a matching run anywhere in the trace, including the root. If you supply both, both must match. For example, use `status:error` in `trace_filter` and `run_type:tool` in `tree_filter` to find failed traces that contain a tool run.
+
+**Self-hosted LangSmith.** If your deployment uses the legacy query backend, use [legacy function-style filters](../../trace-query-syntax.md#filter-query-language). V2 filters return HTTP 501 on these deployments.
 
 `ai_search` cannot be combined with `sem_filter`. With full AI search enabled, `ai_search` translates natural language into query filters and time bounds and cannot be combined with explicit filter expressions. Otherwise, `ai_search` retains legacy semantic-only behavior. Use `sem_filter` for semantic-only matching combined with structured filters. AI search requires organization consent.
 When semantic matching is needed, `Accept: text/event-stream` is required; requests without it return 406. AI search is unavailable on deployments that route queries to the v1 backend and returns 501 there.
@@ -231,14 +232,14 @@ paths:
         aggregates. For example, `total_tokens:>100` uses the token total for
         the entire trace, not just the root run. Use `tree_filter` to require a
         matching run anywhere in the trace, including the root. If you supply
-        both, both must match. On deployments that support v2 filter syntax, for
-        example, use `status:error` in `trace_filter` and `run_type:tool` in
-        `tree_filter` to find failed traces that contain a tool run.
+        both, both must match. For example, use `status:error` in `trace_filter`
+        and `run_type:tool` in `tree_filter` to find failed traces that contain
+        a tool run.
 
-        On deployments that route queries to the legacy backend, v2 filter
-        expressions return HTTP 501. Use [legacy function-style
-        filters](https://docs.langchain.com/langsmith/trace-query-syntax#filter-query-language)
-        instead.
+        **Self-hosted LangSmith.** If your deployment uses the legacy query
+        backend, use [legacy function-style
+        filters](https://docs.langchain.com/langsmith/trace-query-syntax#filter-query-language).
+        V2 filters return HTTP 501 on these deployments.
 
         `ai_search` cannot be combined with `sem_filter`. With full AI search
         enabled, `ai_search` translates natural language into query filters and
@@ -378,8 +379,8 @@ components:
           description: >-
             `max_feedback_modified_at` is the exclusive upper bound (RFC3339) on
             feedback `modified_at`, applied to the feedback conditions in
-            `trace_filter` or `tree_filter` (for example eq(feedback_key,
-            "correctness")).
+            `trace_filter` or `tree_filter` (for example
+            feedback.correctness:*).
 
             Requires at least one feedback condition. Root runs must still fall
             within the `start_time` window.
@@ -397,8 +398,8 @@ components:
           description: >-
             `min_feedback_modified_at` is the inclusive lower bound (RFC3339) on
             feedback `modified_at`, applied to the feedback conditions in
-            `trace_filter` or `tree_filter` (for example eq(feedback_key,
-            "correctness")).
+            `trace_filter` or `tree_filter` (for example
+            feedback.correctness:*).
 
             Requires at least one feedback condition. Root runs must still fall
             within the `start_time` window.
@@ -460,11 +461,10 @@ components:
             LangSmith filter expression. This filter targets root runs only —
             `is_root = true` is implied.
 
-            See
-            https://docs.langchain.com/langsmith/trace-query-syntax#filter-query-language
+            See https://docs.langchain.com/langsmith/filter-traces#query-syntax
             for syntax.
           type: string
-          example: eq(status, "error")
+          example: status:error
         trace_ids:
           description: >-
             `trace_ids` is an optional fast-path restriction to a known set of
@@ -480,7 +480,7 @@ components:
             anywhere in the run tree (root or descendant) that matches this
             LangSmith filter expression.
           type: string
-          example: has(tags, "production")
+          example: tags:production
     query.QueryTracesResponseBody:
       type: object
       properties:

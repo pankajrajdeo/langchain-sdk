@@ -1,6 +1,6 @@
 ---
 title: "August 2026: LangChain Newsletter"
-description: "Managed Deep Agents and LLM Gateway hit public beta, plus Deep Agents v0.7, Tuned Evaluators, Bring Your Own Cloud on AWS, and LangSmith Engine upgrades."
+description: "Managed Agents and LLM Gateway hit public beta, plus Deep Agents v0.7, Tuned Evaluators, Bring Your Own Cloud on AWS, and LangSmith Engine upgrades."
 source: "https://www.langchain.com/blog/august-2026-langchain-newsletter"
 category: "blog"
 published: "2026-08-26T19:05:00.000Z"
@@ -12,11 +12,11 @@ tags: [blog, august-2026-langchain-newsletter]
 
 This month, Harrison talks about why owning your intelligence matters more than ever.
 
-Also new: Managed Deep Agents and LLM Gateway hit public beta. Keep on reading to see what's new at LangChain.
+Also new: LangSmith Managed Agents and LLM Gateway hit public beta. Keep on reading to see what's new at LangChain.
 
 ## LangSmith Updates
 
-🤖 [**Managed Deep Agents Public Beta**](https://www.langchain.com/blog/introducing-managed-deep-agents/)**:** Deploy your Deep Agent to a managed LangSmith runtime with one command, with durable execution, sandboxes, tracing, and more built in.
+🤖 [**Managed Agents Public Beta**](https://www.langchain.com/blog/introducing-managed-deep-agents/)**:** Deploy your Deep Agent to a managed LangSmith runtime with one command, with durable execution, sandboxes, tracing, and more built in.
 
 🔐 [**LLM Gateway Public Beta**](https://www.langchain.com/blog/langsmith-llm-gateway-runtime-controls-for-production-agents/)**:** LLM Gateway sits between your agents and the models they call, providing the controls that teams need first when agents go into production: cost controls, rate limits, model fallbacks, and sensitive data handling.
 
@@ -33,7 +33,7 @@ Also new: Managed Deep Agents and LLM Gateway hit public beta. Keep on reading t
 
 ## What does it mean to "own your intelligence"?
 
-[![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a8f341c6a45c0ff045ab4f1_own%20your%20intelligence.png)](https://www.langchain.com/blog/own-your-intelligence/)
+![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a8f341c6a45c0ff045ab4f1_own%20your%20intelligence.png)
 
 Over the next five years, every company will use AI in one of two ways: to run critical parts of their business, or as part of the product they sell to customers. In both cases, generic intelligence will not be enough. In his latest blog, Harrison talks about why companies need to own their intelligence to have real impact.
 
@@ -41,15 +41,15 @@ Over the next five years, every company will use AI in one of two ways: to run c
 
 ## Speak the Lang
 
-### New Series: Managed Deep Agents
+### New Series: Managed Agents
 
-In this video series, Harrison provides an overview of Managed Deep Agents, covers core concepts, and a quickstart to create and deploy your first Managed Deep Agent.
+In this video series, Harrison provides an overview of Managed Agents, covers core concepts, and a quickstart to create and deploy your first managed agent.
 
 [Watch now →](https://www.youtube.com/playlist?list=PLKYx7JmJ_IcA)
 
 ### New in*Foundation: Introduction to Deep Agents*
 
-[![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a8f37b0091346ee6a086207_Deep-agent-course-v3.png)](https://academy.langchain.com/courses/foundation-introduction-to-deepagents/)
+![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a8f37b0091346ee6a086207_Deep-agent-course-v3.png)
 
 We've updated this course with material around the Deep Agents v0.7 release, plus added new subagent modules, support for Typescript, a built-in tutor skill, and more.
 

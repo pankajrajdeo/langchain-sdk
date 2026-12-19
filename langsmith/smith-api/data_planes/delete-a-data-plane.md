@@ -287,6 +287,13 @@ components:
           $ref: '#/components/schemas/data_planes.DataPlaneFleetOIDCSettings'
         id:
           type: string
+        image_registry:
+          description: >-
+            ImageRegistry is the customer's repository a GCP data plane pulls
+            LangSmith's images from. Omitted when it pulls them from LangSmith's
+            registry.
+          allOf:
+            - $ref: '#/components/schemas/data_planes.DataPlaneImageRegistry'
         ingress:
           $ref: '#/components/schemas/data_planes.DataPlaneIngressSettings'
         maintenance_window:
@@ -430,6 +437,21 @@ components:
           type: object
           additionalProperties:
             type: string
+    data_planes.DataPlaneImageRegistry:
+      type: object
+      required:
+        - location
+        - repository_id
+      properties:
+        location:
+          description: Location is the repository's location, such as us-central1.
+          type: string
+        repository_id:
+          description: >-
+            RepositoryID is the repository's ID: 1 to 63 lowercase letters,
+            digits or hyphens, starting with a letter and ending with a letter
+            or digit.
+          type: string
     data_planes.DataPlaneIngressSettings:
       type: object
       properties:

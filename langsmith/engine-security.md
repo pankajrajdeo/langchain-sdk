@@ -124,7 +124,8 @@ The following risks are inherent to AI-assisted code generation. LangChain mitig
 
 * [LangSmith Engine](engine.md)
 * [Set up Engine](engine-setup.md)
-* [Engine on self-hosted and BYOC](engine-self-hosted.md)
+* [Engine on self-hosted LangSmith](engine-self-hosted.md)
+* [Engine on BYOC](engine-byoc.md)
 * [Engine notifications](engine-notifications.md)
 * [Prevent logging of sensitive data in traces](mask-inputs-outputs.md)
 * [Data purging for compliance](data-purging-compliance.md)

@@ -1,6 +1,6 @@
 ---
 title: "Why aren’t you building proactive agents yet?"
-description: "Most proactive agents run on a simple cron. Learn what scheduled runs unlock, from memory to smart triage, and how to add them to Managed Deep Agents."
+description: "Most proactive agents run on a simple cron. Learn what scheduled runs unlock, from memory to smart triage, and how to add them to Managed Agents."
 source: "https://www.langchain.com/blog/proactive-agents"
 category: "blog"
 published: "2026-10-28T07:15:00.000Z"
@@ -18,7 +18,7 @@ The future belongs to proactive, always-on, ambient agents. Launches like Muse, 
 
 Crons power a few different capabilities that combine to make these agents proactive, personalized, and [ambient](https://www.langchain.com/blog/introducing-ambient-agents) — that is, they can perform tasks on their own, without being manually instructed.
 
-In this blog, we will go through the capabilities that crons unlock, the two core underlying parts you need in order to build agents like this, and then show examples of how you can do this in [Managed Deep Agents](https://app.notion.com/p/Proactive-Agents-406808527b1780d2b7b2e31c5fcf7748?pvs=21).
+In this blog, we will go through the capabilities that crons unlock, the two core underlying parts you need in order to build agents like this, and then show examples of how you can do this in [LangSmith Managed Agents](https://app.notion.com/p/Proactive-Agents-406808527b1780d2b7b2e31c5fcf7748?pvs=21).
 
 We’ve seen the impact crons can have. Proactivity is the new default for agent behaviour because of the breadth of new functions it unlocks. **More than 70% of Managed Deepagent runs on LangSmith come from scheduled runs** rather than a human typing a message.
 
@@ -46,13 +46,13 @@ First is a robust cron server. You will need a server that makes it easy for dev
 
 Second, you need an agent-friendly interface. For actions like follow ups, the agent needs to be able to interact with these reminders. It needs an easy - but governed - way to set up and modify reminders.
 
-## Build this with MDA
+## Build this with Managed Agents
 
-Managed Deep Agents - which are hosted using [LangSmith Deployments](https://www.langchain.com/langsmith/deployment) - provide a built-in cron server that can dynamically trigger an agent run. A scheduled run is deceptively simple: It is just the prompt that was passed in, triggered at a schedule, with the thread and memory based on the principal who created the schedule. This toolkit above provides foundation for tools that accept only a prompt and a cron schedule.
+Managed Agents - which are hosted using [LangSmith Deployments](https://www.langchain.com/langsmith/deployment) - provide a built-in cron server that can dynamically trigger an agent run. A scheduled run is deceptively simple: It is just the prompt that was passed in, triggered at a schedule, with the thread and memory based on the principal who created the schedule. This toolkit above provides foundation for tools that accept only a prompt and a cron schedule.
 
-With Managed Deep Agents, schedules can be defined either statically or dynamically by an agent.
+With Managed Agents, schedules can be defined either statically or dynamically by an agent.
 
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6ae21b2813f25a98348ba1ca_image.png)In Managed Deep Agents, schedules can be defined within the agent definition or can be created at runtime by calling the Schedules SDK with tools.
+![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6ae21b2813f25a98348ba1ca_image.png)In Managed Agents, schedules can be defined within the agent definition or can be created at runtime by calling the Schedules SDK with tools.
 
 For example, building an agent with a fixed schedule as part of its core design - say, a daily sales readout - is just a file in `schedules/`:
 
@@ -67,7 +67,7 @@ schedule = define_schedule(
 )
 ```
 
-Managed Deep Agents also offers dynamic schedules, where end users can prompt your agent to schedule recurring tasks that you didn’t anticipate in development. To support this, wrap the Schedules SDK in tools:
+Managed Agents also offers dynamic schedules, where end users can prompt your agent to schedule recurring tasks that you didn’t anticipate in development. To support this, wrap the Schedules SDK in tools:
 
 ```
 # tools/scheduling.py
@@ -93,7 +93,7 @@ async def delete_schedule(schedule_id: str, runtime: ManagedDeepAgentRuntime) ->
     return f"Deleted schedule {schedule_id}."
 ```
 
-`‍`Developers need flexibility, and the Managed Deep Agents tool system is designed with this in mind. Different agent types may need to expose different toolkits for scheduling. In some cases, a basic `remind_me` wrapping one-off run or a `check_in_later` may be sufficient:
+`‍`Developers need flexibility, and the Managed Agents tool system is designed with this in mind. Different agent types may need to expose different toolkits for scheduling. In some cases, a basic `remind_me` wrapping one-off run or a `check_in_later` may be sufficient:
 
 ```
 from datetime import datetime, timedelta, timezone
@@ -109,6 +109,6 @@ async def check_in_later(prompt: str, minutes: int, runtime: ManagedDeepAgentRun
     return f"Scheduled a check-in {item['id']}."
 ```
 
-Get started with adding schedules to your Managed Deep Agents from our documentation: [langch.in/mda](http://langch.in/mda). You’re one `mda init` and `mda deploy` away from distributing a proactive agent within your organization.
+Get started with adding schedules to your Managed Agents from our documentation: [langch.in/mda](http://langch.in/mda). You’re one `mda init` and `mda deploy` away from distributing a proactive agent within your organization.
 
 ‍

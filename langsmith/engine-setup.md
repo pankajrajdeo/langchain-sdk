@@ -22,13 +22,15 @@ agent:
 
 > Enable LangSmith Engine for your organization, turn it on for an agent environment, and configure what it analyzes.
 
-Setting up [LangSmith Engine](engine.md) takes two steps. An [Organization Admin](rbac.md#organization-admin) first enables Engine for the organization. Then a [Workspace Admin or Workspace Editor](rbac.md#workspace-roles), or a user with a custom role that includes `issues:create`, turns on Engine for each agent environment. Once Engine is running, Workspace Admins, Workspace Editors, and custom roles that include `issues:update` can [configure it](#configure-engine) to focus on specific traces.
+Setting up [LangSmith Engine](engine.md) takes two steps. An [Organization Admin](rbac.md#organization-admin) first enables Engine for the organization. Then a [Workspace Admin or Workspace Editor](rbac.md#workspace-roles), or a user whose custom role grants `issues:read` and `issues:create` in the workspace, turns on Engine for each agent environment. Once Engine is running, Workspace Admins, Workspace Editors, and custom roles that include `issues:update` can [configure it](#configure-engine) to focus on specific traces.
 
 > [!NOTE]
 >
-> On self-hosted LangSmith, an operator must enable Engine in the LangSmith Helm chart before either step is available. On [BYOC](byoc.md), an Organization Admin must also add model provider credentials before Engine runs. See [Engine on self-hosted and BYOC](engine-self-hosted.md).
+> For prerequisites outside LangSmith Cloud, follow the setup guide for [self-hosted LangSmith](engine-self-hosted.md) or [BYOC](engine-byoc.md).
 
 ## Enable Engine for your organization
+
+This procedure applies to LangSmith Cloud. For other deployments, follow the setup steps for [self-hosted LangSmith](engine-self-hosted.md#turn-on-engine-in-langsmith) or [BYOC](engine-byoc.md).
 
 > [!NOTE]
 >
@@ -44,63 +46,39 @@ Toggle **Enable Engine** on and acknowledge the AI features terms of use. The di
 
 > LangSmith AI features, powered by LangChain-managed inference, bring intelligence to your observability workflow. With LangSmith AI enabled, your team can surface issues faster, run smarter evaluations, and build more reliable LLM applications. By enabling this feature, your organization's trace data will be processed using LangChain-managed LLM keys. Subject to our Terms of Service.
 
-Once Engine is enabled, a Workspace Admin or Workspace Editor, or a user with a custom role that includes `issues:create`, can set it up for an agent environment. Changing its settings afterwards requires `issues:update`, which Workspace Admins and Workspace Editors also have. Workspace Viewers can do neither.
+Once Engine is enabled, a Workspace Admin or Workspace Editor, or a user whose custom role grants `issues:read` and `issues:create` in the workspace, can set it up for an agent environment. Changing its settings afterwards requires `issues:update`, which Workspace Admins and Workspace Editors also have. Workspace Viewers can do neither.
 
 ## Turn on Engine for an agent environment
 
 **1. Open Engine**
 
-In the [LangSmith console](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-engine-setup), select your agent and go to **Engine**. Select the [agent environment](agent-environments.md) from the environment switcher at the top of the page, then click **Set up Engine**.
+In your LangSmith workspace, select your agent and go to **Engine**. Select the [agent environment](agent-environments.md) from the environment switcher at the top of the page, then click **Set up Engine**.
 
-**2. Add a repository (optional)**
+**2. Tell Engine what to focus on (optional)**
 
-Connecting a repository is optional but recommended, because Engine makes better recommendations when it can read your source code. See [Why connect a repository](engine.md#why-connect-a-repository). If your workspace has no repository connection yet, click **Connect GitHub** or **Connect GitLab**. Then, under **Select GitHub Repository** or **Select GitLab Repository**, search for and select the repositories Engine should use, and optionally set a subfolder and branch for each. Only repositories the GitHub App can access are shown. Click **Manage app access** to update permissions. For GitHub App setup, GitLab, and organization approval, see [Connect Engine to your repository](engine-repositories.md). To continue without a repository, select **Skip connecting for now**. Click **Next**.
+If the focus step appears, select categories or give Engine instructions to guide its analysis.
+
+**3. Add a repository (optional)**
+
+Connecting a repository is optional but recommended, because Engine makes better recommendations when it can read your source code. See [Why connect a repository](engine.md#why-connect-a-repository). If your workspace has no repository connection yet, click **Connect GitHub** or **Connect GitLab**. Then, under **Select GitHub Repository** or **Select GitLab Repository**, search for and select the repositories Engine should use, and optionally set a subfolder and branch for each. Only repositories the GitHub App can access are shown. Click **Manage app access** to update permissions. For GitHub App setup, GitLab, and organization approval, see [Connect Engine to your repository](engine-repositories.md). To continue without a repository, select **Skip connecting for now**. Click **Next** if another setup step is available.
 
 Also set `revision_id` on your traces so Engine can match each trace to the commit that produced it. Engine then reasons from the code that ran, for example by comparing the commits shipped between two releases when a metric regresses. See [Record the code version on traces](add-metadata-tags.md#record-the-code-version-on-traces).
 
-**3. Set up Slack notifications (optional)**
+**4. Set up Slack notifications (optional)**
 
-If no Slack workspace is connected, click **Connect Slack** and authorize Slack. Choose a channel from **Select a channel**. Under **Notify when**, choose which events to send: **Recommendation created** (optionally limited by severity), **New traces linked to recommendation**, or **Fix PR ready**. Click **Add channel**, and click it again to add another channel. To continue without Slack, select **Skip connecting for now**. For other destinations, see [Engine notifications](engine-notifications.md).
+If the Slack step appears, choose a Slack workspace. If none is connected, click **Connect Slack** and authorize Slack. Choose a channel from **Select a channel**. Under **Notify when**, choose which events to send: **Recommendation created** (optionally limited by severity), **New traces linked to recommendation**, or **Fix PR ready**. Click **Add channel**, and click it again to add another channel. To continue without Slack, select **Skip connecting for now**. For other destinations, see [Engine notifications](engine-notifications.md).
 
-**4. Start analyzing**
+**5. Start analyzing**
 
-Click **Start analyzing** at the bottom of the notification step. Next to **Back**, each setup step shows an estimated monthly cost range based on the environment's trace volume. Engine analyzes at the **Standard** [analysis level](engine.md#set-the-analysis-level), which you can change later. The first analysis can take up to 30 minutes. During it, Engine generates an agent overview document that it uses as context for all later analysis.
+Click **Start analyzing** on the final step. Next to **Back**, each setup step shows an estimated monthly cost range based on the environment's trace volume. Engine analyzes at the **Standard** [analysis level](engine.md#set-the-analysis-level), which you can change later. The first analysis can take up to 30 minutes. During it, Engine generates an agent overview document that it uses as context for all later analysis.
 
-**5. Create a goal**
-
-While the first analysis runs, click **Create goal**, or **Create a new goal** if the agent environment already has a goal, to tell Engine what you want your agent to improve. See [Set goals](engine-goals.md).
+On LangSmith Cloud, you can [set a goal](engine-goals.md) while the first analysis runs.
 
 You can change any of these choices later in [Configure Engine](#configure-engine). To review and correct the agent overview document, see [Give context on your agent](#give-context-on-your-agent).
 
-## Turn on Engine on self-hosted LangSmith
+## Turn on Engine on self-hosted LangSmith or BYOC
 
-Goals are available only on LangSmith Cloud, so self-hosted LangSmith uses a different setup flow:
-
-**1. Open Engine and select an environment**
-
-In the LangSmith UI, select your agent and go to **Engine**. Under **Choose an environment to analyze**, select the [agent environment](agent-environments.md) Engine should analyze. If Engine is not set up yet for the agent's Production environment, it is selected by default.
-
-**2. Connect a code repository (optional)**
-
-Under **Connect your agent's code repository**, select the repositories Engine should use. To have Engine open a pull request for each fix automatically, select **Open a pull request for every fix**. To give Engine additional context, select a repository under **Context Hub repository**. See [Connect Engine to your repository](engine-repositories.md).
-
-**3. Select priorities (optional)**
-
-Under **What matters most to you?**, select categories to prioritize for your review, such as **Tool Call Failures** or **Latency**, or add your own. See [Tell Engine what to focus on](#tell-engine-what-to-focus-on).
-
-**4. Choose an analysis level**
-
-Under **Analysis level**, choose **Reduced**, **Standard** (the default), or **Expanded**. Higher levels analyze more traces and cost more. See [Set the analysis level](engine.md#set-the-analysis-level).
-
-**5. Focus on specific traces (optional)**
-
-Under **Focus on specific traces**, narrow Engine's attention to a subset of runs by run name or metadata. Leave it empty to analyze all traces. See [Tell Engine which traces to focus on](#tell-engine-which-traces-to-focus-on).
-
-**6. Start analyzing**
-
-Click **Start Analyzing**. The dialog may show an estimated monthly cost range based on the environment's usage. Engine can take up to 20 minutes to analyze the environment's traces and generate the agent overview document. To get alerted when Engine finds issues, [set up notifications](engine-notifications.md).
-
-For operator prerequisites, see [Engine on self-hosted and BYOC](engine-self-hosted.md).
+Finish the prerequisites for [self-hosted LangSmith](engine-self-hosted.md#turn-on-engine-in-langsmith) or [BYOC](engine-byoc.md), then follow [Turn on Engine for an agent environment](#turn-on-engine-for-an-agent-environment). If you want the first analysis to include source code, connect the repository before you click **Start analyzing**.
 
 ## Configure Engine
 
@@ -108,7 +86,7 @@ On the agent's **Engine** page, select the environment from the environment swit
 
 * **Code repository** and **Context repository**: Connect or update the GitHub repositories and GitLab projects Engine reads when diagnosing issues. Each repository or project can have its own **Subfolder** and **Branch** (defaults to the repository default). A Context Hub repository lets Engine propose fixes to instructions, docs, and linked skills. See [Connect Engine to your repository](engine-repositories.md).
 * **Notifications**: See [Engine notifications](engine-notifications.md).
-* **Agent Server**: Set the baseline Agent Server Engine replays issue traces against. To verify Engine's proposed fixes automatically, select **Verify fixes with preview Agent Servers**. See [Validate fixes automatically](engine-fix-validation.md).
+* **Agent Server**: Set the baseline Agent Server Engine replays issue traces against. To verify Engine's proposed fixes automatically on eligible LangSmith Cloud deployments, select **Verify fixes with preview Agent Servers**. See [Validate fixes automatically](engine-fix-validation.md).
 * **Analysis level**: See [Set the analysis level](engine.md#set-the-analysis-level).
 * **Spend limit**: Changing the environment's spend limit requires an [Organization Admin](rbac.md#organization-admin). See [Set spend limits and monitor usage](engine.md#set-spend-limits-and-monitor-usage).
 * **Pause** and **Delete all issues**: See [Pause Engine or delete its recommendations](#pause-engine-or-delete-its-recommendations).
@@ -119,7 +97,7 @@ During its first analysis, Engine generates an agent overview document describin
 
 ### Tell Engine what to focus on
 
-To focus Engine on an outcome you want to improve, [set a goal](engine-goals.md). To give Engine other guidance, such as areas to prioritize or ignore, edit the **User Preferences** section of the [agent overview](#give-context-on-your-agent). On self-hosted LangSmith, where goals are not available, select categories under **Preferences** in the **Engine settings** panel instead.
+On LangSmith Cloud, [set a goal](engine-goals.md) to focus Engine on an outcome you want to improve. To give Engine other guidance, such as areas to prioritize or ignore, edit the **User Preferences** section of the [agent overview](#give-context-on-your-agent). On self-hosted LangSmith, select categories under **Preferences** in the **Engine settings** panel instead.
 
 ### Tell Engine which traces to focus on
 
@@ -136,7 +114,7 @@ To add a condition, choose its kind from the field selector, fill in the values,
 
 > [!NOTE]
 >
-> **Scope limitation:** The scope filter only accepts run name and metadata conditions. You cannot scope Engine's scan by feedback key, evaluator name, or score threshold. To focus Engine on traces with a specific evaluator's low scores, set a [goal](engine-goals.md) whose metric reads that feedback, or describe it in your [agent overview](#give-context-on-your-agent). Engine already factors in all feedback signals automatically. See [How Engine selects traces](engine.md#how-engine-selects-traces).
+> **Scope limitation:** The scope filter only accepts run name and metadata conditions. You cannot scope Engine's scan by feedback key, evaluator name, or score threshold. To focus Engine on traces with a specific evaluator's low scores, describe it in your [agent overview](#give-context-on-your-agent) or, on LangSmith Cloud, set a [goal](engine-goals.md) whose metric reads that feedback. Engine already factors in all feedback signals automatically. See [How Engine selects traces](engine.md#how-engine-selects-traces).
 
 Scope determines which traces Engine analyzes to make recommendations and build the agent overview document. Changing the scope does not re-run Engine immediately. It applies to Engine's next analysis.
 

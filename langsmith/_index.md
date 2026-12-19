@@ -1,22 +1,22 @@
 ---
 title: "langsmith"
-description: "Index of 588 pages and 6 subdirectories under langsmith."
+description: "Index of 585 pages and 6 subdirectories under langsmith."
 category: "index"
 tags: [index, langsmith]
 ---
 
 # langsmith
 
-588 pages here, 1473 pages including subdirectories.
+585 pages here, 1477 pages including subdirectories.
 
 ## Directories
 
 - [agent-server-api/](agent-server-api/_index.md) - 74 pages
 - [fleet/](fleet/_index.md) - 25 pages
 - [javascript/](javascript/_index.md) - 41 pages
-- [python/](python/_index.md) - 68 pages
-- [smith-api/](smith-api/_index.md) - 644 pages
-- [tool-gateway-api/](tool-gateway-api/_index.md) - 33 pages
+- [python/](python/_index.md) - 64 pages
+- [smith-api/](smith-api/_index.md) - 654 pages
+- [tool-gateway-api/](tool-gateway-api/_index.md) - 34 pages
 
 ## Files
 
@@ -184,6 +184,7 @@ tags: [index, langsmith]
 - [Enable Sandboxes on self-hosted LangSmith](enable-self-hosted-sandboxes.md) - Configure Kubernetes nodes, storage, and Helm values for self-hosted LangSmith Sandboxes.
 - [Encryption at rest](encryption.md) - Choose between built-in AES encryption and custom encryption handlers for Agent Server data.
 - [API and SDK deprecation policy](endpoint-deprecation.md) - How LangSmith deprecates and removes API endpoints and SDK methods in cloud and self-hosted deployments.
+- [LangSmith Engine on BYOC](engine-byoc.md) - Set up LangSmith Engine on a BYOC data plane, including provider, repository, and notification configuration.
 - [Validate fixes automatically](engine-fix-validation.md) - Confirm that the behavior behind a LangSmith Engine recommendation reproduces on your deployment, and that Engine's fix resolves it, by replaying the recommendation's traces.
 - [Set goals for LangSmith Engine](engine-goals.md) - Tell LangSmith Engine what your agent should improve, measure progress with a metric from your traces, and get recommendations filed under each goal.
 - [LangSmith Engine notifications](engine-notifications.md) - Send LangSmith Engine notifications to Slack, Jira Automation, and webhook endpoints.
@@ -193,8 +194,8 @@ tags: [index, langsmith]
 - [Connect Engine to your repository](engine-repositories.md) - Connect your agent's GitHub repositories or GitLab projects to LangSmith Engine so it can read your source code when investigating issues and propose fixes as pull or merge requests.
 - [LangSmith Engine security](engine-security.md) - How LangSmith Engine handles your data, the GitHub, GitLab, and model subprocessor controls that govern its access, and its compliance posture.
 - [Configure GitHub for Engine on self-hosted and BYOC](engine-self-hosted-github.md) - Register a GitHub App and configure self-hosted LangSmith or a BYOC data plane so LangSmith Engine can read repositories and open pull requests, on GitHub.com, Enterprise Cloud with data residency...
-- [Configure model providers for Engine on self-hosted and BYOC](engine-self-hosted-model-providers.md) - Choose the model providers LangSmith Engine uses on a self-hosted LangSmith instance, authenticate with credentials or cloud identity, and keep model traffic on private networking.
-- [LangSmith Engine on Self-hosted and BYOC](engine-self-hosted.md) - Set up LangSmith Engine on a self-hosted LangSmith instance or a BYOC data plane, including model provider options and external network requirements.
+- [Configure model providers for Engine on self-hosted and BYOC](engine-self-hosted-model-providers.md) - Choose the model providers LangSmith Engine uses on self-hosted LangSmith or BYOC, authenticate with credentials or cloud identity, and keep model traffic on private networking.
+- [LangSmith Engine on Self-hosted](engine-self-hosted.md) - Set up LangSmith Engine on a self-hosted LangSmith instance, including model provider options and external network requirements.
 - [Set up LangSmith Engine](engine-setup.md) - Enable LangSmith Engine for your organization, turn it on for an agent environment, and configure what it analyzes.
 - [LangSmith Engine notifications](engine-webhooks.md) - Send LangSmith Engine notifications to Slack, Jira Automation, and webhook endpoints.
 - [LangSmith Engine](engine.md) - LangSmith Engine is the agent for agent engineering, turning production traces into recommendations, fixes, and datasets across the development lifecycle.
@@ -244,7 +245,7 @@ tags: [index, langsmith]
 - [Harbor integrations](harbor-integrations.md) - Run evaluations, Deep Agents, and sandboxes on LangSmith with Harbor.
 - [LangSmith Observability](home.md) - Instrument your LLM application, investigate traces, and monitor performance in production with LangSmith.
 - [Time travel using the server API](human-in-the-loop-time-travel.md) - LangGraph provides the time travel functionality to resume execution from a prior checkpoint, either replaying the same state or modifying it to explore alternatives. In all cases, resuming past...
-- [Setup guide (legacy)](hybrid-legacy.md) - Legacy hybrid deployment model with a LangChain-managed control plane and a self-managed data plane.
+- [Hybrid (legacy)](hybrid-legacy.md) - Legacy hybrid deployment model with a LangChain-managed control plane and a self-managed data plane.
 - [Hybrid](hybrid.md) - A LangSmith Agent Server setup where you self-host Agent Servers in your infrastructure and send traces to LangSmith Cloud or a self-hosted LangSmith instance.
 - [Improve LLM-as-judge evaluators using human feedback](improve-judge-evaluator-feedback.md) - Before working through this page, it might be helpful to read the following:
 - [LangSmith Observability](index.md) - Instrument your LLM application, investigate traces, and monitor performance in production with LangSmith.
@@ -309,12 +310,6 @@ tags: [index, langsmith]
 - [Manage a trace](manage-trace.md) - Share traces publicly, and view server logs from the Details view in LangSmith.
 - [Manage LangSmith with Terraform](manage-with-terraform.md) - Use the official LangSmith Terraform provider to manage workspaces, access controls, resource tags, evaluators, run rules, and alert rules as code.
 - [Deploy the open-source design agent](managed-agents-design-agent.md) - Deploy Content Studio, an open-source design agent, to Slack as a LangSmith Managed Agents project.
-- [Connect a Managed Agent to Slack](managed-deep-agents-channels-slack.md) - Start LangSmith Managed Agents runs from Slack messages and send responses to Slack conversations.
-- [Connect Managed Agents to channels](managed-deep-agents-channels.md) - Connect LangSmith Managed Agents to external messaging services that can start runs and receive responses.
-- [Add memory to Managed Agents](managed-deep-agents-memory.md) - Opt in to durable agent, assistant, and user memory layers for a managed agent.
-- [Add custom middleware to Managed Agents](managed-deep-agents-middleware.md) - Add built-in or custom middleware to a managed agent.
-- [Managed Agents](managed-deep-agents-overview.md) - Build agents in Studio or in code while LangSmith runs the harness and runtime.
-- [Add custom tools to Managed Agents](managed-deep-agents-tools.md) - Define authored tools for managed agents projects.
 - [Configure prompt settings](managing-model-configurations.md) - The Playground enables you to control various settings for your prompts. The Prompt Settings window contains:
 - [Prevent logging of sensitive data in traces](mask-inputs-outputs.md) - When working with LangSmith traces, you may need to prevent sensitive information from being logged to maintain privacy and comply with security requirements. LangSmith provides multiple approaches...
 - [How to return categorical vs numerical metrics](metric-type.md) - LangSmith supports both categorical and numerical metrics, and you can return either when writing a custom evaluator.
@@ -346,6 +341,7 @@ tags: [index, langsmith]
 - [Optimize a classifier](optimize-classifier.md) - This tutorial shows you how to optimize a classifier based on user feedback. Classifiers are great to optimize because its generally pretty simple to collect the desired output, which makes it easy...
 - [Organization and workspace operations reference](organization-workspace-operations.md) - This page provides a comprehensive reference table of workspace and organization operations and which roles can perform them.
 - [Redact sensitive data with the OpenTelemetry Gateway architecture](otel-gateway-trace-redaction.md) - Use an OpenTelemetry collector to redact sensitive data from traces before they land in LangSmith.
+- [Outbound identities](outbound-identities.md) - Let LangSmith authenticate to your cloud with short-lived tokens it signs as your workspace, instead of stored keys.
 - [Set up LangSmith](platform-setup.md) - Host and manage LangSmith infrastructure for observability, evaluation, and prompt engineering.
 - [Model providers](playground-model-providers.md) - Configure model providers for the LangSmith Playground and LLM-as-a-judge evaluators.
 - [Ask Engine](polly.md) - Ask LangSmith Engine questions in LangSmith and Slack to investigate traces, create assets, and configure alerts and scheduled checks.
@@ -533,7 +529,7 @@ tags: [index, langsmith]
 - [Create tool kits](tool-gateway-tool-kits.md) - Create, update, and delete Tool Gateway tool kits, which serve a chosen set of tools from any number of MCP servers at one MCP URL.
 - [Tool Gateway traces and audit log](tool-gateway-traces.md) - Record a trace for each Tool Gateway tool call, and review tool calls and policy changes in your organization's audit log.
 - [Tool Gateway](tool-gateway.md) - Give agents and MCP clients one managed layer for tool calls, with credentials stored in LangSmith, policies applied to every call, and optional traces for each call.
-- [Trace with Anthropic](trace-anthropic.md) - Send Anthropic traces to LangSmith from the Claude Platform, from the Claude SDKs over OpenTelemetry, or with the LangSmith SDK wrapper.
+- [Trace with Anthropic](trace-anthropic.md) - Send Anthropic traces to LangSmith from the Claude Platform, from the Anthropic SDK over OpenTelemetry, or with the LangSmith SDK wrapper.
 - [Trace with Amazon Bedrock](trace-bedrock.md) - This guide shows you how to trace Amazon Bedrock model calls with LangSmith using the native AWS SDKs. LangSmith also works seamlessly with LangChain's Bedrock integrations. Either approach provides...
 - [Trace with the Claude Agent SDK](trace-claude-agent-sdk.md) - The Claude Agent SDK is an SDK for building agents with Claude. LangSmith provides native integration with the Claude Agent SDK to automatically trace your agent executions, tool calls, and...
 - [Trace Claude Code sessions](trace-claude-code.md) - The LangSmith tracing plugin sends your Claude Code conversations to LangSmith so you can see what the agent did. Each message becomes a trace, and a session's messages are grouped into a thread.
@@ -582,6 +578,7 @@ tags: [index, langsmith]
 - [How to evaluate your agent with trajectory evaluations](trajectory-evals.md) - Many agent behaviors only emerge when using a real LLM, such as which tool the agent decides to call, how it formats responses, or whether a prompt modification affects the entire execution...
 - [Use raven-1 on LLM Gateway](trajectory-model-llm-gateway.md) - Call raven-1, LangChain's trajectory model, through the LangSmith LLM Gateway with your LangSmith API key, and send trajectories in any format it accepts.
 - [Use raven-1 on OpenRouter](trajectory-model-openrouter.md) - Call raven-1, LangChain's trajectory model, through OpenRouter's Decisions API with an OpenRouter API key and no LangSmith account.
+- [Use raven-1 on Vercel AI Gateway](trajectory-model-vercel.md) - Call raven-1, LangChain's trajectory model, through Vercel AI Gateway with a Vercel API key and no LangSmith account.
 - [Trajectory view integrations](trajectory-view-integrations.md) - Frameworks and SDKs that render in the LangSmith Trajectory view and the metadata each one sets.
 - [Studio troubleshooting](troubleshooting-studio.md) - Safari blocks plain-HTTP traffic on localhost. When running Studio with langgraph dev, you may see "Failed to load assistants" errors.
 - [Troubleshoot variable caching](troubleshooting-variable-caching.md) - If you're not seeing traces in your agent environment or notice traces logged to the wrong agent, environment, or workspace, the issue might be due to LangSmith's default environment variable...

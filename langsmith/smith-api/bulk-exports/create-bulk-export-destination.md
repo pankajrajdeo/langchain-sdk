@@ -359,6 +359,47 @@ components:
           description: >-
             AWS IAM role ARN that LangSmith assumes instead of using static
             credentials.
+        gcp_workload_identity_provider:
+          anyOf:
+            - type: string
+              maxLength: 512
+              pattern: >-
+                ^//iam\.googleapis\.com/projects/[^/]+/locations/[^/]+/workloadIdentityPools/[^/]+/providers/[^/]+$
+            - type: 'null'
+          title: Gcp Workload Identity Provider
+          description: >-
+            Google Cloud Workload Identity Federation provider that trusts
+            LangSmith's issuer, as
+            //iam.googleapis.com/projects/<number>/locations/global/workloadIdentityPools/<pool>/providers/<provider>.
+            LangSmith exchanges a token signed as outbound_identity_id for a
+            short-lived Google access token instead of using HMAC keys. The
+            provider must allow the identity's audience. Requires
+            outbound_identity_id, endpoint_url https://storage.googleapis.com,
+            bucket_name and include_bucket_in_prefix=true; not combinable with
+            credentials or aws_role_arn.
+        gcp_service_account_email:
+          anyOf:
+            - type: string
+              maxLength: 254
+              pattern: >-
+                ^[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+)*@[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+)*\.gserviceaccount\.com$
+            - type: 'null'
+          title: Gcp Service Account Email
+          description: >-
+            Service account LangSmith impersonates after the workload identity
+            exchange. Omit to use the federated principal's own access.
+        outbound_identity_id:
+          anyOf:
+            - type: string
+              format: uuid
+            - type: 'null'
+          title: Outbound Identity Id
+          description: >-
+            Outbound identity of this workspace that LangSmith signs tokens as
+            for gcp_workload_identity_provider. Its subject, ws:<workspace
+            id>:identity:<identity id>, is what the provider's attribute
+            condition and IAM bindings should match. It must not be limited to
+            agents.
       type: object
       title: BulkExportDestinationS3Config
     BulkExportDestinationS3Credentials:

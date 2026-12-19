@@ -1640,7 +1640,7 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Flight, hotel and car rental search tools that compare prices across airlines, booking sites and rental companies.
 
-> [card] [Kubernetes](https://gitlab.com/bitkaio/langchain/kubernetes-sandbox)
+> [card] [Kubernetes](https://gitlab.com/bitkaio/langchain/deepagents-kubernetes-sandbox)
 >
 > Kubernetes sandbox provider for deepagents.
 

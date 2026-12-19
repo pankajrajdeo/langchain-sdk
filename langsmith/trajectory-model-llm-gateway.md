@@ -24,7 +24,7 @@ agent:
 
 **raven-1** is LangChain's trajectory model. Given an agent [trajectory](observability-concepts.md#trajectories) and typed questions, it returns an answer to each question, with evidence quoted from the trajectory. You can call raven-1 through the [LangSmith LLM Gateway](llm-gateway.md) with your LangSmith API key and send it trajectories yourself. raven-1 accepts the [LangSmith trajectory format](#langsmith-trajectory-format) and four other formats: OpenAI Chat Completions, OpenAI Responses, Anthropic Messages, and ATIF.
 
-A direct call is different from a [trajectory model evaluator](online-evaluations-trajectory-model.md), which you create in the LangSmith UI or with the LangSmith API and SDKs. An evaluator reads each thread's trajectory from LangSmith and sends it to raven-1 in the [LangSmith trajectory format](#langsmith-trajectory-format) for you, so you never send it a trajectory or choose a format. Use a direct call to score trajectories you send yourself, including trajectories that are not stored in LangSmith. To call raven-1 without a LangSmith account, see [Use raven-1 on OpenRouter](trajectory-model-openrouter.md).
+A direct call is different from a [trajectory model evaluator](online-evaluations-trajectory-model.md), which you create in the LangSmith UI or with the LangSmith API and SDKs. An evaluator reads each thread's trajectory from LangSmith and sends it to raven-1 in the [LangSmith trajectory format](#langsmith-trajectory-format) for you, so you never send it a trajectory or choose a format. Use a direct call to score trajectories you send yourself, including trajectories that are not stored in LangSmith. To call raven-1 without a LangSmith account, use [OpenRouter](trajectory-model-openrouter.md) or [Vercel AI Gateway](trajectory-model-vercel.md).
 
 > [!NOTE]
 >
@@ -341,6 +341,7 @@ For what raven-1 stores, training, and compliance, see [raven-1 security](online
 ## See also
 
 * [Use raven-1 on OpenRouter](trajectory-model-openrouter.md): Call raven-1 with an OpenRouter API key, without a LangSmith account.
+* [Use raven-1 on Vercel AI Gateway](trajectory-model-vercel.md): Call raven-1 with a Vercel API key, without a LangSmith account.
 * [Set up trajectory model online evaluators](online-evaluations-trajectory-model.md): Evaluate LangSmith threads with raven-1 without writing code.
 * [Decision models in the LLM Gateway](llm-gateway-decision-models.md): Call TypeSafe and OpenAI decision models through the LLM Gateway.
 * [Authenticate to the LLM Gateway](llm-gateway-authentication.md): API key types and the headers each client sends.

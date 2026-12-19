@@ -277,7 +277,6 @@ paths:
           in: query
           schema:
             type: string
-            default: START_TIME
             enum:
               - NAME
               - START_TIME
@@ -286,16 +285,17 @@ paths:
               - LATENCY_P50
               - LATENCY_P99
               - FEEDBACK
+            default: START_TIME
             title: Sort By
         - description: Sort direction
           name: sort_order
           in: query
           schema:
             type: string
-            default: desc
             enum:
               - asc
               - desc
+            default: desc
             title: Sort Order
         - description: Feedback key to sort by; required when sort_by is FEEDBACK
           name: sort_by_feedback_key

@@ -1,6 +1,6 @@
 ---
-title: "LangSmith Engine on Self-hosted and BYOC"
-description: "Set up LangSmith Engine on a self-hosted LangSmith instance or a BYOC data plane, including model provider options and external network requirements."
+title: "LangSmith Engine on Self-hosted"
+description: "Set up LangSmith Engine on a self-hosted LangSmith instance, including model provider options and external network requirements."
 source: "https://docs.langchain.com/langsmith/engine-self-hosted"
 category: "docs"
 tags: [docs, langsmith, engine-self-hosted]
@@ -18,9 +18,9 @@ agent:
 > Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-# LangSmith Engine on Self-hosted and BYOC
+# LangSmith Engine on Self-hosted
 
-> Set up LangSmith Engine on a self-hosted LangSmith instance or a BYOC data plane, including model provider options and external network requirements.
+> Set up LangSmith Engine on a self-hosted LangSmith instance, including model provider options and external network requirements.
 
 > [!NOTE]
 >
@@ -32,40 +32,15 @@ In self-hosted LangSmith, [LangSmith Engine](engine.md)'s analysis and fix workf
 
 This page covers how to [choose how Engine runs its models](#choose-how-engine-runs-its-models), where Engine processes data, and how to [install Engine](#install-engine). To configure your own model providers, see [Configure model providers for Engine on self-hosted](engine-self-hosted-model-providers.md). To give Engine access to source code, also [configure a GitHub App](engine-self-hosted-github.md) or [connect GitLab](engine-repositories.md#connect-gitlab). A code connection is optional for trace analysis.
 
-Engine also runs on [BYOC](byoc.md) data planes, where LangChain installs and operates it for you. See [Engine on BYOC](#engine-on-byoc) for what differs.
-
 > [!NOTE]
 >
-> Red teaming, automatic issue validation, and [goals](engine-goals.md) are unavailable on self-hosted LangSmith and BYOC. You can investigate issues, generate fixes, and open PRs without those features.
+> Red teaming, automatic issue validation, and [goals](engine-goals.md) are unavailable on self-hosted LangSmith. You can investigate issues, generate fixes, and open PRs without those features.
 
-## Engine on BYOC
-
-On a BYOC data plane, LangChain installs Engine and generates its keys, and you do not need to edit Helm values. To enable Engine on your data plane, contact your LangChain account team.
-
-Engine on BYOC differs from self-hosted LangSmith in the following ways:
-
-* **Model providers**: Engine runs only on [your own model providers](engine-self-hosted-model-providers.md). LangSmith Intelligence is not available. Amazon Bedrock can use your data plane's cloud identity instead of saved credentials. Enable access to the required models in the AWS account that hosts the data plane.
-* **GitHub**: An Organization Admin registers a GitHub App and saves its credentials from an agent's **Engine** settings in the LangSmith UI. See [Connect Engine to GitHub on BYOC](engine-self-hosted-github.md#configure-the-app-on-byoc).
-* **GitLab**: A workspace admin connects GitLab in workspace settings, the same way as on LangSmith Cloud. See [Connect GitLab](engine-repositories.md#connect-gitlab).
-* **Slack**: An Organization Admin configures a Slack app for the organization under **Settings** > **General Settings** > **Slack**. See [Create your Slack app on BYOC](self-host-slack.md#create-your-slack-app-on-byoc).
-
-To set up Engine after LangChain enables it on your data plane:
-
-1. An Organization Admin goes to **Settings** > **Engine**, selects the data plane, and turns on Engine. This setting applies to all workspaces on the data plane. Other data planes and LangSmith Cloud are unaffected.
-2. An Organization Admin [chooses model providers](engine-self-hosted-model-providers.md#choose-model-providers) under **Settings** > **Engine** > **Model providers**. Saving credentials requires the `organization:manage-model-secrets` permission.
-3. A Workspace Admin or Workspace Editor, or a user with a custom [role](rbac.md) that includes `issues:create`, turns on Engine for an agent environment. See [Set up Engine](engine-setup.md#turn-on-engine-on-self-hosted-langsmith).
-4. (Optional) Connect source code. For GitHub, an Organization Admin [configures the GitHub App](engine-self-hosted-github.md#configure-the-app-on-byoc), and workspace users connect repositories. For GitLab, a workspace admin [connects GitLab](engine-repositories.md#connect-gitlab), and workspace users add projects.
-5. (Optional) An Organization Admin [configures the Slack app](self-host-slack.md#create-your-slack-app-on-byoc) and adds [notification destinations](engine-notifications.md).
-
-To move Engine issues from LangSmith Cloud or self-hosted LangSmith to a data plane, see [Migrate to BYOC](byoc-migration.md#complete-the-engine-manual-steps).
+For setup on a BYOC data plane, see [LangSmith Engine on BYOC](engine-byoc.md).
 
 ## Choose how Engine runs its models
 
-Each organization chooses how Engine runs its models under **Settings > Engine > Model providers**.
-
-> [!NOTE]
->
-> On [BYOC](#engine-on-byoc), Engine supports only your own model providers. LangSmith Intelligence is not available.
+Each organization chooses how Engine runs its models in the **Engine Model Providers** section of **Settings** > **Engine**.
 
 | | **LangSmith Intelligence** | **Your own model providers** |
 | - | - | - |
@@ -74,7 +49,7 @@ Each organization chooses how Engine runs its models under **Settings > Engine >
 | **Model selection** | Managed and tuned by LangChain | Managed by LangChain, within the model families your providers offer |
 | **Data processing agreement** | LangChain's, with ZDR for every provider | Yours, with each provider you use |
 | **Billing** | LangChain bills Engine's usage in LSUs. | Your provider bills you for model calls. LangChain bills Engine's usage in LSUs, at a lower rate than LangSmith Intelligence. |
-| **Availability** | Self-hosted LangSmith on AWS US. Not available on BYOC. | Self-hosted LangSmith and BYOC, in any cloud, with supported models and endpoints your cluster can reach |
+| **Availability** | Self-hosted LangSmith on AWS US. | Self-hosted LangSmith, in any cloud, with supported models and endpoints your cluster can reach |
 
 For LangSmith Intelligence in other clouds or regions, [contact our sales team](https://www.langchain.com/contact-sales).
 
@@ -126,8 +101,6 @@ For LangChain-managed inference, the model-provider retention and training commi
 <a id="generate-engines-keys"></a>
 
 ## Install Engine
-
-This section applies to self-hosted LangSmith. On BYOC, LangChain installs Engine. See [Engine on BYOC](#engine-on-byoc).
 
 Engine is disabled by default. It requires [Sandboxes](enable-self-hosted-sandboxes.md), a connection to [LangSmith Intelligence](#allow-egress-to-langsmith-intelligence) unless your installation is [air-gapped](#air-gapped-installations), an externally reachable [`config.hostname`](#verify-your-hostname-is-externally-reachable), and [Engine's keys](#generate-engines-keys). Complete the prerequisites before enabling Engine.
 
@@ -326,9 +299,9 @@ If the analysis does not complete, check that Engine pods are running, the sandb
 
 Enabling Engine in Helm makes the feature available, but it does not start any scans. After enabling the chart values, finish setup in LangSmith:
 
-1. An [Organization Admin](rbac.md#organization-admin) turns Engine on for the organization under **Settings > Engine**. For more information, see [Enable Engine for your organization](engine-setup.md#enable-engine-for-your-organization).
-2. An Organization Admin [chooses how Engine runs its models](engine-self-hosted-model-providers.md#choose-model-providers) under **Settings > Engine > Model providers**. Engine does not start any runs until this is saved.
-3. A Workspace Admin or Workspace Editor, or a user with a custom [role](rbac.md) that includes `issues:create`, turns on Engine for an agent environment. For more information, see [Set up Engine](engine-setup.md#turn-on-engine-on-self-hosted-langsmith).
+1. An [Organization Admin](rbac.md#organization-admin) turns Engine on for the organization under **Settings > Engine**.
+2. An Organization Admin [chooses how Engine runs its models](engine-self-hosted-model-providers.md#choose-model-providers) in the **Engine Model Providers** section of **Settings** > **Engine**. Engine does not start runs until at least one provider is selected.
+3. A Workspace Admin or Workspace Editor, or a user with a custom [role](rbac.md) that grants `issues:read` and `issues:create` in the workspace and on the environment's project, turns on Engine for an agent environment. For more information, see [Set up Engine](engine-setup.md#turn-on-engine-on-self-hosted-langsmith-or-byoc).
 
 To read source code and open pull requests, Engine also needs a GitHub or GitLab connection. For GitHub, an operator [configures the GitHub App](engine-self-hosted-github.md), then workspace users [connect repositories](engine-repositories.md#connect-repositories). For GitLab, a workspace admin [connects GitLab](engine-repositories.md#connect-gitlab).
 
@@ -348,10 +321,10 @@ Engine stops dispatching runs. Insights shares the same deployment, so the `stan
 Installations with an offline license and no connection to LangSmith Intelligence can run Engine on their own model providers:
 
 * Set `engine.intelligenceBaseUrl` to `""`.
-* [Choose your own model providers](engine-self-hosted-model-providers.md#choose-model-providers) under **Settings > Engine > Model providers**. LangSmith Intelligence is not available.
+* [Choose your own model providers](engine-self-hosted-model-providers.md#choose-model-providers) in the **Engine Model Providers** section of **Settings** > **Engine**. LangSmith Intelligence is not available.
 * Allow outbound HTTPS from the `standalone-insights` pods to your model providers, or route it through your own network path to them.
 
-Engine records its usage in your installation. An Organization Admin downloads it with the rest of your usage from **Settings > Usage export** and sends it to your LangChain account team on the schedule in your agreement.
+Engine records its usage in your installation. An Organization Admin downloads it with the rest of your usage from **Settings > Organization > Usage Export** and sends it to your LangChain account team on the schedule in your agreement.
 
 Air-gapped installations do not show Engine spend, and spend limits other than `0` are not enforced. Set a limit of `0` to pause Engine for an organization or an agent environment.
 
@@ -365,7 +338,6 @@ Air-gapped installations do not show Engine spend, and spend limits other than `
 * [Engine security](engine-security.md)
 * [Engine notifications](engine-notifications.md)
 * [Connect self-hosted and BYOC LangSmith to Slack](self-host-slack.md)
-* [BYOC](byoc.md)
 * [Enable additional LangSmith features](self-host-additional-features.md)
 
 ***

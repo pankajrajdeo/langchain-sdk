@@ -1,6 +1,6 @@
 ---
 title: "Preview an OpenAPI document as tools"
-description: "Reads an OpenAPI 3.0 or 3.1 document, pasted or from an HTTPS URL, and lists its operations, servers, and auth options so you can pick operations. Nothing is saved; register the server with POST..."
+description: "Reads an OpenAPI 3.0 or 3.1 document or a Google API Discovery document, pasted or from an HTTPS URL, and lists its operations, servers, and auth options so you can pick operations. Nothing is saved..."
 source: "https://docs.langchain.com/langsmith/tool-gateway-api/adding-tools/preview-an-openapi-document-as-tools"
 category: "docs"
 tags: [docs, langsmith, tool-gateway-api, adding-tools, preview-an-openapi-document-as-tools]
@@ -20,7 +20,7 @@ agent:
 
 # Preview an OpenAPI document as tools
 
-> Reads an OpenAPI 3.0 or 3.1 document, pasted or from an HTTPS URL, and lists its operations, servers, and auth options so you can pick operations. Nothing is saved; register the server with POST /v1/managed-tools/servers. Requires mcp-servers:create or mcp-servers:create-personal, and OpenAPI servers enabled for the organization.
+> Reads an OpenAPI 3.0 or 3.1 document or a Google API Discovery document, pasted or from an HTTPS URL, and lists its operations, servers, and auth options so you can pick operations. Nothing is saved; register the server with POST /v1/managed-tools/servers. Requires mcp-servers:create or mcp-servers:create-personal, and OpenAPI servers enabled for the organization.
 
 ## OpenAPI
 
@@ -159,11 +159,11 @@ paths:
         - Adding tools
       summary: Preview an OpenAPI document as tools
       description: >-
-        Reads an OpenAPI 3.0 or 3.1 document, pasted or from an HTTPS URL, and
-        lists its operations, servers, and auth options so you can pick
-        operations. Nothing is saved; register the server with POST
-        /v1/managed-tools/servers. Requires mcp-servers:create or
-        mcp-servers:create-personal, and OpenAPI servers enabled for the
+        Reads an OpenAPI 3.0 or 3.1 document or a Google API Discovery document,
+        pasted or from an HTTPS URL, and lists its operations, servers, and auth
+        options so you can pick operations. Nothing is saved; register the
+        server with POST /v1/managed-tools/servers. Requires mcp-servers:create
+        or mcp-servers:create-personal, and OpenAPI servers enabled for the
         organization.
       operationId: previewManagedToolsOpenAPI
       parameters: []
@@ -185,9 +185,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/OpenAPIPreview'
         '400':
-          description: >-
-            The document is invalid, larger than 10 MB, or took too long to
-            read.
+          description: The document is invalid, too large, or took too long to read.
           content:
             application/json:
               schema:
@@ -291,13 +289,28 @@ components:
       properties:
         openapi:
           description: >-
-            OpenAPI 3.0 or 3.1 document, as JSON or YAML text or a JSON object,
-            up to 10 MB.
+            OpenAPI 3.0 or 3.1 document, or a Google API Discovery document, as
+            JSON or YAML text or a JSON object, up to 10 MB, or a JSON document
+            up to 25 MB,
+
+            the request size limit. Send a document over 10 MB as a JSON object,
+            since escaping it as text makes the request larger.
           type: string
         openapi_url:
-          description: HTTPS URL to fetch the document from.
+          description: >-
+            HTTPS URL to fetch the document from, up to 10 MB, or 48 MB for a
+            JSON document.
           type: string
           example: https://api.example.com/openapi.json
+        operations:
+          description: >-
+            operationIds to check; a JSON document over 10 MB lists its
+            operations unchecked until you send them.
+          type: array
+          items:
+            type: string
+          example:
+            - listWidgets
     OpenAPIPreview:
       description: An OpenAPI document and the tools its operations can become.
       type: object
@@ -333,6 +346,13 @@ components:
         version:
           description: Document version.
           type: string
+        warnings:
+          description: >-
+            Notes about the preview, such as operations that were listed without
+            being checked.
+          type: array
+          items:
+            type: string
     ToolGatewayProblem:
       description: An RFC 7807 problem details error, with LangSmith extensions.
       type: object

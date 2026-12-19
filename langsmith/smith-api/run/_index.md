@@ -12,7 +12,7 @@ tags: [index, langsmith, smith-api, run]
 ## Files
 
 - [Create decision model rule](create-decision-model-rule.md) - Create a decision-model evaluator (Jev, SemIf or OpenAI Decisions) from its prompt and questions, and attach it to a project or dataset. Each question's key becomes a feedback key.
-- [Create rule](create-rule.md) - Create a new run rule.
+- [Create rule](create-rule.md) - Create a run rule (automation) on a tracing project or dataset.
 - [Create trajectory model rule](create-trajectory-model-rule.md) - Create a raven-1 trajectory model evaluator from its questions, and attach it to a project to evaluate each thread's trajectory once the thread goes idle. Each question's key becomes a feedback key...
 - [Delete rule](delete-rule.md) - Delete a run rule.
 - [Delete runs abac](delete-runs-abac.md) - Delete specific runs by trace IDs.

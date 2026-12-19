@@ -1,13 +1,13 @@
 ---
 title: "langsmith/smith-api/bulk-exports"
-description: "Index of 12 pages and 0 subdirectories under langsmith/smith-api/bulk-exports."
+description: "Index of 15 pages and 0 subdirectories under langsmith/smith-api/bulk-exports."
 category: "index"
 tags: [index, langsmith, smith-api, bulk-exports]
 ---
 
 # langsmith/smith-api/bulk-exports
 
-12 pages here.
+15 pages here.
 
 ## Files
 
@@ -22,4 +22,7 @@ tags: [index, langsmith, smith-api, bulk-exports]
 - [Get bulk export runs](get-bulk-export-runs.md) - Get a bulk export's runs
 - [Get bulk export](get-bulk-export.md) - Get a single bulk export by ID
 - [Get bulk exports](get-bulk-exports.md) - Get the current workspace's bulk exports
+- [List a bulk export's runs](list-a-bulk-exports-runs.md) - Lists the runs of one bulk export in the order of their partitions, by start_time. A run exports one partition of the export's time range. Pass next_cursor as cursor to read the next page, until...
+- [List bulk export destinations](list-bulk-export-destinations.md) - Lists the current workspace's bulk export destinations, newest first. Credentials are never returned; credentials_keys names the ones that are set. Pass next_cursor as cursor to read the next page...
+- [List bulk exports](list-bulk-exports.md) - Lists the current workspace's bulk exports, newest first. Pass next_cursor as cursor to read the next page, until next_cursor is null.
 - [Update bulk export destination](update-bulk-export-destination.md) - Update a bulk export destination

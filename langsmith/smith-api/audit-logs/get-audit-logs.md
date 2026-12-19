@@ -23,7 +23,8 @@ agent:
 > Retrieve audit log records for the authenticated user's organization in OCSF format.
 
 Requires both start_time and end_time parameters to filter logs within a date range.
-Supports cursor-based pagination.
+Returns the newest logs first. A page carries next_cursor, which is the value to send
+back as cursor for the next page, and null once the last page has been read.
 
 Returns results in OCSF API Activity (Class UID: 6003) format,
 which is compatible with security monitoring and SIEM tools.
@@ -211,7 +212,11 @@ paths:
         Requires both start_time and end_time parameters to filter logs within a
         date range.
 
-        Supports cursor-based pagination.
+        Returns the newest logs first. A page carries next_cursor, which is the
+        value to send
+
+        back as cursor for the next page, and null once the last page has been
+        read.
 
         Returns results in OCSF API Activity (Class UID: 6003) format,
 
@@ -220,6 +225,22 @@ paths:
         Reference: https://schema.ocsf.io/1.7.0/classes/api_activity
       operationId: get_audit_logs_api_v1_audit_logs_get
       parameters:
+        - name: page_size
+          in: query
+          required: false
+          schema:
+            anyOf:
+              - type: integer
+                maximum: 100
+                minimum: 1
+              - type: 'null'
+            description: >-
+              Number of audit logs per page, 1 to 100. When omitted, limit is
+              used, which defaults to 10.
+            title: Page Size
+          description: >-
+            Number of audit logs per page, 1 to 100. When omitted, limit is
+            used, which defaults to 10.
         - name: limit
           in: query
           required: false
@@ -227,10 +248,16 @@ paths:
             type: integer
             maximum: 100
             minimum: 1
-            description: Number of items to return
+            description: >-
+              Number of audit logs per page when page_size is omitted. Replaced
+              by page_size.
+            deprecated: true
             default: 10
             title: Limit
-          description: Number of items to return
+          description: >-
+            Number of audit logs per page when page_size is omitted. Replaced by
+            page_size.
+          deprecated: true
         - name: cursor
           in: query
           required: false
@@ -238,9 +265,9 @@ paths:
             anyOf:
               - type: string
               - type: 'null'
-            description: Cursor for pagination (base64-encoded JSON string)
+            description: The next_cursor value from the previous page.
             title: Cursor
-          description: Cursor for pagination (base64-encoded JSON string)
+          description: The next_cursor value from the previous page.
         - name: workspace_id
           in: query
           required: false
@@ -377,6 +404,9 @@ components:
         - create_oidc_integration
         - update_oidc_integration
         - delete_oidc_integration
+        - create_federation_rule
+        - update_federation_rule
+        - delete_federation_rule
         - create_oidc_sso_settings
         - update_oidc_sso_settings
         - delete_oidc_sso_settings
@@ -583,6 +613,9 @@ components:
         - create_resource_grant
         - update_resource_grant
         - delete_resource_grant
+        - promote_org_resource
+        - list_org_resources
+        - remove_org_resource
         - create_approval_rule
         - update_approval_rule
         - delete_approval_rule
@@ -632,10 +665,12 @@ components:
         - update_agent_auth_outbound_identity
         - delete_agent_auth_outbound_identity
         - issue_agent_auth_outbound_identity_token
+        - exchange_agent_auth_outbound_identity_token
         - update_agent_auth_settings
         - resolve_agent_auth_agent
         - create_agent_auth_app
         - mint_agent_access_token
+        - exchange_workload_token
         - access_resource_with_oversight
         - create_channel_subscription
         - delete_channel_subscription
@@ -1009,11 +1044,22 @@ components:
       x-extensible-enum: true
     ListAuditLogsOCSFResponse:
       properties:
+        next_cursor:
+          anyOf:
+            - type: string
+            - type: 'null'
+          title: Next Cursor
+          description: >-
+            Cursor for the next page, to send back as cursor. Null after the
+            last page.
         cursor:
           anyOf:
             - type: string
             - type: 'null'
           title: Cursor
+          description: >-
+            Same value as next_cursor. The SDK pagers read this field, which
+            lets them also page servers that return only cursor, so it stays.
         items:
           items:
             $ref: '#/components/schemas/OCSFApiActivity'
@@ -1021,6 +1067,7 @@ components:
           title: Items
       type: object
       required:
+        - next_cursor
         - cursor
         - items
       title: ListAuditLogsOCSFResponse
@@ -1465,6 +1512,13 @@ components:
           description: >-
             Function whose access-delegation grant the call was made under, set
             when the delegating sandbox was one of its instances.
+        federated_workload:
+          anyOf:
+            - $ref: '#/components/schemas/AuditLogFederatedWorkload'
+            - type: 'null'
+          description: >-
+            Workload that made the call with a token exchanged under a
+            federation rule, with no user or API key.
         duration_milliseconds:
           anyOf:
             - type: integer
@@ -1523,6 +1577,13 @@ components:
             - $ref: '#/components/schemas/AuditLogServer'
             - type: 'null'
           description: Managed Tools MCP server the request reached.
+        workload_token_exchange:
+          anyOf:
+            - $ref: '#/components/schemas/AuditLogWorkloadTokenExchange'
+            - type: 'null'
+          description: >-
+            A workload's token exchange under a federation rule. A refused one
+            is written to the rule's organization alone.
         agent_access_token:
           anyOf:
             - $ref: '#/components/schemas/AuditLogAgentAccessToken'
@@ -1554,6 +1615,22 @@ components:
       type: object
       title: AuditLogEnrichments
       description: Non-indexed request metadata stored in the enrichments JSONB column.
+    AuditLogFederatedWorkload:
+      properties:
+        federation_rule_id:
+          type: string
+          title: Federation Rule Id
+          description: Workload identity federation rule it acted under.
+        service_account_id:
+          type: string
+          title: Service Account Id
+          description: Service account the rule lets it act as.
+      type: object
+      required:
+        - federation_rule_id
+        - service_account_id
+      title: AuditLogFederatedWorkload
+      description: Workload that acted as a service account under a federation rule.
     AuditLogGateway:
       properties:
         id:
@@ -1603,6 +1680,40 @@ components:
         - name
       title: AuditLogServer
       description: Managed Tools MCP server a request reached.
+    AuditLogWorkloadTokenExchange:
+      properties:
+        federation_rule_id:
+          type: string
+          title: Federation Rule Id
+        service_account_id:
+          type: string
+          title: Service Account Id
+        issuer:
+          type: string
+          title: Issuer
+          description: The rule's issuer.
+        subject:
+          type: string
+          title: Subject
+          description: The workload token's subject, once its signature checked out.
+        refusal_reason:
+          type: string
+          title: Refusal Reason
+        jti:
+          type: string
+          title: Jti
+          description: ID of the access token issued.
+        exp:
+          type: string
+          format: date-time
+          title: Exp
+      type: object
+      required:
+        - federation_rule_id
+        - service_account_id
+        - issuer
+      title: AuditLogWorkloadTokenExchange
+      description: A workload's swap under a federation rule. Never either token.
     AuditLogAgentAccessToken:
       properties:
         sub:

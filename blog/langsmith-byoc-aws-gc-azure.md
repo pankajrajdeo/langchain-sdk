@@ -57,7 +57,7 @@ Each cloud has its own network policies, identity model, and security requiremen
 - [LangSmith deployment](../langsmith/deployment.md) runs in your cluster.
 - [Engine](../langsmith/engine.md) runs over your data on your own model providers.
 - [Sandboxes](../langsmith/sandboxes.md) for isolation within your private cloud
-- On all three clouds, BYOC data planes also run [Managed Deep Agents](../langsmith/python/managed-deep-agents-overview.md) endpoints.
+- On all three clouds, BYOC data planes also run [LangSmith Managed Agents](../langsmith/python/managed-agents-overview.md) endpoints.
 
 ![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6aebb260e45ffe2b42dea5ce_image-no-azure.png)
 

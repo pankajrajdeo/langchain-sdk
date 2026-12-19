@@ -25,8 +25,11 @@ agent:
 Returns a paginated list of runs for the given projects within min/max start_time. Supports filters, cursor pagination, and `selects` to select fields to return.
 
 Use `filter` to match each returned run, `trace_filter` to match its trace root, and `tree_filter` to require a matching run anywhere in its trace. The supplied filters are combined with AND.
-On deployments that support v2 filter syntax, pass search expressions such as `run_type:llm AND latency:>5` in `filter`. For fields that support literal equality, `field:value` matches exactly (for example, `name:agent`). Input and output values use token matching: `input.text:hello` can match `hello world`. Use `>`, `>=`, `<`, or `<=` after the colon for comparisons, and `AND`, `OR`, `NOT`, and parentheses to combine conditions. Quote values containing spaces or colons, as in `name:"My agent"`. Use dotted paths for metadata, as in `metadata.env:prod`.
-On deployments that route queries to the legacy backend, v2 filter expressions return HTTP 501. Use [legacy function-style filters](../../trace-query-syntax.md#filter-query-language) instead.
+
+Use v2 filter syntax, such as `run_type:llm AND latency:>5`.
+For fields that support literal equality, `field:value` matches exactly (for example, `name:agent`). Input and output values use token matching: `input.text:hello` can match `hello world`. Use `>`, `>=`, `<`, or `<=` after the colon for comparisons, and `AND`, `OR`, `NOT`, and parentheses to combine conditions. Quote values containing spaces or colons, as in `name:"My agent"`. Use dotted paths for metadata, as in `metadata.env:prod`.
+
+**Self-hosted LangSmith.** If your deployment uses the legacy query backend, use [legacy function-style filters](../../trace-query-syntax.md#filter-query-language), such as `eq(run_type, "llm")`. V2 filters return HTTP 501 on these deployments.
 
 `ai_search` cannot be combined with `sem_filter`. With full AI search enabled, `ai_search` translates natural language into query filters and time bounds and cannot be combined with explicit filter expressions. Otherwise, `ai_search` retains legacy semantic-only behavior. Use `sem_filter` for semantic-only matching combined with structured filters. AI search requires organization consent.
 When semantic matching is needed, `Accept: text/event-stream` is required; requests without it return 406. AI search is unavailable on deployments that route queries to the v1 backend and returns 501 there.
@@ -220,20 +223,21 @@ paths:
         trace root, and `tree_filter` to require a matching run anywhere in its
         trace. The supplied filters are combined with AND.
 
-        On deployments that support v2 filter syntax, pass search expressions
-        such as `run_type:llm AND latency:>5` in `filter`. For fields that
-        support literal equality, `field:value` matches exactly (for example,
-        `name:agent`). Input and output values use token matching:
+        Use v2 filter syntax, such as `run_type:llm AND latency:>5`.
+
+        For fields that support literal equality, `field:value` matches exactly
+        (for example, `name:agent`). Input and output values use token matching:
         `input.text:hello` can match `hello world`. Use `>`, `>=`, `<`, or `<=`
         after the colon for comparisons, and `AND`, `OR`, `NOT`, and parentheses
         to combine conditions. Quote values containing spaces or colons, as in
         `name:"My agent"`. Use dotted paths for metadata, as in
         `metadata.env:prod`.
 
-        On deployments that route queries to the legacy backend, v2 filter
-        expressions return HTTP 501. Use [legacy function-style
-        filters](https://docs.langchain.com/langsmith/trace-query-syntax#filter-query-language)
-        instead.
+        **Self-hosted LangSmith.** If your deployment uses the legacy query
+        backend, use [legacy function-style
+        filters](https://docs.langchain.com/langsmith/trace-query-syntax#filter-query-language),
+        such as `eq(run_type, "llm")`. V2 filters return HTTP 501 on these
+        deployments.
 
         `ai_search` cannot be combined with `sem_filter`. With full AI search
         enabled, `ai_search` translates natural language into query filters and
@@ -377,14 +381,12 @@ components:
             `filter` narrows results to runs matching this LangSmith filter
             expression, evaluated against each individual run.
 
-            For example: and(eq(run_type, "llm"), gt(latency, 5)) or eq(status,
-            "error").
+            For example: run_type:llm AND latency:>5 or status:error.
 
-            See
-            https://docs.langchain.com/langsmith/trace-query-syntax#filter-query-language
+            See https://docs.langchain.com/langsmith/filter-traces#query-syntax
             for syntax.
           type: string
-          example: and(eq(run_type, "llm"), gt(latency, 5))
+          example: run_type:llm AND latency:>5
         has_error:
           description: >-
             `has_error` filters to runs that errored (true) or completed without
@@ -422,7 +424,7 @@ components:
             `max_feedback_modified_at` is the exclusive upper bound (RFC3339) on
             feedback `modified_at`, applied to the feedback conditions in
             `filter`, `trace_filter`, or `tree_filter` (for example
-            eq(feedback_key, "correctness")).
+            feedback.correctness:*).
 
             Requires at least one feedback condition. Runs must still fall
             within the `start_time` window.
@@ -441,7 +443,7 @@ components:
             `min_feedback_modified_at` is the inclusive lower bound (RFC3339) on
             feedback `modified_at`, applied to the feedback conditions in
             `filter`, `trace_filter`, or `tree_filter` (for example
-            eq(feedback_key, "correctness")).
+            feedback.correctness:*).
 
             Requires at least one feedback condition. Runs must still fall
             within the `start_time` window.
@@ -537,14 +539,13 @@ components:
             LangSmith filter expression.
 
             Use this to filter by properties of the trace's root run — for
-            example eq(status, "success") to include only traces that completed
-            without error.
+            example status:success to include only traces that completed without
+            error.
 
-            See
-            https://docs.langchain.com/langsmith/trace-query-syntax#filter-query-language
+            See https://docs.langchain.com/langsmith/filter-traces#query-syntax
             for syntax.
           type: string
-          example: eq(status, "success")
+          example: status:success
         trace_id:
           description: >-
             `trace_id` optionally limits results to runs belonging to this trace
@@ -559,14 +560,12 @@ components:
             expression anywhere in the run tree (not just the root).
 
             Use this to find runs inside traces that involved a specific tool,
-            tag, or model — for example has(tags, "production") or eq(name,
-            "my_tool").
+            tag, or model — for example tags:production or name:my_tool.
 
-            See
-            https://docs.langchain.com/langsmith/trace-query-syntax#filter-query-language
+            See https://docs.langchain.com/langsmith/filter-traces#query-syntax
             for syntax.
           type: string
-          example: has(tags, "production")
+          example: tags:production
     query.QueryRunsResponseBody:
       type: object
       properties:

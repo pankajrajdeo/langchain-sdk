@@ -1,6 +1,6 @@
 ---
 title: "Why managed agents are the next big thing in agent building"
-description: "Managed Deep Agents gives developers a managed way to build, run, and deploy Deep Agents with built-in runtime, streaming, sandboxes, evals, memory, and auth."
+description: "Managed Agents gives developers a managed way to build, run, and deploy Deep Agents with built-in runtime, streaming, sandboxes, evals, memory, and auth."
 source: "https://www.langchain.com/blog/why-managed-agents-are-the-next-big-thing-in-agent-building"
 category: "blog"
 published: "2026-08-12T18:00:00.000Z"
@@ -10,7 +10,7 @@ tags: [blog, why-managed-agents-are-the-next-big-thing-in-agent-building]
 
 # Why managed agents are the next big thing in agent building
 
-Last week we launched Managed Deep Agents - the easiest way to build, run and deploy production agents. We have a [release blog](https://www.langchain.com/blog/managed-deep-agents-is-now-in-public-beta) and [docs](../langsmith/python/managed-deep-agents-overview.md) if you want to read more. In this article I want to talk about the journey to get here and why I’m so excited about what I think is the next step of agent building.
+Last week we launched LangSmith Managed Agents - the easiest way to build, run and deploy production agents. We have a [release blog](https://www.langchain.com/blog/managed-deep-agents-is-now-in-public-beta) and [docs](../langsmith/python/managed-agents-overview.md) if you want to read more. In this article I want to talk about the journey to get here and why I’m so excited about what I think is the next step of agent building.
 
 I think there are a few distinct periods of agent building.
 
@@ -49,7 +49,7 @@ You always need to bring your own business logic. Off-the-shelf harnesses like [
 - [Sandboxes](../langsmith/sandboxes.md): Where does untrusted code execute?
 - [Context Management](../langsmith/context-hub.md): Where do instructions, skills, and other context live? Can I have business users (or subject matter experts) edit them directly?
 - [Evaluation](../langsmith/harbor-integrations.md): How do I evaluate changes to prompts, tools, or models?
-- [Memory](../langsmith/managed-deep-agents-memory.md): What does the agent remember?
+- [Memory](../langsmith/python/managed-agents-memory.md): What does the agent remember?
 - [Auth](../langsmith/auth.md): Who is allowed to call it, and what are they allowed to do? When the agent calls external systems, who does it act as?
 
 These are a lot of different considerations! Managed agent services make a lot of this easier, by bundling the harness with the infrastructure. This makes it much easier for builders - rather than Having to pick a harness and then assemble all these pieces individually, they just pick a bundle of the harness and infrastructure. Much easier!
@@ -66,15 +66,15 @@ Claude Managed Agents was launched a little after this. It also had a UI based e
 
 Vercel launched Eve a month or so as another entry here. It very much leans into [representing agents as files](https://vercel.com/docs/eve/concepts), uses a lot of the same standards, and bundles up infrastructure to make it easy to deploy.
 
-Today we’re launching our version of managed agents meant for developers: Managed Deep Agents. It builds upon the Deep Agents harness, represents agents as files, but allows for a lot more configurability than Fleet: you can bring [custom middleware](../langsmith/managed-deep-agents-middleware.md) and [custom tools as code](../langsmith/managed-deep-agents-tools.md). It bundles in infrastructure to make it easy to run agents in production:
+Today we’re launching our version of managed agents meant for developers: Managed Agents. It builds upon the Deep Agents harness, represents agents as files, but allows for a lot more configurability than Fleet: you can bring [custom middleware](../langsmith/python/managed-agents-middleware.md) and [custom tools as code](../langsmith/python/managed-agents-tools.md). It bundles in infrastructure to make it easy to run agents in production:
 
 - Runtime: [LangSmith Deployments](../langsmith/deployment.md)
-- UX: [Streaming from LangSmith Agent Server](../langsmith/event-streaming.md), [Channels](../langsmith/managed-deep-agents-channels.md)
+- UX: [Streaming from LangSmith Agent Server](../langsmith/event-streaming.md), [Channels](../langsmith/python/managed-agents-channels.md)
 - Sandboxes: [LangSmith Sandboxes](../langsmith/sandboxes.md)
 - Context Management: [LangSmith Context Hub](../langsmith/context-hub.md)
 - Evaluation: [Harbor](../langsmith/harbor-integrations.md)
-- Memory: [Opinionated on top of Deep Agents](../langsmith/managed-deep-agents-memory.md)
-- Auth: [AuthN built in](../langsmith/python/managed-deep-agents-identity.md)
+- Memory: [Opinionated on top of Deep Agents](../langsmith/python/managed-agents-memory.md)
+- Auth: [AuthN built in](../langsmith/python/managed-agents-identity.md)
 
 ![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a7aa8e9a63c8c26e3329f15_managed-deep-agents-architecture.jpeg)
 

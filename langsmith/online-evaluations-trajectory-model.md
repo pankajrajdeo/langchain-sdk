@@ -29,6 +29,8 @@ Use a trajectory model evaluator to evaluate long agent trajectories at scale. [
 > [!TIP]
 >
 > [Try raven-1 without a LangSmith account on OpenRouter →](trajectory-model-openrouter.md)
+>
+> [Try raven-1 without a LangSmith account on Vercel AI Gateway →](trajectory-model-vercel.md)
 
 > [!NOTE]
 >
@@ -44,7 +46,7 @@ A trajectory model answers questions about an agent's [trajectory](observability
 
 A trajectory model evaluator takes a trajectory as its input. An evaluator you add in the LangSmith UI or create with the API or SDKs receives the trajectory in the [LangSmith trajectory format](trajectory-model-llm-gateway.md#langsmith-trajectory-format), so you do not need to convert your traces. Any thread that renders in the [Trajectory view](trajectory-view-integrations.md) works.
 
-To send trajectories to raven-1 yourself, see [Use raven-1 on OpenRouter](trajectory-model-openrouter.md) or [Use raven-1 on LLM Gateway](trajectory-model-llm-gateway.md). A direct call also accepts OpenAI Chat Completions, OpenAI Responses, Anthropic Messages, and ATIF trajectories.
+To send trajectories to raven-1 yourself, follow the guide for your gateway: [OpenRouter](trajectory-model-openrouter.md), [Vercel AI Gateway](trajectory-model-vercel.md), or [LangSmith LLM Gateway](trajectory-model-llm-gateway.md). A direct call also accepts OpenAI Chat Completions, OpenAI Responses, Anthropic Messages, and ATIF trajectories.
 
 A trajectory model evaluator differs from a decision model evaluator in the following ways:
 
@@ -149,6 +151,7 @@ To view evidence for a feedback key:
 * [Set up multi-turn online evaluators](online-evaluations-multi-turn.md): Evaluate threads with an LLM as the judge.
 * [Set up decision model online evaluators](online-evaluations-decision-models.md): Evaluate runs or threads with a decision model.
 * [Use raven-1 on OpenRouter](trajectory-model-openrouter.md): Call raven-1 with an OpenRouter API key, without a LangSmith account.
+* [Use raven-1 on Vercel AI Gateway](trajectory-model-vercel.md): Call raven-1 with a Vercel API key, without a LangSmith account.
 * [Use raven-1 on LLM Gateway](trajectory-model-llm-gateway.md): Call raven-1 with your LangSmith API key, and the trajectory formats it accepts.
 * [raven-1 security](online-evaluations-trajectory-model-security.md): What raven-1 stores, where it processes data, and how to turn it off.
 * [Trajectory view integrations](trajectory-view-integrations.md): Frameworks and SDKs whose traces render as trajectories.

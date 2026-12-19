@@ -1,13 +1,13 @@
 ---
 title: "langsmith/smith-api/tracer-sessions"
-description: "Index of 26 pages and 0 subdirectories under langsmith/smith-api/tracer-sessions."
+description: "Index of 27 pages and 0 subdirectories under langsmith/smith-api/tracer-sessions."
 category: "index"
 tags: [index, langsmith, smith-api, tracer-sessions]
 ---
 
 # langsmith/smith-api/tracer-sessions
 
-26 pages here.
+27 pages here.
 
 ## Files
 
@@ -27,6 +27,7 @@ tags: [index, langsmith, smith-api, tracer-sessions]
 - [Get run cluster from insights job (Beta)](get-run-cluster-from-insights-job-beta.md) - Get a cluster from the report produced by an Insights job.
 - [Get runs from insights job (Beta)](get-runs-from-insights-job-beta.md) - List runs analyzed by an Insights job, optionally filtered by report cluster.
 - [Get tracing project prebuilt dashboard](get-tracing-project-prebuilt-dashboard.md) - GET with body payload — no resources created. Returns the prebuilt dashboard for the tracing project matching the query passed as the request payload.
+- [List saved views](list-saved-views.md) - Lists a project's saved views, newest first, a page at a time. Pass next_cursor from a response as cursor to get the next page; it is null on the last page. Returns 404 if the project is not in the...
 - [Read filter view](read-filter-view.md) - Get a specific filter view.
 - [Read filter views](read-filter-views.md) - Get all filter views for a session.
 - [Read tracer session](read-tracer-session.md) - Get a specific project.

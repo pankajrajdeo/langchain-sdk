@@ -282,6 +282,11 @@ components:
           type: integer
         id_token:
           type: string
+        issued_token_type:
+          description: >-
+            IssuedTokenType is set for the token-exchange grant (RFC 8693
+            §2.2.1).
+          type: string
         refresh_expires_at:
           type: integer
         refresh_token:

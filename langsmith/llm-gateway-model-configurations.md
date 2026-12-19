@@ -38,7 +38,7 @@ A bring-your-own-key gateway call normally targets a model with a provider-prefi
 
 For chat requests, the gateway uses the saved output token limit and reasoning effort as defaults if the request omits those settings. Pass other generation settings, such as temperature and top P, in each request. The gateway ignores their saved values.
 
-Workspace admins create configurations under **Settings** > **Model configurations**, and organization admins create [organization-scoped configurations](model-configurations.md#organization-scoped-model-configurations). For the steps, see [Create a configuration](model-configurations.md#create-a-configuration).
+Admins with the required permissions can create configurations at the [workspace](model-configurations.md#create-a-configuration) or [organization](model-configurations.md#create-an-organization-scoped-configuration) level.
 
 ## Check provider support
 
@@ -61,7 +61,9 @@ Some providers need specific settings, or treat saved settings differently, when
 
 ## Call a configuration through the gateway
 
-Use `custom/<name>` as the model ID, replacing `<name>` with the configuration's exact name as shown in **Settings** > **Model configurations**. For TypeSafe and TypeSafe-compatible configurations, use the [System One endpoint](llm-gateway-decision-models.md#use-typesafe-jev) (`POST /v1/systemone`), not a chat endpoint.
+Use `custom/<name>` as the model ID, replacing `<name>` with the configuration's exact name. Find the name in the [workspace](model-configurations.md#workspace-scoped-model-configurations) or [organization](model-configurations.md#organization-scoped-model-configurations) configuration list. If you cannot open these settings, ask the admin who created the configuration for its name.
+
+For TypeSafe and TypeSafe-compatible configurations, use the [System One endpoint](llm-gateway-decision-models.md#use-typesafe-jev) (`POST /v1/systemone`), not a chat endpoint.
 
 The following example calls a saved chat configuration through the Responses API:
 
@@ -76,7 +78,7 @@ This example calls the US gateway on LangSmith Cloud. For other regions, BYOC, a
 
 The gateway looks up the configuration by name in the API key's workspace, including [organization-scoped configurations](model-configurations.md#organization-scoped-model-configurations), routes the request to the configured provider and endpoint, and returns the response in the [API format](llm-gateway-api-formats.md) the client used. When a workspace configuration and an organization-scoped configuration share a name, the gateway uses the workspace configuration.
 
-The gateway does not check the [Feature Access](model-configurations.md#feature-access) table, so an organization-scoped configuration is callable without enabling it in the workspace. It does not use [OAuth client credentials](model-configurations.md#oauth-client-credentials) saved on a configuration.
+The gateway does not check [Feature Access](model-configurations.md#feature-access) when routing to a saved configuration. It does not use [OAuth client credentials](model-configurations.md#oauth-client-credentials) saved on a configuration.
 
 Saved configurations do not appear in the `GET /v1/models` list, so share configuration names with developers directly.
 

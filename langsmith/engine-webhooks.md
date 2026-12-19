@@ -63,13 +63,13 @@ Severity thresholds do not apply to [`issue.agent_run.failed`](#issue-agent_run-
 
 ## Notify a Slack channel
 
-If Slack is not configured on your self-hosted instance, the **Slack** tab shows **Contact your operator to enable Slack notifications**. The operator [creates a Slack app and configures its credentials](self-host-slack.md). On a [BYOC](byoc.md) data plane, an Organization Admin [configures the Slack app](self-host-slack.md#create-your-slack-app-on-byoc) under **Settings** > **General Settings** > **Slack**. You then connect a workspace through Slack authorization.
+If Slack is not configured on your self-hosted instance, the **Slack** tab shows **Contact your operator to enable Slack notifications**. The operator [creates a Slack app and configures its credentials](self-host-slack.md). On a [BYOC](byoc.md) data plane, an Organization Admin [configures the Slack app](self-host-slack.md#create-your-slack-app-on-byoc) for the selected data plane. You then [authorize a Slack workspace](self-host-slack.md#connect-a-slack-workspace) for that plane.
 
 To add a Slack destination:
 
 **1. Connect a Slack workspace**
 
-Connecting a Slack workspace is an organization-level action you perform once, not per agent environment. Connecting a workspace requires `organization:read`; disconnecting requires `organization:integrations:manage`. In your LangSmith instance, open **Settings**, go to your organization's **General** settings, and under **Slack** click **Connect Slack**. Authorize the configured app in Slack. You can connect more than one Slack workspace to an organization.
+Connecting a Slack workspace is an organization-level action you perform once, not per agent environment. Connecting a workspace requires `organization:read`; disconnecting requires `organization:integrations:manage`. On BYOC, go to **Settings** > **Organization Integrations** > **Slack**, then select your data plane. Otherwise, open your organization's **General** settings. Under **Slack**, click **Connect Slack**. Authorize the configured app in Slack. You can connect more than one Slack workspace to an organization.
 
 **2. Add a Slack destination**
 

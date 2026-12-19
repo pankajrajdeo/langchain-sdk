@@ -24,6 +24,10 @@ agent:
 The response includes the thread counts, run counts, latency percentiles, rates, token totals, and cost totals requested in `select`.
 Set `stride` to return the statistics as a time series in `buckets`.
 
+Use `trace_filter` with v2 syntax. For example, `status:error` matches traces whose root run has an error.
+
+**Self-hosted LangSmith.** If your deployment uses the legacy query backend, use [legacy function-style filters](../../trace-query-syntax.md#filter-query-language) in the `filter` field. The equivalent filter is `eq(status, "error")`.
+
 Self-hosted deployments require LangSmith `v0.17` or later.
 
 ## OpenAPI
@@ -210,6 +214,14 @@ paths:
 
         Set `stride` to return the statistics as a time series in `buckets`.
 
+        Use `trace_filter` with v2 syntax. For example, `status:error` matches
+        traces whose root run has an error.
+
+        **Self-hosted LangSmith.** If your deployment uses the legacy query
+        backend, use [legacy function-style
+        filters](https://docs.langchain.com/langsmith/trace-query-syntax#filter-query-language)
+        in the `filter` field. The equivalent filter is `eq(status, "error")`.
+
         Self-hosted deployments require LangSmith `v0.17` or later.
       parameters: []
       requestBody:
@@ -327,19 +339,19 @@ components:
             `thread_filter` narrows eligible threads using a LangSmith filter
             expression evaluated against the complete thread summary.
           type: string
-          example: gte(turn_count, 3)
+          example: turn_count:>=3
         trace_filter:
           description: >-
             `trace_filter` narrows eligible threads to those containing a trace
             whose root run matches this LangSmith filter expression.
           type: string
-          example: eq(status, "error")
+          example: status:error
         tree_filter:
           description: >-
             `tree_filter` narrows eligible threads to those containing a
             matching run anywhere in a trace tree.
           type: string
-          example: has(tags, "production")
+          example: tags:production
     threads.QueryThreadStatsResponseBody:
       type: object
       properties:

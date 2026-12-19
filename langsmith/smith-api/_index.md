@@ -7,7 +7,7 @@ tags: [index, langsmith, smith-api]
 
 # langsmith/smith-api
 
-0 pages here, 644 pages including subdirectories.
+0 pages here, 654 pages including subdirectories.
 
 ## Directories
 
@@ -21,7 +21,7 @@ tags: [index, langsmith, smith-api]
 - [auth/](auth/_index.md) - 7 pages
 - [aws_marketplace/](aws_marketplace/_index.md) - 1 page
 - [backfills/](backfills/_index.md) - 1 page
-- [bulk-exports/](bulk-exports/_index.md) - 12 pages
+- [bulk-exports/](bulk-exports/_index.md) - 15 pages
 - [charts/](charts/_index.md) - 23 pages
 - [comments/](comments/_index.md) - 6 pages
 - [commits/](commits/_index.md) - 3 pages
@@ -52,7 +52,7 @@ tags: [index, langsmith, smith-api]
 - [organizations/](organizations/_index.md) - 1 page
 - [orgs/](orgs/_index.md) - 62 pages
 - [ownerships/](ownerships/_index.md) - 3 pages
-- [playground-settings/](playground-settings/_index.md) - 5 pages
+- [playground-settings/](playground-settings/_index.md) - 6 pages
 - [prompt-webhooks/](prompt-webhooks/_index.md) - 6 pages
 - [prompts/](prompts/_index.md) - 1 page
 - [public/](public/_index.md) - 17 pages
@@ -63,7 +63,7 @@ tags: [index, langsmith, smith-api]
 - [runsanalytics/](runsanalytics/_index.md) - 1 page
 - [sandboxes/](sandboxes/_index.md) - 57 pages
 - [scim-tokens/](scim-tokens/_index.md) - 5 pages
-- [service-accounts/](service-accounts/_index.md) - 6 pages
+- [service-accounts/](service-accounts/_index.md) - 11 pages
 - [sessions/](sessions/_index.md) - 8 pages
 - [settings/](settings/_index.md) - 2 pages
 - [tag-transitions/](tag-transitions/_index.md) - 1 page
@@ -71,7 +71,7 @@ tags: [index, langsmith, smith-api]
 - [tenant/](tenant/_index.md) - 2 pages
 - [threads/](threads/_index.md) - 13 pages
 - [tools/](tools/_index.md) - 8 pages
-- [tracer-sessions/](tracer-sessions/_index.md) - 26 pages
+- [tracer-sessions/](tracer-sessions/_index.md) - 27 pages
 - [ttl-settings/](ttl-settings/_index.md) - 4 pages
 - [usage-limits/](usage-limits/_index.md) - 7 pages
 - [user-groups/](user-groups/_index.md) - 17 pages

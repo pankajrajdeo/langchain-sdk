@@ -20,7 +20,7 @@ agent:
 
 # Add an MCP server
 
-> Registers an HTTPS MCP server that is public or uses OAuth or per-user header credentials. Requires mcp-servers:create for a workspace server (the default, visible to the workspace), or mcp-servers:create-personal or mcp-servers:create for a personal server (visible only to you). Call as yourself, or with a workspace API key that names no user; only a user can register a personal server. Selecting a shared OAuth connection also requires workspaces:integrations:manage, and a client credentials connection also requires workspaces:credentials:manage. A server on a shared OAuth connection can declare connection.scopes from its provider's allowed_scopes. A workspace secret server can include a workspace credential, which every caller then uses and which blocks other credentials; this requires workspaces:credentials:manage. An OAuth MCP server can declare connection.headers, sent with the OAuth token on every call; their values are never returned. Credential values are never returned. With openapi or openapi_url instead of an MCP URL, registers a server whose tools call operations of an OpenAPI 3.0 or 3.1 document; connection secret fields may then use injection type query. Requires OpenAPI servers enabled for the organization.
+> Registers an HTTPS MCP server that is public or uses OAuth or per-user header credentials. Requires mcp-servers:create for a workspace server (the default, visible to the workspace), or mcp-servers:create-personal or mcp-servers:create for a personal server (visible only to you). Call as yourself, or with a workspace API key that names no user; only a user can register a personal server. Selecting a shared OAuth connection also requires workspaces:integrations:manage, and a client credentials connection also requires workspaces:credentials:manage. A server on a shared OAuth connection can declare connection.scopes from its provider's allowed_scopes. A workspace secret server can include a workspace credential, which every caller then uses and which blocks other credentials; this requires workspaces:credentials:manage. An OAuth MCP server can declare connection.headers, sent with the OAuth token on every call; their values are never returned. Credential values are never returned. With openapi or openapi_url instead of an MCP URL, registers a server whose tools call operations of an OpenAPI 3.0 or 3.1 document or a Google API Discovery document; connection secret fields may then use injection type query. Requires OpenAPI servers enabled for the organization.
 
 ## OpenAPI
 
@@ -174,9 +174,10 @@ paths:
         MCP server can declare connection.headers, sent with the OAuth token on
         every call; their values are never returned. Credential values are never
         returned. With openapi or openapi_url instead of an MCP URL, registers a
-        server whose tools call operations of an OpenAPI 3.0 or 3.1 document;
-        connection secret fields may then use injection type query. Requires
-        OpenAPI servers enabled for the organization.
+        server whose tools call operations of an OpenAPI 3.0 or 3.1 document or
+        a Google API Discovery document; connection secret fields may then use
+        injection type query. Requires OpenAPI servers enabled for the
+        organization.
       operationId: createManagedToolsServer
       parameters: []
       requestBody:
@@ -371,12 +372,15 @@ components:
           example: Linear
         openapi:
           description: >-
-            OpenAPI 3.0 or 3.1 document to serve as tools instead of an MCP
-            server, as JSON or YAML text or a JSON object, up to 10 MB. Set this
-            or openapi_url.
+            OpenAPI 3.0 or 3.1 document, or Google API Discovery document, to
+            serve as tools instead of an MCP server, as JSON or YAML text or a
+            JSON object, up to 10 MB, or a JSON document up to 25 MB, the
+            request size limit, cut down to operations. Set this or openapi_url.
           type: string
         openapi_url:
-          description: HTTPS URL to fetch the OpenAPI document from. Set this or openapi.
+          description: >-
+            HTTPS URL to fetch the OpenAPI document from, up to 10 MB, or 48 MB
+            for a JSON document. Set this or openapi.
           type: string
           example: https://api.example.com/openapi.json
         operations:

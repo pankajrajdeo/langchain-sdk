@@ -295,10 +295,10 @@ paths:
           in: query
           schema:
             type: string
-            default: forward
             enum:
               - forward
               - backward
+            default: forward
             title: Direction
         - description: >-
             Only completed items whose reviewers disagreed on at least one

@@ -120,7 +120,7 @@ Engine never merges a pull or merge request. Every change it proposes goes throu
 
 > [!NOTE]
 >
-> LangSmith Cloud uses LangChain-managed inference. Self-hosted deployments can also use [their own model providers](engine-self-hosted-model-providers.md), with API keys or cloud identity. [BYOC](engine-self-hosted.md#engine-on-byoc) deployments use only their own model providers. With your own providers, you pay them for model calls and LangChain charges a lower LSU rate for Engine usage.
+> LangSmith Cloud uses LangChain-managed inference. Self-hosted deployments can also use [their own model providers](engine-self-hosted-model-providers.md), with API keys or cloud identity. [BYOC](engine-byoc.md) deployments use only their own model providers. With your own providers, you pay them for model calls and LangChain charges a lower LSU rate for Engine usage.
 
 Engine charges in **LangChain Standard Units (LSUs)**, a normalized unit of work covering compute, storage, and memory, plus model inference when LangChain provides it. LSU consumption scales with the number of traces analyzed, the number and complexity of the LLM calls Engine makes to build its recommendations, and the size of any connected repository. For the LSU price, see [LangSmith pricing](https://www.langchain.com/pricing). For an estimate of your expected LSU usage, see the [LangSmith Usage Calculator](https://www.langchain.com/pricing#pricing-calc).
 
@@ -181,7 +181,8 @@ For offline self-hosted deployments, spend reporting and limit enforcement diffe
 * [Validate fixes automatically](engine-fix-validation.md): Replay a recommendation's traces before and after Engine's fix to confirm that the fix works (beta, LangSmith Cloud only).
 * [Probe your agent with Red Teaming](engine-red-teaming.md): Probe a deployed agent with synthetic requests before failures reach production (beta, LangSmith Cloud only).
 * [Engine security](engine-security.md): How Engine handles your data, and its GitHub and model subprocessor controls.
-* [Engine on self-hosted and BYOC](engine-self-hosted.md): Install and run Engine on a self-hosted LangSmith instance or a BYOC data plane.
+* [Engine on self-hosted LangSmith](engine-self-hosted.md): Install and run Engine on your LangSmith instance.
+* [Engine on BYOC](engine-byoc.md): Set up Engine on your data plane.
 
 ***
 

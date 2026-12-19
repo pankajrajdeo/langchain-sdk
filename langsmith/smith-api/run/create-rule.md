@@ -1,6 +1,6 @@
 ---
 title: "Create rule"
-description: "Create a new run rule."
+description: "Create a run rule (automation) on a tracing project or dataset."
 source: "https://docs.langchain.com/langsmith/smith-api/run/create-rule"
 category: "docs"
 tags: [docs, langsmith, smith-api, run, create-rule]
@@ -20,7 +20,11 @@ agent:
 
 # Create rule
 
-> Create a new run rule.
+> Create a run rule (automation) on a tracing project or dataset.
+
+The rule picks runs by filter and sampling rate, then evaluates them, adds them
+to an annotation queue or dataset, or sends them to webhooks. Set exactly one of
+session_id and dataset_id. Requires the rules:create permission.
 
 ## OpenAPI
 
@@ -197,7 +201,16 @@ paths:
       tags:
         - run
       summary: Create rule
-      description: Create a new run rule.
+      description: >-
+        Create a run rule (automation) on a tracing project or dataset.
+
+        The rule picks runs by filter and sampling rate, then evaluates them,
+        adds them
+
+        to an annotation queue or dataset, or sends them to webhooks. Set
+        exactly one of
+
+        session_id and dataset_id. Requires the rules:create permission.
       operationId: create_rule_api_v1_runs_rules_post
       requestBody:
         required: true
@@ -229,15 +242,20 @@ components:
         display_name:
           type: string
           title: Display Name
+          description: Name of the rule.
         session_id:
           anyOf:
             - type: string
               format: uuid
             - type: 'null'
           title: Session Id
+          description: >-
+            ID of the tracing project whose runs the rule processes. Set exactly
+            one of session_id and dataset_id.
         is_enabled:
           type: boolean
           title: Is Enabled
+          description: Whether the rule processes new runs. A disabled rule does nothing.
           default: true
         dataset_id:
           anyOf:
@@ -245,74 +263,126 @@ components:
               format: uuid
             - type: 'null'
           title: Dataset Id
+          description: >-
+            ID of the dataset whose experiment runs the rule processes. Set
+            exactly one of session_id and dataset_id.
         sampling_rate:
           type: number
           title: Sampling Rate
+          description: >-
+            Fraction of matching runs the rule processes, from 0 to 1. 1
+            processes every matching run; 0 processes none.
         filter:
           anyOf:
             - type: string
             - type: 'null'
           title: Filter
+          description: >-
+            Run filter in the LangSmith filter query language, for example
+            eq(is_root, true). Only runs that match are processed. Empty matches
+            every run.
         trace_filter:
           anyOf:
             - type: string
             - type: 'null'
           title: Trace Filter
+          description: >-
+            Filter applied to the root run of each run's trace. Only runs whose
+            trace root matches are processed.
         tree_filter:
           anyOf:
             - type: string
             - type: 'null'
           title: Tree Filter
+          description: >-
+            Filter applied to the other runs in each run's trace. Only runs
+            whose trace contains a matching run are processed.
         thread_filter:
           anyOf:
             - type: string
             - type: 'null'
           title: Thread Filter
+          description: >-
+            Filter applied to threads. Only for rules with group_by set to
+            thread_id or trajectory_id.
         backfill_from:
           anyOf:
             - type: string
               format: date-time
             - type: 'null'
           title: Backfill From
+          description: >-
+            Start time (RFC 3339) of a one-time backfill over runs that already
+            exist. Unset processes only runs that arrive after the rule is
+            created. A backfill starts only when the rule is created.
         use_corrections_dataset:
           type: boolean
           title: Use Corrections Dataset
+          description: >-
+            Whether to store human corrections of the evaluator's feedback in a
+            corrections dataset and use them as few-shot examples. Needs an LLM
+            evaluator with a single feedback key.
           default: false
         num_few_shot_examples:
           anyOf:
             - type: integer
             - type: 'null'
           title: Num Few Shot Examples
+          description: >-
+            How many examples from the corrections dataset to include in the
+            evaluator prompt. Used with use_corrections_dataset.
         extend_only:
           type: boolean
           title: Extend Only
+          description: >-
+            Whether the rule upgrades matching traces to extended retention.
+            With no evaluator or other action set, that is all it does.
           default: false
         is_tracing_disabled:
           type: boolean
           title: Is Tracing Disabled
+          description: >-
+            Whether to skip tracing the evaluator's own runs. Set to false to
+            record each evaluation as a trace.
           default: true
         extend_evaluator_trace_retention:
           type: boolean
           title: Extend Evaluator Trace Retention
+          description: >-
+            Whether traces the evaluator scores upgrade to extended retention.
+            Needs an evaluator; not allowed on dataset rules. On a project rule
+            with an evaluator, omitting it turns it on.
           default: false
         extend_dataset_trace_retention:
           anyOf:
             - type: boolean
             - type: 'null'
           title: Extend Dataset Trace Retention
+          description: >-
+            Whether traces the rule adds to a dataset upgrade to extended
+            retention. Unset means false.
         extend_annotation_queue_trace_retention:
           anyOf:
             - type: boolean
             - type: 'null'
           title: Extend Annotation Queue Trace Retention
+          description: >-
+            Whether traces the rule adds to an annotation queue upgrade to
+            extended retention. Unset means true, or false on a transient rule.
         extend_webhook_trace_retention:
           anyOf:
             - type: boolean
             - type: 'null'
           title: Extend Webhook Trace Retention
+          description: >-
+            Whether traces the rule sends to a webhook upgrade to extended
+            retention. Unset means false.
         transient:
           type: boolean
           title: Transient
+          description: >-
+            Whether the rule is a one-off backfill, deleted once it has
+            processed the runs up to its creation time.
           default: false
         add_to_annotation_queue_id:
           anyOf:
@@ -320,15 +390,20 @@ components:
               format: uuid
             - type: 'null'
           title: Add To Annotation Queue Id
+          description: ID of an annotation queue to add matching runs to.
         add_to_dataset_id:
           anyOf:
             - type: string
               format: uuid
             - type: 'null'
           title: Add To Dataset Id
+          description: ID of a dataset to add matching runs to as examples.
         add_to_dataset_prefer_correction:
           type: boolean
           title: Add To Dataset Prefer Correction
+          description: >-
+            Whether examples added to add_to_dataset_id use a run's corrected
+            output when it has one. Needs add_to_dataset_id.
           default: false
         evaluators:
           anyOf:
@@ -337,6 +412,11 @@ components:
               type: array
             - type: 'null'
           title: Evaluators
+          description: >-
+            An inline LLM-as-judge evaluator for the rule, as a list of one item
+            with a structured key (prompt, model, schema, variable_mapping). A
+            rule has at most one evaluator across evaluators, code_evaluators
+            and evaluator_id.
         code_evaluators:
           anyOf:
             - items:
@@ -344,12 +424,18 @@ components:
               type: array
             - type: 'null'
           title: Code Evaluators
+          description: >-
+            An inline code evaluator for the rule, as a list of one item with
+            code and language (python or javascript).
         evaluator_id:
           anyOf:
             - type: string
               format: uuid
             - type: 'null'
           title: Evaluator Id
+          description: >-
+            ID of an existing evaluator to attach to the rule, instead of an
+            inline evaluator.
         alerts:
           anyOf:
             - items:
@@ -357,6 +443,7 @@ components:
               type: array
             - type: 'null'
           title: Alerts
+          description: No longer supported. A non-empty list is rejected.
         webhooks:
           anyOf:
             - items:
@@ -364,18 +451,30 @@ components:
               type: array
             - type: 'null'
           title: Webhooks
+          description: >-
+            Webhooks to POST matching runs to, each with a url and optional
+            headers.
         evaluator_version:
           anyOf:
             - type: integer
             - type: 'null'
           title: Evaluator Version
+          description: >-
+            Version of the evaluator format. Ignored on create, where the server
+            picks the version; on update, unset keeps the stored version.
         create_alignment_queue:
           type: boolean
           title: Create Alignment Queue
+          description: >-
+            Whether to create an annotation queue for aligning the evaluator
+            with human judgments. Needs an LLM evaluator.
           default: false
         include_extended_stats:
           type: boolean
           title: Include Extended Stats
+          description: >-
+            Whether to give the evaluator and webhooks per-type token and cost
+            details for each run. Not for thread or trajectory rules.
           default: false
         group_by:
           anyOf:
@@ -385,16 +484,26 @@ components:
                 - trajectory_id
             - type: 'null'
           title: Group By
+          description: >-
+            Process whole threads (thread_id) or agent trajectories
+            (trajectory_id) instead of each run. Unset processes each run.
+            Ignored on dataset rules.
         spend_limit:
           anyOf:
             - $ref: '#/components/schemas/RunRuleSpendLimitSchema-Input'
             - type: 'null'
+          description: >-
+            Model spend cap for the rule's evaluator, with limit_usd and window
+            (weekly).
         tracer_session_issue_id:
           anyOf:
             - type: string
               format: uuid
             - type: 'null'
           title: Tracer Session Issue Id
+          description: >-
+            ID of an issue in the project that this rule's evaluator was created
+            for. Records the evaluator on the issue. Needs session_id.
       type: object
       required:
         - display_name
