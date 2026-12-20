@@ -7,12 +7,12 @@ tags: [index]
 
 # LangChain mirror
 
-13 pages here, 9552 pages including subdirectories.
+13 pages here, 9553 pages including subdirectories.
 
 ## Directories
 
 - [api-reference/](api-reference/_index.md) - 72 pages
-- [blog/](blog/_index.md) - 583 pages
+- [blog/](blog/_index.md) - 584 pages
 - [breakoutagents/](breakoutagents/_index.md) - 5 pages
 - [concepts/](concepts/_index.md) - 5 pages
 - [contributing/](contributing/_index.md) - 8 pages

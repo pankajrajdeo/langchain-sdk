@@ -30,7 +30,11 @@ Thank you! Your submission has been received!Oops! Something went wrong while su
 
 ### Recent stories
 
-![Building a CLI for Coding Agents](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b248e28e5718315e79e4a4d_6b248dc9d2b59fa04202f98a_building-a-cli-for-coding-agents-cover-v2.png)LangSmithEngineering
+![Patterns for building persistent agents](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b26b913148ae582fbd4c411_6b26b8f67eff6cfd38452066_persistent-agents-cover-v3-skills.png)Agent ArchitectureLangSmith
+
+## Patterns for building persistent agents
+
+![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6ab416d4dafca27a7246c1d0_Nathan%20Drezner.jpg)Nathan DreznerDecember 19, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)12min![Building a CLI for Coding Agents](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b248e28e5718315e79e4a4d_6b248dc9d2b59fa04202f98a_building-a-cli-for-coding-agents-cover-v2.png)LangSmithEngineering
 
 ## Building a CLI for coding agents
 
@@ -90,11 +94,7 @@ Thank you! Your submission has been received!Oops! Something went wrong while su
 
 ## Fine-tuning an open model on our docs agent's traces
 
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69d50051c5c24f19b81fd73a_Group%202147239256-2.svg)LangChain LabsDecember 2, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)7min![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b0510da8c773799da085909_The%20Agent%20Lake.png)LangSmith
-
-## The Agent Lake
-
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69ebb0ba47307bda72996a96_sam-crowder.png)Sam CrowderNovember 24, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)8min1...1 / 37
+![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69d50051c5c24f19b81fd73a_Group%202147239256-2.svg)LangChain LabsDecember 2, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)7min1...1 / 37
 
 #### We couldn't find anything matching that.
 

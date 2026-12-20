@@ -1,13 +1,13 @@
 ---
 title: "blog"
-description: "Index of 583 pages and 0 subdirectories under blog."
+description: "Index of 584 pages and 0 subdirectories under blog."
 category: "index"
 tags: [index, blog]
 ---
 
 # blog
 
-583 pages here.
+584 pages here.
 
 ## Files
 
@@ -468,6 +468,7 @@ tags: [index, blog]
 - [How we built LangChain&#39;s Paid Media Agent](paid-media-agent.md) - How LangChain built a paid media agent to analyze campaign performance, optimize ads, propose changes, and turn marketing data into action.
 - [Pairwise Evaluations with LangSmith](pairwise-evaluations-with-langsmith.md) - Learn what pairwise evaluation is, why you might need it for LLM app development, and see an example of how to use it in LangSmith by LangChain.
 - [Parallel Function Calling for Structured Data Extraction](parallel-function-calling-extraction.md) - Extract structured data from text using parallel function calling. Simplify entity extraction, reduce token usage, and improve accuracy with LangChain.
+- [Patterns for building persistent agents](patterns-for-building-persistent-agents.md) - Six patterns for building persistent agents with LangSmith Managed Agents, each with the code to set it up.
 - [Peering Into the Soul of AI Decision-Making with LangSmith](peering-into-the-soul-of-ai-decision-making-with-langsmith.md) - Debug, test, and monitor LLM applications with LangSmith. See how CommandBar improved AI chatbot accuracy through real-time tracing.
 - [Build and deploy a RAG app with Pinecone Serverless](pinecone-serverless.md) - Build production-ready RAG apps with Pinecone Serverless, LangChain, and LangServe. Deploy scalable AI with usage-based pricing and observability.
 - [Plan-and-Execute Agents](plan-and-execute-agents.md) - Build reliable AI agents with Plan-and-Execute framework. Separate planning from execution for complex tasks with fewer errors.
