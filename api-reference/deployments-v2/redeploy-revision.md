@@ -143,8 +143,9 @@ components:
             - $ref: '#/components/schemas/DeploymentAgent'
             - type: 'null'
           description: >-
-            Agent and environment to deploy. Both fields are required when
-            supplied.
+            Agent and environment this deployment is bound to. Null when agent
+            associations are disabled or the deployment predates
+            them.<br><br>This is a read-only field.
         source:
           type: string
           enum:
