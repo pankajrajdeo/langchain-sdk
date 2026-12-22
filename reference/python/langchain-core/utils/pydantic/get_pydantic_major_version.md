@@ -34,4 +34,4 @@ Use PYDANTIC_VERSION.major instead.
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langchain/blob/7f785342578c8a3b0353fdf2fa25438c57c8f84c/libs/core/langchain_core/utils/pydantic.py#L55)
+[View source on GitHub](https://github.com/langchain-ai/langchain/blob/f0045dbc252b419886ff706a934c87638a65538a/libs/core/langchain_core/utils/pydantic.py#L55)

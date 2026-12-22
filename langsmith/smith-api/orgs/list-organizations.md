@@ -43,7 +43,7 @@ info:
     To authenticate with the LangSmith API, set the `X-Api-Key` header
 
     to a valid [LangSmith API
-    key](https://docs.langchain.com/langsmith/create-account-api-key#create-an-api-key).
+    key](https://docs.langchain.com/langsmith/create-account-api-key#create-a-pat-or-service-key).
 
   version: 0.1.0
 servers:
@@ -229,6 +229,21 @@ paths:
           description: >-
             List all organizations on the instance. Requires an instance
             administrator.
+        - name: include_needing_sign_in
+          in: query
+          required: false
+          schema:
+            type: boolean
+            description: >-
+              Also list, after the others, the memberships the current sign-in
+              cannot open, marked needs_sign_in. Only a browser session has any;
+              other credentials get the same list either way.
+            default: false
+            title: Include Needing Sign In
+          description: >-
+            Also list, after the others, the memberships the current sign-in
+            cannot open, marked needs_sign_in. Only a browser session has any;
+            other credentials get the same list either way.
       responses:
         '200':
           description: Successful Response
@@ -237,7 +252,7 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/OrganizationPGSchemaSlim'
+                  $ref: '#/components/schemas/OrganizationListItem'
                 title: Response List Organizations Api V1 Orgs Get
         '422':
           description: Validation Error
@@ -250,7 +265,7 @@ paths:
         - Bearer Auth: []
 components:
   schemas:
-    OrganizationPGSchemaSlim:
+    OrganizationListItem:
       properties:
         id:
           type: string
@@ -447,14 +462,43 @@ components:
             - type: boolean
             - type: 'null'
           title: Managed Evals Enabled
+        needs_sign_in:
+          type: boolean
+          title: Needs Sign In
+          description: >-
+            Whether the current sign-in cannot open this organization. The user
+            belongs to it but must sign in again, with sign_in_method, before
+            using it. Such an entry carries only the fields that identify the
+            organization and how to sign in to it.
+          default: false
+        sign_in_method:
+          anyOf:
+            - type: string
+              enum:
+                - sso
+                - standard
+            - type: 'null'
+          title: Sign In Method
+          description: >-
+            When needs_sign_in is true, the sign-in the organization needs: its
+            own SSO, or a standard (email, password or social) login.
+        sso_provider_id:
+          anyOf:
+            - type: string
+              format: uuid
+            - type: 'null'
+          title: Sso Provider Id
+          description: >-
+            When needs_sign_in is true, the organization's SAML provider, for
+            signing in to it when it has no SSO login slug.
       type: object
       required:
         - id
         - display_name
         - is_personal
         - disabled
-      title: OrganizationPGSchemaSlim
-      description: Schema for an organization in postgres for list views.
+      title: OrganizationListItem
+      description: An organization in the user's list of organizations.
     HTTPValidationError:
       properties:
         detail:

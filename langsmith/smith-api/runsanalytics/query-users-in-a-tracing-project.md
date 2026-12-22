@@ -21,7 +21,7 @@ agent:
 # Query users in a tracing project
 
 > GET with body payload — no resources created. Returns users ordered by their most recent matching finished root run, with cursor pagination. Costs and token usage aggregate the window's runs that carry the user's metadata.user_id. The activity window defaults to seven days and must not exceed 31 days. Continuation keeps a fixed activity window but does not provide a snapshot; concurrent activity changes can cause skipped or repeated users.
-Users whose statistics are not yet available have stats_status=pending and null trace_count and error_count. Query again to retrieve statistics; stats_status=ready means statistics were returned, but they may still lag recent activity. Other unavailable metrics are omitted. Backend query failures still return an error.
+Users whose statistics are not yet available have stats_status=pending and null trace_count and error_count. Query again with the same project_id, filters, min_start_time and max_start_time (set max_start_time explicitly, because it otherwise defaults to the current time) to retrieve statistics; stats_status=ready means statistics were returned, but they may still lag recent activity. Other unavailable metrics are omitted. Backend query failures still return an error.
 
 ## OpenAPI
 
@@ -44,7 +44,7 @@ info:
     To authenticate with the LangSmith API, set the `X-Api-Key` header
 
     to a valid [LangSmith API
-    key](https://docs.langchain.com/langsmith/create-account-api-key#create-an-api-key).
+    key](https://docs.langchain.com/langsmith/create-account-api-key#create-a-pat-or-service-key).
 
   version: 0.1.0
 servers:
@@ -208,10 +208,12 @@ paths:
         repeated users.
 
         Users whose statistics are not yet available have stats_status=pending
-        and null trace_count and error_count. Query again to retrieve
-        statistics; stats_status=ready means statistics were returned, but they
-        may still lag recent activity. Other unavailable metrics are omitted.
-        Backend query failures still return an error.
+        and null trace_count and error_count. Query again with the same
+        project_id, filters, min_start_time and max_start_time (set
+        max_start_time explicitly, because it otherwise defaults to the current
+        time) to retrieve statistics; stats_status=ready means statistics were
+        returned, but they may still lag recent activity. Other unavailable
+        metrics are omitted. Backend query failures still return an error.
       parameters: []
       requestBody:
         required: true
@@ -282,22 +284,22 @@ components:
       properties:
         cursor:
           description: >-
-            Cursor continues recent-user discovery with state independent of the
-            number of users already returned.
+            Opaque cursor from a previous response's next_cursor; omit for the
+            first page.
 
-            The activity window stays fixed, but changes to matching activity
-            can cause skipped or repeated users.
+            The activity window stays fixed, but activity that changes between
+            pages can cause skipped or repeated users.
 
             Maximum encoded length is 65536 bytes.
           type: string
           maxLength: 65536
         filter:
           description: >-
-            Filter narrows which completed root runs count toward a user, using
-            a LangSmith filter expression evaluated
+            LangSmith filter expression evaluated against each finished root
+            run; only matching root runs count toward a user,
 
-            against each root run; users with no matching root run are not
-            returned. For example: status:error.
+            and users with no matching root run are not returned. For example:
+            status:error.
 
             See https://docs.langchain.com/langsmith/filter-traces#query-syntax
             for syntax.
@@ -305,48 +307,51 @@ components:
           example: status:error
         max_start_time:
           description: >-
-            MaxStartTime is an exclusive upper bound on root start time;
-            defaults to the current time on the first page. Continuation
-            preserves the original window.
+            Exclusive upper bound on root run start time, in RFC 3339 format.
+            Defaults to the current time on the first page; continuation pages
+            keep the original window.
           type: string
           format: date-time
         min_start_time:
           description: >-
-            MinStartTime is an inclusive lower bound on root start time;
-            defaults to seven days before max_start_time. The window must not
+            Inclusive lower bound on root run start time, in RFC 3339 format.
+            Defaults to seven days before max_start_time. The window must not
             exceed 31 days.
           type: string
           format: date-time
         page_size:
           description: >-
-            Limit sets the page size. Changing it preserves the cursor's
-            position and activity window.
+            Number of users per page, from 1 to 100. Defaults to 20. Changing it
+            between pages keeps the cursor's position and activity window.
           type: integer
           default: 20
           maximum: 100
           minimum: 1
         project_id:
-          description: ProjectID identifies the tracing project whose users to query.
+          description: ID of the tracing project whose users to query.
           type: string
           format: uuid
         stats_wait_ms:
           description: >-
-            StatsWaitMs limits how long the request waits for user statistics.
-            When the limit
+            Milliseconds to wait for user statistics, from 1 to 60000. When the
+            limit passes, users are returned
 
-            passes, users are returned with stats_status=pending; fetch their
-            statistics with
+            with stats_status=pending and null statistics. To get them, query
+            again with the same project_id,
 
-            /v2/runs/users/stats. Omit to wait for statistics until the request
-            deadline.
+            filters, min_start_time and max_start_time; set max_start_time
+            explicitly, because it otherwise
+
+            defaults to the current time and the window moves. Omit to wait for
+            statistics until the request deadline.
           type: integer
           maximum: 60000
           minimum: 1
         trace_filter:
           description: >-
-            TraceFilter restricts the traces used to discover users and compute
-            their statistics. Project and trace access restrictions always
-            apply.
+            LangSmith filter expression that restricts the traces used to find
+            users and compute their statistics. Project and trace access
+            restrictions always apply.
           type: string
     runsanalytics.QueryUsersResponse:
       type: object
@@ -372,10 +377,12 @@ components:
             is_partial.
           type: boolean
         items:
+          description: Users on this page, most recently active first.
           type: array
           items:
             $ref: '#/components/schemas/runsanalytics.ProjectUser'
         next_cursor:
+          description: Cursor for the next page, or null when there are no more users.
           anyOf:
             - type: string
             - type: 'null'
@@ -420,64 +427,73 @@ components:
         - user_id
       properties:
         error_count:
-          description: >-
-            ErrorCount counts finished root runs that failed. Null while
-            statistics
-
-            are pending, or when SmithDB returns no error rate.
+          description: |-
+            Number of finished root runs that failed. Null while statistics
+            are pending, or when no error rate is available.
           anyOf:
             - type: integer
             - type: 'null'
         error_rate:
+          description: >-
+            Fraction of finished root runs that failed, from 0 to 1. Omitted
+            while statistics are pending or when the user has no finished root
+            runs.
           type: number
         last_seen:
-          description: LastSeen is the latest start time among matching root runs.
+          description: Latest start time among matching root runs.
           type: string
           format: date-time
         latency_p50_seconds:
+          description: >-
+            Median latency of the user's root runs, in seconds. Omitted while
+            statistics are pending or when unavailable.
           type: number
         latency_p99_seconds:
+          description: >-
+            99th percentile latency of the user's root runs, in seconds. Omitted
+            while statistics are pending or when unavailable.
           type: number
         stats_status:
           description: >-
-            StatsStatus is pending when no statistics group is available, or
-            ready when
+            Whether statistics were returned: pending when none are available
+            yet, or ready when
 
-            statistics were returned. Ready statistics may still lag recent
-            activity.
+            they were returned. Ready statistics may still lag recent activity.
 
-            Query again to retrieve statistics that were pending.
+            Query again with the same activity window and filters to retrieve
+            statistics that were pending.
           type: string
           enum:
             - pending
             - ready
         total_cost:
+          description: >-
+            Total cost in US dollars of the same runs as total_tokens. Omitted
+            while statistics are pending or when unavailable.
           type: number
         total_tokens:
           description: >-
-            TotalTokens and TotalCost sum the window's runs that carry this
-            user's
+            Total tokens of the window's runs that carry this user's
+            metadata.user_id.
 
-            metadata.user_id. That is not the total for the user's traces: a run
-            tagged
+            That is not the total for the user's traces: a run tagged with a
+            different
 
-            with a different user is not counted here, and an untagged run
-            counts for
+            user is not counted here, and an untagged run counts for no user at
+            all.
 
-            no user at all.
+            Omitted while statistics are pending.
           type: integer
         trace_count:
-          description: >-
-            TraceCount counts finished root runs; runs that have not finished
-            are not
-
+          description: |-
+            Number of finished root runs; runs that have not finished are not
             counted. Null while statistics are pending.
           anyOf:
             - type: integer
             - type: 'null'
         user_id:
           description: >-
-            UserID is the application-defined identity from a root run's
+            Application-defined user identity from a root run's
             metadata.user_id,
 
             returned as a string. Values need not be UUIDs.

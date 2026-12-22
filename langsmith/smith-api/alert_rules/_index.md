@@ -15,4 +15,4 @@ tags: [index, langsmith, smith-api, alert_rules]
 - [Delete an alert rule](delete-an-alert-rule.md) - Deletes an alert rule
 - [Get an alert rule](get-an-alert-rule.md) - Gets an alert rule.
 - [Test an alert action to determine if configuration is valid](test-an-alert-action-to-determine-if-configuration-is-valid.md) - Tests an alert action which will fire a notification to all configured recipients if the configuration is valid.
-- [Update an alert rule](update-an-alert-rule.md) - Updates an alert rule.
+- [Update an alert rule](update-an-alert-rule.md) - Updates an alert rule. To mute or unmute without changing the rule or actions, send only status (muted or active) and, for a timed mute, a future muted_until timestamp.

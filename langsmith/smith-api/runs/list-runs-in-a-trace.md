@@ -47,7 +47,7 @@ info:
     To authenticate with the LangSmith API, set the `X-Api-Key` header
 
     to a valid [LangSmith API
-    key](https://docs.langchain.com/langsmith/create-account-api-key#create-an-api-key).
+    key](https://docs.langchain.com/langsmith/create-account-api-key#create-a-pat-or-service-key).
 
   version: 0.1.0
 servers:
@@ -251,8 +251,8 @@ paths:
           name: max_start_time
           in: query
           schema:
-            type: string
             format: date-time
+            type: string
             title: Max Start Time
         - description: >-
             `min_start_time` is the optional inclusive lower bound for run
@@ -261,8 +261,8 @@ paths:
           name: min_start_time
           in: query
           schema:
-            type: string
             format: date-time
+            type: string
             title: Min Start Time
         - example: 20
           description: >-
@@ -273,9 +273,9 @@ paths:
           name: page_size
           in: query
           schema:
+            minimum: 1
             maximum: 100
             type: integer
-            minimum: 1
             title: Page Size
         - description: '`project_id` is the UUID of the tracing project that owns the trace.'
           name: project_id
@@ -294,7 +294,6 @@ paths:
           style: form
           explode: true
           schema:
-            type: array
             items:
               enum:
                 - ID
@@ -345,6 +344,7 @@ paths:
                 - LS_USER_ID
                 - INSERTED_AT
               type: string
+            type: array
             title: Selects
       responses:
         '200':

@@ -43,7 +43,7 @@ info:
     To authenticate with the LangSmith API, set the `X-Api-Key` header
 
     to a valid [LangSmith API
-    key](https://docs.langchain.com/langsmith/create-account-api-key#create-an-api-key).
+    key](https://docs.langchain.com/langsmith/create-account-api-key#create-a-pat-or-service-key).
 
   version: 0.1.0
 servers:
@@ -219,9 +219,9 @@ paths:
           style: form
           explode: false
           schema:
-            type: array
             items:
               type: string
+            type: array
             title: Tag Value Id
         - description: Filter by feedback key
           name: feedback_key
@@ -235,9 +235,9 @@ paths:
           style: form
           explode: false
           schema:
-            type: array
             items:
               type: string
+            type: array
             title: Resource Id
         - description: >-
             Filter to evaluators attached to the agent's environments or tagged
@@ -269,8 +269,8 @@ paths:
           name: limit
           in: query
           schema:
-            type: integer
             default: 100
+            type: integer
             title: Limit
         - description: Offset for pagination
           name: offset

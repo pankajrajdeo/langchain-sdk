@@ -1,6 +1,6 @@
 ---
 title: "Update an alert rule"
-description: "Updates an alert rule."
+description: "Updates an alert rule. To mute or unmute without changing the rule or actions, send only status (muted or active) and, for a timed mute, a future muted_until timestamp."
 source: "https://docs.langchain.com/langsmith/smith-api/alert_rules/update-an-alert-rule"
 category: "docs"
 tags: [docs, langsmith, smith-api, alert_rules, update-an-alert-rule]
@@ -20,7 +20,7 @@ agent:
 
 # Update an alert rule
 
-> Updates an alert rule.
+> Updates an alert rule. To mute or unmute without changing the rule or actions, send only status (muted or active) and, for a timed mute, a future muted_until timestamp.
 
 ## OpenAPI
 
@@ -43,7 +43,7 @@ info:
     To authenticate with the LangSmith API, set the `X-Api-Key` header
 
     to a valid [LangSmith API
-    key](https://docs.langchain.com/langsmith/create-account-api-key#create-an-api-key).
+    key](https://docs.langchain.com/langsmith/create-account-api-key#create-a-pat-or-service-key).
 
   version: 0.1.0
 servers:
@@ -197,7 +197,10 @@ paths:
       tags:
         - alert_rules
       summary: Update an alert rule
-      description: Updates an alert rule.
+      description: >-
+        Updates an alert rule. To mute or unmute without changing the rule or
+        actions, send only status (muted or active) and, for a timed mute, a
+        future muted_until timestamp.
       parameters:
         - description: Session ID
           name: session_id
@@ -269,17 +272,21 @@ components:
   schemas:
     alerts.UpdateAlertRuleRequest:
       type: object
-      required:
-        - actions
-        - rule
       properties:
         actions:
           type: array
           minItems: 1
           items:
             $ref: '#/components/schemas/alerts.AlertActionBase'
+        muted_until:
+          type: string
         rule:
           $ref: '#/components/schemas/alerts.AlertRuleBase'
+        status:
+          type: string
+          enum:
+            - active
+            - muted
     alerts.ErrorResponse:
       type: object
       properties:
@@ -361,9 +368,11 @@ components:
             - threshold
             - change
         window_minutes:
-          description: 'threshold rules: up to 60; change rules: up to 1440'
+          description: >-
+            Change rules support up to 1440 minutes, or 10080 with a
+            10080-minute shift.
           type: integer
-          maximum: 1440
+          maximum: 10080
           minimum: 1
   securitySchemes:
     API Key:

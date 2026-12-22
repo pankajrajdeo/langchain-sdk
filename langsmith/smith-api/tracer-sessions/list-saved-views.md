@@ -43,7 +43,7 @@ info:
     To authenticate with the LangSmith API, set the `X-Api-Key` header
 
     to a valid [LangSmith API
-    key](https://docs.langchain.com/langsmith/create-account-api-key#create-an-api-key).
+    key](https://docs.langchain.com/langsmith/create-account-api-key#create-a-pat-or-service-key).
 
   version: 0.1.0
 servers:
@@ -217,11 +217,11 @@ paths:
           name: type
           in: query
           schema:
-            type: string
             enum:
               - runs
               - threads
               - single_run
+            type: string
             title: Type
         - description: Views per page, 1 to 100. Defaults to 20.
           name: page_size

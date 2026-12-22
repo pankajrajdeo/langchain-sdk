@@ -72,13 +72,14 @@ Each feature reads specific secret names. The default name for a provider is the
 
 * [Provider secret names](llm-gateway-provider-authentication.md#add-a-provider-key) for the LLM Gateway, including [Amazon Bedrock](llm-gateway-provider-authentication.md#configure-amazon-bedrock) and [Azure Foundry](llm-gateway-provider-authentication.md#configure-azure-foundry).
 * [Allowed hosts](advanced-code-evaluators.md#configure-allowed-hosts-for-a-secret) for secrets that advanced code evaluators send to external services.
+* [Sandbox auth proxy](sandbox-auth-proxy.md#restrict-where-workspace-secrets-are-sent) for secrets that header rules inject into outbound HTTPS requests.
 * [Fleet secrets](fleet/workspace-admin.md#workspace-secrets), including tool keys and `FLEET_`-prefixed secrets that take priority within Fleet.
 * [Decision model providers](decision-model-evaluator.md) for decision model evaluators.
 
 ## Other places to store credentials
 
 * **OAuth client credentials**: If your provider authenticates with OAuth2 `client_credentials`, configure the credentials on the model configuration instead. See [OAuth client credentials](model-configurations.md#oauth-client-credentials).
-* **Organization secrets**: Keys stored at the organization level instead of in one workspace. [Organization-scoped model configurations](llm-gateway-model-configurations.md) read organization secrets, not workspace secrets.
+* **Organization secrets**: Keys stored at the organization level instead of in one workspace. [Organization-scoped model configurations](llm-gateway-model-configurations.md) read organization secrets, not workspace secrets. The LLM Gateway also reads [workload identity saved for the organization](llm-gateway-provider-authentication.md#use-workload-identity-federation) for workspaces without their own.
 
 ***
 

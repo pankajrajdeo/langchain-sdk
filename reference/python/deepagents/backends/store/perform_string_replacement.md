@@ -14,6 +14,12 @@ tags: [reference, deepagents, backends, store, perform_string_replacement]
 
 Perform string replacement with occurrence validation.
 
+`old_string` is matched exactly first. If it is absent and either side has
+CR line breaks, matching retries against the LF-normalized text that read
+tools return. In a file whose every line break is CRLF, line breaks the
+edit inserts are written as CRLF; a normalized match in any other file
+returns LF line breaks.
+
 ## Signature
 
 ```python
@@ -42,4 +48,4 @@ Tuple of `(new_content, occurrences)` on success, or error message string
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/189ccb850c82c66cf11f2f3e5c781bbe3ac25f6b/libs/deepagents/deepagents/backends/utils.py#L715)
+[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/febd7744aa72c502d77495cacb79f2d656fc7fd0/libs/deepagents/deepagents/backends/utils.py#L764)

@@ -22,11 +22,11 @@ agent:
 
 > Integrate with the OpenAIClassifier decision model using LangChain Python.
 
-`OpenAIClassifier` answers typed questions with the [OpenAI Decisions API](https://developers.openai.com/api/docs/guides/decisions) through LangChain's standard `BaseDecisionModel` interface. It shares its question and response types with other decision models, such as [`TypeSafeClassifier`](../providers/typesafe.md), so you can swap providers without changing application code, and pass it to LangChain's decision-driven [agent middleware](#agent-middleware).
+`OpenAIClassifier` is a [decision model](../../langchain/decision-models.md) that answers typed questions with the [OpenAI Decisions API](https://developers.openai.com/api/docs/guides/decisions) through [`BaseDecisionModel`](https://reference.langchain.com/python/langchain-core/decisions/base/BaseDecisionModel).
 
-`OpenAIClassifier` is a `Runnable`, so you can invoke, batch, or compose it with other runnables. It accepts strings, structured JSON, [LangChain message objects](../../langchain/messages.md), and images, and records traces and token usage in LangSmith.
+It shares question and response types with other decision models, such as [`TypeSafeClassifier`](../providers/typesafe.md), so you can swap providers without changing application code, and pass it to LangChain's decision-driven [agent middleware](#agent-middleware). `OpenAIClassifier` is a `Runnable`, so you can invoke, batch, or compose it with other runnables. It accepts strings, structured JSON, [LangChain message objects](../../langchain/messages.md), and images, and records traces and token usage in LangSmith.
 
-`OpenAIClassifier` adopts the shared `BaseDecisionModel` interface, which does not cover every Decisions API feature. For example, the Decisions API can refuse individual questions, but when it refuses any question, `OpenAIClassifier` raises `ModelRefusalError` and discards the other answers. To use the full OpenAI request and response format, use [`OpenAIDecisions`](openai.md) instead.
+The shared interface does not cover every Decisions API feature. For example, the Decisions API can refuse individual questions, but when it refuses any question, `OpenAIClassifier` raises `ModelRefusalError` and discards the other answers. To use the full OpenAI request and response format, use [`OpenAIDecisions`](openai.md) instead.
 
 > [!NOTE]
 >

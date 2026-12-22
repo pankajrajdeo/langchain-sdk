@@ -200,6 +200,10 @@ Connect LangGraph agents to front ends and observability platforms.
 >
 > Open-weight chat and multimodal models with image and video input over SCX's OpenAI-compatible API.
 
+> [card] [Sidehop](https://sidehop.com/docs/integrations/langchain/)
+>
+> OpenAI-compatible LLM inference API (`https://api.sidehop.com/v1`) for open-weight models including DeepSeek V4.1 Flash, Kimi K3, GLM-5.3, gpt-oss-120b and Qwen4 via `ChatOpenAI`.
+
 > [card] [Tuning Engines](https://www.tuningengines.com/)
 >
 > Governed OpenAI-compatible endpoint for model access, policy checks, and usage accounting.

@@ -342,6 +342,13 @@ components:
         remedy:
           description: 'LangSmith extension: what you can do to fix the error.'
           type: string
+        servers:
+          description: >-
+            LangSmith extension: linked servers whose tool name prefixes
+            overlap.
+          type: array
+          items:
+            $ref: '#/components/schemas/ToolGatewayProblemServer'
         status:
           description: HTTP status code of the response.
           type: integer
@@ -425,6 +432,20 @@ components:
           format: uuid
         name:
           description: Tool kit name.
+          type: string
+    ToolGatewayProblemServer:
+      description: A linked server whose tool name prefix overlaps another linked server's.
+      type: object
+      properties:
+        builtin_server_key:
+          description: Built-in the tools come from.
+          type: string
+        mcp_name_prefix:
+          description: Start of each tool's mcp_name the link would use.
+          type: string
+          example: langsmith
+        server_id:
+          description: MCP server the tools come from.
           type: string
   securitySchemes:
     API Key:

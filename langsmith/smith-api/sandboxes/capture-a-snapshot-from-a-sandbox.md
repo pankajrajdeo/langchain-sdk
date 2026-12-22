@@ -43,7 +43,7 @@ info:
     To authenticate with the LangSmith API, set the `X-Api-Key` header
 
     to a valid [LangSmith API
-    key](https://docs.langchain.com/langsmith/create-account-api-key#create-an-api-key).
+    key](https://docs.langchain.com/langsmith/create-account-api-key#create-a-pat-or-service-key).
 
   version: 0.1.0
 servers:
@@ -375,6 +375,19 @@ components:
             merge.
           allOf:
             - $ref: '#/components/schemas/sandboxapi.RunConfig'
+        startup_command:
+          description: >-
+            StartupCommand replaces the command the snapshot carries for
+            sandboxes created from it to keep running in the background. By
+            default a capture of the running VM keeps the sandbox's own and a
+            docker_image export carries none; an empty string or
+
+            array sets none.
+          oneOf:
+            - type: string
+            - items:
+                type: string
+              type: array
         tag:
           description: mutable Docker-style tag; defaults to "latest"
           type: string
@@ -479,6 +492,16 @@ components:
             - $ref: '#/components/schemas/sandboxapi.RunConfig'
         source_sandbox_id:
           type: string
+        startup_command:
+          description: >-
+            StartupCommand is what sandboxes from this snapshot keep running in
+            the background, unless their create request sets their own. Absent
+            when it carries none.
+          oneOf:
+            - type: string
+            - items:
+                type: string
+              type: array
         status:
           type: string
         status_message:

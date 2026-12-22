@@ -1,13 +1,13 @@
 ---
 title: "integrations"
-description: "Index of 15 pages and 23 subdirectories under integrations."
+description: "Index of 16 pages and 23 subdirectories under integrations."
 category: "index"
 tags: [index, integrations]
 ---
 
 # integrations
 
-15 pages here, 373 pages including subdirectories.
+16 pages here, 375 pages including subdirectories.
 
 ## Directories
 
@@ -18,7 +18,7 @@ tags: [index, integrations]
 - [chat/](chat/_index.md) - 38 pages
 - [chat_message_histories/](chat_message_histories/_index.md) - 1 page
 - [checkpointers/](checkpointers/_index.md) - 1 page
-- [decision_models/](decision_models/_index.md) - 4 pages
+- [decision_models/](decision_models/_index.md) - 5 pages
 - [document_loaders/](document_loaders/_index.md) - 25 pages
 - [document_transformers/](document_transformers/_index.md) - 5 pages
 - [embeddings/](embeddings/_index.md) - 28 pages
@@ -40,6 +40,7 @@ tags: [index, integrations]
 - [Backend integrations](backends.md) - Filesystem backends for Deep Agents.
 - [Chat model integrations](chat.md) - Integrate with chat models using LangChain Python.
 - [Checkpointer integrations](checkpointers.md) - Integrate with checkpointer backends for LangGraph persistence.
+- [Decision model integrations](decision_models.md) - Integrate with decision models using LangChain Python.
 - [Document loader integrations](document_loaders.md) - Integrate with document loaders using LangChain Python.
 - [Embedding model integrations](embeddings.md) - Integrate with embedding models using LangChain Python.
 - [LangChain Python integrations](index.md) - Integrate with providers using LangChain Python.

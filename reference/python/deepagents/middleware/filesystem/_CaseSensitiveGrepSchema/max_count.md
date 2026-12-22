@@ -20,4 +20,4 @@ max_count: int | None = Field(default=None, gt=0, description='Optional cap on t
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/189ccb850c82c66cf11f2f3e5c781bbe3ac25f6b/libs/deepagents/deepagents/middleware/filesystem.py#L1577)
+[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/febd7744aa72c502d77495cacb79f2d656fc7fd0/libs/deepagents/deepagents/middleware/filesystem.py#L1586)

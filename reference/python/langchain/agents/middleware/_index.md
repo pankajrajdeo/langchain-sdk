@@ -7,7 +7,7 @@ tags: [index, reference, python, langchain, agents, middleware]
 
 # reference/python/langchain/agents/middleware
 
-31 pages here, 538 pages including subdirectories.
+31 pages here, 540 pages including subdirectories.
 
 ## Directories
 
@@ -25,7 +25,7 @@ tags: [index, reference, python, langchain, agents, middleware]
 - [model_refusal/](model_refusal/_index.md) - 4 pages
 - [model_retry/](model_retry/_index.md) - 15 pages
 - [model_router/](model_router/_index.md) - 17 pages
-- [pii/](pii/_index.md) - 26 pages
+- [pii/](pii/_index.md) - 28 pages
 - [provider_tool_search/](provider_tool_search/_index.md) - 7 pages
 - [shell_tool/](shell_tool/_index.md) - 33 pages
 - [summarization/](summarization/_index.md) - 24 pages
@@ -45,7 +45,7 @@ tags: [index, reference, python, langchain, agents, middleware]
 - [auto_mode](auto_mode.md) - Tool-risk middleware driven by a decision model.
 - [before_agent](before_agent.md) - Logic to run before the agent execution starts.
 - [before_model](before_model.md) - Check user messages and tool results for PII before model invocation.
-- [configure_trace_policy](configure_trace_policy.md) - Set the process-wide default TracePolicy for agent middleware hook spans.
+- [configure_trace_policy](configure_trace_policy.md) - Set the process-wide default TracePolicy for agent spans.
 - [context_editing](context_editing.md) - Context editing middleware.
 - [dynamic_prompt](dynamic_prompt.md) - Decorator used to dynamically generate system prompts for the model.
 - [file_search](file_search.md) - File search middleware for Anthropic text editor and memory tools.

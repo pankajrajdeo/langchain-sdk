@@ -1,17 +1,18 @@
 ---
 title: "reference/python/langchain/agents/middleware/pii"
-description: "Index of 8 pages and 2 subdirectories under reference/python/langchain/agents/middleware/pii."
+description: "Index of 8 pages and 3 subdirectories under reference/python/langchain/agents/middleware/pii."
 category: "index"
 tags: [index, reference, python, langchain, agents, middleware, pii]
 ---
 
 # reference/python/langchain/agents/middleware/pii
 
-8 pages here, 26 pages including subdirectories.
+8 pages here, 28 pages including subdirectories.
 
 ## Directories
 
-- [PIIMiddleware/](PIIMiddleware/_index.md) - 16 pages
+- [PIIMiddleware/](PIIMiddleware/_index.md) - 17 pages
+- [_PIIState/](_PIIState/_index.md) - 1 page
 - [_PIIStreamTransformer/](_PIIStreamTransformer/_index.md) - 2 pages
 
 ## Files

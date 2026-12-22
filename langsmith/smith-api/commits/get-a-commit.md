@@ -49,7 +49,7 @@ info:
     To authenticate with the LangSmith API, set the `X-Api-Key` header
 
     to a valid [LangSmith API
-    key](https://docs.langchain.com/langsmith/create-account-api-key#create-an-api-key).
+    key](https://docs.langchain.com/langsmith/create-account-api-key#create-a-pat-or-service-key).
 
   version: 0.1.0
 servers:
@@ -243,8 +243,8 @@ paths:
           name: get_examples
           in: query
           schema:
-            type: boolean
             default: false
+            type: boolean
             title: Get Examples
         - description: 'Comma-separated list of optional fields: "model", "is_draft"'
           name: include
@@ -256,8 +256,8 @@ paths:
           name: include_model
           in: query
           schema:
-            type: boolean
             default: false
+            type: boolean
             title: Include Model
         - description: >-
             IsView counts this read as a view instead of a download in the
@@ -265,8 +265,8 @@ paths:
           name: is_view
           in: query
           schema:
-            type: boolean
             default: false
+            type: boolean
             title: Is View
       responses:
         '200':

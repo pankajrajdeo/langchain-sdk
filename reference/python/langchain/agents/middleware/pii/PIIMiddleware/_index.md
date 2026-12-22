@@ -1,13 +1,13 @@
 ---
 title: "reference/python/langchain/agents/middleware/pii/PIIMiddleware"
-description: "Index of 16 pages and 0 subdirectories under reference/python/langchain/agents/middleware/pii/PIIMiddleware."
+description: "Index of 17 pages and 0 subdirectories under reference/python/langchain/agents/middleware/pii/PIIMiddleware."
 category: "index"
 tags: [index, reference, python, langchain, agents, middleware, pii, piimiddleware]
 ---
 
 # reference/python/langchain/agents/middleware/pii/PIIMiddleware
 
-16 pages here.
+17 pages here.
 
 ## Files
 
@@ -23,6 +23,7 @@ tags: [index, reference, python, langchain, agents, middleware, pii, piimiddlewa
 - [detector](detector.md) - View source on GitHub
 - [name](name.md) - Name of the middleware.
 - [pii_type](pii_type.md) - View source on GitHub
+- [state_schema](state_schema.md) - View source on GitHub
 - [strategy](strategy.md) - View source on GitHub
 - [transformers](transformers.md) - View source on GitHub
 - [wrap_model_call](wrap_model_call.md) - Check AI messages before they are streamed or written to state.

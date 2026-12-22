@@ -29,7 +29,7 @@ LangSmith provides several views into your [organization's](administration-overv
 | View | Where to find it | Who can see it | Plan availability |
 | - | - | - | - |
 | [Usage graph](#usage-graph) | Settings > Organization > Usage Dashboard > Monthly Usage | All org members | All plans |
-| [Granular usage](#granular-usage) | Settings > Organization > Usage Dashboard > Granular Usage | All org members | All plans |
+| [Granular usage](#granular-usage) | Settings > Organization > Usage Dashboard > Granular Usage | All org members; the Sandboxes sub-tab requires `organization:billing:read` | All plans |
 | [Contract usage](#contract-usage) | Settings > Organization > Contract Usage (Enterprise) or Credit Usage (self-serve) | Members with `organization:billing:read` (Organization Admin and Operator by default) | Enterprise, and self-serve Cloud with prepaid Gateway Credits |
 | [Invoices](#invoices) | Settings > Organization > Invoices | All org members | Self-serve Cloud only |
 | [Evaluator spend](evaluator-spend.md) | Evaluators page, evaluator detail | All workspace members | Tracked weekly, resetting at Monday 12AM UTC, separate from the monthly billing period below |
@@ -70,17 +70,11 @@ This view shows:
 * **Monthly usage chart**: Bar chart showing usage amounts for each month within your contract period.
 * **Product rates**: Table of your entitled products and their pricing.
 
-> [!NOTE]
->
-> Contract usage requires the [`organization:billing:read` permission](organization-workspace-operations.md). It appears only for organizations with an Enterprise contract or prepaid Gateway Credits.
+Contract usage requires the [`organization:billing:read` permission](organization-workspace-operations.md). It appears only for organizations with an Enterprise contract or prepaid Gateway Credits. Self-hosted instances fetch this view's data from `beacon.langchain.com`. For the request and the fields returned, refer to [Contract usage](self-host-egress.md#contract-usage) on the egress page.
 
 > [!NOTE]
 >
 > If your contract spans multiple organizations under the same billing entity, the contract usage view shows the **combined** usage accrued across all of those organizations, not just the one you're currently viewing. [Granular usage](#granular-usage) is always scoped to a single organization, so to view granular usage for a specific org, switch to that org and view its granular usage separately.
-
-> [!NOTE]
->
-> Self-hosted instances fetch this view's data from `beacon.langchain.com`. For the request and the fields returned, refer to [Contract usage](self-host-egress.md#contract-usage) on the egress page.
 
 ## Invoices
 
@@ -90,23 +84,7 @@ Navigate to **Settings** > **Organization** > **Invoices** to see how your usage
 
 ## Granular usage
 
-Granular usage gives trace counts broken down by a dimension you choose (workspace, project, user, or API key) over a time range you select. This is useful for tasks such as charging back trace usage, identifying high-usage users, or auditing trace activity.
-
-> [!NOTE]
->
-> Granular usage attributes trace counts, which determine your LangSmith trace charges. It does not attribute model spend. To charge back model spend for requests routed through the LLM Gateway, see [Attribute spend for chargebacks](llm-gateway-monitoring.md#attribute-spend-for-chargebacks). For model costs recorded on other traces, see [Cost tracking](cost-tracking.md).
-
-Navigate to **Settings** > **Organization** > **Usage Dashboard**, and select the **Granular Usage** tab, or use the [granular usage API](granular-usage.md).
-
-### What "traces" means here
-
-The granular usage view counts **traces**: root-level runs and all their child spans counted as a single unit. This is the same unit used for [billing](billing.md). It does not count individual spans, tokens, or model calls separately.
-
-### When usage is recorded
-
-Granular usage records traces by **insertion time** (when the trace was received and stored by LangSmith), not by when it ran in your application. In practice this difference is usually negligible, but traces sent with significant delay (e.g., buffered SDK uploads) may appear in a later time bucket than expected.
-
-For grouping options, time bucket sizes, and API reference, refer to [Granular billable usage](granular-usage.md).
+Granular usage breaks down trace, Agent Server, and sandbox usage over a time range you select. Use it to allocate charges across teams based on their usage. For filters, grouping, and CSV export, see [View granular usage in the UI](granular-usage.md#view-granular-usage-in-the-ui).
 
 ## Self-hosted limitations
 
@@ -114,7 +92,7 @@ Self-hosted LangSmith has a different set of usage views available compared to [
 
 | **Feature** | **Self-hosted availability** |
 | - | - |
-| Granular usage (trace attribution) | Available. For version requirements, see [Granular billable usage](granular-usage.md). |
+| Granular usage | Available. For version requirements, see [Granular billable usage](granular-usage.md). |
 | Usage graph (aggregate traces) | Available with an online license. See [Aggregate usage on Self-hosted](#aggregate-usage-on-self-hosted). |
 | Contract usage | Available unless running in offline (air-gapped) mode. See [Billing telemetry](self-host-egress.md#billing-telemetry). |
 | Invoices and payment management | Not available (billing is handled outside LangSmith) |
@@ -132,9 +110,9 @@ Installations with an offline (air-gapped) license do not show the usage graph, 
 
 For programmatic access to trace counts, see [View trace counts across your organization](self-host-organization-charts.md).
 
-## Related resources
+## See also
 
-* [Granular billable usage API reference](granular-usage.md)
+* [Granular billable usage](granular-usage.md)
 * [Manage billing](billing.md)
 * [Data retention and usage limits](usage-and-billing.md#data-retention)
 * [Track and limit evaluator spend](evaluator-spend.md)

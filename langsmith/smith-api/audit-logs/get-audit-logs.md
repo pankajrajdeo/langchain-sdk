@@ -51,7 +51,7 @@ info:
     To authenticate with the LangSmith API, set the `X-Api-Key` header
 
     to a valid [LangSmith API
-    key](https://docs.langchain.com/langsmith/create-account-api-key#create-an-api-key).
+    key](https://docs.langchain.com/langsmith/create-account-api-key#create-a-pat-or-service-key).
 
   version: 0.1.0
 servers:
@@ -463,6 +463,8 @@ components:
         - update_agent_runtime
         - create_agent_environment_api_key
         - delete_agent_environment_api_key
+        - create_agent_federated_login
+        - delete_agent_federated_login
         - disable_agent_environment
         - enable_agent_environment
         - create_tracer_session
@@ -1797,14 +1799,16 @@ components:
           description: >-
             agent_disabled: a workspace admin disabled the agent.
             agent_mismatch: the request's agent access token names another agent
-            than its API key.
+            than its API key. agent_found: the request ran as the agent its
+            agent service account belongs to.
         found_by:
           type: string
           title: Found By
           description: >-
             How the request named the agent: key (an API key bound to the
-            agent), access_token, or fleet_agent. For a refused token request,
-            how the agent proved itself, as in ls_proof.
+            agent), agent_service_account (a federated login as the agent's
+            service account), access_token, or fleet_agent. For a refused token
+            request, how the agent proved itself, as in ls_proof.
         ls_agent_id:
           type: string
           title: Ls Agent Id
@@ -1822,8 +1826,8 @@ components:
         - outcome
       title: AuditLogAgentCheck
       description: >-
-        Agent a request was refused or flagged for, and how the request named
-        it.
+        Agent a request was refused or flagged for, or ran as, and how the
+        request named it.
     AuditLogSSOProvisioning:
       properties:
         method:

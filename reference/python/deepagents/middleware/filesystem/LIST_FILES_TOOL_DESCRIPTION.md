@@ -15,9 +15,9 @@ tags: [reference, deepagents, middleware, filesystem, list_files_tool_descriptio
 ## Signature
 
 ```python
-LIST_FILES_TOOL_DESCRIPTION = 'Lists all files in a directory.\n\nThis is useful for exploring the filesystem and finding the right file to read or edit.\nYou should almost ALWAYS use this tool before using the read_file or edit_file tools.'
+LIST_FILES_TOOL_DESCRIPTION = 'Lists the entries in a directory.'
 ```
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/189ccb850c82c66cf11f2f3e5c781bbe3ac25f6b/libs/deepagents/deepagents/middleware/filesystem.py#L1611)
+[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/febd7744aa72c502d77495cacb79f2d656fc7fd0/libs/deepagents/deepagents/middleware/filesystem.py#L1620)

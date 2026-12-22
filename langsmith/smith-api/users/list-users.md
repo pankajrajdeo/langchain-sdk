@@ -43,7 +43,7 @@ info:
     To authenticate with the LangSmith API, set the `X-Api-Key` header
 
     to a valid [LangSmith API
-    key](https://docs.langchain.com/langsmith/create-account-api-key#create-an-api-key).
+    key](https://docs.langchain.com/langsmith/create-account-api-key#create-a-pat-or-service-key).
 
   version: 0.1.0
 servers:
@@ -231,8 +231,8 @@ paths:
           name: user_id_prefix
           in: query
           schema:
-            type: string
             maxLength: 512
+            type: string
             title: User Id Prefix
       responses:
         '200':

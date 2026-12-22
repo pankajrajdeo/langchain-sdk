@@ -22,7 +22,7 @@ agent:
 
 > Call TypeSafe, OpenAI, and Gemini decision APIs through the LangSmith LLM Gateway.
 
-Decision models classify or score text and return structured answers instead of generated chat messages. Call them through the [LLM Gateway](llm-gateway.md). Each model uses its own API:
+[Decision models](../langchain/decision-models.md) classify or score text and return structured answers instead of generated chat messages. Call them through the [LLM Gateway](llm-gateway.md). Each model uses its own API:
 
 | Model | API | Endpoint | Credentials |
 | - | - | - | - |

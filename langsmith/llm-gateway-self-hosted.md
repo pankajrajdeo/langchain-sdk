@@ -132,7 +132,7 @@ This mirrors the [Cloud first request guide](llm-gateway-first-request.md) with 
 
 > [!NOTE]
 >
-> Before your first call, [add a provider key](llm-gateway-provider-authentication.md#add-a-provider-key) as a secret in each workspace that calls that provider, grant users a role with the `gateway:invoke` and `workspaces:read` [permissions](llm-gateway-authentication.md#grant-permission-to-call-the-gateway), and [distribute a workspace-scoped API key](llm-gateway-authentication.md#use-a-workspace-scoped-key). On self-hosted LangSmith, the built-in Workspace Editor role does not include `gateway:invoke`, so assign Workspace Editors a custom role with both permissions. See [Set up the LLM Gateway](llm-gateway-admin-setup.md).
+> Before your first call, [add a provider key](llm-gateway-provider-authentication.md#add-a-provider-key) or set up [workload identity federation](llm-gateway-provider-authentication.md#use-workload-identity-federation) for each workspace that calls that provider, grant users a role with the `gateway:invoke` and `workspaces:read` [permissions](llm-gateway-authentication.md#grant-permission-to-call-the-gateway), and [distribute a workspace-scoped API key](llm-gateway-authentication.md#use-a-workspace-scoped-key). On self-hosted LangSmith, the built-in Workspace Editor role does not include `gateway:invoke`, so assign Workspace Editors a custom role with both permissions. See [Set up the LLM Gateway](llm-gateway-admin-setup.md).
 
 **1. Set environment variables**
 

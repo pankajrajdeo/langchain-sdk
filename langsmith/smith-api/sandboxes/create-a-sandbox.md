@@ -43,7 +43,7 @@ info:
     To authenticate with the LangSmith API, set the `X-Api-Key` header
 
     to a valid [LangSmith API
-    key](https://docs.langchain.com/langsmith/create-account-api-key#create-an-api-key).
+    key](https://docs.langchain.com/langsmith/create-account-api-key#create-a-pat-or-service-key).
 
   version: 0.1.0
 servers:
@@ -444,6 +444,32 @@ components:
             SnapshotName is a synonym for Snapshot, accepted for compatibility
             with clients that predate it. Set one or the other.
           type: string
+        startup_command:
+          description: >-
+            StartupCommand is a command the sandbox keeps running in the
+            background, as its run_config user and in its work_dir. It starts at
+
+            create and at every start after a stop that discarded memory, and
+            again whenever it exits: a second later at first, waiting twice as
+
+            long after each quick exit, up to five minutes. It must stay in the
+            foreground, as a container's main process does: once it exits,
+
+            whatever it left running (`cmd &`, a daemon that forked) is killed
+            before it restarts. A start that restores memory keeps it running
+
+            as it was. A string runs through the sandbox's shell; an array is an
+            argv. Omitted, the sandbox takes its snapshot's; an empty
+
+            string or array sets none.
+
+            Anyone who can read the sandbox sees it, so pass credentials in
+            run_config.env_vars, not on its command line.
+          oneOf:
+            - type: string
+            - items:
+                type: string
+              type: array
         tag_value_ids:
           items:
             type: string
@@ -532,6 +558,15 @@ components:
           type: string
         snapshot_id:
           type: string
+        startup_command:
+          description: >-
+            StartupCommand is the command the sandbox keeps running in the
+            background. Absent when it has none.
+          oneOf:
+            - type: string
+            - items:
+                type: string
+              type: array
         status:
           type: string
         status_message:
@@ -639,8 +674,10 @@ components:
         read_only:
           description: >-
             ReadOnly mounts the volume read-only; many sandboxes may do so at
-            once.
+            once. Deprecated: multi-sandbox access is moving to volume-level
+            access_mode.
           type: boolean
+          deprecated: true
         volume:
           description: Volume is the volume's ID or name.
           type: string
@@ -650,7 +687,12 @@ components:
         mount_path:
           type: string
         read_only:
+          description: >-
+            ReadOnly reports whether the volume is mounted read-only.
+            Deprecated: multi-sandbox access is moving to volume-level
+            access_mode.
           type: boolean
+          deprecated: true
         volume_id:
           type: string
         volume_name:

@@ -165,7 +165,7 @@ A model that uses a stored service account key has none of these restrictions.
 
 * [Model providers](playground-model-providers.md#gemini-enterprise-agent-platform): select Vertex AI models in Playground.
 * [Enable Fleet on self-hosted LangSmith](enable-self-hosted-fleet.md): install Fleet, which the Fleet settings on this page require.
-* [Provider authentication](llm-gateway-provider-authentication.md#configure-gemini-enterprise-agent-platform): authenticate the LLM Gateway to Vertex AI, which still needs a service account key.
+* [Provider authentication](llm-gateway-provider-authentication.md#configure-gemini-enterprise-agent-platform): authenticate the LLM Gateway to Vertex AI with a service account key or workload identity federation. GKE workload identity does not cover the gateway.
 * [Configure model providers for Engine](engine-self-hosted-model-providers.md#use-cloud-identity-for-your-model-providers): set up workload identity for Engine, which uses its own Helm settings.
 
 ***

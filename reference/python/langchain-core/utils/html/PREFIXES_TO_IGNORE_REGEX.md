@@ -20,4 +20,4 @@ PREFIXES_TO_IGNORE_REGEX = '(?!' + '|'.join([re.escape(s) for s in PREFIXES_TO_I
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langchain/blob/7f785342578c8a3b0353fdf2fa25438c57c8f84c/libs/core/langchain_core/utils/html.py#L37)
+[View source on GitHub](https://github.com/langchain-ai/langchain/blob/f0045dbc252b419886ff706a934c87638a65538a/libs/core/langchain_core/utils/html.py#L37)

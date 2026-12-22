@@ -18,7 +18,7 @@ Thank you! Your submission has been received!Oops! Something went wrong while su
 
 ## raven-1: a model for evaluating agent trajectories
 
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a057b407e8d40398635c89c_Ankush.avif)![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69dd146b49c3ff6f8c05da14_Eugene-Yurtsev%201.png)![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a0f023b0b549b4726b62469_T04F8K3FZB5-U0AQPTH37EV-d045574c58b6-512.png)Ankush GolaEugene YurtsevNick HollonDecember 16, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)6min![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b0510da8c773799da085909_The%20Agent%20Lake.png)LangSmith
+![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a057b407e8d40398635c89c_Ankush.avif)![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69dd146b49c3ff6f8c05da14_Eugene-Yurtsev%201.png)![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b2939d6582b23f1edfd4774_6b2939beeb1cade35d51f265_nick-hollon-400.jpeg)Ankush GolaEugene YurtsevNick HollonDecember 16, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)6min![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b0510da8c773799da085909_The%20Agent%20Lake.png)LangSmith
 
 ## The Agent Lake
 
@@ -34,7 +34,7 @@ Thank you! Your submission has been received!Oops! Something went wrong while su
 
 ## Patterns for building persistent agents
 
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6ab416d4dafca27a7246c1d0_Nathan%20Drezner.jpg)Nathan DreznerDecember 19, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)12min![Building a CLI for Coding Agents](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b248e28e5718315e79e4a4d_6b248dc9d2b59fa04202f98a_building-a-cli-for-coding-agents-cover-v2.png)LangSmithEngineering
+![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6ab416d4dafca27a7246c1d0_Nathan%20Drezner.jpg)Nathan DreznerDecember 19, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)27min![Building a CLI for Coding Agents](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b248e28e5718315e79e4a4d_6b248dc9d2b59fa04202f98a_building-a-cli-for-coding-agents-cover-v2.png)LangSmithEngineering
 
 ## Building a CLI for coding agents
 
@@ -42,11 +42,11 @@ Thank you! Your submission has been received!Oops! Something went wrong while su
 
 ## How we built raven-1 to evaluate million-token agent trajectories
 
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a0f023b0b549b4726b62469_T04F8K3FZB5-U0AQPTH37EV-d045574c58b6-512.png)![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69dd146b49c3ff6f8c05da14_Eugene-Yurtsev%201.png)Nick HollonEugene YurtsevDecember 16, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)13min![raven-1: a model for evaluating agent trajectories](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b22180ea963d192e57cae9e_6b2217f9418ab06d41c33397_raven-1-cover.png)LangChain Labs
+![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b2939d6582b23f1edfd4774_6b2939beeb1cade35d51f265_nick-hollon-400.jpeg)![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69dd146b49c3ff6f8c05da14_Eugene-Yurtsev%201.png)Nick HollonEugene YurtsevDecember 16, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)13min![raven-1: a model for evaluating agent trajectories](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b22180ea963d192e57cae9e_6b2217f9418ab06d41c33397_raven-1-cover.png)LangChain Labs
 
 ## raven-1: a model for evaluating agent trajectories
 
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a057b407e8d40398635c89c_Ankush.avif)![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69dd146b49c3ff6f8c05da14_Eugene-Yurtsev%201.png)![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a0f023b0b549b4726b62469_T04F8K3FZB5-U0AQPTH37EV-d045574c58b6-512.png)Ankush GolaEugene YurtsevNick HollonDecember 16, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)6min![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b21ac7fd5b26e766a68f7fd_scientific-discovery-blog-cover-3840x2160%20(1).png)Deep AgentsOpen SourceLangSmith
+![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a057b407e8d40398635c89c_Ankush.avif)![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69dd146b49c3ff6f8c05da14_Eugene-Yurtsev%201.png)![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b2939d6582b23f1edfd4774_6b2939beeb1cade35d51f265_nick-hollon-400.jpeg)Ankush GolaEugene YurtsevNick HollonDecember 16, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)6min![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b21ac7fd5b26e766a68f7fd_scientific-discovery-blog-cover-3840x2160%20(1).png)Deep AgentsOpen SourceLangSmith
 
 ## Advancing scientific discovery with Deep Agents, LangSmith and open-weight models
 

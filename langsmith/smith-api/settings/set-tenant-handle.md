@@ -43,7 +43,7 @@ info:
     To authenticate with the LangSmith API, set the `X-Api-Key` header
 
     to a valid [LangSmith API
-    key](https://docs.langchain.com/langsmith/create-account-api-key#create-an-api-key).
+    key](https://docs.langchain.com/langsmith/create-account-api-key#create-a-pat-or-service-key).
 
   version: 0.1.0
 servers:
@@ -278,6 +278,10 @@ components:
             - type: string
             - type: 'null'
           title: Data Plane Region
+        data_plane_frontend_enabled:
+          type: boolean
+          title: Data Plane Frontend Enabled
+          default: false
         read_only:
           type: boolean
           title: Read Only

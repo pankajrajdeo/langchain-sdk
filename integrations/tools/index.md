@@ -726,6 +726,7 @@ The following table shows tools that generate video, image, or audio assets:
 | [`Browserless`](https://browserless.io) | N/A |
 | [`GradesToolkit`](https://github.com/smart-sites/langchain-grades#readme) | N/A |
 | [`HuangtingFlux`](https://huangtingflux.com/integrations/langchain) | N/A |
+| [`KaiCallsToolkit`](https://github.com/KaiCalls/kaicalls-python/tree/main/langchain-kaicalls#readme) | N/A |
 | [`MaxAEOAsk`](https://github.com/maxaeo/langchain-maxaeo#readme) | N/A |
 | [`NoHumans tools`](https://github.com/b-gutman/nohumans-python#readme) | N/A |
 | [`PatternFinder`](https://github.com/beast-gif/langchain-pattern) | N/A |

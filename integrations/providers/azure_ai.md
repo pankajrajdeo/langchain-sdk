@@ -125,7 +125,7 @@ You can also pass `project_endpoint` (or set `AZURE_AI_PROJECT_ENDPOINT` or `FOU
 
 ## Decision models
 
-Use `AzureAIMicrosoftDecisionsClassifier` (Microsoft Decision models on the System One API) or `AzureAIOpenAIApiDecisionsClassifier` (Azure OpenAI Decisions API, experimental) in `langchain-azure-ai>=1.4.1` to ask typed `Noul`, `Choice`, and `Score` questions through LangChain's `BaseDecisionModel` interface.
+Use `AzureAIMicrosoftDecisionsClassifier` (Microsoft Decision models on the System One API) or `AzureAIOpenAIApiDecisionsClassifier` (Azure OpenAI Decisions API, experimental) in `langchain-azure-ai>=1.4.1` to ask typed `Noul`, `Choice`, and `Score` questions through LangChain [decision models](../../langchain/decision-models.md) that implement [`BaseDecisionModel`](https://reference.langchain.com/python/langchain-core/decisions/base/BaseDecisionModel).
 
 ```python
 import os

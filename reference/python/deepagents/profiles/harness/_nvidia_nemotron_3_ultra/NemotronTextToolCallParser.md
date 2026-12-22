@@ -35,4 +35,4 @@ NemotronTextToolCallParser()
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/189ccb850c82c66cf11f2f3e5c781bbe3ac25f6b/libs/deepagents/deepagents/profiles/harness/_nvidia_nemotron_3_ultra.py#L709)
+[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/febd7744aa72c502d77495cacb79f2d656fc7fd0/libs/deepagents/deepagents/profiles/harness/_nvidia_nemotron_3_ultra.py#L709)

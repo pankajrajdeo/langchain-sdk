@@ -43,7 +43,7 @@ info:
     To authenticate with the LangSmith API, set the `X-Api-Key` header
 
     to a valid [LangSmith API
-    key](https://docs.langchain.com/langsmith/create-account-api-key#create-an-api-key).
+    key](https://docs.langchain.com/langsmith/create-account-api-key#create-a-pat-or-service-key).
 
   version: 0.1.0
 servers:
@@ -371,6 +371,15 @@ components:
           type: string
         snapshot_id:
           type: string
+        startup_command:
+          description: >-
+            StartupCommand is the command the sandbox keeps running in the
+            background. Absent when it has none.
+          oneOf:
+            - type: string
+            - items:
+                type: string
+              type: array
         status:
           type: string
         status_message:
@@ -417,8 +426,10 @@ components:
         read_only:
           description: >-
             ReadOnly mounts the volume read-only; many sandboxes may do so at
-            once.
+            once. Deprecated: multi-sandbox access is moving to volume-level
+            access_mode.
           type: boolean
+          deprecated: true
         volume:
           description: Volume is the volume's ID or name.
           type: string
@@ -489,7 +500,12 @@ components:
         mount_path:
           type: string
         read_only:
+          description: >-
+            ReadOnly reports whether the volume is mounted read-only.
+            Deprecated: multi-sandbox access is moving to volume-level
+            access_mode.
           type: boolean
+          deprecated: true
         volume_id:
           type: string
         volume_name:

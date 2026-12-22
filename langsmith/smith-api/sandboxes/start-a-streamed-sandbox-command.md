@@ -20,7 +20,7 @@ agent:
 
 # Start a streamed sandbox command
 
-> Execute a command inside a sandbox and stream stdout/stderr as Server-Sent Events with base64 payloads. Requires a sandbox on the v2 runtime. Passing a command_id reuses a running command instead of starting a second one. The response ends with an ack_required event when the sandbox's output buffer needs an ack; continue from the reported offsets with the resume endpoint.
+> Execute a command inside a sandbox and stream stdout/stderr as Server-Sent Events with base64 payloads. Requires a sandbox on the v2 runtime. Passing a command_id reuses a running command instead of starting a second one. The response ends with an ack_required event when the sandbox's output buffer needs an ack; continue from the reported offsets with the resume endpoint. Set stdin_open to keep stdin open after the stdin given here, and write more with the stream stdin endpoint. Set kill_on_disconnect to kill the command once no client has streamed it for 30 seconds, the time a client has to resume after an ack_required or a broken stream.
 
 ## OpenAPI
 
@@ -43,7 +43,7 @@ info:
     To authenticate with the LangSmith API, set the `X-Api-Key` header
 
     to a valid [LangSmith API
-    key](https://docs.langchain.com/langsmith/create-account-api-key#create-an-api-key).
+    key](https://docs.langchain.com/langsmith/create-account-api-key#create-a-pat-or-service-key).
 
   version: 0.1.0
 servers:
@@ -203,7 +203,11 @@ paths:
         runtime. Passing a command_id reuses a running command instead of
         starting a second one. The response ends with an ack_required event when
         the sandbox's output buffer needs an ack; continue from the reported
-        offsets with the resume endpoint.
+        offsets with the resume endpoint. Set stdin_open to keep stdin open
+        after the stdin given here, and write more with the stream stdin
+        endpoint. Set kill_on_disconnect to kill the command once no client has
+        streamed it for 30 seconds, the time a client has to resume after an
+        ack_required or a broken stream.
       parameters:
         - description: Sandbox ID or name
           name: sandbox_id
@@ -292,6 +296,15 @@ components:
         idle_timeout_seconds:
           description: 0 = default, -1 = never idle-kill
           type: integer
+        kill_on_disconnect:
+          description: >-
+            KillOnDisconnect kills the command once no client has streamed it
+            for 30
+
+            seconds, the time a client has to resume after an ack_required or a
+
+            broken stream.
+          type: boolean
         run_config:
           description: >-
             RunConfig overrides, for this command only, the user, working
@@ -302,15 +315,19 @@ components:
           type: string
         stdin:
           description: >-
-            Stdin is the process's entire standard input, base64 on the wire. It
-            is
+            Stdin is written to the process as it spawns, base64 on the wire.
+            Stdin
 
-            written once when the command is spawned and then closed, so the
-            process
-
-            reads EOF; there is no stdin streaming on this endpoint.
+            is then closed, so the process reads EOF, unless StdinOpen is set.
           type: string
           format: byte
+        stdin_open:
+          description: >-
+            StdinOpen keeps stdin open after Stdin, for POST
+            /execute/stream/stdin to
+
+            write more and close it.
+          type: boolean
         timeout_seconds:
           description: 0 = no timeout
           type: integer

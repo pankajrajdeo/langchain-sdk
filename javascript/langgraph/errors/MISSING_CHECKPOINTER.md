@@ -31,8 +31,8 @@ The following may help resolve this error:
 * Initialize and pass a checkpointer to the `compile()` method of [`StateGraph`](https://reference.langchain.com/javascript/langchain-langgraph/index/StateGraph) or [`entrypoint`](https://reference.langchain.com/javascript/langchain-langgraph/index/entrypoint).
 
 ```typescript
-import { InMemorySaver, StateGraph } from "@langchain/langgraph";
-const checkpointer = new InMemorySaver();
+import { MemorySaver } from "@langchain/langgraph";
+const checkpointer = new MemorySaver();
 
 // Graph API
 import { StateGraph } from "@langchain/langgraph";

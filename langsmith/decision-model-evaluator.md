@@ -22,7 +22,7 @@ agent:
 
 > Set up a LangSmith evaluator that uses a decision model as the judge with questions that each return typed feedback.
 
-A decision model evaluator uses a [decision model](online-evaluations-decision-models.md#decision-models) as the judge. Each question you define returns a typed answer that LangSmith records under its own feedback key.
+A decision model evaluator uses a [decision model](../langchain/decision-models.md) as the judge. Each question you define returns a typed answer that LangSmith records under its own feedback key.
 
 This guide shows you how to define a decision model evaluator in the [LangSmith UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-decision-model-evaluator) or [with the API](#create-the-evaluator-with-the-api). You can use it on a dataset to [automatically run evaluations on experiments](bind-evaluator-to-dataset.md), or on an [agent environment](agent-environments.md) as an [online evaluator](online-evaluations-decision-models.md). To use an LLM as the judge instead, see [How to define an LLM-as-a-judge evaluator](llm-as-judge.md).
 

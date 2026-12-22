@@ -11,4 +11,4 @@ tags: [index, reference, python, langchain, agents, middleware, trace_policy]
 
 ## Files
 
-- [configure_trace_policy](configure_trace_policy.md) - Set the process-wide default TracePolicy for agent middleware hook spans.
+- [configure_trace_policy](configure_trace_policy.md) - Set the process-wide default TracePolicy for agent spans.

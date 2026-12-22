@@ -243,6 +243,8 @@ tags: [reference, langchain, agents]
 - [`schema`](https://reference.langchain.com/python/langchain/agents/structured_output/AutoStrategy/schema)
 - [`before_builtins`](https://reference.langchain.com/python/langchain/agents/middleware/pii/_PIIStreamTransformer/before_builtins)
 - [`required_stream_modes`](https://reference.langchain.com/python/langchain/agents/middleware/pii/_PIIStreamTransformer/required_stream_modes)
+- [`pii_input_fingerprints`](https://reference.langchain.com/python/langchain/agents/middleware/pii/_PIIState/pii_input_fingerprints)
+- [`state_schema`](https://reference.langchain.com/python/langchain/agents/middleware/pii/PIIMiddleware/state_schema)
 - [`apply_to_input`](https://reference.langchain.com/python/langchain/agents/middleware/pii/PIIMiddleware/apply_to_input)
 - [`apply_to_output`](https://reference.langchain.com/python/langchain/agents/middleware/pii/PIIMiddleware/apply_to_output)
 - [`apply_to_tool_results`](https://reference.langchain.com/python/langchain/agents/middleware/pii/PIIMiddleware/apply_to_tool_results)

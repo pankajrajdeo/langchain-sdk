@@ -29,6 +29,11 @@ The shape of `config` depends on policy_type:
 `{"window": "hourly"|"daily"|"weekly"|"monthly", "limit_usd": <number>}`
 - `spend_cap` / `default_spend_cap`, a limit per window:
 `{"version": 2, "limits": [{"window": "hourly"|"daily"|"weekly"|"monthly", "limit_usd": <number>}]}`
+- `spend_cap` / `default_spend_cap`, a budget for a fixed period:
+`{"version": 2, "limits": [{"window": "custom", "limit_usd": <number>, "start_time": "", "end_time": ""}]}`
+`start_time` and `end_time` fall on the hour (UTC) and are at most 3 years apart. Custom limits may use
+different periods, e.g. one per semester; each caps spend within its own period. Requests are blocked
+unless at least one of the policy's custom periods is open.
 - `guard`:
 `{"version": 1, "detect": {"pii": <bool>, "secrets": <bool>, "custom": [{"pattern": "<regex>"}]}, "timeout_seconds": <number>, "timeout_action": "allow"|"block"}`
 `timeout_seconds` (optional, 0.1–30) caps guard pipeline execution time; defaults to 2s. `timeout_action` defaults to `allow`.
@@ -105,7 +110,7 @@ info:
     To authenticate with the LangSmith API, set the `X-Api-Key` header
 
     to a valid [LangSmith API
-    key](https://docs.langchain.com/langsmith/create-account-api-key#create-an-api-key).
+    key](https://docs.langchain.com/langsmith/create-account-api-key#create-a-pat-or-service-key).
 
   version: 0.1.0
 servers:
@@ -277,6 +282,19 @@ paths:
 
         `{"version": 2, "limits": [{"window":
         "hourly"|"daily"|"weekly"|"monthly", "limit_usd": <number>}]}`
+
+        - `spend_cap` / `default_spend_cap`, a budget for a fixed period:
+
+        `{"version": 2, "limits": [{"window": "custom", "limit_usd": <number>,
+        "start_time": "<RFC 3339>", "end_time": "<RFC 3339>"}]}`
+
+        `start_time` and `end_time` fall on the hour (UTC) and are at most 3
+        years apart. Custom limits may use
+
+        different periods, e.g. one per semester; each caps spend within its own
+        period. Requests are blocked
+
+        unless at least one of the policy's custom periods is open.
 
         - `guard`:
 
@@ -635,6 +653,12 @@ components:
     gateway_policies.SpendUsage:
       type: object
       properties:
+        end_time:
+          description: >-
+            EndTime is when a custom window closes; set only for window
+            "custom".
+          type: string
+          format: date-time
         providers:
           items:
             type: string
@@ -644,6 +668,12 @@ components:
         spend_usd:
           description: SpendUSD is the spend recorded in this window.
           type: number
+        start_time:
+          description: >-
+            StartTime is when a custom window opens; set only for window
+            "custom".
+          type: string
+          format: date-time
         window:
           description: Window is the spend limit period.
           type: string

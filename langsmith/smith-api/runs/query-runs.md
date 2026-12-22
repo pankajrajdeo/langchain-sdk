@@ -57,7 +57,7 @@ info:
     To authenticate with the LangSmith API, set the `X-Api-Key` header
 
     to a valid [LangSmith API
-    key](https://docs.langchain.com/langsmith/create-account-api-key#create-an-api-key).
+    key](https://docs.langchain.com/langsmith/create-account-api-key#create-a-pat-or-service-key).
 
   version: 0.1.0
 servers:
@@ -433,8 +433,8 @@ components:
           example: '2024-12-31T23:59:59Z'
         max_start_time:
           description: >-
-            `max_start_time` is the upper bound for run `start_time` (RFC3339).
-            Defaults to now.
+            `max_start_time` is the exclusive upper bound for run `start_time`
+            (RFC3339). Defaults to now.
           type: string
           format: date-time
           example: '2024-12-31T23:59:59Z'
@@ -452,8 +452,11 @@ components:
           example: '2024-01-01T00:00:00Z'
         min_start_time:
           description: >-
-            `min_start_time` is the lower bound for run `start_time` (RFC3339).
-            Defaults to 1 day ago.
+            `min_start_time` is the inclusive lower bound for run `start_time`
+            (RFC3339). Defaults to 1 day ago.
+
+            The window from `min_start_time` to `max_start_time` can span at
+            most 401 days.
           type: string
           format: date-time
           example: '2024-01-01T00:00:00Z'

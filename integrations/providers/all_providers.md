@@ -1588,6 +1588,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Web search API with its own index, live web and deep lanes that return page text.
 
+> [card] [KaiCallsToolkit](https://github.com/KaiCalls/kaicalls-python/tree/main/langchain-kaicalls#readme)
+>
+> Tools that phone a business in the US or Canada, ask a question and return the answer, for information an agent can only get by phone.
+
 > [card] [Kalibr](https://github.com/kalibr-ai/langchain-kalibr)
 >
 > Outcome-aware execution routing for AI agents across models, tools, and parameters.
@@ -2839,6 +2843,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [SidClaw](https://docs.sidclaw.com/docs/integrations/langchain)
 >
 > Tool-call governance with policy evaluation, human approval, and tamper-evident audit trails.
+
+> [card] [Sidehop](https://sidehop.com/docs/integrations/langchain/)
+>
+> OpenAI-compatible LLM inference API (`https://api.sidehop.com/v1`) for open-weight models including DeepSeek V4.1 Flash, Kimi K3, GLM-5.3, gpt-oss-120b and Qwen4 via `ChatOpenAI`.
 
 > [card] [SideQuest](https://sidequestpays.com/docs#langchain)
 >

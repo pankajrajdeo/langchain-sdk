@@ -43,7 +43,7 @@ info:
     To authenticate with the LangSmith API, set the `X-Api-Key` header
 
     to a valid [LangSmith API
-    key](https://docs.langchain.com/langsmith/create-account-api-key#create-an-api-key).
+    key](https://docs.langchain.com/langsmith/create-account-api-key#create-a-pat-or-service-key).
 
   version: 0.1.0
 servers:
@@ -222,8 +222,8 @@ paths:
           name: stats_start_time
           in: query
           schema:
-            type: string
             format: date-time
+            type: string
             title: Stats Start Time
       responses:
         '200':

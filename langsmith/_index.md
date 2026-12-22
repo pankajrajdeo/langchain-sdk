@@ -1,13 +1,13 @@
 ---
 title: "langsmith"
-description: "Index of 585 pages and 6 subdirectories under langsmith."
+description: "Index of 586 pages and 6 subdirectories under langsmith."
 category: "index"
 tags: [index, langsmith]
 ---
 
 # langsmith
 
-585 pages here, 1477 pages including subdirectories.
+586 pages here, 1480 pages including subdirectories.
 
 ## Directories
 
@@ -15,7 +15,7 @@ tags: [index, langsmith]
 - [fleet/](fleet/_index.md) - 25 pages
 - [javascript/](javascript/_index.md) - 41 pages
 - [python/](python/_index.md) - 64 pages
-- [smith-api/](smith-api/_index.md) - 654 pages
+- [smith-api/](smith-api/_index.md) - 656 pages
 - [tool-gateway-api/](tool-gateway-api/_index.md) - 34 pages
 
 ## Files
@@ -29,6 +29,7 @@ tags: [index, langsmith]
 - [Overview](administration-overview.md) - Learn how LangSmith organizes organizations, workspaces, and resources, and how users, API keys, and roles work.
 - [Use advanced code evaluators](advanced-code-evaluators.md) - Install packages, make network requests, and authenticate with workspace secrets from an advanced code evaluator that runs in a LangSmith sandbox.
 - [Configure AES encryption at rest](aes-encryption.md) - Configure built-in AES encryption and lazy key rotation for Agent Server data.
+- [Verify agent access tokens](agent-access-tokens.md) - Check the signature and claims of a LangSmith agent access token, and tell app-only tokens from delegated tokens.
 - [Build a verify page for connect links](agent-auth-verify-page.md) - Verify that the intended user is signed in to your app before they connect an OAuth account through Tool Gateway.
 - [Connect accounts to Tool Gateway](agent-auth.md) - Store the credentials Tool Gateway uses to call MCP servers, for yourself, for an agent, for a profile, or for the whole workspace.
 - [Quickstart](agent-builder-quickstart.md) - Build an agent from a template
@@ -239,7 +240,7 @@ tags: [index, langsmith]
 - [How to implement generative user interfaces with LangGraph](generative-ui-react.md) - Prerequisites
 - [Integrations](get-started-integrations.md) - LangSmith provides integrations for a growing set of popular LLM providers and agent frameworks as well as Deep Agents, LangChain, and LangGraph. For setup and usage, refer to the guides listed on...
 - [Govern](govern-overview.md) - Administer users, access control, organizational structure, and compliance policies for your LangSmith organization.
-- [Granular billable usage](granular-usage.md) - Retrieve detailed trace and Agent Server usage data broken down by workspace, project, user, or API key.
+- [Granular billable usage](granular-usage.md) - View and retrieve LangSmith billable usage broken down by workspace, user, and other dimensions, in the UI or through the API.
 - [Rebuild graph at runtime](graph-rebuild.md) - Rebuild your graph with different configurations for each run using ServerRuntime.
 - [How to handle model rate limits](handle-model-rate-limiting.md) - A common issue when running large evaluation jobs is running into third-party API rate limits, usually from model providers. There are a few ways to deal with rate limits.
 - [Harbor integrations](harbor-integrations.md) - Run evaluations, Deep Agents, and sandboxes on LangSmith with Harbor.

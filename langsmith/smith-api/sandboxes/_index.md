@@ -1,13 +1,13 @@
 ---
 title: "langsmith/smith-api/sandboxes"
-description: "Index of 57 pages and 0 subdirectories under langsmith/smith-api/sandboxes."
+description: "Index of 59 pages and 0 subdirectories under langsmith/smith-api/sandboxes."
 category: "index"
 tags: [index, langsmith, smith-api, sandboxes]
 ---
 
 # langsmith/smith-api/sandboxes
 
-57 pages here.
+59 pages here.
 
 ## Files
 
@@ -46,6 +46,7 @@ tags: [index, langsmith, smith-api, sandboxes]
 - [Get sandbox status](get-sandbox-status.md) - Retrieve the lightweight status of a sandbox for polling.
 - [Glob a sandbox filesystem](glob-a-sandbox-filesystem.md) - Find files under a root path matching a glob pattern (supports ). Entries are returned in lexical order by path.
 - [Grep a sandbox filesystem](grep-a-sandbox-filesystem.md) - Search files under a root path for a literal text pattern (not a regex).
+- [Kill a streamed sandbox command](kill-a-streamed-sandbox-command.md) - Send SIGKILL to the process group of a command started by the stream start endpoint, and answer with its exit code once it has exited. A command that already exited answers with its exit code.
 - [List a sandbox's shared service urls](list-a-sandboxs-shared-service-urls.md) - Returns one entry per port the sandbox is currently reachable on, so a caller can see what is shared before turning it off. Expired token grants are omitted. Cursors are opaque and only valid on this...
 - [List hourly sandbox usage costs](list-hourly-sandbox-usage-costs.md) - Returns priced usage per sandbox or snapshot and UTC hour in the half-open requested interval. LCU uses the recorded compute amount for sandboxes; snapshots have zero LCU. LSU allocates the recorded...
 - [List registries](list-registries.md) - List sandbox registries for pulling private images. Page with page_size and cursor, replaying next_cursor until it is null. Results are ordered newest first, with stable ordering for equal creation...
@@ -68,3 +69,4 @@ tags: [index, langsmith, smith-api, sandboxes]
 - [Update a sandbox](update-a-sandbox.md) - Update a sandbox's display name, retention, resources, tags, or proxy configuration. The name must be unique within the tenant. Proxy configuration sent to a sandbox that is not running is stored and...
 - [Update a volume (Beta)](update-a-volume-beta.md) - Beta: This API is in active development and may change without notice. Requires sandbox volumes to be enabled for your workspace. Update a volume's description or labels. Each field sent replaces the...
 - [Upload a sandbox file](upload-a-sandbox-file.md) - Upload a file to a sandbox filesystem path.
+- [Write to a streamed sandbox command's stdin](write-to-a-streamed-sandbox-commands-stdin.md) - Write data to the stdin of a command started by the stream start endpoint with stdin_open, and optionally close stdin after it. Send either a JSON body with base64 data, or an...

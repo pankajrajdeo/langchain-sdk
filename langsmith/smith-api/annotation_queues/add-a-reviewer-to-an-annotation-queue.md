@@ -1,6 +1,6 @@
 ---
 title: "Add a reviewer to an annotation queue"
-description: "Assigns a single identity as a reviewer for the queue. Idempotent."
+description: "Adds a workspace member, by identity ID, to the queue's assigned reviewers. Adding someone who is already a reviewer changes nothing and still returns 201. Requires permission to update the queue..."
 source: "https://docs.langchain.com/langsmith/smith-api/annotation_queues/add-a-reviewer-to-an-annotation-queue"
 category: "docs"
 tags: [docs, langsmith, smith-api, annotation_queues, add-a-reviewer-to-an-annotation-queue]
@@ -20,7 +20,7 @@ agent:
 
 # Add a reviewer to an annotation queue
 
-> Assigns a single identity as a reviewer for the queue. Idempotent.
+> Adds a workspace member, by identity ID, to the queue's assigned reviewers. Adding someone who is already a reviewer changes nothing and still returns 201. Requires permission to update the queue. When multi-reviewer queues are on for the workspace and the queue is a single queue, the person must be an active workspace member who can update the queue and create feedback, or the request fails with 400; if the queue's reviews per item is set, the new reviewer can be given pending reviews nobody has opened (see should_redistribute).
 
 ## OpenAPI
 
@@ -43,7 +43,7 @@ info:
     To authenticate with the LangSmith API, set the `X-Api-Key` header
 
     to a valid [LangSmith API
-    key](https://docs.langchain.com/langsmith/create-account-api-key#create-an-api-key).
+    key](https://docs.langchain.com/langsmith/create-account-api-key#create-a-pat-or-service-key).
 
   version: 0.1.0
 servers:
@@ -197,7 +197,15 @@ paths:
       tags:
         - annotation_queues
       summary: Add a reviewer to an annotation queue
-      description: Assigns a single identity as a reviewer for the queue. Idempotent.
+      description: >-
+        Adds a workspace member, by identity ID, to the queue's assigned
+        reviewers. Adding someone who is already a reviewer changes nothing and
+        still returns 201. Requires permission to update the queue. When
+        multi-reviewer queues are on for the workspace and the queue is a single
+        queue, the person must be an active workspace member who can update the
+        queue and create feedback, or the request fails with 400; if the queue's
+        reviews per item is set, the new reviewer can be given pending reviews
+        nobody has opened (see should_redistribute).
       parameters:
         - description: Queue ID
           name: queue_id
@@ -223,25 +231,31 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                additionalProperties:
-                  type: string
-        '404':
-          description: Not Found
+                $ref: '#/components/schemas/annotationqueues.ReviewerErrorResponse'
+        '403':
+          description: >-
+            Missing the queue update permission (text/plain), or denied access
+            to this queue (JSON with detail)
           content:
             application/json:
               schema:
                 type: object
                 additionalProperties:
                   type: string
+        '404':
+          description: >-
+            Queue not found. When the access check finds no queue, the body is
+            JSON with only detail.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/annotationqueues.ReviewerErrorResponse'
         '500':
           description: Internal Server Error
           content:
             application/json:
               schema:
-                type: object
-                additionalProperties:
-                  type: string
+                $ref: '#/components/schemas/annotationqueues.ReviewerErrorResponse'
       security:
         - API Key: []
         - Tenant ID: []
@@ -254,6 +268,9 @@ components:
         - identity_id
       properties:
         identity_id:
+          description: >-
+            Identity ID of the workspace member to add: the id in a queue's
+            assigned_reviewers, not a user ID.
           type: string
         should_redistribute:
           description: >-
@@ -264,6 +281,26 @@ components:
       type: object
       properties:
         identity_id:
+          description: Identity ID of the reviewer that was added.
+          type: string
+    annotationqueues.ReviewerErrorResponse:
+      type: object
+      properties:
+        detail:
+          type: string
+        error:
+          description: Error repeats detail for clients of the earlier error body.
+          type: string
+          deprecated: true
+        instance:
+          type: string
+        remedy:
+          type: string
+        status:
+          type: integer
+        title:
+          type: string
+        type:
           type: string
   securitySchemes:
     API Key:

@@ -43,7 +43,7 @@ info:
     To authenticate with the LangSmith API, set the `X-Api-Key` header
 
     to a valid [LangSmith API
-    key](https://docs.langchain.com/langsmith/create-account-api-key#create-an-api-key).
+    key](https://docs.langchain.com/langsmith/create-account-api-key#create-a-pat-or-service-key).
 
   version: 0.1.0
 servers:
@@ -233,9 +233,9 @@ paths:
           style: form
           explode: true
           schema:
-            type: array
             items:
               type: string
+            type: array
             title: Name Like
         - description: Glob filter on email; use * as wildcard (repeatable, matches any)
           name: email_like
@@ -243,9 +243,9 @@ paths:
           style: form
           explode: true
           schema:
-            type: array
             items:
               type: string
+            type: array
             title: Email Like
         - description: >-
             Glob filter on workspace name or ID; use * as wildcard (repeatable,
@@ -255,9 +255,9 @@ paths:
           style: form
           explode: true
           schema:
-            type: array
             items:
               type: string
+            type: array
             title: Workspace Name Like
         - description: >-
             Glob filter on organization role name; use * as wildcard
@@ -267,9 +267,9 @@ paths:
           style: form
           explode: true
           schema:
-            type: array
             items:
               type: string
+            type: array
             title: Organization Role Like
         - description: >-
             Glob filter on workspace role name; use * as wildcard (repeatable,
@@ -279,9 +279,9 @@ paths:
           style: form
           explode: true
           schema:
-            type: array
             items:
               type: string
+            type: array
             title: Workspace Role Like
       responses:
         '200':

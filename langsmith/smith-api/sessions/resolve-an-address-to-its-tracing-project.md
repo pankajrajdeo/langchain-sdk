@@ -43,7 +43,7 @@ info:
     To authenticate with the LangSmith API, set the `X-Api-Key` header
 
     to a valid [LangSmith API
-    key](https://docs.langchain.com/langsmith/create-account-api-key#create-an-api-key).
+    key](https://docs.langchain.com/langsmith/create-account-api-key#create-a-pat-or-service-key).
 
   version: 0.1.0
 servers:
@@ -213,11 +213,11 @@ paths:
           in: query
           required: true
           schema:
-            type: string
             enum:
               - AGENT
               - EXPERIMENT
               - EVALUATOR
+            type: string
             title: Kind
         - description: >-
             The Agent's user-assigned id for AGENT, or the experiment's id for
@@ -231,12 +231,12 @@ paths:
           name: environment
           in: query
           schema:
-            type: string
             enum:
               - LOCAL
               - DEVELOPMENT
               - STAGING
               - PRODUCTION
+            type: string
             title: Environment
       responses:
         '200':

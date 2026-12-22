@@ -43,7 +43,7 @@ info:
     To authenticate with the LangSmith API, set the `X-Api-Key` header
 
     to a valid [LangSmith API
-    key](https://docs.langchain.com/langsmith/create-account-api-key#create-an-api-key).
+    key](https://docs.langchain.com/langsmith/create-account-api-key#create-a-pat-or-service-key).
 
   version: 0.1.0
 servers:
@@ -359,9 +359,11 @@ components:
             - threshold
             - change
         window_minutes:
-          description: 'threshold rules: up to 60; change rules: up to 1440'
+          description: >-
+            Change rules support up to 1440 minutes, or 10080 with a
+            10080-minute shift.
           type: integer
-          maximum: 1440
+          maximum: 10080
           minimum: 1
     alerts.AlertAction:
       type: object
@@ -435,6 +437,8 @@ components:
           type: string
         id:
           type: string
+        muted_until:
+          type: string
         name:
           type: string
         operator:
@@ -448,6 +452,11 @@ components:
           type: string
         session_name:
           type: string
+        status:
+          type: string
+          enum:
+            - active
+            - muted
         threshold:
           type: number
         threshold_multiplier:
@@ -463,9 +472,11 @@ components:
         updated_at:
           type: string
         window_minutes:
-          description: 'threshold rules: up to 60; change rules: up to 1440'
+          description: >-
+            Change rules support up to 1440 minutes, or 10080 with a
+            10080-minute shift.
           type: integer
-          maximum: 1440
+          maximum: 10080
           minimum: 1
   securitySchemes:
     API Key:

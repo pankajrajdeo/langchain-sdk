@@ -20,6 +20,9 @@ it rebuilds the same system prompt. It cannot define `skills`, which would
 diverge from the parent's. `tools` isn't restricted the same way -- a fork's
 own tools work normally; the tradeoff is cache misses.
 
+A declarative fork cannot start async subagent tasks. `create_deep_agent` rejects an
+`AsyncSubAgentMiddleware` that only the fork's `middleware` lists.
+
 ## Signature
 
 ```python
@@ -28,4 +31,4 @@ mode: NotRequired[Literal['isolated', 'fork']]
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/189ccb850c82c66cf11f2f3e5c781bbe3ac25f6b/libs/deepagents/deepagents/middleware/subagents.py#L263)
+[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/febd7744aa72c502d77495cacb79f2d656fc7fd0/libs/deepagents/deepagents/middleware/subagents.py#L264)

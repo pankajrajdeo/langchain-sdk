@@ -43,7 +43,7 @@ info:
     To authenticate with the LangSmith API, set the `X-Api-Key` header
 
     to a valid [LangSmith API
-    key](https://docs.langchain.com/langsmith/create-account-api-key#create-an-api-key).
+    key](https://docs.langchain.com/langsmith/create-account-api-key#create-a-pat-or-service-key).
 
   version: 0.1.0
 servers:
@@ -259,12 +259,15 @@ components:
       enum:
         - KEY_MANAGED
         - INDEPENDENT
+        - AGENT_MANAGED
       title: ServiceAccountLifecycle
       description: |-
-        What deleting the account's last key does.
+        What ends the account's life.
 
         key_managed: the account is deleted with its key.
         independent: the account is kept until it is deleted itself.
+        agent_managed: the account belongs to one agent environment, holds no
+        keys, and is changed and deleted only through that agent.
   securitySchemes:
     API Key:
       type: apiKey

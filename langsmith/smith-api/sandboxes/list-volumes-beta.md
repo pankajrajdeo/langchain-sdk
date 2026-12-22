@@ -43,7 +43,7 @@ info:
     To authenticate with the LangSmith API, set the `X-Api-Key` header
 
     to a valid [LangSmith API
-    key](https://docs.langchain.com/langsmith/create-account-api-key#create-an-api-key).
+    key](https://docs.langchain.com/langsmith/create-account-api-key#create-a-pat-or-service-key).
 
   version: 0.1.0
 servers:
@@ -206,8 +206,8 @@ paths:
           name: page_size
           in: query
           schema:
-            type: integer
             default: 20
+            type: integer
             title: Page Size
         - description: Opaque pagination cursor from a prior response's next_cursor
           name: cursor
@@ -315,7 +315,12 @@ components:
         mount_path:
           type: string
         read_only:
+          description: >-
+            ReadOnly reports whether the volume is mounted read-only.
+            Deprecated: multi-sandbox access is moving to volume-level
+            access_mode.
           type: boolean
+          deprecated: true
         sandbox_id:
           type: string
         sandbox_name:

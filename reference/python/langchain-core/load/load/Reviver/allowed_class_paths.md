@@ -20,4 +20,4 @@ allowed_class_paths: set[tuple[str, ...]] | None = _get_default_allowed_class_pa
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langchain/blob/7f785342578c8a3b0353fdf2fa25438c57c8f84c/libs/core/langchain_core/load/load.py#L445)
+[View source on GitHub](https://github.com/langchain-ai/langchain/blob/f0045dbc252b419886ff706a934c87638a65538a/libs/core/langchain_core/load/load.py#L445)

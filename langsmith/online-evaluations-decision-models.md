@@ -30,7 +30,7 @@ agent:
 
 ## Decision models
 
-Decision models answer structured questions about text and return typed answers, such as a probability, a selected option, or a score, rather than free-form text. For how they work, see [Decision models in the LLM Gateway](llm-gateway-decision-models.md). When you use a decision model as the judge, LangSmith records the answer to each question you define under its own feedback key. You do not need to write an output schema or parse free-text reasoning.
+[Decision models](../langchain/decision-models.md) answer structured questions about text and return typed answers, such as a probability, a selected option, or a score, rather than free-form text. Call them through LangSmith with [Decision models in the LLM Gateway](llm-gateway-decision-models.md). When you use a decision model as the judge, LangSmith records the answer to each question you define under its own feedback key. You do not need to write an output schema or parse free-text reasoning.
 
 ### Supported models
 

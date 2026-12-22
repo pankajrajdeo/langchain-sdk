@@ -45,7 +45,7 @@ info:
     To authenticate with the LangSmith API, set the `X-Api-Key` header
 
     to a valid [LangSmith API
-    key](https://docs.langchain.com/langsmith/create-account-api-key#create-an-api-key).
+    key](https://docs.langchain.com/langsmith/create-account-api-key#create-a-pat-or-service-key).
 
   version: 0.1.0
 servers:
@@ -213,8 +213,8 @@ paths:
           name: page_size
           in: query
           schema:
-            type: integer
             default: 20
+            type: integer
             title: Page Size
         - description: Opaque pagination cursor from a prior response's next_cursor
           name: cursor
@@ -226,8 +226,8 @@ paths:
           name: limit
           in: query
           schema:
-            type: integer
             default: 50
+            type: integer
             title: Limit
         - description: 'Deprecated: use cursor. Pagination offset'
           name: offset
@@ -254,9 +254,9 @@ paths:
           style: form
           explode: true
           schema:
-            type: array
             items:
               type: string
+            type: array
             title: Tag Value Id
         - description: Filter by creator identity. Only 'me' is supported.
           name: created_by
@@ -272,9 +272,9 @@ paths:
           style: form
           explode: true
           schema:
-            type: array
             items:
               type: string
+            type: array
             title: Label
         - description: >-
             Sort column (name, status, created_at, stopped_at, idle_ttl_seconds,
@@ -282,22 +282,22 @@ paths:
           name: sort_by
           in: query
           schema:
-            type: string
             default: created_at
+            type: string
             title: Sort By
         - description: Sort direction (asc, desc)
           name: sort_order
           in: query
           schema:
-            type: string
             default: desc
+            type: string
             title: Sort Order
         - description: 'Deprecated: use sort_order. Sort direction (asc, desc)'
           name: sort_direction
           in: query
           schema:
-            type: string
             default: desc
+            type: string
             title: Sort Direction
       responses:
         '200':
@@ -450,6 +450,15 @@ components:
           type: string
         snapshot_id:
           type: string
+        startup_command:
+          description: >-
+            StartupCommand is the command the sandbox keeps running in the
+            background. Absent when it has none.
+          oneOf:
+            - type: string
+            - items:
+                type: string
+              type: array
         status:
           type: string
         status_message:
@@ -537,7 +546,12 @@ components:
         mount_path:
           type: string
         read_only:
+          description: >-
+            ReadOnly reports whether the volume is mounted read-only.
+            Deprecated: multi-sandbox access is moving to volume-level
+            access_mode.
           type: boolean
+          deprecated: true
         volume_id:
           type: string
         volume_name:

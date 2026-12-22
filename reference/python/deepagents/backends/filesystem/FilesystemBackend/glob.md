@@ -21,8 +21,10 @@ include-glob):
   (e.g. `'*.py'` matches nested files).
 - Patterns containing `/` match paths relative to `path`, with `**`
   support. A leading `/` anchors to the search root.
-- Leading-dot names need an explicit leading `.` in the pattern segment.
-  `**` does not descend into dot-directories, so `'*.yml'` matches
+- A wildcard at the start of a pattern segment does not match a leading
+  dot: `'*'` does not match `.env`. A leading `*` may match nothing,
+  though, so `'*.env'` matches `.env` as well as `prod.env`.
+- `**` does not descend into dot-directories, so `'*.yml'` matches
   `.github/workflows/ci.yml` while `'**/*.yml'` does not.
 
 ## Signature
@@ -50,4 +52,4 @@ glob(
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/189ccb850c82c66cf11f2f3e5c781bbe3ac25f6b/libs/deepagents/deepagents/backends/filesystem.py#L1348)
+[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/febd7744aa72c502d77495cacb79f2d656fc7fd0/libs/deepagents/deepagents/backends/filesystem.py#L1473)

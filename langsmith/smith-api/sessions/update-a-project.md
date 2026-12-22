@@ -1,6 +1,6 @@
 ---
 title: "Update a project"
-description: "Updates supplied fields and returns the refreshed resource without optional run statistics. Omitted fields remain unchanged. Null clears description, default_dataset_id, end_time, or extra. Extra..."
+description: "Updates the supplied fields of a tracing project or experiment and returns the refreshed project without optional run statistics. Omitted fields remain unchanged. Null clears description..."
 source: "https://docs.langchain.com/langsmith/smith-api/sessions/update-a-project"
 category: "docs"
 tags: [docs, langsmith, smith-api, sessions, update-a-project]
@@ -20,7 +20,7 @@ agent:
 
 # Update a project
 
-> Updates supplied fields and returns the refreshed resource without optional run statistics. Omitted fields remain unchanged. Null clears description, default_dataset_id, end_time, or extra. Extra merges top-level keys; null values remove keys.
+> Updates the supplied fields of a tracing project or experiment and returns the refreshed project without optional run statistics. Omitted fields remain unchanged. Null clears description, default_dataset_id, end_time, or extra. Extra merges top-level keys; null values remove keys.
 
 ## OpenAPI
 
@@ -43,7 +43,7 @@ info:
     To authenticate with the LangSmith API, set the `X-Api-Key` header
 
     to a valid [LangSmith API
-    key](https://docs.langchain.com/langsmith/create-account-api-key#create-an-api-key).
+    key](https://docs.langchain.com/langsmith/create-account-api-key#create-a-pat-or-service-key).
 
   version: 0.1.0
 servers:
@@ -198,10 +198,11 @@ paths:
         - sessions
       summary: Update a project
       description: >-
-        Updates supplied fields and returns the refreshed resource without
-        optional run statistics. Omitted fields remain unchanged. Null clears
-        description, default_dataset_id, end_time, or extra. Extra merges
-        top-level keys; null values remove keys.
+        Updates the supplied fields of a tracing project or experiment and
+        returns the refreshed project without optional run statistics. Omitted
+        fields remain unchanged. Null clears description, default_dataset_id,
+        end_time, or extra. Extra merges top-level keys; null values remove
+        keys.
       parameters:
         - description: Project or experiment UUID
           name: session_id
@@ -276,30 +277,48 @@ components:
       type: object
       properties:
         default_dataset_id:
+          description: >-
+            The project's default dataset, used when adding its runs to a
+            dataset. Null clears it.
           anyOf:
             - type: string
               format: uuid
             - type: 'null'
         description:
+          description: Project description. Null clears it.
           anyOf:
             - type: string
             - type: 'null'
         end_time:
+          description: When the project ended, as an ISO 8601 timestamp. Null clears it.
           anyOf:
             - type: string
               format: date-time
             - type: 'null'
         extra:
+          description: >-
+            Project metadata. Its top-level keys are merged into the existing
+            value; a key set to null is removed. Null clears all of it.
           anyOf:
             - type: object
             - type: 'null'
         longlived_ttl_days:
+          description: >-
+            Retention in days for traces while trace_tier is LONG_LIVED. One of
+            the deployment's allowed values (allowed_longlived_ttl_days in
+            /info). The value is kept while trace_tier is SHORT_LIVED. Null
+            means the project uses the workspace retention.
           anyOf:
             - type: integer
             - type: 'null'
         name:
+          description: New project name. Cannot be null.
           type: string
         trace_tier:
+          description: >-
+            Retention tier for new traces: LONG_LIVED or SHORT_LIVED. Changing
+            it requires the permission to increase or decrease the project's
+            trace tier.
           type: string
           enum:
             - LONG_LIVED

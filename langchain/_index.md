@@ -1,13 +1,13 @@
 ---
 title: "langchain"
-description: "Index of 35 pages and 7 subdirectories under langchain."
+description: "Index of 36 pages and 7 subdirectories under langchain."
 category: "index"
 tags: [index, langchain]
 ---
 
 # langchain
 
-35 pages here, 84 pages including subdirectories.
+36 pages here, 85 pages including subdirectories.
 
 ## Directories
 
@@ -25,6 +25,7 @@ tags: [index, langchain]
 - [Chunk documents for retrieval](chunking.md) - Choose a chunking strategy for RAG in LangChain, including recursive and token-based splitting, structure-aware and semantic chunking, small-to-big retrieval, and chunk metadata.
 - [Component architecture](component-architecture.md) - LangChain's power comes from how its components work together to create sophisticated AI applications. This page provides diagrams showcasing the relationships between different components.
 - [Context engineering in agents](context-engineering.md) - The hard part of building agents (or any LLM application) is making them reliable enough. While they may work for a prototype, they often fail in real-world use cases.
+- [Decision models](decision-models.md) - Answer typed questions about text, messages, or structured state with BaseDecisionModel, LangChain's shared decision model interface.
 - [Build a data analysis agent from scratch](deep-agent-from-scratch.md) - Build a data analysis agent step by step using create_agent and Deep Agents middleware.
 - [Deployment](deploy.md) - Deploy LangChain agents to production with LangSmith Cloud.
 - [Event streaming](event-streaming.md) - Stream real-time updates from LangChain agent runs

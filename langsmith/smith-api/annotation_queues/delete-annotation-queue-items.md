@@ -1,6 +1,6 @@
 ---
 title: "Delete annotation queue items"
-description: "Remove RUN or THREAD items from a single annotation queue by item ID. Both active and completed items can be removed."
+description: "Remove RUN or THREAD items from a single annotation queue by item ID, or remove RUN items by run ID. Provide item_ids or run_ids, not both. Both active and completed items can be removed. With..."
 source: "https://docs.langchain.com/langsmith/smith-api/annotation_queues/delete-annotation-queue-items"
 category: "docs"
 tags: [docs, langsmith, smith-api, annotation_queues, delete-annotation-queue-items]
@@ -20,7 +20,7 @@ agent:
 
 # Delete annotation queue items
 
-> Remove RUN or THREAD items from a single annotation queue by item ID. Both active and completed items can be removed.
+> Remove RUN or THREAD items from a single annotation queue by item ID, or remove RUN items by run ID. Provide item_ids or run_ids, not both. Both active and completed items can be removed. With run_ids, every item of each run is removed.
 
 ## OpenAPI
 
@@ -43,7 +43,7 @@ info:
     To authenticate with the LangSmith API, set the `X-Api-Key` header
 
     to a valid [LangSmith API
-    key](https://docs.langchain.com/langsmith/create-account-api-key#create-an-api-key).
+    key](https://docs.langchain.com/langsmith/create-account-api-key#create-a-pat-or-service-key).
 
   version: 0.1.0
 servers:
@@ -198,8 +198,10 @@ paths:
         - annotation_queues
       summary: Delete annotation queue items
       description: >-
-        Remove RUN or THREAD items from a single annotation queue by item ID.
-        Both active and completed items can be removed.
+        Remove RUN or THREAD items from a single annotation queue by item ID, or
+        remove RUN items by run ID. Provide item_ids or run_ids, not both. Both
+        active and completed items can be removed. With run_ids, every item of
+        each run is removed.
       parameters:
         - description: Annotation queue ID
           name: queue_id
@@ -257,6 +259,10 @@ components:
       type: object
       properties:
         item_ids:
+          items:
+            type: string
+          type: array
+        run_ids:
           items:
             type: string
           type: array

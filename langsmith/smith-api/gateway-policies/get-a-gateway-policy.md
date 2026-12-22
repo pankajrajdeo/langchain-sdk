@@ -49,7 +49,7 @@ info:
     To authenticate with the LangSmith API, set the `X-Api-Key` header
 
     to a valid [LangSmith API
-    key](https://docs.langchain.com/langsmith/create-account-api-key#create-an-api-key).
+    key](https://docs.langchain.com/langsmith/create-account-api-key#create-a-pat-or-service-key).
 
   version: 0.1.0
 servers:
@@ -349,6 +349,12 @@ components:
     gateway_policies.SpendUsage:
       type: object
       properties:
+        end_time:
+          description: >-
+            EndTime is when a custom window closes; set only for window
+            "custom".
+          type: string
+          format: date-time
         providers:
           items:
             type: string
@@ -358,6 +364,12 @@ components:
         spend_usd:
           description: SpendUSD is the spend recorded in this window.
           type: number
+        start_time:
+          description: >-
+            StartTime is when a custom window opens; set only for window
+            "custom".
+          type: string
+          format: date-time
         window:
           description: Window is the spend limit period.
           type: string

@@ -15,9 +15,9 @@ tags: [reference, deepagents, middleware, filesystem, execute_tool_description]
 ## Signature
 
 ```python
-EXECUTE_TOOL_DESCRIPTION = _EXECUTE_TOOL_DESCRIPTION_TEMPLATE.format(search_guidance=_EXECUTE_SEARCH_GUIDANCE, glob_bad_example=_EXECUTE_GLOB_BAD_EXAMPLE, grep_bad_example=_EXECUTE_GREP_BAD_EXAMPLE)
+EXECUTE_TOOL_DESCRIPTION = _EXECUTE_TOOL_DESCRIPTION_TEMPLATE.format(search_guidance=_EXECUTE_GREP_SEARCH_GUIDANCE + _EXECUTE_GLOB_SEARCH_GUIDANCE)
 ```
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/189ccb850c82c66cf11f2f3e5c781bbe3ac25f6b/libs/deepagents/deepagents/middleware/filesystem.py#L1712)
+[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/febd7744aa72c502d77495cacb79f2d656fc7fd0/libs/deepagents/deepagents/middleware/filesystem.py#L1715)

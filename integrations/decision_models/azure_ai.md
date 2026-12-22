@@ -22,7 +22,7 @@ agent:
 
 > Integrate with the Microsoft Foundry decision models using LangChain Python.
 
-Microsoft Foundry provides two LangChain decision model adapters in `langchain-azure-ai>=1.4.1` that implement LangChain's shared `BaseDecisionModel` interface (`Runnable[ClassifierRequest, ClassifierResponse]`):
+Microsoft Foundry provides two LangChain [decision model](../../langchain/decision-models.md) adapters in `langchain-azure-ai>=1.4.1` that implement [`BaseDecisionModel`](https://reference.langchain.com/python/langchain-core/decisions/base/BaseDecisionModel) (`Runnable[ClassifierRequest, ClassifierResponse]`):
 
 | Models | Adapter | API path |
 | - | - | - |
