@@ -19,7 +19,8 @@ conversation as its own `HumanMessage`. The message is a snapshot: editing the
 file later doesn't change it, and naming the skill again appends a new copy.
 
 Names only, matched exactly against `skills_metadata`. A name that isn't
-loaded, or whose file can't be read, is skipped without an error. The key is
+loaded, whose file can't be read, or whose file the filesystem permission
+rules don't let `read_file` read, is skipped without an error. The key is
 cleared once consumed, so a later run pins nothing unless it names skills
 again. Writes in the same step add up, so parallel tool calls can each
 pin skills.
@@ -32,4 +33,4 @@ pinned_skills: NotRequired[Annotated[list[str], OmitFromOutput, _append_skill_na
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/febd7744aa72c502d77495cacb79f2d656fc7fd0/libs/deepagents/deepagents/middleware/skills.py#L355)
+[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/a24a2dd8022bd6a37ed6aab753b13e1b724b0a66/libs/deepagents/deepagents/middleware/skills.py#L357)

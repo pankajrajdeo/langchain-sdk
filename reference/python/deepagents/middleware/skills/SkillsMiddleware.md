@@ -57,6 +57,7 @@ SkillsMiddleware(
     sources: Sequence[SkillSource],
     system_prompt: str | None = SKILLS_SYSTEM_PROMPT,
     tools: Sequence[BaseTool | Callable[..., Any]] | SkillToolResolver | None = None,
+    permissions: Sequence[FilesystemPermission] | None = None,
 )
 ```
 
@@ -115,7 +116,9 @@ listing changes how the model should find a skill's `SKILL.md`.
 `create_agent` by hand, include `FilesystemMiddleware`, whose `read_file`
 the model uses to read skills. Put this middleware after summarization and
 any model fallback or routing middleware, so it sees the compacted
-conversation and the model actually called, and before prompt caching:
+conversation and the model actually called, and before prompt caching.
+A middleware that removes tools from the request, such as client-side tool
+search, goes after this one, or a skill can't disclose a tool it removed:
 
 ```python
 create_agent(
@@ -142,6 +145,7 @@ See constructor for the full argument list.
 | `sources` | `Sequence[SkillSource]` | Yes | List of skill sources.  Each entry is either a bare path (e.g. `'/skills/user/'`) or a `(path, label)` tuple (e.g. `('/home/me/.claude/skills', 'User Claude')`). Labels are rendered as `**{label} Skills**` in the system prompt (do not include the trailing `Skills` in your label). |
 | `system_prompt` | `str \| None` | No | System-prompt fragment template. Must contain `{skills_locations}`, `{skills_load_warnings}`, and `{skills_list}` slots for runtime substitution. The optional `{skill_script_usage}` slot describes backend execution support. Pass `None` to skip appending entirely (skills are still loaded into `state["skills_metadata"]`). (default: `SKILLS_SYSTEM_PROMPT`) |
 | `tools` | `Sequence[BaseTool \| Callable[..., Any]] \| SkillToolResolver \| None` | No | Tools the model sees only after reading a skill that lists them in `metadata.include_tools`.  A list of tools, or a `SkillToolResolver` that returns the tools for a name. Plain functions in a list are converted to tools, as `create_agent` does. (default: `None`) |
+| `permissions` | `Sequence[FilesystemPermission] \| None` | No | Filesystem permission rules to apply when pinning a skill.  A skill named in `pinned_skills` is pinned only if these rules let `read_file` read its `SKILL.md`. Pass the same rules as the agent's `FilesystemMiddleware`; `create_deep_agent` does this for you. (default: `None`) |
 
 ## Extends
 
@@ -157,6 +161,7 @@ __init__(
     sources: Sequence[SkillSource],
     system_prompt: str | None = SKILLS_SYSTEM_PROMPT,
     tools: Sequence[BaseTool | Callable[..., Any]] | SkillToolResolver | None = None,
+    permissions: Sequence[FilesystemPermission] | None = None,
 ) -> None
 ```
 
@@ -166,6 +171,7 @@ __init__(
 | `sources` | `Sequence[SkillSource]` |
 | `system_prompt` | `str \| None` |
 | `tools` | `Sequence[BaseTool \| Callable[..., Any]] \| SkillToolResolver \| None` |
+| `permissions` | `Sequence[FilesystemPermission] \| None` |
 
 ## Properties
 
@@ -191,4 +197,4 @@ __init__(
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/febd7744aa72c502d77495cacb79f2d656fc7fd0/libs/deepagents/deepagents/middleware/skills.py#L906)
+[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/a24a2dd8022bd6a37ed6aab753b13e1b724b0a66/libs/deepagents/deepagents/middleware/skills.py#L925)

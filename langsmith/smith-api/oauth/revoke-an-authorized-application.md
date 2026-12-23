@@ -1,6 +1,6 @@
 ---
 title: "Revoke an authorized application"
-description: "Revokes the authenticated user's authorization for an application and invalidates that application's active tokens for the user."
+description: "Revokes the authenticated user's authorization for an application and invalidates that application's active tokens for the user. Succeeds if the application is already not authorized."
 source: "https://docs.langchain.com/langsmith/smith-api/oauth/revoke-an-authorized-application"
 category: "docs"
 tags: [docs, langsmith, smith-api, oauth, revoke-an-authorized-application]
@@ -20,7 +20,7 @@ agent:
 
 # Revoke an authorized application
 
-> Revokes the authenticated user's authorization for an application and invalidates that application's active tokens for the user.
+> Revokes the authenticated user's authorization for an application and invalidates that application's active tokens for the user. Succeeds if the application is already not authorized.
 
 ## OpenAPI
 
@@ -199,7 +199,8 @@ paths:
       summary: Revoke an authorized application
       description: >-
         Revokes the authenticated user's authorization for an application and
-        invalidates that application's active tokens for the user.
+        invalidates that application's active tokens for the user. Succeeds if
+        the application is already not authorized.
       parameters:
         - description: OAuth client ID
           name: clientID
@@ -216,12 +217,6 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/oauth.TokenErrorResponse'
-        '404':
-          description: Not Found
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/errutil.UserError'
       security:
         - API Key: []
         - Tenant ID: []
@@ -235,8 +230,6 @@ components:
           type: string
         error_description:
           type: string
-    errutil.UserError:
-      type: object
   securitySchemes:
     API Key:
       type: apiKey

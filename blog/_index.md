@@ -1,13 +1,13 @@
 ---
 title: "blog"
-description: "Index of 584 pages and 0 subdirectories under blog."
+description: "Index of 585 pages and 0 subdirectories under blog."
 category: "index"
 tags: [index, blog]
 ---
 
 # blog
 
-584 pages here.
+585 pages here.
 
 ## Files
 
@@ -255,6 +255,7 @@ tags: [index, blog]
 - [How Similarweb Evaluates Long-Form Agent Research Reports with LangSmith](how-similarweb-evaluates-long-form-agent-research-reports-with-langsmith.md) - Learn how Similarweb uses LangSmith to evaluate long-form agent research reports with rubrics, faithfulness checks, traces, and baseline comparisons.
 - [How Snyk turned an internal support agent into a customer feature](how-snyk-turned-an-internal-support-agent-into-a-customer-feature.md) - Discover how Snyk transformed an internal support agent into Snyk Assist, a customer-facing AI feature powered by LangChain, LangGraph, and LangSmith.
 - [How Stripe Built Kai, its Company-Wide AI Agent, on Deep Agents](how-stripe-built-their-knowledge-ai-platform-on-deep-agents.md) - Learn how Stripe built Kai, a company-wide AI agent on LangChain, LangGraph, and Deep Agents, reaching 5,000 users in roughly 4 weeks.
+- [How to build a company coding agent](how-to-build-a-company-coding-agent.md) - A step-by-step guide to building a company coding agent with LangSmith Managed Agents that writes code in a sandbox and opens pull requests for human approval.
 - [How to Build a Custom Agent Harness](how-to-build-a-custom-agent-harness.md) - Effective agents are built with harnesses that are tightly coupled with the task at hand. The easiest way to build a custom harness is with LangChain&#39;s create_agent plus middleware. This guide...
 - [How to Build a Model Router in the Harness](how-to-build-a-model-router-in-the-harness.md) - How we built a model router into Open SWE&#39;s harness that cut median cost per coding task by 64% with no measurable drop in quality, and how to build your own.
 - [How to Build an Agent](how-to-build-an-agent.md) - Learn how to build an agent -- from choosing realistic task examples, to building the MVP to testing quality and safety, to deploying in production.

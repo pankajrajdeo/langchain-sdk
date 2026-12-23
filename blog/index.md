@@ -30,7 +30,11 @@ Thank you! Your submission has been received!Oops! Something went wrong while su
 
 ### Recent stories
 
-![Patterns for building persistent agents](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b26b913148ae582fbd4c411_6b26b8f67eff6cfd38452066_persistent-agents-cover-v3-skills.png)Agent ArchitectureLangSmith
+![How to build a company coding agent](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b2ae0198c75ba7db16cc108_6b2adf96a0e94db628fa930a_coding-agent-cover.png)Agent ArchitectureLangSmith
+
+## How to build a company coding agent
+
+![Ishaan Lal](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b2ae0049b2f6f4a8fd29be5_6b2adfeed8b6350be7641a6d_ishaan-lal.png)Ishaan LalDecember 22, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)12min![Patterns for building persistent agents](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b26b913148ae582fbd4c411_6b26b8f67eff6cfd38452066_persistent-agents-cover-v3-skills.png)Agent ArchitectureLangSmith
 
 ## Patterns for building persistent agents
 
@@ -90,11 +94,7 @@ Thank you! Your submission has been received!Oops! Something went wrong while su
 
 ## Toward goal-oriented agent improvement with LangSmith Engine
 
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a048d6ca69a48036bbf20b5_BenTannyhill.jpeg)Ben TannyhillDecember 3, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)10min![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b10600e2635698dee776b0d_cover-blog-16x9%20(1).png)LangChain Labs
-
-## Fine-tuning an open model on our docs agent's traces
-
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69d50051c5c24f19b81fd73a_Group%202147239256-2.svg)LangChain LabsDecember 2, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)7min1...1 / 37
+![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a048d6ca69a48036bbf20b5_BenTannyhill.jpeg)Ben TannyhillDecember 3, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)10min1...1 / 37
 
 #### We couldn't find anything matching that.
 

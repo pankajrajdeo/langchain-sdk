@@ -1,6 +1,6 @@
 ---
 title: "Get an alert rule"
-description: "Gets an alert rule."
+description: "Gets an alert rule and its actions."
 source: "https://docs.langchain.com/langsmith/smith-api/alert_rules/get-an-alert-rule"
 category: "docs"
 tags: [docs, langsmith, smith-api, alert_rules, get-an-alert-rule]
@@ -20,7 +20,7 @@ agent:
 
 # Get an alert rule
 
-> Gets an alert rule.
+> Gets an alert rule and its actions.
 
 ## OpenAPI
 
@@ -197,9 +197,9 @@ paths:
       tags:
         - alert_rules
       summary: Get an alert rule
-      description: Gets an alert rule.
+      description: Gets an alert rule and its actions.
       parameters:
-        - description: Session ID
+        - description: ID of the tracing project the rule watches
           name: session_id
           in: path
           required: true
@@ -258,6 +258,7 @@ components:
       type: object
       properties:
         actions:
+          description: Notifications the rule sends when it fires.
           type: array
           items:
             $ref: '#/components/schemas/alerts.AlertAction'
@@ -276,22 +277,47 @@ components:
         - target
       properties:
         alert_rule_id:
+          description: >-
+            ID of the alert rule the action belongs to. Ignored on create and
+            update.
           type: string
         config:
-          type: object
+          description: >-
+            Settings for the target, as a JSON-encoded string such as "{\"url\":
+            \"https://example.com\"}". slack: team_id and channel_id; the
+            organization needs the LangSmith Slack app installed, and private
+            channels need the app invited. webhook: url, optional headers and
+            body (JSON objects merged into the request) and project_name.
+            pagerduty: integration_key or secret_name (a workspace secret), and
+            severity (info, warning, error or critical). dynatrace:
+            deployment_type (cloud or managed), environment_url, api_token or
+            secret_name, and payload (a JSON string with eventType and title).
+          type: string
         created_at:
+          description: When the action was created.
           type: string
         id:
+          description: >-
+            ID of the action. On update, resend an existing action's ID to keep
+            it; actions without an ID are created.
           type: string
         is_suspended:
+          description: >-
+            Whether sending is paused because the destination rejected a
+            delivery or a secret's allowed hosts don't match. Saving the rule
+            clears it.
           type: boolean
         suspended_at:
+          description: When the action was suspended.
           type: string
         suspended_reason:
+          description: Why the action was suspended.
           type: string
         suspended_status_code:
+          description: HTTP status the destination returned when the action was suspended.
           type: integer
         target:
+          description: 'Where the notification goes: slack, webhook, pagerduty or dynatrace.'
           type: string
           enum:
             - pagerduty
@@ -299,6 +325,7 @@ components:
             - dynatrace
             - slack
         updated_at:
+          description: When the action was last changed.
           type: string
     alerts.AlertRule:
       type: object
@@ -312,12 +339,22 @@ components:
         - window_minutes
       properties:
         aggregation:
+          description: >-
+            How runs in the window are combined: avg (run_latency,
+            feedback_score), sum (counts), or pct (counts as a percentage of the
+            runs matching denominator_filter).
           type: string
           enum:
             - avg
             - sum
             - pct
         attribute:
+          description: >-
+            Metric to watch: run_count (matching runs), error_count (matching
+            runs with status error), run_latency (seconds), feedback_score
+            (score of the feedback key named in filter), or total_cost (cost of
+            every LLM run in the project; filter is ignored). latency is a
+            legacy value that is never evaluated; use run_latency.
           type: string
           enum:
             - latency
@@ -327,25 +364,47 @@ components:
             - run_count
             - total_cost
         created_at:
+          description: When the rule was created.
           type: string
         denominator_filter:
+          description: >-
+            For pct aggregation, the filter for the runs the metric is divided
+            by, for example eq(is_root, true). Not scoped to errors.
           type: string
         description:
+          description: >-
+            Description of the alert rule. Required. Slack notifications show it
+            below the metric details.
           type: string
         filter:
+          description: >-
+            Run filter in LangSmith filter syntax, for example eq(is_root,
+            true). error_count rules always add status error to it. For
+            feedback_score, name the key with eq(feedback_key, "correctness").
+            Empty matches every run in the project.
           type: string
         history_started_at:
-          description: |-
-            HistoryStartedAt is when the rule began collecting the data it is
-            evaluated on. Edits that change what is counted move it forward.
+          description: >-
+            When the rule began collecting the data it is evaluated on. Edits
+            that
+
+            change what is counted move it forward.
           type: string
         id:
+          description: >-
+            ID of the alert rule. Ignored on create. On update it must match the
+            alert_rule_id in the path.
           type: string
         muted_until:
+          description: >-
+            When a timed mute ends. Absent for an indefinite mute or an active
+            rule.
           type: string
         name:
+          description: Name of the alert rule, shown in notifications.
           type: string
         operator:
+          description: 'Comparison with the threshold: gte, lte, gt or lt.'
           type: string
           enum:
             - gte
@@ -353,32 +412,53 @@ components:
             - gt
             - lt
         session_id:
+          description: ID of the tracing project the rule watches.
           type: string
         session_name:
+          description: Name of the tracing project the rule watches.
           type: string
         status:
+          description: >-
+            Whether the rule is active or muted. A muted rule is evaluated but
+            sends no notifications.
           type: string
           enum:
             - active
             - muted
         threshold:
+          description: >-
+            Value the aggregated metric is compared with. Required for threshold
+            rules.
           type: number
         threshold_multiplier:
+          description: >-
+            For change rules, the ratio of the current window to the baseline
+            window that fires the rule. Must be greater than 0.
           type: number
         threshold_window_minutes:
+          description: >-
+            For change rules, how many minutes earlier the baseline window ends,
+            from 1 to 10080. A change rule fires only after it has collected
+            data for window_minutes plus this value.
           type: integer
           maximum: 10080
         type:
+          description: >-
+            Type of rule: threshold fires when the metric crosses threshold;
+            change fires when the metric moves by threshold_multiplier compared
+            with an earlier window.
           type: string
           enum:
             - threshold
             - change
         updated_at:
+          description: When the rule was last changed.
           type: string
         window_minutes:
           description: >-
-            Change rules support up to 1440 minutes, or 10080 with a
-            10080-minute shift.
+            Length of the evaluation window in minutes: 1 to 60 for threshold
+            rules. For change rules, 1 to 1440, or 10080 when
+            threshold_window_minutes is also 10080.
           type: integer
           maximum: 10080
           minimum: 1

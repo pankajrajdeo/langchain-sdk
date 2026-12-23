@@ -20,4 +20,4 @@ max_file_size_bytes = max_file_size_mb * 1024 * 1024
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/febd7744aa72c502d77495cacb79f2d656fc7fd0/libs/deepagents/deepagents/backends/filesystem.py#L265)
+[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/a24a2dd8022bd6a37ed6aab753b13e1b724b0a66/libs/deepagents/deepagents/backends/filesystem.py#L265)

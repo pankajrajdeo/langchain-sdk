@@ -118,6 +118,8 @@ From the control plane UI, you can view build logs, server logs, and Agent Serve
 >
 > Each Agent Server sends its traces to an [agent environment](agent-environments.md). If you do not [deploy to an agent environment](deploy-to-agent-environment.md), LangSmith creates an agent for the Agent Server, with an ID derived from its name. Tracing environment variables are set automatically by the control plane.
 
+<a id="update-deployment"></a>
+
 ## Update an Agent Server
 
 To deploy a new version of your application, create a [new revision](control-plane.md#revisions):
@@ -132,6 +134,32 @@ Starting from the LangSmith UI:
    * Update environment variables if needed.
    * Adjust other settings as needed.
 5. Select **Submit**.
+
+### Propagate a replaced license key
+
+Existing Agent Servers managed by the self-hosted control plane keep their previous license key when you replace the installation key with a new value. This applies to offline renewals and newly issued replacement keys. Restarting LangSmith or Agent Server pods alone does not update the key on existing deployments.
+
+> [!NOTE]
+>
+> If your renewal keeps the same license key value, you do not need new revisions.
+
+> [!WARNING]
+>
+> When `config.existingSecretName` is not set, the Helm chart creates your LangSmith Secret. In that case, confirm that `config.apiKeySalt` is set in your values before you replace the license key. Older chart versions fall back to the license key for `api_key_salt` when `config.apiKeySalt` is unset, so replacing the key also changes the salt. Changing the salt invalidates every API key and makes stored workspace secrets unreadable. If `config.apiKeySalt` is unset, set it to the current license key value, not the replacement key.
+
+To propagate a replacement license key to existing Agent Servers:
+
+1. Update the license key on your self-hosted LangSmith installation and confirm the control plane reloads it:
+   * **Helm values**: Confirm `config.apiKeySalt` is set, then update `config.langsmithLicenseKey` and run `helm upgrade`.
+   * **Existing Kubernetes Secret**: Update `langsmith_license_key` in the Secret that `config.existingSecretName` names, without changing `api_key_salt`, then restart the LangSmith workloads that read it. See [Use an existing secret for your installation](self-host-using-an-existing-secret.md#replace-the-license-key).
+   * **Mission Control**: Update the key on the **License & upgrades** page. See [Upgrade LangSmith and change its license](self-hosted-mission-control.md#upgrade-langsmith-and-change-its-license).
+2. Wait for the control plane pods to finish rolling out.
+3. Create a new revision for each existing Agent Server using the steps in [Update an Agent Server](#update-deployment). If your application code has not changed, keep the image and settings of the revision that is serving traffic. The **+ New Revision** form starts from the latest revision, even if that revision failed. In that case, enter the serving revision's image instead of accepting the default.
+4. Wait for each new revision to reach the **Deployed** status.
+
+To create the revisions through the [control plane API](api-ref-control-plane.md) instead, leave `secrets` out of the request so each revision keeps its current environment variables. See [Secrets](api-ref-control-plane.md#secrets). An omitted image comes from the latest revision. If that revision failed, set `source_revision_config.image_uri` to the serving revision's image.
+
+Standalone Agent Servers that you run without the control plane read `LANGGRAPH_CLOUD_LICENSE_KEY` from their own environment at startup. Update that variable and restart them. See [Self-host standalone servers](deploy-standalone-server.md).
 
 ## Private registry authentication
 

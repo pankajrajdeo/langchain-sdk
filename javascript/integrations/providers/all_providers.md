@@ -144,6 +144,14 @@ Connect LangGraph agents to front ends and observability platforms.
 >
 > Mock chat model for testing and development purposes.
 
+> [card] [GenMagic](https://genmagic.co/developers)
+>
+> OpenAI-compatible multimodal gateway (`https://genmagic.co/api/v1`) for 450+ chat, image, video, music, and speech models via `ChatOpenAI` or `langchain-genmagic`.
+
+> [card] [GetAPI](https://getapi.pro/docs/quickstart)
+>
+> Unified API gateway (`https://api.getapi.pro/v1`) serving OpenAI Chat/Responses and Anthropic Messages models with single USD billing, usable via `ChatOpenAI` and `ChatAnthropic`.
+
 > [card] [Google Gemini](../chat/google.md)
 >
 > Google's Gemini models via AI Studio and Gemini Enterprise Agent Platform.
@@ -155,6 +163,10 @@ Connect LangGraph agents to front ends and observability platforms.
 > [card] [Helmcode](https://helmcode.com/docs/langchain?utm_source=langchain)
 >
 > OpenAI-compatible API (`https://api.helmcode.com/v1`) for GLM 5.3 Flash, DeepSeek V4.1 Flash, Qwen and Gemma, served in the EU with zero logs, via `ChatOpenAI`.
+
+> [card] [Hopscotch](https://docs.hopscotchlabs.ai/integrations/langchain)
+>
+> OpenAI-compatible LLM router (`https://api.hopscotchlabs.ai/v1`) with 500+ models through one API key, ids like `z-ai/glm-5.3`, via `ChatOpenAI`.
 
 > [card] [Inference.net](https://inference.net/docs/integrations/langchain/)
 >
@@ -295,10 +307,6 @@ Connect LangGraph agents to front ends and observability platforms.
 > [card] [Gemini Enterprise Agent Platform](../embeddings/google_vertex_ai.md)
 >
 > Enterprise embedding models through Gemini Enterprise Agent Platform.
-
-> [card] [Minimax](../embeddings/minimax.md)
->
-> Minimax's text embedding and representation models.
 
 > [card] [Mistral](../embeddings/mistralai.md)
 >
@@ -614,10 +622,6 @@ Connect LangGraph agents to front ends and observability platforms.
 >
 > Flight, hotel and car rental search tools that compare prices across airlines, booking sites and rental companies.
 
-> [card] [Lambda Agent](../tools/lambda_agent.md)
->
-> Execute code in AWS Lambda functions.
-
 > [card] [Magic Hour](https://docs.magichour.ai)
 >
 > AI text-to-video, image-to-video, and image generation tools behind one API key.
@@ -653,6 +657,10 @@ Connect LangGraph agents to front ends and observability platforms.
 > [card] [SQL](../tools/sql.md)
 >
 > Query databases using natural language.
+
+> [card] [Parallel](https://docs.parallel.ai/integrations/langchain)
+>
+> Search the web with a research objective and keyword queries, then fetch relevant excerpts from selected URLs.
 
 > [card] [PaymosToolkit](https://paymos.io/docs/server-sdks)
 >
@@ -864,9 +872,17 @@ Connect LangGraph agents to front ends and observability platforms.
 
 ## Sandboxes
 
+> [card] [BlinkVMSandbox](https://github.com/blink-new/blinkvm/tree/main/integrations/langchain-js#readme)
+>
+> Deep Agents sandbox backend that runs the agent's commands and file tools in a BlinkVM Linux microVM.
+
 > [card] [CreateOS Sandbox](https://createos.sh/docs/Sandbox/Overview)
 >
 > CreateOS Sandbox runs agent code in Firecracker micro-VMs with pause/resume and private networking.
+
+> [card] [Fly.io Sprites](https://github.com/superfly/sprites-langchain/tree/main/js#readme)
+>
+> Sandbox backend that runs Deep Agents commands and file operations in Fly.io Sprites, persistent Linux VMs with checkpoint and restore.
 
 > [card] [TuistSandbox](https://tuist.dev/en/docs/guides/features/sandboxes/deepagents?utm_source=langchain\&utm_medium=referral\&utm_campaign=sandbox-integrations)
 >

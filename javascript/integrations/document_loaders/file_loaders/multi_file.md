@@ -28,8 +28,7 @@ Example files:
 
 ```text
 src/document_loaders/example_data/example/
-├── example.txt
-└── example.csv
+└── example.txt
 
 src/document_loaders/example_data/example2/
 ├── example.json
@@ -45,12 +44,10 @@ import {
   JSONLinesLoader,
 } from "@langchain/classic/document_loaders/fs/json";
 import { TextLoader } from "@langchain/classic/document_loaders/fs/text";
-import { CSVLoader } from "@langchain/classic/document_loaders/fs/csv";
 
 const loader = new MultiFileLoader(
   [
     "src/document_loaders/example_data/example/example.txt",
-    "src/document_loaders/example_data/example/example.csv",
     "src/document_loaders/example_data/example2/example.json",
     "src/document_loaders/example_data/example2/example.jsonl",
   ],
@@ -58,7 +55,6 @@ const loader = new MultiFileLoader(
     ".json": (path) => new JSONLoader(path, "/texts"),
     ".jsonl": (path) => new JSONLinesLoader(path, "/html"),
     ".txt": (path) => new TextLoader(path),
-    ".csv": (path) => new CSVLoader(path, "text"),
   }
 );
 const docs = await loader.load();

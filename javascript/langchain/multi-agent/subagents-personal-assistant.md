@@ -195,25 +195,25 @@ We will need to select a chat model from LangChain's suite of integrations:
 **npm**
 
 ```bash
-> npm install @langchain/azure
+> npm install @langchain/openai
 ```
 >
 **pnpm**
 
 ```bash
-> pnpm install @langchain/azure
+> pnpm install @langchain/openai
 ```
 >
 **yarn**
 
 ```bash
-> yarn add @langchain/azure
+> yarn add @langchain/openai
 ```
 >
 **bun**
 
 ```bash
-> bun add @langchain/azure
+> bun add @langchain/openai
 ```
 >
 **initChatModel**

@@ -732,6 +732,7 @@ LangChain.js integrates with a variety of vector stores. You can check out a ful
 | [`MongoDBAtlasVectorSearch`](mongodb_atlas.md) | | | | | | | [  ![Downloads per month](https://img.shields.io/npm/dm/@langchain/mongodb?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@langchain/mongodb) |
 | [`QdrantVectorStore`](qdrant.md) | | | | | | | [  ![Downloads per month](https://img.shields.io/npm/dm/@langchain/qdrant?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@langchain/qdrant) |
 | [`RedisVectorStore`](redis.md) | | | | | | | [  ![Downloads per month](https://img.shields.io/npm/dm/@langchain/redis?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@langchain/redis) |
+| [`OracleVS`](oracleai.md) | | | | | | | [  ![Downloads per month](https://img.shields.io/npm/dm/@oracle/langchain-oracledb?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@oracle/langchain-oracledb) |
 | [`PGVectorStore`](pgvector.md) | | | | | | | [  ![Downloads per month](https://img.shields.io/npm/dm/@langchain/pgvector?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@langchain/pgvector) |
 | [`Cloudflare vectorize`](cloudflare_vectorize.md) | | | | | | | [  ![Downloads per month](https://img.shields.io/npm/dm/@langchain/cloudflare?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@langchain/cloudflare) |
 | [`Google cloud SQL for postgresql`](google_cloudsql_pg.md) | | | | | | | [  ![Downloads per month](https://img.shields.io/npm/dm/@langchain/google-cloud-sql-pg?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@langchain/google-cloud-sql-pg) |
@@ -746,7 +747,6 @@ LangChain.js integrates with a variety of vector stores. You can check out a ful
 | [`RushDBVectorStore`](https://docs.rushdb.com/connect/langchain) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [  ![Downloads per month](https://img.shields.io/npm/dm/@rushdb/langchain?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@rushdb/langchain) |
 | [`Infino`](https://infino.ai/docs) | | | | | | | [  ![Downloads per month](https://img.shields.io/npm/dm/@infino-ai/langchain-infino?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@infino-ai/langchain-infino) |
 | [`langchain`](memory.md) | | | | | | | N/A |
-| [`OracleVS`](oracleai.md) | | | | | | | N/A |
 
 ***
 

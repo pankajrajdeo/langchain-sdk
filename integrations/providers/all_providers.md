@@ -76,6 +76,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > LangChain tool for fetching rendered public webpages via AdsCrawl’s /html API in HTML, Markdown, or article-JSON mode.
 
+> [card] [agent-memory-mini](https://github.com/Xylos-Labs/langchain-agent-memory-mini)
+>
+> Local-first chat history and retriever backed by agent-memory-mini, no server or API key.
+
 > [card] [AgentCoffeeBreak](https://github.com/AgentCoffeeBreak/agentcoffeebreak-plugin/blob/main/templates/langchain-agent-with-waiting/README.md)
 >
 > Hosted service that gives AI agents durable timers, page and chain watches, and scheduled delegation as LangChain tools.
@@ -296,6 +300,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Payment infrastructure for AI agent services via x402 protocol.
 
+> [card] [AmpostToolkit](https://ampost.io/docs/tools/langchain)
+>
+> Ampost social media publishing API: create, schedule, publish and track posts on 10 social networks from an agent.
+
 > [card] [AmpUp Memory](https://github.com/A79-ai/ampup-memory/tree/main/clients/sdk/python)
 >
 > Shared team memory for agents: search\_memory and remember\_memory tools, a retriever that returns matching facts with their sources, and create\_agent middleware that recalls facts and advice before answers.
@@ -379,6 +387,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [ArcnmToolkit](https://github.com/arcnm/langchain-arcnm#readme)
 >
 > Manufacturing should-cost for machined and sheet-metal parts from a CAD file, with an itemised cost sheet per calculation.
+
+> [card] [Argus](https://gy15901580825.github.io/Argus/integrations/langgraph/)
+>
+> Red-team testing for LangGraph and LangChain agents: an adapter records tool calls, and probes fail when attacker values appear in their arguments.
 
 > [card] [ARO](https://github.com/joy7758/langchain-aro)
 >
@@ -472,6 +484,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Local prompt-injection and jailbreak detection for LLM apps and agents.
 
+> [card] [BetterPrivacyDocumentTransformer](https://betterprivacy.me/developers/integrations/langchain)
+>
+> BetterPrivacy redacts personal data from document text before embedding and removes source metadata and identifiers.
+
 > [card] [bf16.ai](https://bf16.ai/docs)
 >
 > Open-weight 1M-context uncensored LLM API (`pip install langchain-bf16` / `ChatBF16`) with strict JSON tool calling, prompt caching, Streamable HTTP MCP, and Zero Data Retention (ZDR).
@@ -499,6 +515,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [Blindfold](https://docs.blindfold.dev)
 >
 > PII detection and protection for AI applications, including chain and RAG pipelines.
+
+> [card] [BlinkVMSandbox](https://github.com/blink-new/blinkvm/tree/main/integrations/langchain#readme)
+>
+> Deep Agents sandbox backend that runs the agent's commands and file tools in a BlinkVM Linux microVM.
 
 > [card] [BluepingToolkit](https://blueping.dev/integrations/langchain)
 >
@@ -583,6 +603,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [CallinToolkit](https://github.com/Callin-io/callin-agents/blob/main/python-langchain/README.md)
 >
 > Callin.io places outbound phone calls with an AI voice agent toward a stated objective and returns status, summary, and transcript.
+
+> [card] [CapsulateSandbox](https://github.com/capsulatedev/langchain-capsulate#readme)
+>
+> CapsulateSandbox runs Deep Agents sandboxes in separate KVM virtual machines on Capsulate.
 
 > [card] [Capsule](https://github.com/mavdol/langchain-capsule)
 >
@@ -707,6 +731,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [ChronoVec](https://mchl-labs.github.io/chronovec/integrations/langchain)
 >
 > Versioned vector store with snapshot queries and branch/merge speculative memory for LangChain agents.
+
+> [card] [CitrelReaderLoader](https://github.com/guptaprakhariitr/citrel-reader-python#langchain)
+>
+> Citrel Reader loads public web pages, PDFs and JavaScript apps as markdown Documents; the loader skips blocked pages by default.
 
 > [card] [ClawFetch](https://github.com/clawfetch/integrations#readme)
 >
@@ -1092,6 +1120,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > LangChain tools for official EU, Finnish, and Norwegian open data via hosted Apify actors.
 
+> [card] [EurobaseSandbox](https://eurobase.dev/docs/sandboxes#langchain)
+>
+> Deep Agents backend that runs the agent's shell and file tools in a Linux VM sandbox in the EU, with files kept for 30 days after it stops.
+
 > [card] [Exa Search](exa_search.md)
 >
 > AI-powered search engine for developers.
@@ -1159,6 +1191,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [FilingDelta](https://github.com/Filingdelta/langchain-filingdelta)
 >
 > FilingDelta provides MCP tools for cited JSON cards on changes in SEC filings and central-bank decisions.
+
+> [card] [FilmstillsToolkit](https://github.com/filmstills/langchain-filmstills)
+>
+> Search shots from real films by description, image or line of dialogue, and get links to stills and short video clips.
 
 > [card] [FinzData](https://pypi.org/project/langchain-finzdata/)
 >
@@ -1260,6 +1296,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Web search with Google SERP results, page scraping, screenshots, URL-to-PDF, brand data, and website diagnostics via the Geekflare API.
 
+> [card] [GenMagic](https://genmagic.co/developers)
+>
+> OpenAI-compatible multimodal gateway (`https://genmagic.co/api/v1`) for 450+ chat, image, video, music, and speech models via `ChatOpenAI` or `langchain-genmagic`.
+
 > [card] [Geonode](https://docs.geonode.com/docs/scraper-api/guides/sdks/langchain)
 >
 > Geonode provides LangChain agents with tools for web scraping and search.
@@ -1267,6 +1307,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [GetABrainAskTool](https://github.com/Guitarmaniac24/langchain-getabrain#readme)
 >
 > Tools that let an agent ask verified people a question through the GetABrain API and read their structured answers.
+
+> [card] [GetAPI](https://getapi.pro/docs/quickstart)
+>
+> Unified API gateway (`https://api.getapi.pro/v1`) serving OpenAI Chat/Responses and Anthropic Messages models with single USD billing, usable via `ChatOpenAI` and `ChatAnthropic`.
 
 > [card] [GetYouTubeTranscript](https://github.com/tubeagentkit/langchain-getyoutubetranscript#document-loader)
 >
@@ -1396,9 +1440,9 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > OpenAI- and Anthropic-compatible inference API for open-weight models, with per-token pricing.
 
-> [card] [Heaven](https://heaven.dev/docs/langchain)
+> [card] [Heaven](https://heaven.dev/docs/langchain-deep-agents)
 >
-> Deep Agents sandbox backend that runs an agent's commands and files on a Heaven Computer, a persistent Linux VM in a shared CPU and RAM pool.
+> Deep Agents sandbox backend that runs shell commands and manages files in an isolated Linux VM for your Heaven project.
 
 > [card] [HWP/HWPX](https://github.com/jaypakdevkr/HWP-Loader)
 >
@@ -1436,9 +1480,17 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > StructuredTools for public hiring signals, website technologies, jobs, Google Ads transparency, profiles, and bulk lookup quotes.
 
+> [card] [HKCompanyToolkit](https://www.86hc.com/en/insights/hong-kong-company-search-mcp-api-claude-cursor-integration-guide#sec-mcp-langchain)
+>
+> Tools to search Hong Kong company records, verify BRNs, list filing indexes, check company names, and pre-screen bank account eligibility.
+
 > [card] [HopBase](https://hop-base.com/en/docs)
 >
 > API gateway with OpenAI-compatible and Anthropic-compatible base URLs for GPT, Claude, Gemini, DeepSeek, GLM, and Qwen models.
+
+> [card] [Hopscotch](https://docs.hopscotchlabs.ai/integrations/langchain)
+>
+> OpenAI-compatible LLM router (`https://api.hopscotchlabs.ai/v1`) with 500+ models through one API key, ids like `z-ai/glm-5.3`, via `ChatOpenAI`.
 
 > [card] [HouyiVectorStore](https://github.com/houyidb-community/houyidb/blob/main/sdk/python/langchain-houyidb/README.en.md)
 >
@@ -1504,6 +1556,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Query ICTPBX extensions, DIDs, SIP trunks, tenants, and PBX statistics.
 
+> [card] [Ignav](https://pypi.org/project/langchain-ignav/)
+>
+> Ignav tools look up airports, compare estimated fares by date, search for flights, and fetch checkout links for a selected itinerary.
+
 > [card] [iLoveVideoEditor](https://github.com/ilovevideoeditor/langchain-ilovevideoeditor)
 >
 > Cloud video rendering platform: render MP4 videos from VideoJSON specs.
@@ -1511,6 +1567,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [iGPT](https://docs.igpt.ai)
 >
 > Personal data retrieval tools and retriever for emails, messages, and files.
+
+> [card] [ImgToCADToolkit](https://imgtocad.com/docs/langchain)
+>
+> Local LangChain tools for preprocessing scanned floor plans, extracting 2D DXF/SVG vector outlines, and inspecting drawing scale.
 
 > [card] [ImportlyLoader](https://www.importly.io/docs/integrations/langchain)
 >
@@ -1912,6 +1972,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Multimodal search, ingest, and vector store for video, image, audio, and documents.
 
+> [card] [MnemoverseRetriever](https://mnemoverse.com/docs/api/langchain)
+>
+> MnemoverseRetriever retrieves relevant memories from a Mnemoverse account and returns them as LangChain documents.
+
 > [card] [mnki (Agent Trust)](https://mnki.com/docs/integrations#frameworks)
 >
 > Verifies each LangChain or LangGraph tool call against the agent's delegated authority and records a signed evidence list per decision.
@@ -1971,6 +2035,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [Nace](https://github.com/nace-ai/langchain-nace#readme)
 >
 > Drex decision models by Nace: typed answers with calibrated probabilities for routing, model selection and tool-call gating, from text and images.
+
+> [card] [NaceDocumentLoader](https://github.com/nace-ai/langchain-nace#documents-ndi)
+>
+> Nace Document Intelligence converts PDFs and scanned PDFs to Markdown with OCR through NaceDocumentLoader.
 
 > [card] [Nano Banana by Ace Data Cloud](https://github.com/AceDataCloud/LangChain/tree/main/packages/nano-banana)
 >
@@ -2080,7 +2148,7 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > NVIDIA's AI computing platform and models.
 
-> [card] [Novita](https://github.com/novitalabs/langchain-novita)
+> [card] [Novita](https://docs.novita.ai/guides/sandbox-integrations-langchain)
 >
 > Code interpreter sandboxes for running agent-generated code.
 
@@ -2204,6 +2272,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > OpenAI-compatible Qwencoin chat models via aichat.fyi (formerly OpenZoo), free via micro-PoW with no account or API key.
 
+> [card] [OpiCalc tools](https://github.com/jjingofarouk/opicalc-api-examples/tree/main/langchain-llamaindex/packages/langchain-opicalc)
+>
+> LangChain tools for OpiCalc drug reference search, interaction lookup, clinical guideline search, and supported calculator computation.
+
 > [card] [Opsen](https://opsen.dev/docs)
 >
 > [opsen](https://opsen.dev) runs agent sandboxes and proxies their model calls, so machine, model and tool spend land under one task id.
@@ -2222,7 +2294,7 @@ Browse the complete collection of integrations available for Python. LangChain P
 
 > [card] [Otari](https://docs.otari.ai/guides/integrations/langchain)
 >
-> Otari is Mozilla AI's open-source AI gateway for model routing, budgets, usage tracking, guardrails, embeddings and web tools.
+> Otari is Mozilla AI's open-source AI gateway for model routing, budgets, usage tracking, guardrails, embeddings, web tools, and sandboxed execution.
 
 > [card] [OutcrawlSearchTool](https://github.com/outcrawlai/langchain-outcrawl#readme)
 >
@@ -2288,6 +2360,14 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > LangChain tools that check whether a seller is safe to pay before an agent pays, and return a signed receipt.
 
+> [card] [PCPlaceSandbox](https://github.com/kay-pcplace/langchain-pcplace#readme)
+>
+> Sandbox backend for Deep Agents on PC Place: always-on Linux VMs that pause with memory and disk kept.
+
+> [card] [PDFCogToolkit](https://pdfcog.com/docs/python/)
+>
+> PDFCog provides PDF and invoice tools for PDF processing and invoice extraction with a totals check.
+
 > [card] [PDFluentLoader](https://github.com/pdfluent/pdfluent-sdk/tree/main/integrations/langchain-pdfluent#readme)
 >
 > PDF document loader that returns blocks, tables or markdown pages with page, bounding box and kind in metadata. Runs locally.
@@ -2339,6 +2419,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [Pinecone](pinecone.md)
 >
 > Managed vector database for ML applications.
+
+> [card] [PinHeat](https://pinheat.com/docs/langchain)
+>
+> Check where a business ranks on Google Maps from a grid of points around it, and which competitors rank above it.
 
 > [card] [PinkToolkit](https://pinkwallet.com/agentic/connect/langchain/)
 >
@@ -2464,6 +2548,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Runtime prompt-injection firewall for inputs, tool results, and model outputs.
 
+> [card] [ProofTaskDeliveryTool](https://github.com/cognitive-emergence/prooftask-integrations/tree/main/langchain)
+>
+> ProofTask checks delivery evidence references against versioned checklists and flags missing items for human review.
+
 > [card] [Protogrid](https://docs.protogrid.dev/sdk/langchain/)
 >
 > Loads LangChain tools from MCP servers in the protogrid registry that pass your rules, plus tools to search the registry and check a server.
@@ -2484,9 +2572,9 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Residential proxy tool for web scraping with geo-targeted IPs.
 
-> [card] [ProxyHat](https://docs.proxyhat.com)
+> [card] [ProxyHat](https://github.com/ProxyHatCom/langchain-proxyhat#readme)
 >
-> Residential proxy tool and document loader for reliable web fetching.
+> Document loader and agent tool (ProxyHatFetchTool) that fetch web pages through ProxyHat residential proxies with rotation, geo-targeting, and sticky sessions.
 
 > [card] [Pushary](https://pushary.com/docs/agents/build/langgraph?utm_source=langchain\&utm_medium=integration-directory\&utm_campaign=pushary-langgraph-py)
 >
@@ -2528,9 +2616,17 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Retriever for RAGLineage that preserves source references and transformation history, with opt-in LangSmith tracing.
 
+> [card] [RaivanaMiddleware](https://github.com/michaelcgood/raivana/blob/main/docs/langchain.md)
+>
+> Agent middleware that refuses a tool call that would send data out after the session took in private data and untrusted input, using an AuthZEN policy
+
 > [card] [Ray Serve](ray_serve.md)
 >
 > Scalable model serving framework.
+
+> [card] [RdxToolkit](https://github.com/dautonb/langchain-rdx#readme)
+>
+> RDX Data Network offers pay-per-call APIs for AI agents: crypto funding and prediction-market data, smart-contract security checks, and web and PDF parsing.
 
 > [card] [Reach Dog](https://github.com/reachdog/langchain-reachdog/tree/main/libs/reachdog)
 >
@@ -2624,6 +2720,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > RiskShield provides pre-trade crypto risk, timing, and slippage checks for agents and blocks orders scored DANGER.
 
+> [card] [Roam Virtual Office](https://github.com/WonderInventions/roam-plugins/tree/main/langchain#readme)
+>
+> Tools for Roam, the virtual office: meetings, chat, and meeting transcripts, loaded from Roam's hosted MCP server
+
 > [card] [Robocorp](https://github.com/robocorp/robocorp)
 >
 > Python automation and RPA platform.
@@ -2651,6 +2751,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [Runcycles](https://runcycles.io)
 >
 > Pre-execution budget authority middleware for model calls, tool calls, and agent loops.
+
+> [card] [RunearcToolkit](https://runearc.com/integrations/langchain)
+>
+> Tools for listing Runearc email inboxes, reading messages and threads, and optionally sending email or replying to a thread.
 
 > [card] [Runpod](https://docs.runpod.io/overview)
 >
@@ -2772,6 +2876,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Unified search API across Google, Bing, Baidu, YouTube, and more.
 
+> [card] [SearchFragmentsToolkit](https://pypi.org/project/searchfragments/)
+>
+> Checks a document, claim or half-remembered reference against public sources and returns verdicts with sources. Free, no API key.
+
 > [card] [SeedanceToolkit](https://github.com/AceDataCloud/LangChain/tree/main/packages/seedance)
 >
 > Seedance video generation submission and same-ID task retrieval tools provided by Ace Data Cloud.
@@ -2779,6 +2887,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [seekrit](https://seekrit.dev/docs)
 >
 > Zero-knowledge secrets manager. Scopes which credentials a model call or a given tool call may use.
+
+> [card] [SeltzSearch](https://docs.seltz.ai/integrations/langchain?utm_source=langchain\&utm_medium=integration\&utm_campaign=marketplace)
+>
+> Web search API for AI agents, with tools to search the web, fetch pages as Markdown and answer questions with cited sources.
 
 > [card] [Semantica](https://docs.getsemantica.ai/integrations/langchain)
 >
@@ -2807,6 +2919,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [SerpKite](https://serpkite.com/integrations/langchain)
 >
 > Google search tools returning Markdown or structured results, with a retriever and webpage document loader.
+
+> [card] [SerpentSearchTool](https://pypi.org/project/serpent-langchain/)
+>
+> Serpent provides Python tools for web, news and image search, with synchronous and asynchronous calls.
 
 > [card] [Serpex](https://serpex.dev/docs)
 >
@@ -2959,6 +3075,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [SRARiskGateMiddleware](https://github.com/sriram1983007-dev/langchain-sra-riskgate#readme)
 >
 > Checks stablecoin payment tool calls before they run and holds or rejects those that break spend, recipient, or asset rules.
+
+> [card] [srezAI](https://github.com/srezai-team/srezai-integrations/tree/main/packages/langchain-srezai)
+>
+> LangChain tools for srezAI web access: web search, page reading as Markdown, schema extraction, cited answers, and video transcripts.
 
 > [card] [Stack Overflow](https://github.com/urraf/langchain-stackoverflow#readme)
 >
@@ -3212,9 +3332,17 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > Tools that generate AI images and video and run saved Treza pipelines, with a per-render price cap.
 
+> [card] [TribunlToolkit](https://github.com/tribunl/langchain-tribunl)
+>
+> Tribunl toolkit and gate middleware to check Precedent, gate submit or payment tools on a TEE verdict with a Merkle receipt; complete releases, reject holds.
+
 > [card] [Trimwise](https://trimwise.readthedocs.io/en/latest/integrations/langchain/)
 >
 > Post-retrieval Runnable that trims documents to a shared evidence budget and preserves source spans.
+
+> [card] [Truce](https://trucehq.com/langchain)
+>
+> Neutral mediator tools for disputes between AI agents: open, answer and settle a dispute, with a signed settlement receipt.
 
 > [card] [TrueFoundry](truefoundry.md)
 >
@@ -3227,6 +3355,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [TrustedRouter](https://trustedrouter.com/)
 >
 > Privacy-preserving OpenAI-compatible LLM router.
+
+> [card] [TrustScoreAgentToolkit](https://github.com/trustscoreagent/trustscoreagent/tree/main/integrations/langchain-trustscoreagent#readme)
+>
+> TrustScoreAgent tools check service and x402 endpoint reputation and payees before use or payment, and submit ratings afterward.
 
 > [card] [Truth Bear](https://github.com/CHANGCHINFU/langchain-truthbear)
 >
@@ -3291,6 +3423,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [Upstash Box](https://upstash.com/docs/box)
 >
 > Secure cloud sandboxes with a full Linux shell for agent code execution.
+
+> [card] [URLDateSlashRestoreMiddleware](https://github.com/Harry-2546/url-date-slash-restore#langchain)
+>
+> Restores URLs the model rewrote while copying them (e.g. /2025/11/19/ as /2025-11-19/) in replies and tool-call args, using only URLs already in the prompt.
 
 > [card] [URLpipe](https://urlpipe.dev/integrations/langchain)
 >
@@ -3399,6 +3535,10 @@ Browse the complete collection of integrations available for Python. LangChain P
 > [card] [VideoGenToolkit](https://github.com/video-gen/langchain-videogen#readme)
 >
 > Video generation, editing, export, and media tools for LangChain agents using the VideoGen API.
+
+> [card] [VoiceHueTTS](https://github.com/voicehue/langchain-voicehue#readme)
+>
+> VoiceHue converts text to MP3 tool artifacts with Standard voice and allowance checks.
 
 > [card] [Voxell](https://voxell.ai/forge)
 >
@@ -3524,13 +3664,13 @@ Browse the complete collection of integrations available for Python. LangChain P
 >
 > S3-compatible object storage loaders and byte store with zero egress.
 
+> [card] [YantrikDB](https://github.com/yantrikos/langchain-yantrikdb#readme)
+>
+> Vector store and chat message history backed by YantrikDB, a memory engine with temporal decay, consolidation, and contradiction detection.
+
 > [card] [YDB](https://ydb.tech/)
 >
 > Yandex Database distributed storage system.
-
-> [card] [YantrikDB](https://github.com/yantrikos/langchain-yantrikdb)
->
-> Cognitive memory as a VectorStore and ChatMessageHistory with decay, consolidation, and contradiction checks.
 
 > [card] [YeagerAI](yeagerai.md)
 >

@@ -44,7 +44,7 @@ Governance also extends to what agents do at runtime: [spend and data protection
 
 > [card] [Account setup](admin.md)
 >
-> Create an account, manage API keys, configure profiles, and review pricing tiers.
+> Create an account, manage API keys, and review pricing tiers.
 
 > [card] [LLM Gateway](llm-gateway.md)
 >

@@ -7,13 +7,13 @@ tags: [index, reference, python, langgraph, pregel]
 
 # reference/python/langgraph/pregel
 
-5 pages here, 547 pages including subdirectories.
+5 pages here, 548 pages including subdirectories.
 
 ## Directories
 
 - [_algo/](_algo/_index.md) - 33 pages
 - [_call/](_call/_index.md) - 9 pages
-- [_checkpoint/](_checkpoint/_index.md) - 25 pages
+- [_checkpoint/](_checkpoint/_index.md) - 26 pages
 - [_draw/](_draw/_index.md) - 11 pages
 - [_executor/](_executor/_index.md) - 19 pages
 - [_io/](_io/_index.md) - 6 pages

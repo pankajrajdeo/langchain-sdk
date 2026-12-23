@@ -233,9 +233,9 @@ paths:
           style: form
           explode: true
           schema:
+            type: array
             items:
               type: string
-            type: array
             title: Name Like
         - description: Glob filter on email; use * as wildcard (repeatable, matches any)
           name: email_like
@@ -243,9 +243,9 @@ paths:
           style: form
           explode: true
           schema:
+            type: array
             items:
               type: string
-            type: array
             title: Email Like
         - description: >-
             Glob filter on workspace name or ID; use * as wildcard (repeatable,
@@ -255,9 +255,9 @@ paths:
           style: form
           explode: true
           schema:
+            type: array
             items:
               type: string
-            type: array
             title: Workspace Name Like
         - description: >-
             Glob filter on organization role name; use * as wildcard
@@ -267,9 +267,9 @@ paths:
           style: form
           explode: true
           schema:
+            type: array
             items:
               type: string
-            type: array
             title: Organization Role Like
         - description: >-
             Glob filter on workspace role name; use * as wildcard (repeatable,
@@ -279,10 +279,40 @@ paths:
           style: form
           explode: true
           schema:
+            type: array
             items:
               type: string
-            type: array
             title: Workspace Role Like
+        - description: >-
+            Match any of up to four organization provisioning methods. SCIM also
+            matches a linked SCIM login.
+          name: provisioning_method
+          in: query
+          style: form
+          explode: true
+          schema:
+            type: array
+            items:
+              type: string
+              enum:
+                - scim
+                - saml:jit
+                - oidc:jit
+                - sso_groups
+            title: Provisioning Method
+        - description: >-
+            Match any SCIM group or visible organization User Group by name,
+            including synced IdP names. Up to five case-insensitive patterns of
+            1–255 characters; use * as a wildcard.
+          name: group_like
+          in: query
+          style: form
+          explode: true
+          schema:
+            type: array
+            items:
+              type: string
+            title: Group Like
       responses:
         '200':
           description: Org members
@@ -323,6 +353,14 @@ paths:
                 type: object
                 additionalProperties:
                   type: string
+        '403':
+          description: >-
+            Provisioning filters require SSO and permission to manage
+            organization members
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/shared.ProblemDetails'
         '500':
           description: Internal server error
           content:
@@ -365,6 +403,13 @@ components:
         ls_user_id:
           description: nil for pending members
           type: string
+        provisioning_method:
+          type: string
+          enum:
+            - scim
+            - saml:jit
+            - oidc:jit
+            - sso_groups
         role_id:
           description: org role
           type: string
@@ -379,6 +424,37 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/orgs.WorkspaceMembership'
+    shared.ProblemDetails:
+      description: RFC 7807 problem details returned on V2 API errors.
+      type: object
+      properties:
+        detail:
+          type: string
+        details:
+          description: >-
+            Details is a LangSmith extension carrying structured fields for
+            ErrorClass.
+          allOf:
+            - $ref: '#/components/schemas/shared.ParseErrorDetails'
+        error_class:
+          description: |-
+            ErrorClass is a LangSmith extension sub-categorizing a status code.
+            Additional values require expanding this enum and adding a oneOf
+            discriminator on Details to keep the class↔details contract typed.
+          type: string
+          enum:
+            - PARSE_FAILURE
+        instance:
+          type: string
+        remedy:
+          description: Remedy is a LangSmith extension for user-recoverable errors.
+          type: string
+        status:
+          type: integer
+        title:
+          type: string
+        type:
+          type: string
     orgs.LinkedLoginMethod:
       type: object
       properties:
@@ -406,6 +482,19 @@ components:
         workspace_id:
           type: string
         workspace_name:
+          type: string
+    shared.ParseErrorDetails:
+      description: Structured fields describing an adapter parse failure.
+      type: object
+      required:
+        - adapter
+        - item_type
+      properties:
+        adapter:
+          type: string
+        item_type:
+          type: string
+        run_id:
           type: string
   securitySchemes:
     API Key:

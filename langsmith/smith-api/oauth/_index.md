@@ -26,7 +26,7 @@ tags: [index, langsmith, smith-api, oauth]
 - [List oauth clients](list-oauth-clients.md) - Lists the OAuth clients owned by the caller's organization.
 - [Register an OAuth2 dynamic client](register-an-oauth2-dynamic-client.md) - Public RFC 7591 Dynamic Client Registration endpoint. Only mints public clients with allowed loopback, HTTPS, or native client redirect URIs. Body limit 8 KB.
 - [Request OAuth2 device authorization](request-oauth2-device-authorization.md) - Issues a device code and user code for the device authorization flow per RFC 8628.
-- [Revoke an authorized application](revoke-an-authorized-application.md) - Revokes the authenticated user's authorization for an application and invalidates that application's active tokens for the user.
+- [Revoke an authorized application](revoke-an-authorized-application.md) - Revokes the authenticated user's authorization for an application and invalidates that application's active tokens for the user. Succeeds if the application is already not authorized.
 - [Revoke an OAuth2 token](revoke-an-oauth2-token.md) - Revokes an access token or refresh token per RFC 7009. Unknown or already revoked tokens return 200. Retry if the revocation service is unavailable.
 - [Rotate an oauth client secret](rotate-an-oauth-client-secret.md) - Generates a new client secret for a confidential client, invalidating the previous one. The new secret is shown only once.
 - [Update an oauth client](update-an-oauth-client.md) - /langsmith/langsmith-platform-openapi.json patch /api/v1/platform/oauth/clients/{id}

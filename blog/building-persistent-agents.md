@@ -25,6 +25,8 @@ The hardest part of building agents has always been getting them to behave the w
 
 In this white paper, we'll discuss how the industry has advanced to the persistent agent architecture, the core characteristics that define agents in this new category, and how [LangSmith](https://www.langchain.com/langsmith), the platform for agent engineering, is uniquely suited to help teams design, observe, and govern how these agents behave.
 
+> 🎥 The [video version of this paper](https://www.youtube.com/watch?v=NA2RAuZ3rZU) walks through the four pillars and each layer of a persistent agent. You can [start building a persistent agent in LangSmith](https://smith.langchain.com/try/studio/) today.
+
 ## How we got here
 
 Since the [release of ChatGPT](https://openai.com/index/chatgpt/) four years ago, there have been a few notable step changes that broadened what work could be done with LLMs:
@@ -47,7 +49,7 @@ Some notable changes include:
   - **Consumer personal agents:** More recent personal agents like [**Meta's Muse**](https://ai.meta.com/muse/) and [**Instinct**](https://www.tryprofound.com/blog/the-era-of-personal-agents-muse-and-instinct) gained popularity because of their ability to take actions on behalf of their users in the real world, like purchasing items and booking appointments. They also rely on persistent memory systems that quickly learn a user's tastes and preferences over time.
   - **Workplace teammates:** Major AI labs also launched cloud-hosted, always-on agents built primarily for knowledge work, including [**Claude Duet**](https://claude.com/product/claude-duet), [**OpenAI Dots**](https://openai.com/index/introducing-dots/), and [**xAI's Grok Bot**](https://grok.com/product/bot). These are similar to the consumer personal agents, just business-goal-oriented.
 
-- **Many of our internal agents at** [**LangChain**](https://www.langchain.com/)** are persistent:**
+- **Many of our internal agents at LangChain are persistent:**
 
   - [**GTM Agent**](https://www.youtube.com/watch?v=ID6SE3eY3PY), our sales agent, watches for new leads and replies, sends daily briefs, and drafts outbound emails. It's used seamlessly across Slack and a custom UI that brings our data (e.g., CRM) and communications channels (email, phone) into a unified sales workspace.
   - [**LangSmith Engine**](https://www.langchain.com/langsmith/engine), our agent for agent engineering, works toward the [goals](../langsmith/engine-goals.md) you set for your agent. You describe the outcome you want, such as completing bookings without handing off to a human, and Engine helps you choose a metric that measures it from your traces. It then continuously analyzes production traces, groups related opportunities for improvement under each goal, and writes recommended changes so your team can improve agent quality faster.
@@ -123,15 +125,15 @@ The first criterion for an always-on agent is that it is event-driven, meaning t
 
 Drilling down on these [event sources](https://www.langchain.com/blog/what-weve-learned-building-proactive-agents):
 
-1. **Real-world events:** These triggers fire when something happens in a system the agent is connected to, such as GitHub, email, or Slack.
+**1. Real-world events:** These triggers fire when something happens in a system the agent is connected to, such as GitHub, email, or Slack.
 
 > 📖 Our [GTM Agent](https://www.youtube.com/watch?v=ID6SE3eY3PY) responds to Salesforce events. When a new lead comes in, it first checks for reasons not to reach out, like a recent support ticket or a teammate's email earlier that week. Then it researches the lead and sends the rep a draft in Slack to approve.
 
-1. **Developer schedules:** These triggers are preset by the developer and run on a fixed cadence.
+**2. Developer schedules:** These triggers are preset by the developer and run on a fixed cadence.
 
 > 📖 [GTM Agent](https://www.youtube.com/watch?v=ID6SE3eY3PY) runs a weekly job, set by its developers, that compacts each rep's saved style and writing preferences so it gets better at writing on their behalf over time.
 
-1. **Agent schedules:** These triggers are configured by the agent: it uses a tool to [schedule its own runs](../langsmith/python/managed-agents-schedules.md) to keep making progress toward its goal, and adjusts them in response to feedback, like changing the frequency of a report. When the agent sets these on its own initiative, it's being proactive, which we cover below.
+**3. Agent schedules:** These triggers are configured by the agent: it uses a tool to [schedule its own runs](../langsmith/python/managed-deep-agents-schedules.md) to keep making progress toward its goal, and adjusts them in response to feedback, like changing the frequency of a report. When the agent sets these on its own initiative, it's being proactive, which we cover below.
 
 > 📖 [Harmonic](https://www.langchain.com/blog/customers-harmonic), a startup discovery platform for venture capitalists, builds self-scheduling into its research agent, [Scout](https://harmonic.ai/scout). An investor describes a recurring job in plain language, like "every Monday, show me the deals our competitors made last week," and Scout [schedules itself](https://support.harmonic.ai/en/articles/15861097-schedule-a-scout) to run it on that cadence and deliver the corresponding report.
 
@@ -420,7 +422,7 @@ Once a persistent agent is serving a team around the clock, it generates far mor
 
 - **Debug complex traces fast with **[**LangSmith Chat**](../langsmith/chat.md)**.** Built directly into LangSmith, Chat lets you ask questions in natural language about a long thread or compare experiment results instead of digging through traces yourself.
 - **Discover patterns you did not know to look for with **[**Insights**](https://www.langchain.com/blog/insights-agent-multiturn-evals-langsmith)**.** Insights continuously groups recent production traces into usage patterns and failure categories, surfacing recurring problems, even when you have never written an evaluator for them.
-- **Turn production traces into recommendations with **[**Engine**](https://www.langchain.com/blog/introducing-langsmith-engine)**.** Engine monitors your production traces on a schedule to surface concrete recommendations for improving your agent, turns real examples into regression test cases, and opens pull requests with proposed changes (having already helped engineers analyze [more than 120 million traces](https://www.langchain.com/blog/langsmith-engine-agents-fine-tuning-trajectories)).
+- **Turn production traces into recommendations with **[**Engine**](https://www.langchain.com/blog/introducing-langsmith-engine)**. **Engine monitors your production traces on a schedule to surface concrete recommendations for improving your agent, turns real examples into regression test cases, and opens pull requests with proposed changes (having already helped engineers analyze [more than 120 million traces](https://www.langchain.com/blog/langsmith-engine-agents-fine-tuning-trajectories)).
 
 With [Engine Goals](https://www.langchain.com/blog/goal-oriented-agent-improvement-langsmith-engine), you can point that entire loop at a tangible business outcome on top of hunting for bugs and errors. You describe what success looks like in plain English, and Engine helps define a metric, opens a PR to attach the relevant outcome signal to traces if needed, and compares runs that hit the goal against runs that did not. It writes changes for you, and those improvements are made in the harness, closing the loop between observed behavior and designed behavior so your agents keep getting better without someone reading every trace.
 

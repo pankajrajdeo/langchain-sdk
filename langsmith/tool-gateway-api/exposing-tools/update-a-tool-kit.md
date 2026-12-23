@@ -1,6 +1,6 @@
 ---
 title: "Update a tool kit"
-description: "Updates the fields you send and returns the tool kit. Requires mcp-servers:invoke, plus mcp-servers:update for a workspace kit, or mcp-servers:create-personal or mcp-servers:create for a personal..."
+description: "Updates the fields you send and returns the tool kit. Requires mcp-servers:update for a workspace kit, or mcp-servers:create-personal or mcp-servers:create for a personal kit. Call as yourself..."
 source: "https://docs.langchain.com/langsmith/tool-gateway-api/exposing-tools/update-a-tool-kit"
 category: "docs"
 tags: [docs, langsmith, tool-gateway-api, exposing-tools, update-a-tool-kit]
@@ -20,7 +20,7 @@ agent:
 
 # Update a tool kit
 
-> Updates the fields you send and returns the tool kit. Requires mcp-servers:invoke, plus mcp-servers:update for a workspace kit, or mcp-servers:create-personal or mcp-servers:create for a personal kit. Call as yourself. Sending tools or servers replaces that selection (an empty array or null removes all); sending tools stores tool definitions as you list them; a listing failure doesn't fail the write. A kit keeps its scope: only a personal kit can link personal servers.
+> Updates the fields you send and returns the tool kit. Requires mcp-servers:update for a workspace kit, or mcp-servers:create-personal or mcp-servers:create for a personal kit. Call as yourself. Sending tools or servers replaces that selection (an empty array or null removes all); sending tools stores tool definitions as you list them; a listing failure doesn't fail the write. A kit keeps its scope: only a personal kit can link personal servers.
 
 ## OpenAPI
 
@@ -160,12 +160,12 @@ paths:
       summary: Update a tool kit
       description: >-
         Updates the fields you send and returns the tool kit. Requires
-        mcp-servers:invoke, plus mcp-servers:update for a workspace kit, or
-        mcp-servers:create-personal or mcp-servers:create for a personal kit.
-        Call as yourself. Sending tools or servers replaces that selection (an
-        empty array or null removes all); sending tools stores tool definitions
-        as you list them; a listing failure doesn't fail the write. A kit keeps
-        its scope: only a personal kit can link personal servers.
+        mcp-servers:update for a workspace kit, or mcp-servers:create-personal
+        or mcp-servers:create for a personal kit. Call as yourself. Sending
+        tools or servers replaces that selection (an empty array or null removes
+        all); sending tools stores tool definitions as you list them; a listing
+        failure doesn't fail the write. A kit keeps its scope: only a personal
+        kit can link personal servers.
       operationId: updateManagedToolsKit
       parameters:
         - description: Tool kit ID

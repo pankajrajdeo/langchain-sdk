@@ -231,21 +231,21 @@ paths:
           name: sort_by
           in: query
           schema:
+            type: string
             enum:
               - display_name
               - created_at
             default: display_name
-            type: string
             title: Sort By
         - description: Sort direction
           name: sort_order
           in: query
           schema:
+            type: string
             enum:
               - asc
               - desc
             default: asc
-            type: string
             title: Sort Order
       responses:
         '200':

@@ -22,7 +22,7 @@ agent:
 
 > Create and deploy your first managed agent with the mda CLI: a persistent agent that sends you a daily brief from your calendar and email.
 
-Create and deploy your first managed agent: a persistent agent that sends you a daily brief built from your own calendar and email. Scaffold a project, configure the model and instructions, add a custom schedule tool and [Tool Gateway](../tool-gateway.md) tools, and deploy with the [`mda` CLI](managed-agents-cli.md). You can also test locally in [LangSmith Studio](../studio.md) before you deploy. LangSmith Managed Agents supplies the [Deep Agents harness](../../javascript/deepagents/overview.md) and hosted runtime.
+Create and deploy your first managed agent: a persistent agent that sends you a daily brief built from your own calendar and email. Scaffold a project, configure the model and instructions, add built-in schedule tools and [Tool Gateway](../tool-gateway.md) tools, and deploy with the [`mda` CLI](managed-agents-cli.md). You can also test locally in [LangSmith Studio](../studio.md) before you deploy. LangSmith Managed Agents supplies the [Deep Agents harness](../../javascript/deepagents/overview.md) and hosted runtime.
 
 > [!NOTE]
 >
@@ -125,7 +125,7 @@ ANTHROPIC_API_KEY=<ANTHROPIC_API_KEY>
 
 LangSmith Managed Agents runs on LangSmith. [Sign up for LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=langsmith-managed-agents-quickstart) if you do not already have an account.
 
-The first time you run `mda dev` or `mda deploy`, the CLI opens your browser so you can sign in to LangSmith. Local runs and the deployment then run as you, so the schedule tool and Tool Gateway tools use your account.
+The first time you run `mda dev` or `mda deploy`, the CLI opens your browser so you can sign in to LangSmith. Local runs and the deployment then run as you, so the schedule tools and Tool Gateway tools use your account.
 
 On [BYOC](../byoc.md), set `LANGSMITH_ENDPOINT` in `.env` to the data plane's API URL. See [Select a BYOC data plane](managed-agents-deploy.md#select-a-byoc-data-plane).
 
@@ -152,7 +152,7 @@ Use `start_async_task` for long, self-contained work when available. Give the wo
 
 ## Follow-ups
 
-Use `schedule` for recurring work, such as a daily brief. Ask for the person's timezone if you don't know it. Use `list_schedules` and `cancel_schedule` when someone wants to see or stop a schedule.
+Use `create_schedule` for recurring work, such as a daily brief. Ask for the person's timezone if you don't know it. Use `list_schedules` and `delete_schedule` when someone wants to see or stop a schedule.
 
 ## Safety
 
@@ -163,70 +163,13 @@ When you deploy, Managed Agents syncs these instructions to [LangSmith Context H
 
 **5. Add a scheduler and tool connectors**
 
-Create schedule tools with the runtime schedules API. Each schedule belongs to the person who asked for it, runs on a cron in their timezone, and posts each run as a new message in their conversation.
+The [built-in schedule tools](managed-agents-schedules.md#add-built-in-schedule-tools) let the agent schedule work for the person who asks. In Slack, each recurring run posts a new message in the originating conversation.
 
-Create a `tools` directory and add the tools to `tools/schedules.ts`:
+> [!NOTE]
+>
+> Built-in schedule tools require `managed-deepagents` version 0.11.6 or later.
 
-**tools/schedules.ts**
-
-```ts
-import { tool } from "langchain";
-import { z } from "zod";
-import type { ManagedDeepAgentRuntime } from "managed-deepagents";
-
-const me = { type: "user" } as const;
-
-export const schedule = tool(
-  async ({ task, cron, tz }, runtime: ManagedDeepAgentRuntime) => {
-    const item = await runtime.schedules!.create({
-      owner: me,
-      cron,
-      timezone: tz,
-      prompt: task,
-    });
-    return `Created schedule ${item.id}.`;
-  },
-  {
-    name: "schedule",
-    description: "Run a task for the current user on a cron schedule, such as a daily brief.",
-    schema: z.object({
-      task: z.string().describe("What to do on each run, written to stand on its own."),
-      cron: z.string().describe('5-field cron, such as "0 8 * * 1-5" for weekdays at 8am.'),
-      tz: z
-        .string()
-        .default("UTC")
-        .describe("The person's IANA timezone, such as America/New_York."),
-    }),
-  },
-);
-
-export const listSchedules = tool(
-  async (_input, runtime: ManagedDeepAgentRuntime) => {
-    const page = await runtime.schedules!.list({ owner: me });
-    const lines = page.items.map((item) => `${item.id}: ${item.cron} ${item.prompt ?? ""}`);
-    return lines.join("\n") || "No schedules.";
-  },
-  {
-    name: "list_schedules",
-    description: "List the current user's schedules.",
-    schema: z.object({}),
-  },
-);
-
-export const cancelSchedule = tool(
-  async ({ scheduleId }, runtime: ManagedDeepAgentRuntime) => {
-    await runtime.schedules!.delete(scheduleId, { owner: me });
-    return "Cancelled.";
-  },
-  {
-    name: "cancel_schedule",
-    description: "Cancel one of the current user's schedules by its ID.",
-    schema: z.object({ scheduleId: z.string() }),
-  },
-);
-```
-
-Then connect the agent to [Tool Gateway](../tool-gateway.md). The [me kit](../tool-gateway-tool-kits.md#use-the-me-kit) serves every tool each person can use, including [built-in servers](../tool-gateway-servers.md#use-a-built-in-server) such as Gmail, Google Calendar, or Linear, and runs each call with that person's own connected account:
+Create a `tools/` directory if it does not exist, then connect the agent to Tool Gateway. The [me kit](../tool-gateway-tool-kits.md#use-the-me-kit) serves every tool each person can use, including [built-in servers](../tool-gateway-servers.md#use-a-built-in-server) such as Gmail, Google Calendar, or Linear. Each call uses that person's connected account:
 
 **tools/mcp.ts**
 
@@ -252,14 +195,12 @@ Finally, add the schedule tools to the agent:
 **agent.ts**
 
 ```ts
-import { defineDeepAgent } from "managed-deepagents";
-
-import { cancelSchedule, listSchedules, schedule } from "./tools/schedules";
+import { defineDeepAgent, scheduleTools } from "managed-deepagents";
 
 export const agent = defineDeepAgent({
   name: "persistent-agent",
   model: "langsmith:moonshotai/kimi-k3", // keep the model you chose
-  tools: [schedule, listSchedules, cancelSchedule],
+  tools: [...scheduleTools()],
 });
 ```
 
@@ -377,7 +318,7 @@ Every weekday at 8am, send me a brief of today's calendar and anything urgent in
 
 If you have not connected your calendar and email yet, follow the sign-in links the agent provides.
 
-The `schedule` tool takes any task, so you can also ask for other recurring work, or to stop a schedule:
+You can also ask the agent to schedule other recurring work, list your schedules, or stop a schedule:
 
 ```txt
 Every Friday at 4pm, remind me to send my weekly update.

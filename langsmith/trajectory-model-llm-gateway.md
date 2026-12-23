@@ -34,11 +34,12 @@ A direct call is different from a [trajectory model evaluator](online-evaluation
 
 Calling raven-1 through the LLM Gateway requires the following:
 
+* **Plan**: A LangSmith Plus or higher [plan](https://docs.langchain.com/langsmith/pricing-plans.md).
 * **Beta access**: Your organization must have access to the raven-1 beta.
 * **Organization setting**: An [organization admin](rbac.md#organization-admin) must [turn on raven-1](online-evaluations-trajectory-model.md#turn-on-raven-1).
 * **US gateway**: Only the US gateway, `https://gateway.smith.langchain.com`, serves raven-1. [Regional gateways](llm-gateway-how-it-works.md#use-a-regional-gateway) do not.
 
-Without beta access or the organization setting, the gateway returns a `404` saying the model is not available.
+If your organization does not meet the plan, beta access, or opt-in requirements, the gateway returns a `404` saying the model is not available.
 
 ## Send a request
 

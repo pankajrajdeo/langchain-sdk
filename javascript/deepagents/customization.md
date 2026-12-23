@@ -326,25 +326,25 @@ Pass a `model` string in `provider:model` format, or an initialized model instan
 **npm**
 
 ```bash
-> npm install @langchain/azure deepagents
+> npm install @langchain/openai deepagents
 ```
 >
 **pnpm**
 
 ```bash
-> pnpm install @langchain/azure deepagents
+> pnpm install @langchain/openai deepagents
 ```
 >
 **yarn**
 
 ```bash
-> yarn add @langchain/azure deepagents
+> yarn add @langchain/openai deepagents
 ```
 >
 **bun**
 
 ```bash
-> bun add @langchain/azure deepagents
+> bun add @langchain/openai deepagents
 ```
 >
 **default parameters**
@@ -390,7 +390,6 @@ Pass a `model` string in `provider:model` format, or an initialized model instan
 >     azureOpenAIApiKey: "your-api-key",
 >     azureOpenAIApiEndpoint: "your-endpoint",
 >     azureOpenAIApiVersion: "your-api-version",
->     temperature: 0,
 >   }),
 > });
 ```

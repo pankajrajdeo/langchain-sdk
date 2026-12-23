@@ -7,7 +7,7 @@ tags: [index, javascript, integrations]
 
 # javascript/integrations
 
-18 pages here, 191 pages including subdirectories.
+18 pages here, 189 pages including subdirectories.
 
 ## Directories
 
@@ -20,7 +20,7 @@ tags: [index, javascript, integrations]
 - [document_compressors/](document_compressors/_index.md) - 3 pages
 - [document_loaders/](document_loaders/_index.md) - 12 pages
 - [document_transformers/](document_transformers/_index.md) - 2 pages
-- [embeddings/](embeddings/_index.md) - 20 pages
+- [embeddings/](embeddings/_index.md) - 19 pages
 - [graphs/](graphs/_index.md) - 1 page
 - [llm_caching/](llm_caching/_index.md) - 2 pages
 - [llms/](llms/_index.md) - 13 pages
@@ -32,7 +32,7 @@ tags: [index, javascript, integrations]
 - [sandboxes/](sandboxes/_index.md) - 1 page
 - [splitters/](splitters/_index.md) - 5 pages
 - [stores/](stores/_index.md) - 3 pages
-- [tools/](tools/_index.md) - 29 pages
+- [tools/](tools/_index.md) - 28 pages
 - [vectorstores/](vectorstores/_index.md) - 18 pages
 
 ## Files

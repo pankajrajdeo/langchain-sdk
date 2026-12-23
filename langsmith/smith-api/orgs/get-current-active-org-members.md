@@ -286,6 +286,43 @@ paths:
             type: boolean
             default: false
             title: Needs Oidc Sso Sign In
+        - name: provisioning_method
+          in: query
+          required: false
+          schema:
+            type: array
+            items:
+              type: string
+              enum:
+                - scim
+                - saml:jit
+                - oidc:jit
+                - sso_groups
+            maxItems: 4
+            description: >-
+              Match any selected organization provisioning method. SCIM also
+              matches a linked SCIM login.
+            title: Provisioning Method
+          description: >-
+            Match any selected organization provisioning method. SCIM also
+            matches a linked SCIM login.
+        - name: group_like
+          in: query
+          required: false
+          schema:
+            type: array
+            items:
+              type: string
+              maxLength: 255
+              minLength: 1
+            maxItems: 5
+            description: >-
+              Match any SCIM group or visible organization User Group by name,
+              including synced IdP names. Case-insensitive; use * as a wildcard.
+            title: Group Like
+          description: >-
+            Match any SCIM group or visible organization User Group by name,
+            including synced IdP names. Case-insensitive; use * as a wildcard.
       responses:
         '200':
           description: Successful Response
@@ -412,6 +449,16 @@ components:
             - type: string
             - type: 'null'
           title: Org Role Name
+        provisioning_method:
+          anyOf:
+            - type: string
+              enum:
+                - scim
+                - saml:jit
+                - oidc:jit
+                - sso_groups
+            - type: 'null'
+          title: Provisioning Method
         tenant_ids:
           items:
             type: string

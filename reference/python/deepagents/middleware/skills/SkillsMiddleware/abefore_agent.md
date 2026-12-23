@@ -19,8 +19,9 @@ Loads skills from all configured sources when not yet loaded, meaning
 (from a prior turn or checkpointed session, even if empty), the load
 is skipped and `None` is returned.
 
-Skills are loaded in source order with later sources overriding
-earlier ones if they contain skills with the same name (last one wins).
+Sources are listed concurrently and merged in source order, with later
+sources overriding earlier ones if they contain skills with the same
+name (last one wins).
 
 ## Signature
 
@@ -50,4 +51,4 @@ State update with `skills_metadata` and `skills_load_errors`, or
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/febd7744aa72c502d77495cacb79f2d656fc7fd0/libs/deepagents/deepagents/middleware/skills.py#L1246)
+[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/a24a2dd8022bd6a37ed6aab753b13e1b724b0a66/libs/deepagents/deepagents/middleware/skills.py#L1274)

@@ -1,6 +1,6 @@
 ---
 title: "Delete an alert rule"
-description: "Deletes an alert rule"
+description: "Deletes an alert rule and its actions."
 source: "https://docs.langchain.com/langsmith/smith-api/alert_rules/delete-an-alert-rule"
 category: "docs"
 tags: [docs, langsmith, smith-api, alert_rules, delete-an-alert-rule]
@@ -20,7 +20,7 @@ agent:
 
 # Delete an alert rule
 
-> Deletes an alert rule
+> Deletes an alert rule and its actions.
 
 ## OpenAPI
 
@@ -197,9 +197,9 @@ paths:
       tags:
         - alert_rules
       summary: Delete an alert rule
-      description: Deletes an alert rule
+      description: Deletes an alert rule and its actions.
       parameters:
-        - description: Session ID
+        - description: ID of the tracing project the rule watches
           name: session_id
           in: path
           required: true

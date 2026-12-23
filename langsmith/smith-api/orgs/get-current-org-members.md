@@ -325,6 +325,16 @@ components:
             - type: string
             - type: 'null'
           title: Org Role Name
+        provisioning_method:
+          anyOf:
+            - type: string
+              enum:
+                - scim
+                - saml:jit
+                - oidc:jit
+                - sso_groups
+            - type: 'null'
+          title: Provisioning Method
         tenant_ids:
           items:
             type: string

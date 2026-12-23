@@ -110,6 +110,7 @@ tags: [reference, langgraph, agents]
 - [`MessagesState`](https://reference.langchain.com/python/langgraph/graph/message/MessagesState)
 - [`SyncAsyncFuture`](https://reference.langchain.com/python/langgraph/pregel/_call/SyncAsyncFuture)
 - [`TranscriptConflictError`](https://reference.langchain.com/python/langgraph/pregel/_checkpoint/TranscriptConflictError)
+- [`TranscriptChannel`](https://reference.langchain.com/python/langgraph/pregel/_checkpoint/TranscriptChannel)
 - [`TranscriptForks`](https://reference.langchain.com/python/langgraph/pregel/_checkpoint/TranscriptForks)
 - [`StreamToolCallHandler`](https://reference.langchain.com/python/langgraph/pregel/_tools/StreamToolCallHandler)
 - [`TranscriptChannel`](https://reference.langchain.com/python/langgraph/pregel/_messages/TranscriptChannel)

@@ -468,7 +468,6 @@ In production, you would typically use a more robust persistent store, such as a
 | [`Mixedbread AI`](mixedbread_ai.md) | [  ![Downloads per month](https://img.shields.io/npm/dm/@langchain/mixedbread-ai?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@langchain/mixedbread-ai) |
 | [`EmpirioLabsEmbeddings`](https://docs.empiriolabs.ai/integrations#langchain) | [  ![Downloads per month](https://img.shields.io/npm/dm/@empiriolabs/langchain?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@empiriolabs/langchain) |
 | [`SCXEmbeddings`](https://scx.ai/) | [  ![Downloads per month](https://img.shields.io/npm/dm/@scx-ai/langchain?style=flat-square\&label=%20&)](https://www.npmjs.com/package/@scx-ai/langchain) |
-| [`Minimax`](minimax.md) | N/A |
 | [`OracleEmbeddings`](oracleai.md) | N/A |
 
 ***

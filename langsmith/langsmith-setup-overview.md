@@ -38,7 +38,7 @@ Start with [hosting options](platform-setup.md) if you are deciding where LangSm
 
 > [card] [Account](admin.md)
 >
-> Create an account, manage API keys, configure profiles, and review pricing and usage.
+> Create an account, manage API keys, and review pricing and usage.
 
 > [card] [Govern](govern-overview.md)
 >

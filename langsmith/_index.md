@@ -1,13 +1,13 @@
 ---
 title: "langsmith"
-description: "Index of 586 pages and 6 subdirectories under langsmith."
+description: "Index of 585 pages and 6 subdirectories under langsmith."
 category: "index"
 tags: [index, langsmith]
 ---
 
 # langsmith
 
-586 pages here, 1480 pages including subdirectories.
+585 pages here, 1480 pages including subdirectories.
 
 ## Directories
 
@@ -15,7 +15,7 @@ tags: [index, langsmith]
 - [fleet/](fleet/_index.md) - 25 pages
 - [javascript/](javascript/_index.md) - 41 pages
 - [python/](python/_index.md) - 64 pages
-- [smith-api/](smith-api/_index.md) - 656 pages
+- [smith-api/](smith-api/_index.md) - 657 pages
 - [tool-gateway-api/](tool-gateway-api/_index.md) - 34 pages
 
 ## Files
@@ -25,7 +25,7 @@ tags: [index, langsmith]
 - [Connect an authentication provider](add-auth-server.md) - In the last tutorial, you added resource authorization to give users private conversations. However, you are still using hard-coded tokens for authentication, which is not secure. Now you'll replace...
 - [Human-in-the-loop using server API](add-human-in-the-loop.md) - To review, edit, and approve tool calls in an agent or workflow, use LangGraph's human-in-the-loop features.
 - [Add metadata and tags to traces](add-metadata-tags.md) - LangSmith supports sending arbitrary metadata and tags along with traces.
-- [Account](admin.md) - Set up your LangSmith account, including API keys, profile configuration, integrations, and pricing tiers.
+- [Account](admin.md) - Set up your LangSmith account, create an API key, and compare pricing plans.
 - [Overview](administration-overview.md) - Learn how LangSmith organizes organizations, workspaces, and resources, and how users, API keys, and roles work.
 - [Use advanced code evaluators](advanced-code-evaluators.md) - Install packages, make network requests, and authenticate with workspace secrets from an advanced code evaluator that runs in a LangSmith sandbox.
 - [Configure AES encryption at rest](aes-encryption.md) - Configure built-in AES encryption and lazy key rotation for Agent Server data.
@@ -238,7 +238,6 @@ tags: [index, langsmith]
 - [No-code agents with LangSmith Fleet](fleet.md) - Create helpful AI agents without code. Start from a template, connect your accounts, and let the agent handle routine work while you stay in control.
 - [Self-hosted LangSmith on GCP](gcp-self-hosted.md) - When running LangSmith on Google Cloud Platform (GCP), self-hosted mode deploys a complete LangSmith platform with observability functionality.
 - [How to implement generative user interfaces with LangGraph](generative-ui-react.md) - Prerequisites
-- [Integrations](get-started-integrations.md) - LangSmith provides integrations for a growing set of popular LLM providers and agent frameworks as well as Deep Agents, LangChain, and LangGraph. For setup and usage, refer to the guides listed on...
 - [Govern](govern-overview.md) - Administer users, access control, organizational structure, and compliance policies for your LangSmith organization.
 - [Granular billable usage](granular-usage.md) - View and retrieve LangSmith billable usage broken down by workspace, user, and other dimensions, in the UI or through the API.
 - [Rebuild graph at runtime](graph-rebuild.md) - Rebuild your graph with different configurations for each run using ServerRuntime.
@@ -434,9 +433,9 @@ tags: [index, langsmith]
 - [SmithDB architecture](self-host-smithdb-architecture.md) - How SmithDB and LangSmith components depend on each other on self-hosted LangSmith.
 - [Diagnose common SmithDB issues](self-host-smithdb-common-issues.md) - How to find the cause of the SmithDB issues that occur most often in production on self-hosted LangSmith, and what to change.
 - [How SmithDB handles data](self-host-smithdb-data-paths.md) - How SmithDB writes runs, answers queries, applies feedback and deletes, and compacts stored data on self-hosted LangSmith.
-- [Decommission self-managed external ClickHouse](self-host-smithdb-decommission-clickhouse-external.md) - Disconnect self-hosted LangSmith from a ClickHouse deployment you run, then back up and remove that deployment.
+- [Decommission self-managed external ClickHouse](self-host-smithdb-decommission-clickhouse-external.md) - Disconnect self-hosted LangSmith from a ClickHouse deployment you run, then remove that deployment.
 - [Decommission in-cluster ClickHouse](self-host-smithdb-decommission-clickhouse-in-cluster.md) - Back up, disable, and remove the ClickHouse StatefulSet that the LangSmith Helm chart runs, and roll back if needed.
-- [Decommission LangSmith-managed ClickHouse](self-host-smithdb-decommission-clickhouse-langsmith-managed.md) - Decommission a LangSmith-managed ClickHouse service together with LangChain support, which keeps backups for rollback and deletes the service.
+- [Decommission LangSmith-managed ClickHouse](self-host-smithdb-decommission-clickhouse-langsmith-managed.md) - Decommission a LangSmith-managed ClickHouse service together with LangChain support, which keeps the service running for rollback, then deletes it.
 - [Decommission ClickHouse](self-host-smithdb-decommission-clickhouse.md) - Remove ClickHouse from a self-hosted LangSmith installation after SmithDB handles all trace ingestion and queries.
 - [SmithDB feature availability](self-host-smithdb-features.md) - LangSmith features that are unavailable on self-hosted installations that query ClickHouse, and what still works without SmithDB.
 - [Prepare SmithDB supporting infrastructure](self-host-smithdb-infrastructure.md) - Provide a dedicated PostgreSQL metastore, object storage, and cache storage before enabling SmithDB.

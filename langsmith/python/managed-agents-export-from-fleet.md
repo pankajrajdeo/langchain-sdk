@@ -73,7 +73,7 @@ This workflow also supports [Fleet agents](../fleet/index.md).
 > >
 > > If your workspace is not in GCP US, set `LANGSMITH_ENDPOINT` to your region's API URL before you run the command. See [Select a SaaS region](managed-agents-deploy.md#select-a-saas-region).
 >
-> Sign in when prompted, or set `LANGSMITH_API_KEY`. See [CLI authentication](managed-agents-cli.md#authentication) for environment-file options.
+> Sign in when prompted, or set `LANGSMITH_API_KEY`.
 
 ## Review the generated project
 
@@ -107,11 +107,13 @@ LANGSMITH_ENDPOINT="<LANGSMITH_ENDPOINT>"
 LANGSMITH_WORKSPACE_ID="<WORKSPACE_ID>"
 ```
 
-Add `LANGSMITH_API_KEY` and direct-provider credentials to this file. Slack deployment requires a user-owned API key. Gateway models use [workspace provider secrets](../llm-gateway-provider-authentication.md#add-a-provider-key). Shell variables override `.env` values.
+Add any direct-provider credentials to `.env`. Gateway models use [workspace provider secrets](../llm-gateway-provider-authentication.md#add-a-provider-key). See [CLI authentication](managed-agents-cli.md#authentication) for browser sign-in, API keys, and credential precedence.
+
+With Managed Agents CLI v0.11.3 or later, use browser sign-in or a user-owned API key to set up a LangSmith-managed Slack app. You can use a service key to redeploy an existing Slack channel. See [Deploy the agent to Slack](managed-agents-channels-slack.md#deploy-the-agent).
 
 > [!WARNING]
 >
-> Browser sign-in creates a CLI key that expires after about two hours. Replace it with a [personal API key](../create-account-api-key.md) before deploying. Do not commit `.env`.
+> Do not commit `.env`.
 
 ## Run and deploy
 

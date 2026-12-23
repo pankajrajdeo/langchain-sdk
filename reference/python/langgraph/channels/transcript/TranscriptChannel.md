@@ -24,7 +24,7 @@ Nodes see the same list as with `add_messages`: updates go through the
 keeps only a pointer `(transcript_id, head)`, and each message is written
 once, as one entry of the transcript:
 
-    _TranscriptEntry(seq, message_id, value)
+    _TranscriptEntry(seq, message_id, value, search_text)
 
 - `seq` is the message's 1-based position in the list, so entries `1..head`
   are the list at that checkpoint.
@@ -32,6 +32,9 @@ once, as one entry of the transcript:
   written without one. A message that reaches the list without a non-empty
   string id, which only `Overwrite` allows, raises `InvalidUpdateError`.
 - `value` is the message as it was last written or loaded.
+- `search_text` is `search_text(value)`: by default a human or AI message's
+  text, else `None`. Pass a function to choose what thread search matches,
+  such as only the messages a user sees, or `None` to search nothing.
 
 Entries up to the head of the checkpoint the channel was loaded from, or last
 handed to `put` (see `after_put`), are stored. After each update the channel
@@ -77,6 +80,8 @@ the same way when their save comes second.
 TranscriptChannel(
     self,
     typ: Any,
+    *,
+    search_text: Callable[[Any], str | None] | None = _message_text,
 )
 ```
 
@@ -90,12 +95,15 @@ TranscriptChannel(
 __init__(
     self,
     typ: Any,
+    *,
+    search_text: Callable[[Any], str | None] | None = _message_text,
 ) -> None
 ```
 
 | Name | Type |
 |------|------|
 | `typ` | `Any` |
+| `search_text` | `Callable[[Any], str \| None] \| None` |
 
 ## Properties
 
@@ -114,4 +122,4 @@ __init__(
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langgraph/blob/452cf7cd7941c826eac700af27374650198dca13/libs/langgraph/langgraph/channels/transcript.py#L29)
+[View source on GitHub](https://github.com/langchain-ai/langgraph/blob/2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26/libs/langgraph/langgraph/channels/transcript.py#L41)

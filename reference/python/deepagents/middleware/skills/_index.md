@@ -1,13 +1,13 @@
 ---
 title: "reference/python/deepagents/middleware/skills"
-description: "Index of 19 pages and 4 subdirectories under reference/python/deepagents/middleware/skills."
+description: "Index of 20 pages and 4 subdirectories under reference/python/deepagents/middleware/skills."
 category: "index"
 tags: [index, reference, python, deepagents, middleware, skills]
 ---
 
 # reference/python/deepagents/middleware/skills
 
-19 pages here, 47 pages including subdirectories.
+20 pages here, 48 pages including subdirectories.
 
 ## Directories
 
@@ -37,3 +37,4 @@ tags: [index, reference, python, deepagents, middleware, skills]
 - [logger](logger.md) - View source on GitHub
 - [supports_execution](supports_execution.md) - Check if a backend supports command execution.
 - [to_posix_path](to_posix_path.md) - Normalize backslash separators to forward slashes for PurePosixPath use.
+- [validate_path](validate_path.md) - Validate and normalize file path for security.

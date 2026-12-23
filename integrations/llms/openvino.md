@@ -29,7 +29,7 @@ OpenVINO models can be run locally through the `HuggingFacePipeline` [class](hug
 To use, you should have the `optimum-intel` with OpenVINO Accelerator python [package installed](https://github.com/huggingface/optimum-intel?tab=readme-ov-file#installation).
 
 ```python
-pip install -U-strategy eager "optimum[openvino,nncf]" langchain-huggingface --quiet
+pip install --upgrade --upgrade-strategy eager "optimum[openvino,nncf]" langchain-huggingface --quiet
 ```
 
 ### Model loading

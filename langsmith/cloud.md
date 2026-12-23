@@ -42,7 +42,7 @@ To start using LangSmith Cloud:
 
 **3. (Optional) Configure network access**
 
-If your firewall restricts traffic, [allowlist the LangSmith Cloud IP addresses](cloud-ip-allowlist.md). Enterprise customers can connect through [private connectivity](cloud-private-connectivity.md) instead of the public internet.
+If your firewall restricts traffic, [allowlist the LangSmith Cloud IP addresses](cloud-ip-allowlist.md). Enterprise customers can connect through [private connectivity](cloud-private-connectivity.md) instead of the public internet. To limit inbound access to your organization, request access to the [organization IP allowlist](ip-allowlist.md). To reach private services or route sandbox egress through your network, request beta access to [tunnels](tunnels.md) or [relays](relays.md).
 
 **4. Start building**
 
@@ -69,6 +69,14 @@ Send your first traces with the [observability quickstart](observability-quickst
 > [card] [Private connectivity](cloud-private-connectivity.md)
 >
 > Connect through AWS PrivateLink, GCP Private Service Connect, or Azure Private Link. Enterprise only.
+
+> [card] [Tunnels](tunnels.md)
+>
+> Reach services on your private network from LangSmith Cloud through an outbound-only connector. Available in beta on request.
+
+> [card] [Relays](relays.md)
+>
+> Route selected sandbox outbound connections through a connector in your network. Available in beta on request.
 
 > [card] [API rate limits](cloud-rate-limits.md)
 >

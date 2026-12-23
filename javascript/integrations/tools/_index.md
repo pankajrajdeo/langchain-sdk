@@ -1,13 +1,13 @@
 ---
 title: "javascript/integrations/tools"
-description: "Index of 29 pages and 0 subdirectories under javascript/integrations/tools."
+description: "Index of 28 pages and 0 subdirectories under javascript/integrations/tools."
 category: "index"
 tags: [index, javascript, integrations, tools]
 ---
 
 # javascript/integrations/tools
 
-29 pages here.
+28 pages here.
 
 ## Files
 
@@ -24,7 +24,6 @@ tags: [index, javascript, integrations, tools]
 - [Tool integrations](index.md) - Integrate with tools using LangChain JavaScript.
 - [Jigsawstack integration](jigsawstack.md) - Integrate with the Jigsawstack tool using LangChain JavaScript.
 - [JSON agent toolkit integration](json.md) - Integrate with the JSON agent toolkit using LangChain JavaScript.
-- [Agent with AWS lambda integration](lambda_agent.md) - Integrate with the Agent with AWS lambda tool using LangChain JavaScript.
 - [Mcp toolbox for databases integration](mcp_toolbox.md) - Integrate with the Mcp toolbox for databases tool using LangChain JavaScript.
 - [Nia Toolkit integration](nia.md) - Integrate with the Nia search and index API using LangChain JavaScript.
 - [OpenAI integration](openai.md) - Integrate with the OpenAI tool using LangChain JavaScript.

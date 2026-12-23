@@ -406,7 +406,7 @@ With [short-term memory](#usage) enabled, long conversations can exceed the LLM'
 
 > [card] [Delete messages](#delete-messages)
 >
-> Delete messages from LangGraph state permanently
+> Remove messages from the current graph state without changing earlier checkpoints.
 
 > [card] [Summarize messages](#summarize-messages)
 >

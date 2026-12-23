@@ -7,13 +7,13 @@ tags: [index, langsmith, smith-api]
 
 # langsmith/smith-api
 
-0 pages here, 656 pages including subdirectories.
+0 pages here, 657 pages including subdirectories.
 
 ## Directories
 
 - [access_policies/](access_policies/_index.md) - 8 pages
 - [ace/](ace/_index.md) - 1 page
-- [alert_rules/](alert_rules/_index.md) - 5 pages
+- [alert_rules/](alert_rules/_index.md) - 6 pages
 - [annotation-queues/](annotation-queues/_index.md) - 21 pages
 - [annotation_queues/](annotation_queues/_index.md) - 14 pages
 - [api-key/](api-key/_index.md) - 6 pages
