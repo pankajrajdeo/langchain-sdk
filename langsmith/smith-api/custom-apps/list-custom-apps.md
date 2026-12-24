@@ -177,6 +177,7 @@ tags:
   - name: agents
     x-hidden: true
   - name: custom-apps
+  - name: custom_views
   - name: fleet orgs
   - name: fleet secrets
   - name: fleet tenants
@@ -221,11 +222,11 @@ paths:
           name: context_type
           in: query
           schema:
-            type: string
             enum:
               - none
               - annotation_queue
               - thread
+            type: string
             title: Context Type
         - description: >-
             Only apps tagged with every one of these tag value IDs in this

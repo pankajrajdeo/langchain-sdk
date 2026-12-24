@@ -68,9 +68,9 @@ Available policies:
 
 | Policy | What it controls |
 | - | - |
-| [Spend limits](llm-gateway-spend-policies.md) | Hard caps at the organization, user group, workspace, API key, or user level. Your organization may already have a default limit on the **Policies** tab. |
+| [Spend limits](llm-gateway-spend-policies.md) | Hard caps for a scope such as an organization, workspace, or API key. Your organization may already have a default limit on the **Policies** tab. |
 | [Rate limits](llm-gateway-rate-limit-policies.md) | Request or token limits in a time window. |
-| [Model access](llm-gateway-model-access-policies.md) | Which models users can call. |
+| [Model access](llm-gateway-model-access-policies.md) | Which models callers can use. |
 | [Header-based policies](llm-gateway-header-policies.md) | Spend caps, rate limits, and model access scoped by a custom request header, such as a customer, tenant, or cost center identifier. |
 | [Data policies](llm-gateway-data-policy.md) | PII and secret detection and redaction before requests reach the model, and whether request and response bodies are traced. |
 

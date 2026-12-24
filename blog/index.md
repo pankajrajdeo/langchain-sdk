@@ -30,11 +30,23 @@ Thank you! Your submission has been received!Oops! Something went wrong while su
 
 ### Recent stories
 
-![How to build a company coding agent](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b2ae0198c75ba7db16cc108_6b2adf96a0e94db628fa930a_coding-agent-cover.png)Agent ArchitectureLangSmith
+![How current models misbehave](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b260dd81a861bb24da82c65_6b260da48f8355df35fa8842_how-current-models-misbehave-cover.png)LangChain Labs
+
+## How current models misbehave
+
+![Bagatur Askaryan](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b260dcd8e23d8cded9eff03_6b260da475c0cc00e98cfea3_bagatur-askaryan.png)Bagatur AskaryanDecember 23, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)25min![Everything you need to take an agent to production](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b2bf99fd663a99601e6b2e5_6b2bf95bdb548fe06a45114e_production-agent-cover.png)Agent ArchitectureLangSmith
+
+## Everything you need to take an agent to production
+
+![Ishaan Lal](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b2ae0049b2f6f4a8fd29be5_6b2adfeed8b6350be7641a6d_ishaan-lal.png)Ishaan LalDecember 23, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)10min![How to build a company coding agent](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b2ae0198c75ba7db16cc108_6b2adf96a0e94db628fa930a_coding-agent-cover.png)Agent ArchitectureLangSmith
 
 ## How to build a company coding agent
 
-![Ishaan Lal](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b2ae0049b2f6f4a8fd29be5_6b2adfeed8b6350be7641a6d_ishaan-lal.png)Ishaan LalDecember 22, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)12min![Patterns for building persistent agents](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b26b913148ae582fbd4c411_6b26b8f67eff6cfd38452066_persistent-agents-cover-v3-skills.png)Agent ArchitectureLangSmith
+![Ishaan Lal](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b2ae0049b2f6f4a8fd29be5_6b2adfeed8b6350be7641a6d_ishaan-lal.png)Ishaan LalDecember 22, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)12min![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b2b54650551b1bf1ccdba18_Classic%20ML%20Evals.png)Observability & Evals
+
+## What classic machine learning finds in your eval scores
+
+![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b2b55b36d8e0213c206bbba_Joel%20Strickland.png)Joel StricklandDecember 21, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)9min![Patterns for building persistent agents](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b26b913148ae582fbd4c411_6b26b8f67eff6cfd38452066_persistent-agents-cover-v3-skills.png)Agent ArchitectureLangSmith
 
 ## Patterns for building persistent agents
 
@@ -82,19 +94,7 @@ Thank you! Your submission has been received!Oops! Something went wrong while su
 
 ## Building Persistent Agents
 
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69dcee60745f0e15b18ad4d5_sydney-runkle.png)![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69dceef7db73f884ac4cfb40_victor-moreira.png)![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a056ea05f3880a1361b47cf_Harrison.avif)![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6ab416d4dafca27a7246c1d0_Nathan%20Drezner.jpg)Sydney RunkleVictor MoreiraHarrison ChaseNathan DreznerDecember 8, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)42min![Ticketing systems for humans and agents](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b15df6c13f121e02623af94_6b15df009cd9141ebe34e1a8_ticketing-systems-matrix.png)Agent Architecture
-
-## The unreasonable effectiveness of ticketing systems for agents
-
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a056ea05f3880a1361b47cf_Harrison.avif)Harrison ChaseDecember 6, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)6min![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b18dd6753e0cf85cd472522_citizen%20eval.png)Observability & Evals
-
-## The Citizen Evaluator: the missing half of the Citizen Developer
-
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b18e0876995e3216d918028_Joel%20Johnson.jpg)Joel JohnsonDecember 4, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)9min![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b11b1ca4f54eadd8556aacb_cover-engine-goals.png)LangSmithCompany Announcements
-
-## Toward goal-oriented agent improvement with LangSmith Engine
-
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a048d6ca69a48036bbf20b5_BenTannyhill.jpeg)Ben TannyhillDecember 3, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)10min1...1 / 37
+![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69dcee60745f0e15b18ad4d5_sydney-runkle.png)![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69dceef7db73f884ac4cfb40_victor-moreira.png)![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a056ea05f3880a1361b47cf_Harrison.avif)![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6ab416d4dafca27a7246c1d0_Nathan%20Drezner.jpg)Sydney RunkleVictor MoreiraHarrison ChaseNathan DreznerDecember 8, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)42min1...1 / 37
 
 #### We couldn't find anything matching that.
 

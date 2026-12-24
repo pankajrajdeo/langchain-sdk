@@ -177,6 +177,7 @@ tags:
   - name: agents
     x-hidden: true
   - name: custom-apps
+  - name: custom_views
   - name: fleet orgs
   - name: fleet secrets
   - name: fleet tenants
@@ -236,10 +237,10 @@ paths:
           name: type
           in: query
           schema:
-            type: string
             enum:
               - PROJECT
               - DATASET
+            type: string
             title: Type
         - description: Case-insensitive display-name pattern
           name: name_contains

@@ -1,13 +1,13 @@
 ---
 title: "blog"
-description: "Index of 585 pages and 0 subdirectories under blog."
+description: "Index of 588 pages and 0 subdirectories under blog."
 category: "index"
 tags: [index, blog]
 ---
 
 # blog
 
-585 pages here.
+588 pages here.
 
 ## Files
 
@@ -191,6 +191,7 @@ tags: [index, blog]
 - [Evaluating RAG pipelines with Ragas + LangSmith](evaluating-rag-pipelines-with-ragas-langsmith.md) - Learn to evaluate RAG pipelines using Ragas and LangSmith. Measure faithfulness, relevancy, and recall to build reliable QA systems.
 - [Evaluating Skills](evaluating-skills.md) - Best practices for evaluating AI agent skills. Define tasks, measure performance, and iterate faster with LangSmith observability and evals.
 - [Evaluation of Agentic Products Powered by LangSmith at Expedia Group](evaluation-of-agentic-products-powered-by-langsmith-at-expedia-group.md) - - Every agent at Expedia Group is evaluated the same way. We run one lifecycle from product requirements to production monitoring, with LangSmith holding the datasets, experiments and feedback.
+- [Everything you need to take an agent to production](everything-you-need-to-take-an-agent-to-production.md) - A pre-build checklist for serving agents in production, with seven design questions and the infrastructure each one calls for.
 - [How Exa built a Web Research Multi-Agent System with LangGraph and LangSmith](exa.md) - See how Exa used LangGraph and LangSmith to build a multi-agent web research system to process research queries
 - [Execute Code with Sandboxes for Deep Agents](execute-code-with-sandboxes-for-deepagents.md) - Execute DeepAgent code in remote sandboxes. Run parallel agents, protect your machine, and create clean environments with Runloop, Daytona, or Modal.
 - [Yeager.ai x LangChain: Exploring GenWorlds a Framework for Coordinating AI Agents](exploring-genworlds.md) - Discover GenWorlds, an open-source framework for coordinating multi-agent AI systems. Build specialized agents that collaborate to execute complex tasks.
@@ -239,6 +240,7 @@ tags: [index, blog]
 - [How Cogent Security Is Building the First AI-Native Cyber Defense Factory with LangSmith](how-cogent-security-is-building-the-first-ai-native-cyber-defense-factory-with-langsmith.md) - Cogent Security builds agents for enterprise cybersecurity. The platform consolidates vulnerabilities from across an organization's environment, prioritizes them, and deploys agents to remediate and...
 - [How &quot;Correct&quot; are LLM Evaluators?](how-correct-are-llm-evaluators.md) - Learn which LLM evaluators deliver reliable results for Q&amp;A, translation, and extraction. GPT-4 leads in accuracy vs GPT-3.5 and Claude-2.
 - [How Credit Genie uses OpenWiki to keep codebase knowledge fresh, searchable, and automated](how-credit-genie-uses-openwiki-to-keep-codebase-knowledge-fresh-searchable-and-automated.md) - See how Credit Genie uses OpenWiki to automate repo documentation, reduce tribal knowledge, and give engineers and coding agents searchable codebase context.
+- [How current models misbehave](how-current-models-misbehave.md) - We ran 13 models through four realistic agent scenarios and recorded when they used a teammate&#39;s credentials or money, and when their reports left it out.
 - [AI Agent Latency 101: How do I speed up my AI agent?](how-do-i-speed-up-my-agent.md) - Learn proven strategies to speed up your AI agent: reduce latency, optimize LLM calls, enable parallelism, and improve UX. Expert tips from LangChain.
 - [How Harmonic Rebuilt Scout on Deep Agents and 4x&#39;d Retention with LangSmith](how-harmonic-rebuilt-scout-on-deep-agents-and-4xd-retention-with-langsmith.md) - Harmonic rebuilt Scout on Deep Agents and LangSmith: iteration went from months to days, week-four retention rose 4x, and session duration increased 10x.
 - [How Included Health Built Federated Agents for Healthcare Navigation with Deep Agents and LangGraph](how-included-health-built-federated-agents-for-healthcare-navigation-with-deep-agents-and-langgraph.md) - See how Included Health used Deep Agents, LangGraph, and LangSmith to build Dot, a federated healthcare navigation agent with human handoff and clinical oversight.
@@ -423,6 +425,7 @@ tags: [index, blog]
 - [LLMs and SQL](llms-and-sql.md) - Query SQL databases using natural language with LLMs. Learn techniques to reduce hallucinations and build reliable text-to-SQL solutions with LangChain.
 - [Analyzing User Interactions with LLMs to Improve our Documentation](llms-to-improve-documentation.md) - Learn how LangChain uses LLMs and map-reduce summarization to analyze user questions, identify documentation gaps, and improve developer resources.
 - [How Lyft Built a Self-Serve AI Agent Platform for Customer Support with LangGraph and LangSmith](lyft-built-a-self-serve-ai-agent-platform-for-customer-support-with-langgraph-and-langsmith.md) - Lyft used LangGraph and LangSmith to build a self-serve AI agent platform for customer support, cutting agent development from months to weeks.
+- [What classic machine learning finds in your eval scores](machine-learning-eval-scores.md) - Train a classic ML surrogate on your LangSmith eval scores to see what drives each evaluator, where evaluators need aligning, and which agent changes to test.
 - [Making Data Ingestion Production Ready: a LangChain-Powered Airbyte Destination](making-data-ingestion-production-ready-a-langchain-powered-airbyte-destination.md) - Scale retrieval apps to production with LangChain&#39;s Airbyte integration. Automate data ingestion with scheduling, text splitting, and 50+ embeddings.
 - [Making it easier to build human-in-the-loop agents with interrupt](making-it-easier-to-build-human-in-the-loop-agents-with-interrupt.md) - Build production-ready AI agents with human oversight using LangGraph&#39;s interrupt function. Pause execution, review actions, and resume seamlessly.
 - [Managed Agents v0.10: Browser use and asynchronous subagents](managed-deep-agents-browser-use-and-asynchronous-subagents.md) - Managed Agents v0.10 adds browser use, so agents can work on sites with no API and hand you the window to sign in, and async subagents for background work.

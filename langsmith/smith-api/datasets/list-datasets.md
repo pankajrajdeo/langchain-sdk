@@ -178,6 +178,7 @@ tags:
   - name: agents
     x-hidden: true
   - name: custom-apps
+  - name: custom_views
   - name: fleet orgs
   - name: fleet secrets
   - name: fleet tenants
@@ -295,10 +296,10 @@ paths:
           name: sort_order
           in: query
           schema:
-            type: string
             enum:
               - asc
               - desc
+            type: string
             default: desc
             title: Sort Order
         - description: Maximum number of datasets to return.

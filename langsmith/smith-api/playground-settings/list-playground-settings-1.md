@@ -177,6 +177,7 @@ tags:
   - name: agents
     x-hidden: true
   - name: custom-apps
+  - name: custom_views
   - name: fleet orgs
   - name: fleet secrets
   - name: fleet tenants
@@ -217,10 +218,10 @@ paths:
           name: scope
           in: query
           schema:
-            type: string
             enum:
               - workspace
               - organization
+            type: string
             title: Scope
         - description: Number of settings per page
           name: page_size

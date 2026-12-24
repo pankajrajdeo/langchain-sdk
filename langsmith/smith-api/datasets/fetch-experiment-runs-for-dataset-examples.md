@@ -23,6 +23,8 @@ agent:
 > Returns a paginated page of dataset examples with runs from the requested experiments.
 Response uses the canonical `{items, next_cursor}` envelope.
 
+`example_filter` restricts the page to examples whose reference outputs match all of its conditions, matched like a run's output key filter, for example `{"outputs": [{"key": {"operator": "eq", "value": "shouldDelegate"}, "value": {"operator": "contains", "value": "true"}}]}`. It uses only the first 1000 matching examples, by example ID. It returns 400 when the dataset is too large to filter, and 503 when the filter takes too long to evaluate.
+
 Self-hosted deployments require LangSmith `v0.16` or later.
 
 ## OpenAPI
@@ -180,6 +182,7 @@ tags:
   - name: agents
     x-hidden: true
   - name: custom-apps
+  - name: custom_views
   - name: fleet orgs
   - name: fleet secrets
   - name: fleet tenants
@@ -205,6 +208,14 @@ paths:
         requested experiments.
 
         Response uses the canonical `{items, next_cursor}` envelope.
+
+        `example_filter` restricts the page to examples whose reference outputs
+        match all of its conditions, matched like a run's output key filter, for
+        example `{"outputs": [{"key": {"operator": "eq", "value":
+        "shouldDelegate"}, "value": {"operator": "contains", "value":
+        "true"}}]}`. It uses only the first 1000 matching examples, by example
+        ID. It returns 400 when the dataset is too large to filter, and 503 when
+        the filter takes too long to evaluate.
 
         Self-hosted deployments require LangSmith `v0.16` or later.
       parameters:
@@ -265,6 +276,12 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/shared.ProblemDetails'
+        '503':
+          description: Service Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/shared.ProblemDetails'
       security:
         - API Key: []
           Tenant ID: []
@@ -285,6 +302,23 @@ components:
             `cursor` is the opaque string from a previous response's
             `next_cursor`. Absent for the first page.
           type: string
+        example_filter:
+          description: >-
+            `example_filter` restricts the page to dataset examples whose
+            reference outputs
+
+            match all of its conditions, evaluated at the experiments' dataset
+            version
+
+            (optional). Examples without runs in the requested experiments are
+            left out.
+
+            Combined with `example_ids`, only examples in both are returned.
+            Only the first
+
+            1000 matching examples, by example ID, are used.
+          allOf:
+            - $ref: '#/components/schemas/datasets.ExampleFilter'
         example_ids:
           description: >-
             `example_ids` optionally restricts the page to these dataset example
@@ -364,6 +398,20 @@ components:
           type: string
         type:
           type: string
+    datasets.ExampleFilter:
+      type: object
+      required:
+        - outputs
+      properties:
+        outputs:
+          description: >-
+            `outputs` lists 1 to 20 conditions on the example's reference
+            outputs. An
+
+            example is kept only when it matches all of them.
+          type: array
+          items:
+            $ref: '#/components/schemas/datasets.ExampleOutputCondition'
     query.RunSelectField:
       type: string
       enum:
@@ -541,6 +589,35 @@ components:
           type: string
         run_id:
           type: string
+    datasets.ExampleOutputCondition:
+      type: object
+      properties:
+        key:
+          description: >-
+            `key` matches the key path. A condition with only `key` keeps
+            examples that
+
+            have a matching key.
+          allOf:
+            - $ref: '#/components/schemas/datasets.ExampleFilterKeyCondition'
+        value:
+          description: >-
+            `value` matches the value text. `contains` keeps examples with a
+            value that
+
+            contains the text, under a matching key when `key` is given.
+            `not_contains`
+
+            keeps examples where no value contains the text; with `key`, the
+            example
+
+            must have a matching key and no value under it may contain the text,
+            so
+
+            `{"labels": ["sales", "support"]}` fails "labels does not contain
+            support".
+          allOf:
+            - $ref: '#/components/schemas/datasets.ExampleFilterValueCondition'
     query.RunResponse:
       type: object
       properties:
@@ -824,6 +901,60 @@ components:
           type: string
           format: uuid
           example: 018e4c7e-a9fb-7ef0-a5b6-6ea3a82e9327
+    datasets.ExampleFilterKeyCondition:
+      type: object
+      required:
+        - operator
+        - value
+      properties:
+        operator:
+          description: >-
+            `operator` is how the key path is compared with `value`: `eq` is the
+            same
+
+            path, `neq` a different path, `contains` and `not_contains` test
+            whether the
+
+            path contains `value`, and `in` is any of the paths in `value`.
+          enum:
+            - eq
+            - neq
+            - contains
+            - not_contains
+            - in
+          allOf:
+            - $ref: '#/components/schemas/datasets.ExampleFilterKeyOperator'
+        value:
+          description: >-
+            `value` is a key path of 1 to 256 characters, such as
+            `shouldDelegate` or
+
+            `answer.text`. For `in`, it is an array of 1 to 100 key paths.
+    datasets.ExampleFilterValueCondition:
+      type: object
+      required:
+        - operator
+        - value
+      properties:
+        operator:
+          description: '`operator` is `contains` or `not_contains`.'
+          enum:
+            - contains
+            - not_contains
+          allOf:
+            - $ref: '#/components/schemas/datasets.ExampleFilterValueOperator'
+        value:
+          description: >-
+            `value` is the text to look for, 1 to 512 characters. A string value
+            is
+
+            searched without its quotes; other values are searched as JSON, such
+            as
+
+            `true` or `42`.
+          type: string
+          maxLength: 512
+          minLength: 1
     query.RunAttachmentURLs:
       type: object
       additionalProperties:
@@ -928,6 +1059,28 @@ components:
         - RunStatusPending
         - RunStatusInterrupted
         - RunStatusCancelled
+    datasets.ExampleFilterKeyOperator:
+      type: string
+      enum:
+        - eq
+        - neq
+        - contains
+        - not_contains
+        - in
+      x-enum-varnames:
+        - ExampleFilterKeyOperatorEq
+        - ExampleFilterKeyOperatorNeq
+        - ExampleFilterKeyOperatorContains
+        - ExampleFilterKeyOperatorNotContains
+        - ExampleFilterKeyOperatorIn
+    datasets.ExampleFilterValueOperator:
+      type: string
+      enum:
+        - contains
+        - not_contains
+      x-enum-varnames:
+        - ExampleFilterValueOperatorContains
+        - ExampleFilterValueOperatorNotContains
     query.RunFeedbackStat:
       type: object
       properties:

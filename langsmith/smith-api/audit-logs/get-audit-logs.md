@@ -185,6 +185,7 @@ tags:
   - name: agents
     x-hidden: true
   - name: custom-apps
+  - name: custom_views
   - name: fleet orgs
   - name: fleet secrets
   - name: fleet tenants
@@ -671,6 +672,7 @@ components:
         - update_agent_auth_settings
         - resolve_agent_auth_agent
         - create_agent_auth_app
+        - create_deployments_github_repository
         - mint_agent_access_token
         - exchange_workload_token
         - access_resource_with_oversight

@@ -121,7 +121,7 @@ The Simulator signals missing permissions without an error code:
 
 Now that you can send requests through the gateway, explore its other capabilities:
 
-* [Set a spend limit](llm-gateway-spend-policies.md): cap spend by organization, workspace, API key, or user.
+* [Set a spend limit](llm-gateway-spend-policies.md): cap spend for a scope such as a workspace or API key.
 * [Configure model routing](llm-gateway-fallbacks.md): set up backup models in the **Model Routing** tab.
 * [API formats](llm-gateway-api-formats.md): send Chat Completions, Messages, or Responses requests.
 * [Set up coding agents](llm-gateway-coding-agents.md): route Claude Code, Codex, Gemini CLI, or Deep Agents Code through the gateway.

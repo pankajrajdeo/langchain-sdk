@@ -293,6 +293,13 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/ToolKitLinkedServer'
+        source_servers:
+          description: >-
+            MCP servers and built-ins the selected tools and linked servers come
+            from.
+          type: array
+          items:
+            $ref: '#/components/schemas/ToolKitSourceServer'
         tool_count:
           description: >-
             Number of selected tools, not counting tools of servers linked
@@ -398,6 +405,17 @@ components:
         server_id:
           description: MCP server the tools come from.
           type: string
+    ToolKitSourceServer:
+      description: An MCP server or built-in a tool kit's tools come from.
+      type: object
+      properties:
+        builtin_server_key:
+          description: Built-in the tools come from.
+          type: string
+        server_id:
+          description: MCP server the tools come from.
+          type: string
+          format: uuid
     ToolKitTool:
       description: One tool selected in a tool kit.
       type: object

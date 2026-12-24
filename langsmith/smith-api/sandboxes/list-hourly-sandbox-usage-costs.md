@@ -177,6 +177,7 @@ tags:
   - name: agents
     x-hidden: true
   - name: custom-apps
+  - name: custom_views
   - name: fleet orgs
   - name: fleet secrets
   - name: fleet tenants
@@ -227,10 +228,10 @@ paths:
           name: resource_type
           in: query
           schema:
-            type: string
             enum:
               - SANDBOX
               - SNAPSHOT
+            type: string
             title: Resource Type
         - description: Resource UUID filter; repeat this parameter up to 100 times
           name: resource_ids
@@ -257,10 +258,10 @@ paths:
           name: granularity
           in: query
           schema:
-            type: string
             enum:
               - HOUR
               - RESOURCE
+            type: string
             default: HOUR
             title: Granularity
         - description: Opaque pagination cursor

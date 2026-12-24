@@ -140,7 +140,7 @@ To create a gateway alert:
 
 ## See also
 
-* [Spend policies](llm-gateway-spend-policies.md): cap spend for organizations, workspaces, users, and API keys.
+* [Spend policies](llm-gateway-spend-policies.md): cap spend for a scope such as an organization, workspace, or API key.
 * [Header-based policies](llm-gateway-header-policies.md): send the request headers that **Custom Dimension** groups by, and limit spend per header value.
 * [View LLM Gateway traces](llm-gateway-traces.md): inspect the individual requests behind the spend and charts.
 * [Monitor agents with dashboards](dashboards.md): build and configure custom dashboards.

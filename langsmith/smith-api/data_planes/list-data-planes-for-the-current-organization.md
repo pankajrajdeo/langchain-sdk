@@ -178,6 +178,7 @@ tags:
   - name: agents
     x-hidden: true
   - name: custom-apps
+  - name: custom_views
   - name: fleet orgs
   - name: fleet secrets
   - name: fleet tenants
@@ -213,10 +214,10 @@ paths:
           name: view
           in: query
           schema:
-            type: string
             enum:
               - FULL
               - SUMMARY
+            type: string
             default: FULL
             title: View
       responses:

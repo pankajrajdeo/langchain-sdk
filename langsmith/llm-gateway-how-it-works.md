@@ -55,7 +55,7 @@ A request uses the settings of the workspace that its API key belongs to. Each g
 * **Model routes**: Configured per workspace. A [model route](llm-gateway-fallbacks.md), including a model alias, applies only to requests from API keys in the workspace where you configure it.
 * **Traces**: Recorded in the workspace of the API key that made the request.
 * **Model configurations**: Created in a workspace or for the whole organization. Organization-scoped configurations read provider keys from organization secrets. See [Custom model configurations](llm-gateway-model-configurations.md).
-* **Policies**: Each [spend limit](llm-gateway-spend-policies.md), [rate limit](llm-gateway-rate-limit-policies.md), [model access policy](llm-gateway-model-access-policies.md), and [data policy](llm-gateway-data-policy.md) applies to the whole organization, one workspace, one user, or one API key.
+* **Policies**: Each [spend limit](llm-gateway-spend-policies.md), [rate limit](llm-gateway-rate-limit-policies.md), [model access policy](llm-gateway-model-access-policies.md), and [data policy](llm-gateway-data-policy.md) can apply at a scope such as the organization, a workspace, or an API key.
 
 ## Check availability
 
@@ -65,7 +65,7 @@ The gateway runs on:
 * [Bring your own cloud (BYOC)](byoc.md), where it runs inside your data plane so that model requests and their traces stay in your VPC
 * [Self-hosted](self-hosted.md) LangSmith
 
-All three use the same API formats, model IDs, policies, and tracing. Only the hostname and path prefix differ. On self-hosted LangSmith earlier than application version 0.18.9 (Helm chart versions before 0.18.0-rc.22), managing policies requires `organization:manage` instead of `organization:gateway:manage`.
+All three use the same API formats, model IDs, and tracing. The hostname and path prefix differ. On self-hosted LangSmith earlier than application version 0.18.9 (Helm chart versions before 0.18.0-rc.22), managing policies requires `organization:manage` instead of `organization:gateway:manage`.
 
 ### Use a regional gateway
 
@@ -92,7 +92,7 @@ On BYOC, replace the gateway hostname with your [data plane endpoint](byoc-usage
 | Anthropic Messages | `https://<data_plane_host>/gateway` | `POST /v1/messages` |
 | OpenAI Responses | `https://<data_plane_host>/gateway/v1` | `POST /responses` |
 
-Authenticate with an API key scoped to a workspace in that data plane, sent in any header listed in [Send the key](llm-gateway-authentication.md#send-the-key). Provider secrets, model IDs, policies, and tracing behave the same as on Cloud.
+Authenticate with an API key scoped to a workspace in that data plane, sent in any header listed in [Send the key](llm-gateway-authentication.md#send-the-key). Provider secrets, model IDs, and tracing work as on Cloud.
 
 > [!WARNING]
 >

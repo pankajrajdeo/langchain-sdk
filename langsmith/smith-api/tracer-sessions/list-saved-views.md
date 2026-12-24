@@ -177,6 +177,7 @@ tags:
   - name: agents
     x-hidden: true
   - name: custom-apps
+  - name: custom_views
   - name: fleet orgs
   - name: fleet secrets
   - name: fleet tenants
@@ -217,11 +218,11 @@ paths:
           name: type
           in: query
           schema:
-            type: string
             enum:
               - runs
               - threads
               - single_run
+            type: string
             title: Type
         - description: Views per page, 1 to 100. Defaults to 20.
           name: page_size

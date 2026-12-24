@@ -181,6 +181,7 @@ tags:
   - name: agents
     x-hidden: true
   - name: custom-apps
+  - name: custom_views
   - name: fleet orgs
   - name: fleet secrets
   - name: fleet tenants
@@ -273,9 +274,9 @@ paths:
           name: page_size
           in: query
           schema:
+            type: integer
             maximum: 100
             minimum: 1
-            type: integer
             title: Page Size
         - description: '`project_id` is the UUID of the tracing project that owns the trace.'
           name: project_id

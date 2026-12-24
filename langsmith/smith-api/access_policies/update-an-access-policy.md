@@ -177,6 +177,7 @@ tags:
   - name: agents
     x-hidden: true
   - name: custom-apps
+  - name: custom_views
   - name: fleet orgs
   - name: fleet secrets
   - name: fleet tenants
@@ -544,6 +545,10 @@ components:
         - snapshots:create
         - snapshots:delete
         - snapshots:update
+        - tool-kits:create
+        - tool-kits:delete
+        - tool-kits:read
+        - tool-kits:update
         - workspaces:access-control:assign-restricted
         - workspaces:credentials:manage
         - workspaces:credentials:read-metadata
@@ -729,6 +734,10 @@ components:
         - SnapshotsCreate
         - SnapshotsDelete
         - SnapshotsUpdate
+        - ToolKitsCreate
+        - ToolKitsDelete
+        - ToolKitsRead
+        - ToolKitsUpdate
         - WorkspacesAccessControlAssignRestricted
         - WorkspacesCredentialsManage
         - WorkspacesCredentialsReadMetadata

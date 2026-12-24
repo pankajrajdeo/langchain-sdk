@@ -1,13 +1,13 @@
 ---
 title: "langsmith/smith-api"
-description: "Index of 0 pages and 66 subdirectories under langsmith/smith-api."
+description: "Index of 0 pages and 67 subdirectories under langsmith/smith-api."
 category: "index"
 tags: [index, langsmith, smith-api]
 ---
 
 # langsmith/smith-api
 
-0 pages here, 657 pages including subdirectories.
+0 pages here, 662 pages including subdirectories.
 
 ## Directories
 
@@ -26,6 +26,7 @@ tags: [index, langsmith, smith-api]
 - [comments/](comments/_index.md) - 6 pages
 - [commits/](commits/_index.md) - 3 pages
 - [custom-apps/](custom-apps/_index.md) - 5 pages
+- [custom_views/](custom_views/_index.md) - 5 pages
 - [data_planes/](data_planes/_index.md) - 5 pages
 - [datasets/](datasets/_index.md) - 32 pages
 - [directories/](directories/_index.md) - 5 pages

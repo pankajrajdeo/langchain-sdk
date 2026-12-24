@@ -177,6 +177,7 @@ tags:
   - name: agents
     x-hidden: true
   - name: custom-apps
+  - name: custom_views
   - name: fleet orgs
   - name: fleet secrets
   - name: fleet tenants
@@ -276,7 +277,6 @@ paths:
           name: sort_by
           in: query
           schema:
-            type: string
             enum:
               - NAME
               - START_TIME
@@ -285,16 +285,17 @@ paths:
               - LATENCY_P50
               - LATENCY_P99
               - FEEDBACK
+            type: string
             default: START_TIME
             title: Sort By
         - description: Sort direction
           name: sort_order
           in: query
           schema:
-            type: string
             enum:
               - asc
               - desc
+            type: string
             default: desc
             title: Sort Order
         - description: Feedback key to sort by; required when sort_by is FEEDBACK
@@ -309,10 +310,10 @@ paths:
           name: sort_by_feedback_source
           in: query
           schema:
-            type: string
             enum:
               - RUN
               - SESSION
+            type: string
             title: Sort By Feedback Source
         - description: >-
             Only return experiments run against this dataset version (RFC 3339
