@@ -1,6 +1,6 @@
 ---
 title: "Delete a tool kit"
-description: "Deletes a tool kit; its MCP servers and user credentials are kept. Requires mcp-servers:delete for a workspace kit. Only the owner can delete a personal kit, with mcp-servers:create-personal or..."
+description: "Deletes a tool kit; its MCP servers and user credentials are kept. Requires tool-kits:delete or mcp-servers:delete for a workspace kit. Only the owner can delete a personal kit, with..."
 source: "https://docs.langchain.com/langsmith/tool-gateway-api/exposing-tools/delete-a-tool-kit"
 category: "docs"
 tags: [docs, langsmith, tool-gateway-api, exposing-tools, delete-a-tool-kit]
@@ -20,7 +20,7 @@ agent:
 
 # Delete a tool kit
 
-> Deletes a tool kit; its MCP servers and user credentials are kept. Requires mcp-servers:delete for a workspace kit. Only the owner can delete a personal kit, with mcp-servers:create-personal or mcp-servers:create. Returns 204 if the kit is already gone.
+> Deletes a tool kit; its MCP servers and user credentials are kept. Requires tool-kits:delete or mcp-servers:delete for a workspace kit. Only the owner can delete a personal kit, with mcp-servers:create-personal or mcp-servers:create. Returns 204 if the kit is already gone.
 
 ## OpenAPI
 
@@ -160,9 +160,10 @@ paths:
       summary: Delete a tool kit
       description: >-
         Deletes a tool kit; its MCP servers and user credentials are kept.
-        Requires mcp-servers:delete for a workspace kit. Only the owner can
-        delete a personal kit, with mcp-servers:create-personal or
-        mcp-servers:create. Returns 204 if the kit is already gone.
+        Requires tool-kits:delete or mcp-servers:delete for a workspace kit.
+        Only the owner can delete a personal kit, with
+        mcp-servers:create-personal or mcp-servers:create. Returns 204 if the
+        kit is already gone.
       operationId: deleteManagedToolsKit
       parameters:
         - description: Tool kit ID

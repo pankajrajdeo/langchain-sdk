@@ -1,6 +1,6 @@
 ---
 title: "Get a tool kit"
-description: "Returns a workspace tool kit or one of your personal tool kits, with its tools. Requires mcp-servers:read. Call as yourself."
+description: "Returns a workspace tool kit or one of your personal tool kits, with its tools. Requires tool-kits:read or mcp-servers:read. Call as yourself."
 source: "https://docs.langchain.com/langsmith/tool-gateway-api/exposing-tools/get-a-tool-kit"
 category: "docs"
 tags: [docs, langsmith, tool-gateway-api, exposing-tools, get-a-tool-kit]
@@ -20,7 +20,7 @@ agent:
 
 # Get a tool kit
 
-> Returns a workspace tool kit or one of your personal tool kits, with its tools. Requires mcp-servers:read. Call as yourself.
+> Returns a workspace tool kit or one of your personal tool kits, with its tools. Requires tool-kits:read or mcp-servers:read. Call as yourself.
 
 ## OpenAPI
 
@@ -160,7 +160,7 @@ paths:
       summary: Get a tool kit
       description: >-
         Returns a workspace tool kit or one of your personal tool kits, with its
-        tools. Requires mcp-servers:read. Call as yourself.
+        tools. Requires tool-kits:read or mcp-servers:read. Call as yourself.
       operationId: getManagedToolsKit
       parameters:
         - description: Tool kit ID

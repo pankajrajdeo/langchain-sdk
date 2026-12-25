@@ -1,6 +1,6 @@
 ---
 title: "Create a tool kit"
-description: "Creates a tool kit, a named set of tools served through one MCP endpoint. Requires mcp-servers:create for a workspace kit (the default), or mcp-servers:create-personal or mcp-servers:create for a..."
+description: "Creates a tool kit, a named set of tools served through one MCP endpoint. Requires tool-kits:create or mcp-servers:create for a workspace kit (the default), or mcp-servers:create-personal or..."
 source: "https://docs.langchain.com/langsmith/tool-gateway-api/exposing-tools/create-a-tool-kit"
 category: "docs"
 tags: [docs, langsmith, tool-gateway-api, exposing-tools, create-a-tool-kit]
@@ -20,7 +20,7 @@ agent:
 
 # Create a tool kit
 
-> Creates a tool kit, a named set of tools served through one MCP endpoint. Requires mcp-servers:create for a workspace kit (the default), or mcp-servers:create-personal or mcp-servers:create for a personal kit (scope personal). Call as yourself. A workspace kit links only workspace MCP servers and built-ins. A personal kit can also link your personal servers and is visible only to you. Send tools to pick single tools, servers to link every tool of a server (including tools it adds later, less exclude_tools), or both; a tool in both keeps its tools entry. Tool definitions of single tools are stored as you list them (not built-ins), so users who aren't connected still see the tools; a listing failure doesn't fail the write.
+> Creates a tool kit, a named set of tools served through one MCP endpoint. Requires tool-kits:create or mcp-servers:create for a workspace kit (the default), or mcp-servers:create-personal or mcp-servers:create for a personal kit (scope personal). Call as yourself. A workspace kit links only workspace MCP servers and built-ins. A personal kit can also link your personal servers and is visible only to you. Send tools to pick single tools, servers to link every tool of a server (including tools it adds later, less exclude_tools), or both; a tool in both keeps its tools entry. Tool definitions of single tools are stored as you list them (not built-ins), so users who aren't connected still see the tools; a listing failure doesn't fail the write.
 
 ## OpenAPI
 
@@ -160,13 +160,14 @@ paths:
       summary: Create a tool kit
       description: >-
         Creates a tool kit, a named set of tools served through one MCP
-        endpoint. Requires mcp-servers:create for a workspace kit (the default),
-        or mcp-servers:create-personal or mcp-servers:create for a personal kit
-        (scope personal). Call as yourself. A workspace kit links only workspace
-        MCP servers and built-ins. A personal kit can also link your personal
-        servers and is visible only to you. Send tools to pick single tools,
-        servers to link every tool of a server (including tools it adds later,
-        less exclude_tools), or both; a tool in both keeps its tools entry. Tool
+        endpoint. Requires tool-kits:create or mcp-servers:create for a
+        workspace kit (the default), or mcp-servers:create-personal or
+        mcp-servers:create for a personal kit (scope personal). Call as
+        yourself. A workspace kit links only workspace MCP servers and
+        built-ins. A personal kit can also link your personal servers and is
+        visible only to you. Send tools to pick single tools, servers to link
+        every tool of a server (including tools it adds later, less
+        exclude_tools), or both; a tool in both keeps its tools entry. Tool
         definitions of single tools are stored as you list them (not built-ins),
         so users who aren't connected still see the tools; a listing failure
         doesn't fail the write.

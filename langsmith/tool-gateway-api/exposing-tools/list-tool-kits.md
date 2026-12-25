@@ -1,6 +1,6 @@
 ---
 title: "List tool kits"
-description: "Lists the workspace's tool kits and your personal tool kits in ID order, which is creation order for kits created with POST. Requires mcp-servers:read. Call as yourself. Items omit tools; get a kit..."
+description: "Lists the workspace's tool kits and your personal tool kits in ID order, which is creation order for kits created with POST. Requires tool-kits:read or mcp-servers:read. Call as yourself. Items omit..."
 source: "https://docs.langchain.com/langsmith/tool-gateway-api/exposing-tools/list-tool-kits"
 category: "docs"
 tags: [docs, langsmith, tool-gateway-api, exposing-tools, list-tool-kits]
@@ -20,7 +20,7 @@ agent:
 
 # List tool kits
 
-> Lists the workspace's tool kits and your personal tool kits in ID order, which is creation order for kits created with POST. Requires mcp-servers:read. Call as yourself. Items omit tools; get a kit to see its tools.
+> Lists the workspace's tool kits and your personal tool kits in ID order, which is creation order for kits created with POST. Requires tool-kits:read or mcp-servers:read. Call as yourself. Items omit tools; get a kit to see its tools.
 
 ## OpenAPI
 
@@ -161,8 +161,8 @@ paths:
       description: >-
         Lists the workspace's tool kits and your personal tool kits in ID order,
         which is creation order for kits created with POST. Requires
-        mcp-servers:read. Call as yourself. Items omit tools; get a kit to see
-        its tools.
+        tool-kits:read or mcp-servers:read. Call as yourself. Items omit tools;
+        get a kit to see its tools.
       operationId: listManagedToolsKits
       parameters:
         - description: Items per page

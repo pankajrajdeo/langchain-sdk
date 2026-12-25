@@ -214,10 +214,10 @@ paths:
           name: view
           in: query
           schema:
+            type: string
             enum:
               - FULL
               - SUMMARY
-            type: string
             default: FULL
             title: View
       responses:
