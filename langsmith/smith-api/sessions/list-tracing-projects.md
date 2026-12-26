@@ -211,9 +211,9 @@ paths:
           style: form
           explode: true
           schema:
+            type: array
             items:
               type: string
-            type: array
             title: Id
         - description: Only return the project with this exact name
           name: name
@@ -233,9 +233,9 @@ paths:
           style: form
           explode: true
           schema:
+            type: array
             items:
               type: string
-            type: array
             title: Reference Dataset Id
         - description: Only return projects of these types
           name: type
@@ -243,13 +243,13 @@ paths:
           style: form
           explode: true
           schema:
+            type: array
             items:
               enum:
                 - PROJECT
                 - AGENT
                 - EXPERIMENT
               type: string
-            type: array
             title: Type
         - description: Only return projects tagged with all of these tag value IDs
           name: tag_value_id
@@ -257,9 +257,9 @@ paths:
           style: form
           explode: true
           schema:
+            type: array
             items:
               type: string
-            type: array
             title: Tag Value Id
         - description: JSON object the project metadata must contain
           name: metadata
@@ -362,9 +362,9 @@ paths:
           style: form
           explode: true
           schema:
+            type: array
             items:
               type: string
-            type: array
             title: Stats Select
         - description: Run filter expression that scopes the statistics
           name: stats_filter

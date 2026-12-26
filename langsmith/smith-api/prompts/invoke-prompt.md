@@ -210,7 +210,9 @@ paths:
             application/json:
               schema: {}
         '400':
-          description: The template format is not supported.
+          description: >-
+            The template format is not supported or the prompt template is
+            invalid.
           content:
             application/problem+json:
               schema:

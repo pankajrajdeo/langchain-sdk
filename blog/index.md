@@ -34,11 +34,11 @@ Thank you! Your submission has been received!Oops! Something went wrong while su
 
 ## How current models misbehave
 
-![Bagatur Askaryan](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b260dcd8e23d8cded9eff03_6b260da475c0cc00e98cfea3_bagatur-askaryan.png)Bagatur AskaryanDecember 23, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)25min![Everything you need to take an agent to production](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b2bf99fd663a99601e6b2e5_6b2bf95bdb548fe06a45114e_production-agent-cover.png)Agent ArchitectureLangSmith
+![Bagatur Askaryan](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b260dcd8e23d8cded9eff03_6b260da475c0cc00e98cfea3_bagatur-askaryan.png)Bagatur AskaryanDecember 23, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)27min![Everything you need to take an agent to production](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b2bf99fd663a99601e6b2e5_6b2bf95bdb548fe06a45114e_production-agent-cover.png)Agent ArchitectureLangSmith
 
 ## Everything you need to take an agent to production
 
-![Ishaan Lal](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b2ae0049b2f6f4a8fd29be5_6b2adfeed8b6350be7641a6d_ishaan-lal.png)Ishaan LalDecember 23, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)10min![How to build a company coding agent](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b2ae0198c75ba7db16cc108_6b2adf96a0e94db628fa930a_coding-agent-cover.png)Agent ArchitectureLangSmith
+![Ishaan Lal](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b2ae0049b2f6f4a8fd29be5_6b2adfeed8b6350be7641a6d_ishaan-lal.png)Ishaan LalDecember 23, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)13min![How to build a company coding agent](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b2ae0198c75ba7db16cc108_6b2adf96a0e94db628fa930a_coding-agent-cover.png)Agent ArchitectureLangSmith
 
 ## How to build a company coding agent
 
@@ -102,7 +102,7 @@ Try a broader term, or explore all posts.
 
 ![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69ce01ea562f8cc223cabf25_Frame%202147254328.svg)Thank you! Your submission has been received!Oops! Something went wrong while submitting the form.
 
-### See what your agent is really doing
+### Run, improve, and govern high performing agents
 
 LangSmith, our agent engineering platform, helps developers debug every agent decision, eval changes, and deploy in one click.
 

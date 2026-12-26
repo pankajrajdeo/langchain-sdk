@@ -254,10 +254,10 @@ paths:
           style: form
           explode: true
           schema:
+            type: array
             items:
               type: string
               format: uuid
-            type: array
             title: Id
         - description: Linked evaluator UUID
           name: evaluator_id
@@ -272,10 +272,10 @@ paths:
           style: form
           explode: true
           schema:
+            type: array
             items:
               type: string
               format: uuid
-            type: array
             title: Tag Value Id
         - description: Include backfill progress
           name: include_backfill_progress

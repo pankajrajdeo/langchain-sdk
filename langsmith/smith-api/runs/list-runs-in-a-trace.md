@@ -295,6 +295,7 @@ paths:
           style: form
           explode: true
           schema:
+            type: array
             items:
               enum:
                 - ID
@@ -345,7 +346,6 @@ paths:
                 - LS_USER_ID
                 - INSERTED_AT
               type: string
-            type: array
             title: Selects
       responses:
         '200':

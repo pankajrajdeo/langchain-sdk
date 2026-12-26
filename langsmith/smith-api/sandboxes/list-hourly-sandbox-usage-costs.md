@@ -239,9 +239,9 @@ paths:
           style: form
           explode: true
           schema:
+            type: array
             items:
               type: string
-            type: array
             title: Resource Ids
         - description: Maximum rows to return
           name: page_size

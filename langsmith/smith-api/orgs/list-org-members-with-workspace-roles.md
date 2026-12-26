@@ -234,9 +234,9 @@ paths:
           style: form
           explode: true
           schema:
+            type: array
             items:
               type: string
-            type: array
             title: Name Like
         - description: Glob filter on email; use * as wildcard (repeatable, matches any)
           name: email_like
@@ -244,9 +244,9 @@ paths:
           style: form
           explode: true
           schema:
+            type: array
             items:
               type: string
-            type: array
             title: Email Like
         - description: >-
             Glob filter on workspace name or ID; use * as wildcard (repeatable,
@@ -256,9 +256,9 @@ paths:
           style: form
           explode: true
           schema:
+            type: array
             items:
               type: string
-            type: array
             title: Workspace Name Like
         - description: >-
             Glob filter on organization role name; use * as wildcard
@@ -268,9 +268,9 @@ paths:
           style: form
           explode: true
           schema:
+            type: array
             items:
               type: string
-            type: array
             title: Organization Role Like
         - description: >-
             Glob filter on workspace role name; use * as wildcard (repeatable,
@@ -280,9 +280,9 @@ paths:
           style: form
           explode: true
           schema:
+            type: array
             items:
               type: string
-            type: array
             title: Workspace Role Like
         - description: >-
             Match any of up to four organization provisioning methods. SCIM also
@@ -292,6 +292,7 @@ paths:
           style: form
           explode: true
           schema:
+            type: array
             items:
               type: string
               enum:
@@ -299,7 +300,6 @@ paths:
                 - saml:jit
                 - oidc:jit
                 - sso_groups
-            type: array
             title: Provisioning Method
         - description: >-
             Match any SCIM group or visible organization User Group by name,
@@ -310,9 +310,9 @@ paths:
           style: form
           explode: true
           schema:
+            type: array
             items:
               type: string
-            type: array
             title: Group Like
       responses:
         '200':

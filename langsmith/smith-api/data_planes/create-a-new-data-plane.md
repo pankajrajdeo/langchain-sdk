@@ -566,6 +566,22 @@ components:
 
             group when the data plane is deleted.
           type: string
+        sandboxes_enabled:
+          description: >-
+            SandboxesEnabled deploys LangSmith sandboxes in the data plane.
+            Defaults
+
+            to false: an idle sandbox host is one node that runs all the time.
+          type: boolean
+        tier:
+          description: >-
+            Tier selects the initial size and availability of the data plane.
+            PROD adds a zone-redundant PostgreSQL standby where the region
+            supports it. DEV is smaller and not highly available. Defaults to
+            PROD. The tier applies only at creation and is not returned when the
+            data plane is read.
+          allOf:
+            - $ref: '#/components/schemas/data_planes.DataPlaneTier'
         vpc_cidr:
           description: >-
             VPCCIDR is the IPv4 range of the network that LangSmith creates: a
