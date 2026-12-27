@@ -25,12 +25,10 @@ A tracer implementation that records to LangChain endpoint.
 - [`get_runtime_environment()`](https://reference.langchain.com/python/langchain-core/tracers/langchain/get_runtime_environment)
 - [`dumpd()`](https://reference.langchain.com/python/langchain-core/tracers/langchain/dumpd)
 - [`add_usage()`](https://reference.langchain.com/python/langchain-core/tracers/langchain/add_usage)
-- [`run_construct()`](https://reference.langchain.com/python/langchain-core/tracers/langchain/run_construct)
-- [`run_to_dict()`](https://reference.langchain.com/python/langchain-core/tracers/langchain/run_to_dict)
 - [`log_error_once()`](https://reference.langchain.com/python/langchain-core/tracers/langchain/log_error_once)
 - [`wait_for_all_tracers()`](https://reference.langchain.com/python/langchain-core/tracers/langchain/wait_for_all_tracers)
 - [`get_client()`](https://reference.langchain.com/python/langchain-core/tracers/langchain/get_client)
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langchain/blob/f0045dbc252b419886ff706a934c87638a65538a/libs/core/langchain_core/tracers/langchain.py)
+[View source on GitHub](https://github.com/langchain-ai/langchain/blob/81934f246e3dc226f68f247e7c1b400cf7495d10/libs/core/langchain_core/tracers/langchain.py)

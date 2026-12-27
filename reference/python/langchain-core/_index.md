@@ -7,7 +7,7 @@ tags: [index, reference, python, langchain-core]
 
 # reference/python/langchain-core
 
-42 pages here, 3013 pages including subdirectories.
+42 pages here, 3002 pages including subdirectories.
 
 ## Directories
 
@@ -23,7 +23,7 @@ tags: [index, reference, python, langchain-core]
 - [chat_sessions/](chat_sessions/_index.md) - 3 pages
 - [cross_encoders/](cross_encoders/_index.md) - 2 pages
 - [decisions/](decisions/_index.md) - 72 pages
-- [document_loaders/](document_loaders/_index.md) - 31 pages
+- [document_loaders/](document_loaders/_index.md) - 30 pages
 - [documents/](documents/_index.md) - 33 pages
 - [embeddings/](embeddings/_index.md) - 16 pages
 - [env/](env/_index.md) - 1 page
@@ -46,7 +46,7 @@ tags: [index, reference, python, langchain-core]
 - [structured_query/](structured_query/_index.md) - 35 pages
 - [sys_info/](sys_info/_index.md) - 1 page
 - [tools/](tools/_index.md) - 89 pages
-- [tracers/](tracers/_index.md) - 197 pages
+- [tracers/](tracers/_index.md) - 187 pages
 - [utils/](utils/_index.md) - 138 pages
 - [vectorstores/](vectorstores/_index.md) - 73 pages
 - [version/](version/_index.md) - 1 page

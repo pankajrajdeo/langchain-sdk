@@ -16,4 +16,4 @@ Derivations of standard content blocks from LangChain v0 multimodal content.
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langchain/blob/f0045dbc252b419886ff706a934c87638a65538a/libs/core/langchain_core/messages/block_translators/langchain_v0.py)
+[View source on GitHub](https://github.com/langchain-ai/langchain/blob/81934f246e3dc226f68f247e7c1b400cf7495d10/libs/core/langchain_core/messages/block_translators/langchain_v0.py)

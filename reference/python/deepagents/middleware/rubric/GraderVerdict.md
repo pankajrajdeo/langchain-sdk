@@ -27,4 +27,4 @@ GraderVerdict = Literal['satisfied', 'needs_revision', 'failed']
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/a24a2dd8022bd6a37ed6aab753b13e1b724b0a66/libs/deepagents/deepagents/middleware/rubric.py#L66)
+[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/9785dcc2494de7daa4fa4bd70e5cc90749c38fe8/libs/deepagents/deepagents/middleware/rubric.py#L66)

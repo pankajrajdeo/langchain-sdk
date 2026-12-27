@@ -48,4 +48,4 @@ List of `Document` objects selected by maximal marginal relevance.
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langchain/blob/f0045dbc252b419886ff706a934c87638a65538a/libs/core/langchain_core/vectorstores/base.py#L660)
+[View source on GitHub](https://github.com/langchain-ai/langchain/blob/81934f246e3dc226f68f247e7c1b400cf7495d10/libs/core/langchain_core/vectorstores/base.py#L660)

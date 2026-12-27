@@ -274,9 +274,9 @@ paths:
           name: page_size
           in: query
           schema:
-            minimum: 1
             type: integer
             maximum: 100
+            minimum: 1
             title: Page Size
         - description: '`project_id` is the UUID of the tracing project that owns the trace.'
           name: project_id

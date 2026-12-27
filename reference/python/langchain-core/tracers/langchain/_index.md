@@ -1,13 +1,13 @@
 ---
 title: "reference/python/langchain-core/tracers/langchain"
-description: "Index of 11 pages and 1 subdirectory under reference/python/langchain-core/tracers/langchain."
+description: "Index of 9 pages and 1 subdirectory under reference/python/langchain-core/tracers/langchain."
 category: "index"
 tags: [index, reference, python, langchain-core, tracers, langchain]
 ---
 
 # reference/python/langchain-core/tracers/langchain
 
-11 pages here, 24 pages including subdirectories.
+9 pages here, 22 pages including subdirectories.
 
 ## Directories
 
@@ -23,6 +23,4 @@ tags: [index, reference, python, langchain-core, tracers, langchain]
 - [get_runtime_environment](get_runtime_environment.md) - Get information about the LangChain runtime environment.
 - [log_error_once](log_error_once.md) - Log an error once.
 - [logger](logger.md) - View source on GitHub
-- [run_construct](run_construct.md) - Construct run without validation, compatible with both Pydantic v1 and v2.
-- [run_to_dict](run_to_dict.md) - Convert run to dict, compatible with both Pydantic v1 and v2.
 - [wait_for_all_tracers](wait_for_all_tracers.md) - Wait for all tracers to finish.

@@ -1,28 +1,27 @@
 ---
 title: "reference/python/langchain-core/tracers"
-description: "Index of 13 pages and 14 subdirectories under reference/python/langchain-core/tracers."
+description: "Index of 13 pages and 13 subdirectories under reference/python/langchain-core/tracers."
 category: "index"
 tags: [index, reference, python, langchain-core, tracers]
 ---
 
 # reference/python/langchain-core/tracers
 
-13 pages here, 197 pages including subdirectories.
+13 pages here, 187 pages including subdirectories.
 
 ## Directories
 
-- [_compat/](_compat/_index.md) - 6 pages
 - [_streaming/](_streaming/_index.md) - 1 page
 - [base/](base/_index.md) - 33 pages
 - [context/](context/_index.md) - 6 pages
 - [core/](core/_index.md) - 6 pages
-- [evaluation/](evaluation/_index.md) - 16 pages
+- [evaluation/](evaluation/_index.md) - 15 pages
 - [event_stream/](event_stream/_index.md) - 18 pages
-- [langchain/](langchain/_index.md) - 24 pages
+- [langchain/](langchain/_index.md) - 22 pages
 - [log_stream/](log_stream/_index.md) - 43 pages
 - [memory_stream/](memory_stream/_index.md) - 1 page
 - [root_listeners/](root_listeners/_index.md) - 12 pages
-- [run_collector/](run_collector/_index.md) - 5 pages
+- [run_collector/](run_collector/_index.md) - 4 pages
 - [schemas/](schemas/_index.md) - 1 page
 - [stdout/](stdout/_index.md) - 12 pages
 

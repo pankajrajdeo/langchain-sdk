@@ -7,13 +7,13 @@ tags: [index, reference, python, langchain-core, document_loaders]
 
 # reference/python/langchain-core/document_loaders
 
-4 pages here, 31 pages including subdirectories.
+4 pages here, 30 pages including subdirectories.
 
 ## Directories
 
 - [base/](base/_index.md) - 10 pages
 - [blob_loaders/](blob_loaders/_index.md) - 2 pages
-- [langsmith/](langsmith/_index.md) - 15 pages
+- [langsmith/](langsmith/_index.md) - 14 pages
 
 ## Files
 

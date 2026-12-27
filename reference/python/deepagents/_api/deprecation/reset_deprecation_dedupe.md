@@ -39,4 +39,4 @@ reset_deprecation_dedupe(
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/a24a2dd8022bd6a37ed6aab753b13e1b724b0a66/libs/deepagents/deepagents/_api/deprecation.py#L83)
+[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/9785dcc2494de7daa4fa4bd70e5cc90749c38fe8/libs/deepagents/deepagents/_api/deprecation.py#L83)
