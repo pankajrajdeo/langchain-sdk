@@ -1,6 +1,6 @@
 ---
 title: "append_prompt_caching_middleware"
-description: "Append provider-specific prompt caching middleware."
+description: "Append lazy provider-specific prompt caching middleware."
 source: "https://reference.langchain.com/python/deepagents/graph/append_prompt_caching_middleware"
 category: "reference"
 tags: [reference, deepagents, graph, append_prompt_caching_middleware]
@@ -12,7 +12,7 @@ tags: [reference, deepagents, graph, append_prompt_caching_middleware]
 
 📖 [View in docs](https://reference.langchain.com/python/deepagents/middleware/_prompt_caching/append_prompt_caching_middleware)
 
-Append provider-specific prompt caching middleware.
+Append lazy provider-specific prompt caching middleware.
 
 ## Signature
 
@@ -24,4 +24,4 @@ append_prompt_caching_middleware(
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/9785dcc2494de7daa4fa4bd70e5cc90749c38fe8/libs/deepagents/deepagents/middleware/_prompt_caching.py#L138)
+[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/e01fa8682445afd1c7a383612f45fb20a25c6f33/libs/deepagents/deepagents/middleware/_prompt_caching.py#L221)

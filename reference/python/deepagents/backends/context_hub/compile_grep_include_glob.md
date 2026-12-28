@@ -14,9 +14,9 @@ tags: [reference, deepagents, backends, context_hub, compile_grep_include_glob]
 
 Compile a grep include-glob into a matcher with ripgrep-like semantics.
 
-Provides one shared include-glob behavior for every backend so the same
-`grep(..., glob=...)` call closely mirrors ripgrep for common include
-patterns, whether or not ripgrep is installed:
+Defines matching for backend `glob()` and for `grep(..., glob=...)` when
+filtering in Python. The native ripgrep path applies its own include filter,
+which can differ for leading dots and ignore files:
 
 - Patterns without a `/` match the basename at any depth.
 
@@ -35,11 +35,9 @@ A wildcard at the start of a pattern segment does not match a leading dot
 into dot-directories. A bare pattern is therefore *broader* than its `**/`
 form: `*.yml` matches `.github/workflows/ci.yml`, while `**/*.yml` does not.
 
-The segment does not have to start with `.` to match such a name, though.
-A leading `*` may match nothing, and whatever follows it can then match the
-dot: `*.env` matches `.env` as well as `prod.env`, and `*.venv/pyvenv.cfg`
-matches `.venv/pyvenv.cfg`. The `*` itself still cannot take the dot, so
-`*.py` does not match `.hidden.py`.
+To match a leading dot, start the pattern segment with a literal dot.
+For example, `*.env` matches `prod.env`, but use `.env` or `.*env` to
+match `.env`.
 
 Exclusion/negation patterns (a leading `!`) are not supported: the `!` is
 treated literally rather than inverting the match, so results for such
@@ -70,4 +68,4 @@ Predicate accepting a search-root-relative POSIX path; returns True when
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/9785dcc2494de7daa4fa4bd70e5cc90749c38fe8/libs/deepagents/deepagents/backends/utils.py#L251)
+[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/e01fa8682445afd1c7a383612f45fb20a25c6f33/libs/deepagents/deepagents/backends/utils.py#L251)

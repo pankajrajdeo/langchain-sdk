@@ -232,8 +232,8 @@ paths:
           name: user_id_prefix
           in: query
           schema:
-            type: string
             maxLength: 512
+            type: string
             title: User Id Prefix
       responses:
         '200':

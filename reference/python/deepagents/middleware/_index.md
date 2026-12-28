@@ -7,7 +7,7 @@ tags: [index, reference, python, deepagents, middleware]
 
 # reference/python/deepagents/middleware
 
-10 pages here, 392 pages including subdirectories.
+10 pages here, 395 pages including subdirectories.
 
 ## Directories
 
@@ -19,7 +19,7 @@ tags: [index, reference, python, deepagents, middleware]
 - [_skill_tools/](_skill_tools/_index.md) - 2 pages
 - [_state/](_state/_index.md) - 2 pages
 - [_tool_disclosure/](_tool_disclosure/_index.md) - 17 pages
-- [_utils/](_utils/_index.md) - 2 pages
+- [_utils/](_utils/_index.md) - 5 pages
 - [_video/](_video/_index.md) - 12 pages
 - [async_subagents/](async_subagents/_index.md) - 60 pages
 - [filesystem/](filesystem/_index.md) - 86 pages

@@ -22,4 +22,4 @@ MAX_VIDEO_OUTPUT_HEIGHT: Final = 1080
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/9785dcc2494de7daa4fa4bd70e5cc90749c38fe8/libs/deepagents/deepagents/middleware/_video.py#L73)
+[View source on GitHub](https://github.com/langchain-ai/deepagents/blob/e01fa8682445afd1c7a383612f45fb20a25c6f33/libs/deepagents/deepagents/middleware/_video.py#L73)

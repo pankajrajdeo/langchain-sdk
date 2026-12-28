@@ -16,7 +16,7 @@ tags: [index, reference, python, deepagents, graph]
 ## Files
 
 - [DeepAgentState](DeepAgentState.md) - AgentState with DeltaChannel on messages to reduce checkpoint growth from O(N²) to O(N).
-- [append_prompt_caching_middleware](append_prompt_caching_middleware.md) - Append provider-specific prompt caching middleware.
+- [append_prompt_caching_middleware](append_prompt_caching_middleware.md) - Append lazy provider-specific prompt caching middleware.
 - [create_deep_agent](create_deep_agent.md) - Create a deep agent.
 - [create_summarization_middleware](create_summarization_middleware.md) - Create a Deep Agents SummarizationMiddleware with model-aware defaults.
 - [get_default_model](get_default_model.md) - Get the default model for Deep Agents.

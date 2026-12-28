@@ -11,9 +11,9 @@ tags: [index, reference, python, deepagents, middleware, prompt_caching]
 
 ## Directories
 
-- [_LazyAnthropicPromptCachingMiddleware/](_LazyAnthropicPromptCachingMiddleware/_index.md) - 3 pages
+- [_LazyPromptCachingMiddleware/](_LazyPromptCachingMiddleware/_index.md) - 3 pages
 
 ## Files
 
-- [append_prompt_caching_middleware](append_prompt_caching_middleware.md) - Append provider-specific prompt caching middleware.
+- [append_prompt_caching_middleware](append_prompt_caching_middleware.md) - Append lazy provider-specific prompt caching middleware.
 - [logger](logger.md) - View source on GitHub
