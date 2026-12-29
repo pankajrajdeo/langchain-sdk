@@ -276,6 +276,8 @@ components:
           type: string
         last_used_at:
           type: string
+        revoked_at:
+          type: string
         short_token:
           type: string
         updated_at:

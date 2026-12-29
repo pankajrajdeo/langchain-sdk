@@ -252,8 +252,8 @@ paths:
           name: max_start_time
           in: query
           schema:
-            format: date-time
             type: string
+            format: date-time
             title: Max Start Time
         - description: >-
             `min_start_time` is the optional inclusive lower bound for run
@@ -262,8 +262,8 @@ paths:
           name: min_start_time
           in: query
           schema:
-            format: date-time
             type: string
+            format: date-time
             title: Min Start Time
         - example: 20
           description: >-
@@ -274,8 +274,8 @@ paths:
           name: page_size
           in: query
           schema:
-            minimum: 1
             type: integer
+            minimum: 1
             maximum: 100
             title: Page Size
         - description: '`project_id` is the UUID of the tracing project that owns the trace.'
@@ -295,6 +295,7 @@ paths:
           style: form
           explode: true
           schema:
+            type: array
             items:
               enum:
                 - ID
@@ -345,7 +346,6 @@ paths:
                 - LS_USER_ID
                 - INSERTED_AT
               type: string
-            type: array
             title: Selects
       responses:
         '200':

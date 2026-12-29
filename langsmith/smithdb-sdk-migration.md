@@ -281,11 +281,16 @@ Every SDK method and API endpoint below is deprecated and stops working on the r
 | - | - | - |
 | `POST /runs/query` | `POST /api/v2/runs/query` | [Query runs](smithdb-sdk-migration-query-runs.md) |
 | `GET /runs/{run_id}` | `GET /api/v2/runs/{run_id}` | [Retrieve runs](smithdb-sdk-migration-runs.md) |
+| `GET /traces/{trace_id}/runs` | `GET /api/v2/traces/{trace_id}/runs` | [Traces](smithdb-sdk-migration-traces.md#traces-list-runs) |
 | `POST /runs/group` | `POST /api/v2/threads/query` | [Threads](smithdb-sdk-migration-threads.md) |
 | `GET /runs/{run_id}/share` | `GET /api/v2/runs/{run_id}?selects=SHARE_URL` | [Feedback and sharing](smithdb-sdk-migration-feedback.md) |
 | `PUT /runs/{run_id}/share` | `POST /api/v2/runs/{run_id}/share` | [Feedback and sharing](smithdb-sdk-migration-feedback.md) |
 | `DELETE /runs/{run_id}/share` | `DELETE /api/v2/runs/{trace_id}/share` (takes the trace ID) | [Feedback and sharing](smithdb-sdk-migration-feedback.md) |
 | `POST /datasets/{dataset_id}/runs` | `POST /api/v2/datasets/{dataset_id}/experiment-runs` | [Dataset experiment runs](smithdb-sdk-migration-experiments.md) |
+| `POST /public/{share_token}/examples/runs` | `POST /api/v2/datasets/public/{share_token}/experiment-runs` | [Dataset experiment runs](smithdb-sdk-migration-experiments.md#shared-datasets) |
+| `POST /public/{share_token}/datasets/runs/query` | `POST /api/v1/platform/public/{share_token}/datasets/runs/v2/query` | [Dataset experiment runs](smithdb-sdk-migration-experiments.md#shared-datasets) |
+| `GET /public/{share_token}/datasets/runs/{run_id}` | `POST /api/v1/platform/public/{share_token}/datasets/runs/v2/query` with `ids` | [Dataset experiment runs](smithdb-sdk-migration-experiments.md#shared-datasets) |
+| `GET /public/{share_token}/run` | `POST /api/v2/public/{share_token}/runs/query`. It returns every run in the trace. The root run has `is_root: true`. | [Feedback and sharing](smithdb-sdk-migration-feedback.md) |
 | `GET /public/{share_token}/run/{run_id}` | `GET /api/v2/public/{share_token}/run/{run_id}` | [Feedback and sharing](smithdb-sdk-migration-feedback.md) |
 | `POST /public/{share_token}/runs/query` | `POST /api/v2/public/{share_token}/runs/query` | [Feedback and sharing](smithdb-sdk-migration-feedback.md) |
 

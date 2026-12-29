@@ -22,6 +22,9 @@ agent:
 
 > Get runs in projects run over a dataset that has been shared.
 
+Deprecated: use
+POST /api/v1/platform/public/{share_token}/datasets/runs/v2/query.
+
 ## OpenAPI
 
 **/langsmith/langsmith-platform-openapi.json post /api/v1/public/{share_token}/datasets/runs/query**
@@ -198,7 +201,11 @@ paths:
       tags:
         - public
       summary: Query shared dataset runs
-      description: Get runs in projects run over a dataset that has been shared.
+      description: |-
+        Get runs in projects run over a dataset that has been shared.
+
+        Deprecated: use
+        POST /api/v1/platform/public/{share_token}/datasets/runs/v2/query.
       operationId: >-
         query_shared_dataset_runs_api_v1_public__share_token__datasets_runs_query_post
       parameters:
@@ -228,6 +235,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/HTTPValidationError'
+      deprecated: true
 components:
   schemas:
     BodyParamsForRunSchema:

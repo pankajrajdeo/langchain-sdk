@@ -218,9 +218,9 @@ paths:
           style: form
           explode: true
           schema:
+            type: array
             items:
               type: string
-            type: array
             title: Action Target
         - description: >-
             The next_cursor value from the previous page. Omit it for the first
@@ -282,9 +282,9 @@ paths:
           style: form
           explode: true
           schema:
+            type: array
             items:
               type: string
-            type: array
             title: Session Id
         - description: Only rules on projects with any of these tag value IDs.
           name: tag_value_id
@@ -292,9 +292,9 @@ paths:
           style: form
           explode: true
           schema:
+            type: array
             items:
               type: string
-            type: array
             title: Tag Value Id
       responses:
         '200':

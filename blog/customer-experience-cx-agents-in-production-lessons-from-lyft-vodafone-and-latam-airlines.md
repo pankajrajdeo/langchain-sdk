@@ -63,31 +63,31 @@ As the platform became easier to use, prompt and evaluation quality started to b
 
 Lyft built an evaluation flywheel that connects development and production. Before launch, the team runs simulated, multi-turn conversations in which an LLM role-plays the customer against the agent. Each simulation is defined around a task, user persona, and environment that reflects what the agent is likely to encounter in production. The resulting trajectory can be evaluated using a combination of code-based assertions and LLM judges, including whether the agent granted the correct concession, escalated appropriately, or resolved the issue within the expected number of turns.
 
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a714a62bdc07f789825f3ab_Offline%20Simulation%20Eval%20%E2%80%94%20Guide%20Header%402x%201.png)
+![__wf_reserved_inherit](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a714a62bdc07f789825f3ab_Offline%20Simulation%20Eval%20%E2%80%94%20Guide%20Header%402x%201.png)
 
 The diversity of those offline scenarios is important. Lyft uses offline evaluation as a launch gate, allowing the team to move quickly without treating real customers as test cases. An agent only progresses toward production when it meets the required quality threshold.
 
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a714a7bf98dbc2e0f60797f_Dev%20%E2%86%92%20Production%20Lifecycle%402x%201.png)
+![__wf_reserved_inherit](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a714a7bf98dbc2e0f60797f_Dev%20%E2%86%92%20Production%20Lifecycle%402x%201.png)
 
 The team learned early on that generic evaluation metrics weren’t enough. Initial measures such as response helpfulness, conversation naturalness, tool-use appropriateness, and conversation completeness produced scores, but didn’t tell the team what to change.
 
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a714a8d061c8e36f0c7fd2a_Average%20Score%20by%20Metric%20%E2%80%94%20Chart%402x%201.png)
+![__wf_reserved_inherit](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a714a8d061c8e36f0c7fd2a_Average%20Score%20by%20Metric%20%E2%80%94%20Chart%402x%201.png)
 
 Lyft instead worked with operations and quality experts to build narrow, behavior-specific rubrics based on how support interactions should actually unfold. The team also moved from broad scalar scores to simpler pass-or-fail outcomes.
 
 For example, an education rubric checks whether the agent provides useful educational content when it can solve the issue, but escalates once it becomes clear that it cannot. The agent fails if it repeats the same education too many times, escalates before making a reasonable attempt to help, or includes a factual error.
 
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a714aa31d5773e92a76c8db_Education%20Rubric%20%E2%80%94%20Card%402x%201.png)
+![__wf_reserved_inherit](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a714aa31d5773e92a76c8db_Education%20Rubric%20%E2%80%94%20Card%402x%201.png)
 
 A separate escalation rubric defines the expected behavior when a user asks for a human. The agent should push back once, then escalate after a repeated request. It fails if it escalates immediately, refuses to escalate after the second request, escalates before providing necessary information, or continues for several turns after it is clear that it cannot help.
 
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a714aae42d016cbd709d270_Escalation%20Rubric%20%E2%80%94%20Card%402x%201.png)
+![__wf_reserved_inherit](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a714aae42d016cbd709d270_Escalation%20Rubric%20%E2%80%94%20Card%402x%201.png)
 
 These rubrics are more useful than generic quality scores because each failure points toward a specific product, prompt, or workflow change.
 
 Lyft also calibrates its LLM judges against human reviewers. The team collects human labels and iterates on each judge until it achieves a sufficiently high agreement rate. This gives the team confidence that automated scores reflect the standards its operations and quality teams would apply themselves.
 
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a714a0e8f7394aaec5e09a0_Golden%20Dataset%20%E2%86%92%20Alignment%20Process%402x%201.png)
+![__wf_reserved_inherit](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a714a0e8f7394aaec5e09a0_Golden%20Dataset%20%E2%86%92%20Alignment%20Process%402x%201.png)
 
 The simulated user requires the same level of calibration. Lyft’s first LLM-generated customers were too articulate, patient, and cooperative, producing offline pass rates above 90% that did not reflect production behavior. Real users often write in fragments, omit context, repeat themselves, or arrive with a specific goal such as securing a refund or bypassing the agent.
 
@@ -111,11 +111,11 @@ That would make it possible to regression-test every prompt change, compare mode
 
 Over time, Lyft also sees these traces becoming more than evaluation data. Successful trajectories can become supervised fine-tuning examples. The longer-term goal is for production feedback to improve not only the prompts and workflows around the model, but also the model itself.
 
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a714ac7f88c41e60d8f5650_Dev%20%E2%86%92%20Production%20Lifecycle%20v2%20(Eval%20Harness%20%2B%20Model%20Training)%402x%201.png)
+![__wf_reserved_inherit](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a714ac7f88c41e60d8f5650_Dev%20%E2%86%92%20Production%20Lifecycle%20v2%20(Eval%20Harness%20%2B%20Model%20Training)%402x%201.png)
 
 The broader lesson from Lyft is that opening agent development to more people does not eliminate the need for rigor, but it shifts that rigor into the systems surrounding prompt creation, evaluation, and production feedback. The self-serve platform makes agents faster to build, while the eval flywheel makes them safe to ship and steadily better over time.
 
-Learn more: Lyft User Story ([Blog](https://www.langchain.com/blog/lyft-built-a-self-serve-ai-agent-platform-for-customer-support-with-langgraph-and-langsmith)), Lyft Interrupt Talk ([YouTube](https://www.youtube.com/watch?v=UVeeNW_z068))
+Learn more: Lyft User Story ([Blog](https://www.langchain.com/blog/lyft-built-a-self-serve-ai-agent-platform-for-customer-support-with-langgraph-and-langsmith)), Lyft Interrupt Talk ([YouTube](https://www.youtube.com/watch?v=UVeeNW_z068)), [Lyft Customer Video](https://www.youtube.com/watch?v=M9BMTC8o9-w) (YouTube)
 
 ### Fastweb + Vodafone: Two agents driving Customer Experience
 
@@ -135,7 +135,7 @@ Super TOBi is the agentic evolution of Fastweb + Vodafone’s existing chatbot. 
 
 The system has achieved a 90% correctness rate, an 82% resolution rate, and a Customer Effort Score of 5.2 out of 7, helping reduce response times and transfers to human operators.
 
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a714aefeec9cb9d8d2b3940_Agent%20Architecture%20%E2%80%94%20LangSmith%20Tracing%402x%201.png)
+![__wf_reserved_inherit](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a714aefeec9cb9d8d2b3940_Agent%20Architecture%20%E2%80%94%20LangSmith%20Tracing%402x%201.png)
 
 Its architecture is organized around two types of LangGraph agents: a *Supervisor* and a set of specialized *Use Case* agents.
 
@@ -147,7 +147,7 @@ Some Use Case agents can also return structured action tags rather than only nat
 
 This allows Super TOBi to move beyond answering questions. It can plan and execute the steps required to resolve a request, combining dialogue, data retrieval, API calls, and transactional actions within the same interaction.
 
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a714c141399fc5dd9151686_LLMCompiler%20Workflow%20Timeline%402x%201.png)
+![__wf_reserved_inherit](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a714c141399fc5dd9151686_LLMCompiler%20Workflow%20Timeline%402x%201.png)
 
 *Super Agent*
 
@@ -159,7 +159,7 @@ Business specialists begin by documenting troubleshooting and informational proc
 
 The resulting content is stored in Neo4j as a knowledge graph, where procedural steps are linked to their conditions, actions, and supporting APIs. A CI/CD pipeline handles validation and deployment, allowing updated procedures to reach production within hours and without downtime.
 
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a714b21c651a4e7b9757b80_ETL%20Pipeline%20%E2%86%92%20Neo4j%402x%201.png)
+![__wf_reserved_inherit](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a714b21c651a4e7b9757b80_ETL%20Pipeline%20%E2%86%92%20Neo4j%402x%201.png)
 
 When a consultant submits a request, a LangGraph Supervisor first determines whether it matches a structured troubleshooting procedure or requires an open-ended answer. CRM data is injected at this stage so the system can identify the correct customer and tailor the response to their context.
 
@@ -167,7 +167,7 @@ For troubleshooting and fault-isolation requests, the Supervisor activates a pro
 
 Open-ended questions about company knowledge follow a different path. These are routed to a hybrid retrieval pipeline that combines a vector store with the Neo4j knowledge graph. The vector store retrieves a broad set of relevant passages, while the knowledge graph grounds the answer in the correct business context, adds source citations, and helps ensure the response follows company policy.
 
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a714afb447b938c54579b25_Agent%20Architecture%20v2%20%E2%80%94%20Dual%20Use%20Case%402x%201.png)
+![__wf_reserved_inherit](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a714afb447b938c54579b25_Agent%20Architecture%20v2%20%E2%80%94%20Dual%20Use%20Case%402x%201.png)
 
 #### Agent monitoring
 
@@ -208,13 +208,13 @@ Concierge lives in the LATAM app, where it helps passengers find flights, explor
 
 The Concierge agent is built on** LangGraph** using a tool-per-agent architecture. A supervisor remains in control of the conversation and delegates work to specialists for flights, bookings, destinations, activities, insurance, trip planning, and customer care. Each specialist returns what it finds, while the supervisor synthesizes the information and formats the final response for the passenger.
 
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a714b591dff583d3253d205_Supervisor%20Fan-out%20%E2%80%94%20Travel%20Agents%402x%20(1)%201.png)
+![__wf_reserved_inherit](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a714b591dff583d3253d205_Supervisor%20Fan-out%20%E2%80%94%20Travel%20Agents%402x%20(1)%201.png)
 
 This was not LATAM’s original design; Concierge initially used a triage agent that classified each request and handed control directly to the appropriate specialist. Each specialist then produced its own structured output, with its own schema and formatter prompt.
 
 The system worked, but production traces in LangSmith showed that it was repeatedly structuring information even when no downstream component required it. LATAM measured roughly 15% overhead in latency and token consumption from this pattern.
 
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a714b081399fc5dd914d6ee_Before%20%E2%80%94%20Multi-hop%20LLM%20Chain%402x%201.png)
+![__wf_reserved_inherit](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a714b081399fc5dd914d6ee_Before%20%E2%80%94%20Multi-hop%20LLM%20Chain%402x%201.png)
 
 The team redesigned the architecture so the supervisor remained in control and structured the output only once, immediately before returning the final response. The change preserved output quality while reducing cost by around 15%. While this inefficiency was difficult to spot in an aggregate dashboard, it became clear when the team examined individual traces.
 
@@ -232,7 +232,7 @@ Compass is an ontology-driven pipeline that turns unstructured sources (agent co
 
 The pipeline has three main stages. A parser prepares multimodal inputs for the model. A mapper uses Gemini to identify the entities and relationships defined by a domain-specific ontology. A modeler then writes that information into a knowledge graph. An ontology registry defines what the system should extract for each domain, while an evaluation layer measures the quality of the resulting semantic extractions.
 
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a714b6c53cce7044f57780f_Pipeline%20%E2%80%94%20Parser%20_%20Mapper%20_%20Modeler%402x%201.png)
+![__wf_reserved_inherit](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a714b6c53cce7044f57780f_Pipeline%20%E2%80%94%20Parser%20_%20Mapper%20_%20Modeler%402x%201.png)
 
 The same underlying pipeline can support very different use cases simply by changing the ontology. For UX research, the ontology might define pain points, feature requests, and user segments. For legal contracts, it might define parties, clauses, obligations, and expiration dates.
 
@@ -252,7 +252,7 @@ The team instead moved to BigQuery Graph, keeping the knowledge graph alongside 
 
 Compass is now beginning to connect signals across the passenger journey. Concierge contributes information about intent, destination, travel companions, and preferences before a trip. Contact-center conversations add issue types, resolutions, channels, policies, and follow-up actions during the day of travel. Future post-trip and next-trip interactions can add further context without requiring a new processing pipeline.
 
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a714bddf88c41e60d8f8c28_Concierge%20%2B%20Contact%20Center%20%3D%20Knowledge%20Graph%402x%201.png)
+![__wf_reserved_inherit](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a714bddf88c41e60d8f8c28_Concierge%20%2B%20Contact%20Center%20%3D%20Knowledge%20Graph%402x%201.png)
 
 The result is a shared graph in which every agent conversation contributes new knowledge and every agent can benefit from what the others learn. Agents interact with passengers, **LangSmith **shows what is and is not working, and Compass extracts structured intelligence from the resulting conversation corpus. That intelligence can then improve the agents and uncover opportunities beyond the original interaction.
 

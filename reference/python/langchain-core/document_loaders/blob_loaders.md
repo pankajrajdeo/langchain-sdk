@@ -19,4 +19,4 @@ addition, content loading code should provide a lazy loading interface by defaul
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langchain/blob/81934f246e3dc226f68f247e7c1b400cf7495d10/libs/core/langchain_core/document_loaders/blob_loaders.py)
+[View source on GitHub](https://github.com/langchain-ai/langchain/blob/a561b67a812d4c5d4fb6fc2a108e7da8d6a1c68e/libs/core/langchain_core/document_loaders/blob_loaders.py)

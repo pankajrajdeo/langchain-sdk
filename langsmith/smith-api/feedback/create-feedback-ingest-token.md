@@ -253,6 +253,24 @@ components:
           type: string
           format: uuid
           title: Run Id
+        session_id:
+          anyOf:
+            - type: string
+              format: uuid
+            - type: 'null'
+          title: Session Id
+          description: >-
+            The ID of the tracing project (session) that contains run_id. If
+            omitted, submitting feedback with the token can fail for older runs.
+        start_time:
+          anyOf:
+            - type: string
+              format: date-time
+            - type: 'null'
+          title: Start Time
+          description: >-
+            The start time of run_id, as an ISO 8601 timestamp. Used with
+            session_id to find the run faster.
         feedback_key:
           type: string
           title: Feedback Key

@@ -828,6 +828,7 @@ components:
         - create_redaction_rule
         - update_redaction_rule
         - delete_redaction_rule
+        - update_redaction_settings
         - create_insights_job
         - create_insights_job_config
         - update_insights_job_config
@@ -1595,6 +1596,11 @@ components:
           description: >-
             Agent access token the request minted. The entry is written to the
             org of the agent the token names.
+        federated_agent_access_token:
+          anyOf:
+            - $ref: '#/components/schemas/AuditLogFederatedAgentAccessToken'
+            - type: 'null'
+          description: Token minted for a federated agent environment.
         sandbox_cluster:
           anyOf:
             - $ref: '#/components/schemas/AuditLogSandboxCluster'
@@ -1732,9 +1738,6 @@ components:
         ls_env:
           type: string
           title: Ls Env
-        ls_deployment_id:
-          type: string
-          title: Ls Deployment Id
         ls_proof:
           type: string
           title: Ls Proof
@@ -1742,8 +1745,6 @@ components:
           type: string
           title: Ls User Id
           description: User the agent acts for, not the actor of the mint.
-        ls_trigger:
-          $ref: '#/components/schemas/AuditLogAgentAccessTokenTrigger'
         aud:
           type: string
           title: Aud
@@ -1754,19 +1755,71 @@ components:
           type: string
           format: date-time
           title: Exp
+        ls_deployment_id:
+          type: string
+          title: Ls Deployment Id
+        ls_trigger:
+          $ref: '#/components/schemas/AuditLogAgentAccessTokenTrigger'
       type: object
       required:
         - sub
         - ls_agent_id
         - ls_agent_uuid
         - ls_env
-        - ls_deployment_id
         - ls_proof
         - aud
         - jti
         - exp
+        - ls_deployment_id
       title: AuditLogAgentAccessToken
       description: Claims of a minted agent access token. Never the token itself.
+    AuditLogFederatedAgentAccessToken:
+      properties:
+        sub:
+          type: string
+          title: Sub
+        ls_agent_id:
+          type: string
+          title: Ls Agent Id
+        ls_agent_uuid:
+          type: string
+          title: Ls Agent Uuid
+        ls_env:
+          type: string
+          title: Ls Env
+        ls_proof:
+          type: string
+          title: Ls Proof
+        ls_user_id:
+          type: string
+          title: Ls User Id
+          description: User the agent acts for, not the actor of the mint.
+        aud:
+          type: string
+          title: Aud
+        jti:
+          type: string
+          title: Jti
+        exp:
+          type: string
+          format: date-time
+          title: Exp
+        ls_agent_environment_id:
+          type: string
+          title: Ls Agent Environment Id
+      type: object
+      required:
+        - sub
+        - ls_agent_id
+        - ls_agent_uuid
+        - ls_env
+        - ls_proof
+        - aud
+        - jti
+        - exp
+        - ls_agent_environment_id
+      title: AuditLogFederatedAgentAccessToken
+      description: Claims of a token minted for a federated agent without a deployment.
     AuditLogSandboxCluster:
       properties:
         name:
@@ -1823,6 +1876,15 @@ components:
         ls_env:
           type: string
           title: Ls Env
+        ls_service_account_id:
+          type: string
+          title: Ls Service Account Id
+        ls_federation_rule_id:
+          type: string
+          title: Ls Federation Rule Id
+        ls_user_id:
+          type: string
+          title: Ls User Id
       type: object
       required:
         - outcome

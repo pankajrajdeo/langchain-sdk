@@ -218,10 +218,10 @@ paths:
           name: scope
           in: query
           schema:
+            type: string
             enum:
               - workspace
               - organization
-            type: string
             title: Scope
         - description: Number of settings per page
           name: page_size

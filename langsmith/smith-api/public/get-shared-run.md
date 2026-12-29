@@ -22,6 +22,11 @@ agent:
 
 > Get the shared run.
 
+Deprecated: use POST /api/v2/public/{share_token}/runs/query with ID,
+START_TIME and IS_ROOT in selects to find the root run. For its full inputs
+and outputs, then call GET /api/v2/public/{share_token}/run/{run_id} with that
+start_time, and INPUTS and OUTPUTS in selects.
+
 ## OpenAPI
 
 **/langsmith/langsmith-platform-openapi.json get /api/v1/public/{share_token}/run**
@@ -198,7 +203,18 @@ paths:
       tags:
         - public
       summary: Get shared run
-      description: Get the shared run.
+      description: >-
+        Get the shared run.
+
+        Deprecated: use POST /api/v2/public/{share_token}/runs/query with ID,
+
+        START_TIME and IS_ROOT in selects to find the root run. For its full
+        inputs
+
+        and outputs, then call GET /api/v2/public/{share_token}/run/{run_id}
+        with that
+
+        start_time, and INPUTS and OUTPUTS in selects.
       operationId: get_shared_run_api_v1_public__share_token__run_get
       parameters:
         - name: share_token
@@ -228,6 +244,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/HTTPValidationError'
+      deprecated: true
 components:
   schemas:
     RunPublicSchema:

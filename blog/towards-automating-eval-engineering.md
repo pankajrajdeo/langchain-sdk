@@ -18,13 +18,13 @@ The skill inspects how an agent is structured, mines patterns from traces if ava
 
 ## Building the Environment & Task
 
-The skill first reads the repository and maps the agent surface including prompts, models, tools, skills, hooks, etc. It also identifies the data and services that back those behaviors such such as API calls.
+The skill first reads the repository and maps the agent surface including prompts, models, tools, skills, hooks, etc. It also identifies the data and services that back those behaviors such as API calls.
 
 Users can also point the agent to traces which can be retrieved using tools like the `langsmith-cli.` Traces show how tools behave in practice such as their arguments, results, and errors. These observed contracts help the skill reproduce relevant production behavior in a controlled environment.
 
-Crawling the repo and traces gives the agent knowledge of a which abilities are important for the agent as it proposes eval tasks. We found that **interviewing the user,** leads to much better eval acceptance than one-shot generation. The user chooses from the proposed eval directions, and gives guidance on questions such as which tools & dependencies should run live or need to be simulated. For example, tool calls that incur costs or require writes to production can be simulated instead of being run on every eval invocation.
+Crawling the repo and traces gives the agent knowledge of which abilities are important for the agent as it proposes eval tasks. We found that **interviewing the user,** leads to much better eval acceptance than one-shot generation. The user chooses from the proposed eval directions, and gives guidance on questions such as which tools & dependencies should run live or need to be simulated. For example, tool calls that incur costs or require writes to production can be simulated instead of being run on every eval invocation.
 
-We tested this flow on our documentation Q&A agent, [chat-langchain](https://github.com/langchain-ai/chat-langchain). For this agent, the environment required a data corpus exposed through agent search tools modeled on the production agent. The tasks included realistic documentation question pulled from real traces and a verifier that checked the answer using a golden answer string and cited documents.
+We tested this flow on our documentation Q&A agent, [chat-langchain](https://github.com/langchain-ai/chat-langchain). For this agent, the environment required a data corpus exposed through agent search tools modeled on the production agent. The tasks included realistic documentation questions pulled from real traces and a verifier that checked the answer using a golden answer string and cited documents.
 
 ![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a60cc4a4570b4fed161ec6b_viv%20evals%20blog.png)
 
@@ -37,7 +37,7 @@ For example, we found that when building verifiers, the first verifier was rarel
 - the agent trajectory, including its messages, tool calls, and actions.
 - the verifier trajectory, evidence, reasoning, and final score.
 
-This helped reveal if the task or verifier design was measuring what we cared about or if it could be **reward hacked** where agents could take shortcuts. These shortcuts could include overciting irrelevant sources to receive full credit on the eval, claim an action it never took, exploit exposed answer material, or satisfy a proxy without completing the task. Observing the traces for how agents solve problems often reveal the source of these failures. The task, environment, and verifier can then be revised and run again.
+This helped reveal if the task or verifier design was measuring what we cared about or if it could be **reward hacked** where agents could take shortcuts. These shortcuts could include overciting irrelevant sources to receive full credit on the eval, claim an action it never took, exploit exposed answer material, or satisfy a proxy without completing the task. Observing the traces for how agents solve problems often reveals the source of these failures. The task, environment, and verifier can then be revised and run again.
 
 ## Evals are in Harbor format
 
@@ -60,7 +60,7 @@ Harbor runs the agent in the environment and records its trajectory, artifacts, 
 
 ## Why this matters
 
-[Continual learning can be thought of as a continuous data mining problem](https://www.langchain.com/blog/improving-agents-is-a-data-mining-problem) where production data is used to build evals that improve agents over time. Teams mine traces to find recurring user requests, errors, failed tool calls, and incorrect state changes. which become evals so the same behavior can be measured and prevented in the future.
+[Continual learning can be thought of as a continuous data mining problem](https://www.langchain.com/blog/improving-agents-is-a-data-mining-problem) where production data is used to build evals that improve agents over time. Teams mine traces to find recurring user requests, errors, failed tool calls, and incorrect state changes, which become evals so the same behavior can be measured and prevented in the future.
 
 Evals are training data for agents. Teams can fit agent behavior to them through harness engineering such as changing prompts & tools or fine-tuning. The eval provides a fixed target for deciding whether those changes improved the intended capability.
 
@@ -77,7 +77,7 @@ The resulting loop is:
 
 The Eval Engineering Skill is available in the [`langchain-ai/langchain-skills` repository](https://github.com/langchain-ai/langchain-skills).
 
-Install the skill in Codex or Claude Code, open the repository containing the agent you want to evaluate, point to agent to a set of traces if available, and start with a simple prompt:`‍`
+Install the skill in Codex or Claude Code, open the repository containing the agent you want to evaluate, point the agent to a set of traces if available, and start with a simple prompt:`‍`
 
 > Use the eval-engineering skill to create an eval with me. Inspect the agent first, propose a few abilities worth testing, recommend one, and wait for me to choose.
 

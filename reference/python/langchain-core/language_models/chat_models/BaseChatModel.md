@@ -109,4 +109,4 @@ methods and properties are required or optional for implementations.
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langchain/blob/81934f246e3dc226f68f247e7c1b400cf7495d10/libs/core/langchain_core/language_models/chat_models.py#L352)
+[View source on GitHub](https://github.com/langchain-ai/langchain/blob/a561b67a812d4c5d4fb6fc2a108e7da8d6a1c68e/libs/core/langchain_core/language_models/chat_models.py#L352)
