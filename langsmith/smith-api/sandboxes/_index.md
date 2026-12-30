@@ -1,13 +1,13 @@
 ---
 title: "langsmith/smith-api/sandboxes"
-description: "Index of 59 pages and 0 subdirectories under langsmith/smith-api/sandboxes."
+description: "Index of 60 pages and 0 subdirectories under langsmith/smith-api/sandboxes."
 category: "index"
 tags: [index, langsmith, smith-api, sandboxes]
 ---
 
 # langsmith/smith-api/sandboxes
 
-59 pages here.
+60 pages here.
 
 ## Files
 
@@ -61,6 +61,7 @@ tags: [index, langsmith, smith-api, sandboxes]
 - [Resize a browser window (Beta)](resize-a-browser-window-beta.md) - Beta: size a window so its page is width by height CSS pixels. The window keeps that size until resized again, through this call or over CDP with Browser.setWindowBounds; the live view scales to fit...
 - [Resume a streamed sandbox command](resume-a-streamed-sandbox-command.md) - Continue streaming a command started by the stream start endpoint. The offsets are also the ack for everything below them, which frees the sandbox's output buffer and unpauses a command waiting for...
 - [Set who controls a browser window (Beta)](set-who-controls-a-browser-window-beta.md) - Beta: give the window to a person ("user") or back to the attached sandbox ("agent"). It takes effect at once and does not wait for anyone. While a person has control, the attached sandbox's commands...
+- [Start a detached sandbox command](start-a-detached-sandbox-command.md) - Start a non-blocking detached command inside a sandbox and return immediately with its command ID and PID. Output is captured to command history without pausing when no stream client is attached. Set...
 - [Start a sandbox](start-a-sandbox.md) - Start a stopped or failed sandbox. This endpoint is not idempotent. The optional volumes field is beta and requires sandbox volumes to be enabled for your workspace. Omit it to keep attachments, or...
 - [Start a streamed sandbox command](start-a-streamed-sandbox-command.md) - Execute a command inside a sandbox and stream stdout/stderr as Server-Sent Events with base64 payloads. Requires a sandbox on the v2 runtime. Passing a command_id reuses a running command instead of...
 - [Stop a sandbox](stop-a-sandbox.md) - Stop a ready sandbox. This endpoint is not idempotent; the filesystem is preserved for later restart.

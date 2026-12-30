@@ -1,13 +1,13 @@
 ---
 title: "blog"
-description: "Index of 588 pages and 0 subdirectories under blog."
+description: "Index of 589 pages and 0 subdirectories under blog."
 category: "index"
 tags: [index, blog]
 ---
 
 # blog
 
-588 pages here.
+589 pages here.
 
 ## Files
 
@@ -181,6 +181,7 @@ tags: [index, blog]
 - [Eden AI x LangChain: Harnessing LLMs, Embeddings, and AI](eden-ai-x-langchain.md) - Access multiple LLMs, embeddings, and AI tools through Eden AI&#39;s LangChain integration. Unified API for text generation, OCR, speech-to-text, and more.
 - [Empowering Development with FlowTestAI: Bridging APIs and LLMs for Enhanced Testing and Privacy](empowering-development-with-flowtestai.md) - Editor's note: we're excited to highlight this blog from FlowTestAI. FlowTestAI is an exciting startup building on top of LangChain. Specifically, they try to enable easy accessing of APIs through...
 - [Introducing End-to-End OpenTelemetry Support in LangSmith](end-to-end-opentelemetry-langsmith.md) - LangSmith now provides end-to-end OpenTelemetry (OTel) support for applications built on LangChain and/or LangGraph.
+- [5 Questions Engineering Leaders Should Ask to Drive ROI](engineering-leaders-roi.md) - Measure coding agent ROI with cost per merged pull request and cost per completed task, plus five questions engineering leaders should ask about spend.
 - [Enhancing RAG-based application accuracy by constructing and leveraging knowledge graphs](enhancing-rag-based-applications-accuracy-by-constructing-and-leveraging-knowledge-graphs.md) - Boost RAG application accuracy with knowledge graphs. Learn to construct and retrieve structured data using Neo4j and LangChain for better context.
 - [Epsilla x LangChain: Retrieval Augmented Generation (RAG) in LLM-Powered Question-Answering Pipelines](espilla-x-langchain-retrieval-augmented-generation-rag-in-llm-powered-question-answering-pipelines.md) - Build accurate LLM question-answering systems with Epsilla and LangChain&#39;s RAG integration. Access updated knowledge and proprietary data for AI responses.
 - [Evaluating code review agents with ReviewBench](evaluating-code-review-agents-with-reviewbench.md) - Learn how LangChain built ReviewBench, a benchmark for evaluating code review agents against real PR feedback from trusted reviewers.

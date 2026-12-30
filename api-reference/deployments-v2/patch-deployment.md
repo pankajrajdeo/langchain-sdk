@@ -761,6 +761,19 @@ components:
             (`false`) are set only when the deployment runs. When omitted on
             write, an existing variable keeps its setting and a new one gets the
             deployment's default. Responses always include it.
+        runtime:
+          anyOf:
+            - type: boolean
+            - type: 'null'
+          title: Runtime
+          description: >-
+            Whether the variable is set when the deployment runs. Build-only
+            variables (`false`) are passed only to the image build, so `build`
+            and `runtime` can't both be `false`; `runtime: false` with `build`
+            omitted makes the variable a build variable. The deployment's API
+            key and platform-minted variables always run. When omitted on write,
+            an existing variable keeps its setting and a new one is `true`.
+            Responses always include it.
       type: object
       required:
         - name

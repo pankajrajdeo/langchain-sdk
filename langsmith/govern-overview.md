@@ -36,6 +36,10 @@ Governance also extends to what agents do at runtime: [spend and data protection
 >
 > Manage users, roles (RBAC), attribute-based access (ABAC), and authentication.
 
+> [card] [Agent Auth and identity](agent-auth-overview.md)
+>
+> Set up agent identities and credentials for cloud and tool access.
+
 > [card] [Auditing & compliance](audit-logs.md)
 >
 > Audit logs, data storage and privacy, and compliance controls.

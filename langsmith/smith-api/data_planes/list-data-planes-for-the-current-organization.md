@@ -215,10 +215,10 @@ paths:
           in: query
           schema:
             type: string
+            default: FULL
             enum:
               - FULL
               - SUMMARY
-            default: FULL
             title: View
       responses:
         '200':

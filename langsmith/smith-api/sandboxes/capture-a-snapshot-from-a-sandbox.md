@@ -625,6 +625,15 @@ components:
           items:
             type: string
           type: array
+        outbound:
+          description: >-
+            Outbound is the sandbox's outbound handler: an endpoint the proxy
+            asks what to do with HTTP(S) egress that no access list, rule or
+            callback has decided. The handler answers tunnel, forward, inspect,
+            respond or deny; it is never asked about LangSmith or the platform's
+            own hosts.
+          allOf:
+            - $ref: '#/components/schemas/sandboxes.ProxyOutbound'
         rules:
           type: array
           items:
@@ -755,6 +764,42 @@ components:
           maximum: 3600
           minimum: 60
         url:
+          type: string
+    sandboxes.ProxyOutbound:
+      type: object
+      required:
+        - url
+      properties:
+        intercept_https:
+          description: >-
+            InterceptHTTPS lets the handler answer forward, inspect or respond
+            for HTTPS destinations, which terminates TLS for them with the
+            proxy's CA. When false the handler can only tunnel or deny an HTTPS
+            destination.
+          type: boolean
+        request_headers:
+          description: >-
+            RequestHeaders are sent verbatim on every call to URL. Plaintext or
+            opaque; workspace secrets are not allowed.
+          type: array
+          items:
+            $ref: '#/components/schemas/sandboxes.ProxyHeader'
+        timeout_seconds:
+          description: >-
+            TimeoutSeconds bounds each call to URL; on timeout the request is
+            refused with 502. Default 10.
+          type: integer
+          maximum: 30
+          minimum: 1
+        ttl_seconds:
+          description: >-
+            TTLSeconds is how long an answer is cached when it names no
+            ttl_seconds of its own; 0 disables caching. Default 60.
+          type: integer
+          maximum: 3600
+          minimum: 0
+        url:
+          description: URL is the handler's endpoint, validated as a callback URL.
           type: string
     sandboxes.ProxyRule:
       type: object

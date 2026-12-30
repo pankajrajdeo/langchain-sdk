@@ -16,13 +16,13 @@ Agent trajectories contain enormous amounts of information, making them difficul
 
 `raven-1` pushes the Pareto frontier for evaluating agent trajectories. In our internal benchmark, it delivers 90% of Opus 5.5’s accuracy at 450x lower cost and beats the latest decision models on accuracy at roughly equal price. Its advantages become more pronounced on larger trajectories.
 
-To [evaluate a trajectory with `raven-1`](../langsmith/trajectory-model-openrouter.md), send it through the System One API. Pass the full trajectory as `state` along with your questions, and you’ll get structured answers back in one call. raven-1 accepts OpenAI, Anthropic, and ATIF formats, so you don’t have to chunk or convert the trajectory yourself.
+To [evaluate a trajectory with `raven-1`](../langsmith/trajectory-model-openrouter.md), send it through the System One API. Pass the full trajectory as `state` along with your questions, and you’ll get structured answers back in one call. `raven-1` accepts OpenAI, Anthropic, and ATIF formats, so you don’t have to chunk or convert the trajectory yourself.
 
 In this post, we dive into the technical decisions behind `raven-1`: its architecture, training methodology, inference optimizations, and benchmark results. Three technical advancements made it possible:
 
 1. We built a novel two-step process for analyzing trajectories, which allows us to handle trajectories of up to 5 million tokens.
 2. We distilled a larger open reasoning model into a mixture-of-experts model specifically tuned for making decisions about trajectories.
-3. We optimized both models to run on a single GPU to achieve a low serving cost.
+3. We optimized both steps to run on a single GPU to achieve a low serving cost.
 
 ## Motivation
 
@@ -126,7 +126,7 @@ type Evidence = {
 
 These evidence pieces are very useful for interpretability. In the example below, LangSmith uses these paths to highlight the cited content in the original trajectory.
 
-![LangSmith trajectory view highlighting the issue_refund call cited by raven-1](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b221721d56662c49182aca3_6b2216981d23645a532614b5_raven-1-evidence-spans.png)For the question `refunded_wrong_customer`, raven-1 cites the `issue_refund` call. LangSmith highlights each cited argument in the original trajectory.
+![LangSmith trajectory view highlighting the issue_refund call cited by raven-1](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b221721d56662c49182aca3_6b2216981d23645a532614b5_raven-1-evidence-spans.png)For the question `refunded_wrong_customer`, `raven-1` cites the `issue_refund` call. LangSmith highlights each cited argument in the original trajectory.
 
 ## Results
 
@@ -142,7 +142,7 @@ When benchmarking other models, we used the “smart deterministic preprocessing
 
 We also benchmarked “agent-as-a-judge” techniques. This technique gives the agent an efficient set of tools to explore and read parts of the trajectory.
 
-Standard Jev 1.14 scored 4.9 points lower at nearly the same cost; its long-context variant scored higher than raven-1 at a higher cost. Opus 5.5 had the highest score we measured, 85.3 at **$497 per 1,000 trajectories**. None of the configurations we tested offered a higher score at the same or lower cost than `raven-1`.
+Standard Jev 1.14 scored 4.9 points lower at nearly the same cost; its long-context variant scored higher than `raven-1` at a higher cost. Opus 5.5 had the highest score we measured, 85.3 at **$497 per 1,000 trajectories**. None of the configurations we tested offered a higher score at the same or lower cost than `raven-1`.
 
 ![Accuracy versus cost chart for trajectory evaluation models, with raven-1 on the Pareto frontier](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b221721d56662c49182aca9_6b221698f43a1adf41181de9_raven-1-pareto.png)
 
@@ -156,13 +156,13 @@ Aggregate scores obscure an important distinction: some trajectories fit comfort
 
 ![Score versus cost for small, medium and large trajectories](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b221d9ce6a2596ca890c60a_6b221cd17df07273eca2ffea_raven-1-score-vs-cost-by-length.png)
 
-The cost of fixed-window baselines plateaus once trajectories exceed their context window. In contrast, `raven-1` continues to analyze the full trajectory, so its cost grows with trajectory length. However, because the projection model filters the trajectory before passing it to the more expensive decision model, raven-1 can keep this additional cost low.
+The cost of fixed-window baselines plateaus once trajectories exceed their context window. In contrast, `raven-1` continues to analyze the full trajectory, so its cost grows with trajectory length. However, because the projection model filters the trajectory before passing it to the more expensive decision model, `raven-1` can keep this additional cost low.
 
 ![Evaluation cost versus trajectory length for raven-1 and baselines](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b221d9ce6a2596ca890c607_6b221cd1f43a1adf411aba0b_raven-1-cost-by-trajectory-length.png)
 
 ### Evidence results
 
-We also measured how well our evidence feature worked. On our internal benchmark, **74.8% of the evidence spans raven-1 returned matched the reference evidence**.
+We also measured how well our evidence feature worked. On our internal benchmark, **74.8% of the evidence spans ****`raven-1`**** returned matched the reference evidence**.
 
 ## Serving`raven-1`
 

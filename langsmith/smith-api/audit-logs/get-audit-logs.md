@@ -671,6 +671,8 @@ components:
         - exchange_agent_auth_outbound_identity_token
         - update_agent_auth_settings
         - resolve_agent_auth_agent
+        - link_agent_auth_principal_identity
+        - unlink_agent_auth_principal_identity
         - create_agent_auth_app
         - create_deployments_github_repository
         - mint_agent_access_token

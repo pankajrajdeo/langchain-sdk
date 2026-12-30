@@ -274,13 +274,13 @@
       "upstream_sha256": "5acbc60e863dd3d5eab506b652bdee6ee1cac4f7b76650b6432a5a23c6fd3cbb"
     },
     "api-reference/deployments-v2.md": {
-      "bytes": 66456,
+      "bytes": 67107,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/api-reference/deployments-v2/list-deployments.md",
-      "sha256": "3818d01f97518a147b8b6b6ff7fb1c24a770d4505239e0b0c5a76bfa7cfa83b9",
+      "sha256": "0e98a4bc32ea946420ff9a7ea60fb059eb285bdbeeb0d762e2030066ee63157b",
       "source": "https://docs.langchain.com/api-reference/deployments-v2",
-      "upstream_bytes": 66257,
-      "upstream_sha256": "f48db9ff3057476096b8f993da5be818fce30f43ca55f345cc73ac143dcdbe4c"
+      "upstream_bytes": 66908,
+      "upstream_sha256": "d0a41b601d54e89b563a76c0ffffdf4c943933764ba35e88285453781f6ca11c"
     },
     "api-reference/deployments-v2/add-domain.md": {
       "bytes": 5136,
@@ -292,22 +292,22 @@
       "upstream_sha256": "203fe237cce6fedd57773af9505f72cb1068b11c26de58356e12bd2a9e1686c3"
     },
     "api-reference/deployments-v2/create-deployment-revision.md": {
-      "bytes": 58822,
+      "bytes": 59473,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/api-reference/deployments-v2/create-deployment-revision.md",
-      "sha256": "766e237e08c95f0a2dff6bc0931c1d9de01b5aeda6e17aba7c80d053bd568da5",
+      "sha256": "53b813bfe9f27db87f6b6ec7c1a50d1600c1ae3dd9cc3acf5624c075d3ae50d2",
       "source": "https://docs.langchain.com/api-reference/deployments-v2/create-deployment-revision",
-      "upstream_bytes": 58540,
-      "upstream_sha256": "0a693af0db4f5bc0d66f87209efd144d354cf629e4e818ac68a34c41a9e0ba6c"
+      "upstream_bytes": 59191,
+      "upstream_sha256": "f85e28c07da4389035a6535defdc662cdfbf1741060d1e24e9a645a89ec15c6e"
     },
     "api-reference/deployments-v2/create-deployment.md": {
-      "bytes": 95624,
+      "bytes": 96275,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/api-reference/deployments-v2/create-deployment.md",
-      "sha256": "939d0f76ca1ab4a4a7f681a4a07e88481e4d8fbe10d287d12f2432fc3570d899",
+      "sha256": "1e45dcce88cd108ccb0bd42d4907f69ddd6170b053795b60bbcaccc62e924ebe",
       "source": "https://docs.langchain.com/api-reference/deployments-v2/create-deployment",
-      "upstream_bytes": 95384,
-      "upstream_sha256": "da61d486896287898c733f2f194a8f20dc8af1f5d2d95426d53c1f7f9590749b"
+      "upstream_bytes": 96035,
+      "upstream_sha256": "4da4df47ab1c94e9b6e77918aa51e7830439730b99e813344da83b82f7d93fb4"
     },
     "api-reference/deployments-v2/delete-deployment.md": {
       "bytes": 5864,
@@ -346,13 +346,13 @@
       "upstream_sha256": "3e24046397b5c9f8128ca8e706c7a27eaae56a3778226f8fa8805fc42a6ea6b6"
     },
     "api-reference/deployments-v2/get-deployment.md": {
-      "bytes": 60369,
+      "bytes": 61020,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/api-reference/deployments-v2/get-deployment.md",
-      "sha256": "20d72e72043a94b77637d5938dc865d66af01a421b0208b19a8c2dfd13c41291",
+      "sha256": "4295894737e91b7be55dfe8ea8834f81b557a2db3d9e280aea505ee3e50acf1e",
       "source": "https://docs.langchain.com/api-reference/deployments-v2/get-deployment",
-      "upstream_bytes": 60139,
-      "upstream_sha256": "33ef865619163f8d412bd7b3cbf71678bbbe335ccf2ea586ef26191232509b04"
+      "upstream_bytes": 60790,
+      "upstream_sha256": "a28990c52591ba63a2acf02bc5ff7de8b46383149d1b320b28b8c5caf7091cb6"
     },
     "api-reference/deployments-v2/get-domain.md": {
       "bytes": 4758,
@@ -418,13 +418,13 @@
       "upstream_sha256": "cd947a0a03ab321e34fb368db51430ed1d593bee3a0303ce40de1da6499d864e"
     },
     "api-reference/deployments-v2/list-deployments.md": {
-      "bytes": 66491,
+      "bytes": 67142,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/api-reference/deployments-v2/list-deployments.md",
-      "sha256": "ed102c59cd4f58f9774c99e16b0bddc7fda3bae20b826550fa0a41c0bbf4264c",
+      "sha256": "e1de913775fd4d37b1f8b48c54478386d0087d5d1dcd4127c0dbbd986cb68889",
       "source": "https://docs.langchain.com/api-reference/deployments-v2/list-deployments",
-      "upstream_bytes": 66257,
-      "upstream_sha256": "f48db9ff3057476096b8f993da5be818fce30f43ca55f345cc73ac143dcdbe4c"
+      "upstream_bytes": 66908,
+      "upstream_sha256": "d0a41b601d54e89b563a76c0ffffdf4c943933764ba35e88285453781f6ca11c"
     },
     "api-reference/deployments-v2/list-revision-logs.md": {
       "bytes": 9081,
@@ -445,40 +445,40 @@
       "upstream_sha256": "ea8fe1f094b042308465a95be92e4ae1a6e228797048559babd66519105bbf49"
     },
     "api-reference/deployments-v2/patch-deployment-resource-tiers.md": {
-      "bytes": 62161,
+      "bytes": 62812,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/api-reference/deployments-v2/patch-deployment-resource-tiers.md",
-      "sha256": "946b17206c89a804ab461769c60ab1f4a17d0d30c2ce081048e44c81e974b40e",
+      "sha256": "01865a113be57389484e52d0ceebc3ee88c4eabd91f6a5a59a4f732e52e8cceb",
       "source": "https://docs.langchain.com/api-reference/deployments-v2/patch-deployment-resource-tiers",
-      "upstream_bytes": 61832,
-      "upstream_sha256": "4479e69d412713eaa4051630748b8e0127dc4a7f39a42553fe61488b1db20cbf"
+      "upstream_bytes": 62483,
+      "upstream_sha256": "2a1714addbd8927415ec86968d337833039dd7e5880b52b247a2c4539e1693a4"
     },
     "api-reference/deployments-v2/patch-deployment-tier.md": {
-      "bytes": 61503,
+      "bytes": 62154,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/api-reference/deployments-v2/patch-deployment-tier.md",
-      "sha256": "f203d6a6ee0ed913bd2b35d912a98513ab6df9d737dca7781127f1eecdd00c75",
+      "sha256": "3667d0d3e22a93de545ba3db557038336074b9acd144bfc2cd60f17fb6283a55",
       "source": "https://docs.langchain.com/api-reference/deployments-v2/patch-deployment-tier",
-      "upstream_bytes": 61234,
-      "upstream_sha256": "50cc2addb32cbf1cf3cb6684897659300e3f33cbc3fdb3e188e06628c46e3501"
+      "upstream_bytes": 61885,
+      "upstream_sha256": "1cb3e505593b403d0043b57e4c75c96ae1ed8ed32dffd0b2b09a69800eac67ad"
     },
     "api-reference/deployments-v2/patch-deployment.md": {
-      "bytes": 95866,
+      "bytes": 96517,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/api-reference/deployments-v2/patch-deployment.md",
-      "sha256": "f35dd46dd004557924e225a8b0677cb161f179be800f17f17a508a5ab4261855",
+      "sha256": "ffb60af2e677360655fc0293776551f0abfc17d3a866747e6e158bfbe89a80a4",
       "source": "https://docs.langchain.com/api-reference/deployments-v2/patch-deployment",
-      "upstream_bytes": 95628,
-      "upstream_sha256": "646149e5964ab685d2c741ce3603464ef09f6ac3cbb01ba0f1431bc898f515e0"
+      "upstream_bytes": 96279,
+      "upstream_sha256": "12b60d2436a4f1a74d694fa99f2f81543bea272748b89f2978d1402efc57e622"
     },
     "api-reference/deployments-v2/redeploy-revision.md": {
-      "bytes": 60863,
+      "bytes": 61514,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/api-reference/deployments-v2/redeploy-revision.md",
-      "sha256": "fec534cb32104fbf03c3a59abc7d12a61b9768a315b8ac4a0864e92848bedf53",
+      "sha256": "9edd726e1c9857c086825aa74ef17b3aaedec8656d25750f40550f92df06c143",
       "source": "https://docs.langchain.com/api-reference/deployments-v2/redeploy-revision",
-      "upstream_bytes": 60615,
-      "upstream_sha256": "7b864bd61f67a4a49bc136dd065c070353d4d6442f3b73ba588d55b263675b4a"
+      "upstream_bytes": 61266,
+      "upstream_sha256": "94b5909bbd92753253701e5381ef5a70f422adfba2522681906824d96f13cb6b"
     },
     "api-reference/deployments-v2/verify-domain.md": {
       "bytes": 4843,
@@ -729,8 +729,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/agent-engineering-a-new-discipline",
       "sha256": "ba5c4ee0f750cc73b3d5daa7d14fa8da8aec53dd62b1b835a2083aff0962837f",
       "source": "https://www.langchain.com/blog/agent-engineering-a-new-discipline",
-      "upstream_bytes": 194746,
-      "upstream_sha256": "b72d19fb89dcaf7c441834fed2876ac0b835fbdb8ae3374be264f98d13fdbdcf"
+      "upstream_bytes": 194747,
+      "upstream_sha256": "367793278184deccbe48ae11ffadece8d68755f41f9cd5750350661801540ebb"
     },
     "blog/agent-evaluation-readiness-checklist.md": {
       "bytes": 34788,
@@ -738,8 +738,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/agent-evaluation-readiness-checklist",
       "sha256": "1d03093042e4c06e3ff09e49fa2bc7599d82d226d3dedbe0a4b4b6af1d0fc4be",
       "source": "https://www.langchain.com/blog/agent-evaluation-readiness-checklist",
-      "upstream_bytes": 232650,
-      "upstream_sha256": "c47d26b74128bcb07784878bc15bc58a7d9647d179b1d0477b506e244fc660af"
+      "upstream_bytes": 232651,
+      "upstream_sha256": "9f3d1624b6a9c62d73c4200750bd4f629b779f0087ac8d82988cb983c7aa2219"
     },
     "blog/agent-frameworks-runtimes-and-harnesses-oh-my.md": {
       "bytes": 5293,
@@ -819,8 +819,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/agent-traces-ai-search-langsmith",
       "sha256": "ced5d93740ca8098aed16256c6d6eb143c98edb3acedbee4a80b831b578e11cc",
       "source": "https://www.langchain.com/blog/agent-traces-ai-search-langsmith",
-      "upstream_bytes": 199092,
-      "upstream_sha256": "6f8d2ae4738939d35004694bc1f0d9e54f74cca20823ae4133807b12e157b87c"
+      "upstream_bytes": 199093,
+      "upstream_sha256": "df9af0e9fb4794c91a128b182decf6d2227f6966303f1ccde0c5812dae9c881f"
     },
     "blog/agentic-engineering-redefining-software-engineering.md": {
       "bytes": 1941,
@@ -873,8 +873,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/agents-round",
       "sha256": "914e89555106ec57c261698a7ffa3e6dfb65bf4e9c665b326c33779e7b690a7e",
       "source": "https://www.langchain.com/blog/agents-round",
-      "upstream_bytes": 204478,
-      "upstream_sha256": "fcbc90c5f7f8df054bdbd287bebd7e29050df6f8209438d78650970e7cb9923d"
+      "upstream_bytes": 204479,
+      "upstream_sha256": "3a22fffcad6365677f2d9c221c453b9d5f1d9a4b8e513c4a30ef22b07c892824"
     },
     "blog/agents-that-can-pay-with-stripe-link.md": {
       "bytes": 1197,
@@ -909,8 +909,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/aligning-llm-as-a-judge-with-human-preferences",
       "sha256": "c443641f871a93eeda18d67a722b3b8718565e76e0f3870816ee8bb2730f8d7a",
       "source": "https://www.langchain.com/blog/aligning-llm-as-a-judge-with-human-preferences",
-      "upstream_bytes": 197002,
-      "upstream_sha256": "f135eb1e164d35ad6621131e5ed230ad42bd570d3421955f3e5615f6ba8b4533"
+      "upstream_bytes": 197003,
+      "upstream_sha256": "da49c80350b3d6e05a5db01c08325bf815106fa81c85cc261e82ec586d3153ce"
     },
     "blog/ally-financial-collaborates-with-langchain-to-deliver-critical-coding-module-to-mask-personal-identifying-information-in-a-compliant-and-safe-manner.md": {
       "bytes": 9596,
@@ -1053,8 +1053,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/auto-evaluation-of-anthropic-100k-context-window",
       "sha256": "6b18159f09199c5d965a7155e0fffd8bea8a74dffba729ee0d365ebdd99feb46",
       "source": "https://www.langchain.com/blog/auto-evaluation-of-anthropic-100k-context-window",
-      "upstream_bytes": 195261,
-      "upstream_sha256": "4f14557be32d81a9573e4f14be169688b88a90ed72d01c59e3fbe2a0a8feb55a"
+      "upstream_bytes": 195262,
+      "upstream_sha256": "53fcd5f4e5a0b724531ad79c9a9acbe63f72ae4803fea6d7df78b501953ae35c"
     },
     "blog/auto-evaluator-opportunities.md": {
       "bytes": 11320,
@@ -1152,8 +1152,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/better-harness-a-recipe-for-harness-hill-climbing-with-evals",
       "sha256": "6b742f4061a0d126e5a7b461fb8bc51511e1dc200d2535a58379c67133e89e8f",
       "source": "https://www.langchain.com/blog/better-harness-a-recipe-for-harness-hill-climbing-with-evals",
-      "upstream_bytes": 202542,
-      "upstream_sha256": "15e433e84d466a75d2f12b16ba993fe16724e6b36edfe2bd190dd6e631c5246c"
+      "upstream_bytes": 202543,
+      "upstream_sha256": "b357ec640974c8691ba4ba31e2b9b58d0bb2a08a0a5f456f9fb877cf230251b2"
     },
     "blog/beyond-text-making-genai-applications-accessible-to-all.md": {
       "bytes": 13219,
@@ -1206,8 +1206,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/building-a-cli-for-coding-agents",
       "sha256": "5030268f729b56fa726ad4e42cf82cda0bf43c862e95d32b316226f3eb04a223",
       "source": "https://www.langchain.com/blog/building-a-cli-for-coding-agents",
-      "upstream_bytes": 194313,
-      "upstream_sha256": "a0e3dd0d4cc85e9a0cdf787d2744ad55bed5d548534c08adf88f11f64af4d972"
+      "upstream_bytes": 195085,
+      "upstream_sha256": "639a5bd8d725982d6cc8dadd4090271a021204014a182e98d4eec85816c469ee"
     },
     "blog/building-a-company-due-diligence-agent-with-deep-agents-langsmith-and-parallel.md": {
       "bytes": 20738,
@@ -1233,8 +1233,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/building-agent-environments-and-tasks",
       "sha256": "b6fb83863e07084b9eeade5a07e3a8200807608149e710081c46470207a105d8",
       "source": "https://www.langchain.com/blog/building-agent-environments-and-tasks",
-      "upstream_bytes": 200483,
-      "upstream_sha256": "37eaadbc8da1016efdd2322eb67944687e6641b29a2fcf9ccab86f11a9d0b225"
+      "upstream_bytes": 200484,
+      "upstream_sha256": "bbd2fdd02560debbee4befd39c574c740069732c7e338ddb6d9bc17436b6a6c7"
     },
     "blog/building-agent-memory-openwiki-graphs.md": {
       "bytes": 1413,
@@ -1314,8 +1314,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/building-multi-agent-applications-with-deep-agents",
       "sha256": "b7d5c1d5ec7709e23d71e5424155a31435274ff9b5325d4cd4e7bea3817c8039",
       "source": "https://www.langchain.com/blog/building-multi-agent-applications-with-deep-agents",
-      "upstream_bytes": 197584,
-      "upstream_sha256": "6a20ae425a695a82082320b3221035985f7b5b6a3b35167e0f17cd91b5577dd7"
+      "upstream_bytes": 197585,
+      "upstream_sha256": "09ee975a4960dde93933aeeeaf4c397b2941ee661f2217da145be3e6a3d576b5"
     },
     "blog/building-persistent-agents.md": {
       "bytes": 60606,
@@ -1323,8 +1323,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/building-persistent-agents",
       "sha256": "47686ecddc164c6a404539a33067b398a028d1eeeaae6238ee6a89a5b107db8f",
       "source": "https://www.langchain.com/blog/building-persistent-agents",
-      "upstream_bytes": 251210,
-      "upstream_sha256": "86e1240d2cdd05d522718936ba07754b6f552ef48d42b8ff345eb52253a9e9cb"
+      "upstream_bytes": 251211,
+      "upstream_sha256": "8999f9699817f79e84c8731074f88f31a3a8a91075bc44b19cc9a78cad6d0762"
     },
     "blog/building-prod-with-jev-and-langgraph.md": {
       "bytes": 13105,
@@ -1359,8 +1359,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/chat-loaders-finetune-a-chatmodel-in-your-voice",
       "sha256": "e4da7bcf054fab4a0288926509e38f49abe9084343f60e72c24679abb7873730",
       "source": "https://www.langchain.com/blog/chat-loaders-finetune-a-chatmodel-in-your-voice",
-      "upstream_bytes": 190555,
-      "upstream_sha256": "e844b5872ba98fe0bf3163318cd6b6b560037d4bd3c3f49def842cca882db6e6"
+      "upstream_bytes": 190556,
+      "upstream_sha256": "34552cf73759b6fc3e95cb1caec3f56fe8589d73f31124374385edfb7925eef0"
     },
     "blog/chat-models.md": {
       "bytes": 10546,
@@ -1422,8 +1422,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/cisco-outshift",
       "sha256": "2092a6f1498e2255bd52ba88153299b27039f532ac385703bad5a991179d6c2e",
       "source": "https://www.langchain.com/blog/cisco-outshift",
-      "upstream_bytes": 193945,
-      "upstream_sha256": "979233107834a020b2a1cdd4828fbde037a9b8883b868f7fb6f1e7563b2a393e"
+      "upstream_bytes": 193946,
+      "upstream_sha256": "f1aabbccf2571bc990aebed4b09f10e672aefe488fd63aad911c0788806610f6"
     },
     "blog/citizen-evaluator-developer.md": {
       "bytes": 973,
@@ -1431,8 +1431,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/citizen-evaluator-developer",
       "sha256": "8124b6a69319589ef231446f4dee602525a8ea10389aeb15fa7385ed61ce8f38",
       "source": "https://www.langchain.com/blog/citizen-evaluator-developer",
-      "upstream_bytes": 202277,
-      "upstream_sha256": "214e123674c8aacb7adc7742660105737ba1ebeeca38751569de185b95f2c937"
+      "upstream_bytes": 202278,
+      "upstream_sha256": "f84ca9900d9ab98eeb80d0c4fd67567a8443565e4960f7bbb498b633de9ca09d"
     },
     "blog/code-execution-with-langgraph.md": {
       "bytes": 9504,
@@ -1449,8 +1449,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/code-interpreter-api",
       "sha256": "819264b92685109d225a971c0d9737b51ee62192d1eb141eedf85f5bd462fa94",
       "source": "https://www.langchain.com/blog/code-interpreter-api",
-      "upstream_bytes": 192653,
-      "upstream_sha256": "569bf083f98ba3a68b1e1f7d3622dd6eecdaa961f77f2ab6b3d94473c0fe2e4b"
+      "upstream_bytes": 192654,
+      "upstream_sha256": "5175c299ec77fca0312bed43e8869427126b39918ebb0384b1e446ff2f62fed0"
     },
     "blog/command-a-new-tool-for-multi-agent-architectures-in-langgraph.md": {
       "bytes": 4411,
@@ -1458,8 +1458,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/command-a-new-tool-for-multi-agent-architectures-in-langgraph",
       "sha256": "8446d8aae39f0c582a04a1c194551aed18f4784935559df337f8eb12afe043bc",
       "source": "https://www.langchain.com/blog/command-a-new-tool-for-multi-agent-architectures-in-langgraph",
-      "upstream_bytes": 186697,
-      "upstream_sha256": "993a33695c739279568152741b29466c5d6f75e779eae742203ea52009f2fff5"
+      "upstream_bytes": 186698,
+      "upstream_sha256": "e41dac52140f640aacdf6aff8575b40b832e94374ed679626fca60c77f601911"
     },
     "blog/common-questions-about-agent-evals.md": {
       "bytes": 1154,
@@ -1467,8 +1467,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/common-questions-about-agent-evals",
       "sha256": "4714d645e05389cbebfc1cda57d7ec26e29d6ad391acf930964aa89f3989d21d",
       "source": "https://www.langchain.com/blog/common-questions-about-agent-evals",
-      "upstream_bytes": 206326,
-      "upstream_sha256": "7ab215c7a6c9a311c0bb2f2afbdeca0ebabc54eaa71d72ba70cbe30774de0078"
+      "upstream_bytes": 206327,
+      "upstream_sha256": "887bea36b6cae2d82ec48951541cbee5746d45ffc9c1afd61fcc9c6a8c568652"
     },
     "blog/communication-is-all-you-need.md": {
       "bytes": 11471,
@@ -1701,8 +1701,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/customers-definely",
       "sha256": "5eb9b52f857727d1602e2963d5941118a074f64fec4eaf1e20fd357258c620c1",
       "source": "https://www.langchain.com/blog/customers-definely",
-      "upstream_bytes": 186868,
-      "upstream_sha256": "3d46e9749a40c723914f1f522c4acba9e5b6f5d100f7412f5ba8c195033c83af"
+      "upstream_bytes": 186869,
+      "upstream_sha256": "3ea59eaee33896bb4b22285d9a015813d9c1185eefdfb4c4ea77ce9c6c4c72af"
     },
     "blog/customers-docentpro.md": {
       "bytes": 5414,
@@ -1728,8 +1728,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/customers-factory",
       "sha256": "03d531c303a9d7103543d0ec66b6b130d3b3673fe91fdc085c829fe093eed899",
       "source": "https://www.langchain.com/blog/customers-factory",
-      "upstream_bytes": 190382,
-      "upstream_sha256": "f2b11e6c5c284456ab228617acddf7285fea8db2b579dc433d762af39ed19920"
+      "upstream_bytes": 190383,
+      "upstream_sha256": "93de130749592f360ec2171f2e5e41600a057464a5efdd02d2256637fd3ea80e"
     },
     "blog/customers-harmonic.md": {
       "bytes": 8388,
@@ -1773,8 +1773,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/customers-kensho",
       "sha256": "331eb14551df3e6988e84d0ba7e2e4fa510501bdb7acda74974628a9b229dd29",
       "source": "https://www.langchain.com/blog/customers-kensho",
-      "upstream_bytes": 192921,
-      "upstream_sha256": "6067450646dd501561858a7e2ae03a061bc0cf7856292410cf065781974b236d"
+      "upstream_bytes": 192922,
+      "upstream_sha256": "ccdbbf28bcc496a02ad0f4d7a38ca767087537464862e8317c0c7cc28103ccb0"
     },
     "blog/customers-klarna.md": {
       "bytes": 4457,
@@ -1908,8 +1908,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/customers-servicenow",
       "sha256": "3b26e2f0f820abfeaf5d10ab1c04e4d7b8f7b1b5b4c69b404938c8417ebdd2ba",
       "source": "https://www.langchain.com/blog/customers-servicenow",
-      "upstream_bytes": 190030,
-      "upstream_sha256": "bce4f3860f821feb500e8e9983945b32e8f3a5622fb7ee85ad3dfd39e3ab3f9a"
+      "upstream_bytes": 190031,
+      "upstream_sha256": "f7a174a60a441ba4df820d2276fbf733a06f8b8a429b5b24f766f31650ba0bd3"
     },
     "blog/customers-tradestack.md": {
       "bytes": 8560,
@@ -1971,8 +1971,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/customers-wordsmith",
       "sha256": "2e107c2e7f9c2e59100a9b9fb87f1ec1c5194cae4bde5141a76d922cda3765de",
       "source": "https://www.langchain.com/blog/customers-wordsmith",
-      "upstream_bytes": 191250,
-      "upstream_sha256": "6a247bdc5a7e6bbdd799814caacc79b1d284c5bc5691ea9e5886fc83b86b9b35"
+      "upstream_bytes": 191251,
+      "upstream_sha256": "4e8e5d8d9db4da2801047d3cf01993cc51b9dbb1761152264be23958e2607f61"
     },
     "blog/data-driven-characters.md": {
       "bytes": 22510,
@@ -1998,8 +1998,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/dataherald",
       "sha256": "7ad4611cb9eef4fba75af81a9e03caacd1c7ff6c8c0d787f5a51f889eb86b8d1",
       "source": "https://www.langchain.com/blog/dataherald",
-      "upstream_bytes": 188701,
-      "upstream_sha256": "3041b0b87da5e9b537e7a9a9418c7102feed317d49378505414815cc329562e7"
+      "upstream_bytes": 188702,
+      "upstream_sha256": "23d0bb115636833e413cbf15fe09580c4931693c2fb9e77c082bf29f7b1c07e0"
     },
     "blog/dataset-schemas.md": {
       "bytes": 6793,
@@ -2016,8 +2016,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/debugging-deep-agents-with-langsmith",
       "sha256": "30384887b48c9d5c947e16d26bf075d1ead44fc68d2cf50faa34fa8c3b3a6986",
       "source": "https://www.langchain.com/blog/debugging-deep-agents-with-langsmith",
-      "upstream_bytes": 193433,
-      "upstream_sha256": "d78aca2e3b57cf944c9030b9e30c8ac704593b6e15ef6ff1cc8f4c90a61e70fd"
+      "upstream_bytes": 193434,
+      "upstream_sha256": "886b8b185044bc202c8dfe09f74475add20c5d887607a1da1f33a58cedc82a5e"
     },
     "blog/december-2026-langchain-newsletter.md": {
       "bytes": 4552,
@@ -2199,6 +2199,15 @@
       "upstream_bytes": 188378,
       "upstream_sha256": "54b2384fb0c5faa99b4afc5b2f193d758748c4a6c9d59222e30e0b2ec5d4df76"
     },
+    "blog/engineering-leaders-roi.md": {
+      "bytes": 846,
+      "content_source": "page-markdown",
+      "resolved_markdown": "https://www.langchain.com/blog/engineering-leaders-roi",
+      "sha256": "c0e565fe5d08c44c5cc2d9df8317529fcfffb6b961c31a771eb0698b75c12ed8",
+      "source": "https://www.langchain.com/blog/engineering-leaders-roi",
+      "upstream_bytes": 189069,
+      "upstream_sha256": "2832f5c58b018097053e148fdfb64d284ca8be1077a912387648f6f79a074d00"
+    },
     "blog/enhancing-rag-based-applications-accuracy-by-constructing-and-leveraging-knowledge-graphs.md": {
       "bytes": 14694,
       "content_source": "page-markdown",
@@ -2223,8 +2232,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/evaluating-code-review-agents-with-reviewbench",
       "sha256": "78f329b80e4a044933a8a509585e2b09133a54ad083f251cd4766ca5594c3773",
       "source": "https://www.langchain.com/blog/evaluating-code-review-agents-with-reviewbench",
-      "upstream_bytes": 192676,
-      "upstream_sha256": "c96952b9fa5de414ad34d8f284458461846756bcd9a687cc139314b1685f4356"
+      "upstream_bytes": 192677,
+      "upstream_sha256": "edace24bcd1e32715c7d40ac9a1406feed482544cb422c5f3f4f1d3c6e60e2db"
     },
     "blog/evaluating-deep-agents-our-learnings.md": {
       "bytes": 12732,
@@ -2241,8 +2250,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/evaluating-deepagents-cli-on-terminal-bench-2-0",
       "sha256": "72d5a8fca2aab14603e9b14b414fe4b5a9d3c19a3bfa1f9f667509c50a67590d",
       "source": "https://www.langchain.com/blog/evaluating-deepagents-cli-on-terminal-bench-2-0",
-      "upstream_bytes": 195353,
-      "upstream_sha256": "3e9e44faeff90dc07a1c7582d189c50066ecf31ccf72cb6e3029093758e2de71"
+      "upstream_bytes": 195354,
+      "upstream_sha256": "3164e510afdb6cb2fd3bb3f2779c5d0f0df1f6dff6763a0032cd4212750c8659"
     },
     "blog/evaluating-llms-with-openevals.md": {
       "bytes": 7963,
@@ -2259,8 +2268,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/evaluating-openwiki-with-wikibench",
       "sha256": "046f87e2a40a94c115116ca92b6e10611db647d9c4059f95c13d8dffeb0466c8",
       "source": "https://www.langchain.com/blog/evaluating-openwiki-with-wikibench",
-      "upstream_bytes": 192244,
-      "upstream_sha256": "9dec8ea556be50bb0be4082fd929a8d76115ec77b34b02de6a8c66ba39e5602a"
+      "upstream_bytes": 192245,
+      "upstream_sha256": "62e5d137bd58b148b781c56e9b928103366ae097686af1ab0805df48d7a8f956"
     },
     "blog/evaluating-rag-pipelines-with-ragas-langsmith.md": {
       "bytes": 17536,
@@ -2277,8 +2286,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/evaluating-skills",
       "sha256": "284bce12f37e58b2e06638545f589988ced69adec1074545ea927fe705e79f1d",
       "source": "https://www.langchain.com/blog/evaluating-skills",
-      "upstream_bytes": 196632,
-      "upstream_sha256": "b048fc3859fbf10aec5f9c05d31d20315531294496a2610ae47227901a864236"
+      "upstream_bytes": 196633,
+      "upstream_sha256": "d05dee80e44dc16503717d78bb64285d2072ca1af1296362eb3b9a9c6b2ca5a7"
     },
     "blog/evaluation-of-agentic-products-powered-by-langsmith-at-expedia-group.md": {
       "bytes": 1306,
@@ -2403,8 +2412,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/fine-tune-your-llms-with-langsmith-and-lilac",
       "sha256": "44e949c2d0797870b27dcd101c51aba60b84c287ada80be30f8955770e6bc932",
       "source": "https://www.langchain.com/blog/fine-tune-your-llms-with-langsmith-and-lilac",
-      "upstream_bytes": 195422,
-      "upstream_sha256": "8bbe16e7e74a3c75ad1a0f491190f5ced976af6abc5575014c251b1425f3e9f9"
+      "upstream_bytes": 195423,
+      "upstream_sha256": "08f20336a5d76a85a9f88eb4f1b3b1ef8fcd517bba8e061d1c68fb25f77ae0e5"
     },
     "blog/fine-tuning-an-open-model-on-our-docs-agents-traces.md": {
       "bytes": 886,
@@ -2430,8 +2439,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/fix-your-coding-agent-bill",
       "sha256": "003f3c3dcc6c1303683a7c7114b0a2905ec18c5050af2ddd1c31b47f2711ba82",
       "source": "https://www.langchain.com/blog/fix-your-coding-agent-bill",
-      "upstream_bytes": 189697,
-      "upstream_sha256": "8088ba3cb78ad7622d7d1c387bd0b2cf4fdb75ac155bebb0eae80af8a27764ef"
+      "upstream_bytes": 189698,
+      "upstream_sha256": "2ff913ea0dea1aa7e2d0d664451accdf87a0cf3dce10427611ee338e63ef586a"
     },
     "blog/from-foundation-models-to-fine-tuned-applications-using-label-studio.md": {
       "bytes": 16914,
@@ -2457,8 +2466,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/from-traces-to-insights-understanding-agent-behavior-at-scale",
       "sha256": "05b0eb89820192183d8015e42d08ce483576c5917798fbee2c06ad2b7b4000ff",
       "source": "https://www.langchain.com/blog/from-traces-to-insights-understanding-agent-behavior-at-scale",
-      "upstream_bytes": 196058,
-      "upstream_sha256": "3e27023e9b6cf84084f904a2367a6f6f515c88f12e2222a2de7e154c883ce0bb"
+      "upstream_bytes": 196059,
+      "upstream_sha256": "07043c2f9827d6d141d1238acf267e9f9ace0e2edcd991cf94d1820487f8758b"
     },
     "blog/full-text-search-in-smithdb-constructing-and-querying-our-inverted-index-pt-2.md": {
       "bytes": 15814,
@@ -2592,8 +2601,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/grouped-monitoring-charts",
       "sha256": "2ad2488478ff05f34d422a65dcf8edbe132f7de67e0fce89ec50744a35338008",
       "source": "https://www.langchain.com/blog/grouped-monitoring-charts",
-      "upstream_bytes": 189982,
-      "upstream_sha256": "f80fe54629eeccfa4df5a7ccacd544936164cbc8561ac50ec6bdd40d43ebf8e1"
+      "upstream_bytes": 189983,
+      "upstream_sha256": "499f7dd70f2a65ed4d5464cc63fcdcb8378920d6eca0efd2300073713b264ba3"
     },
     "blog/gtm-agent-high-quality-sales-artifacts.md": {
       "bytes": 1160,
@@ -2637,8 +2646,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/how-and-when-to-build-multi-agent-systems",
       "sha256": "1b5ef3dc9bb76e5324d49e683d8c0f08291add826d3b6a94c5057d9985591a38",
       "source": "https://www.langchain.com/blog/how-and-when-to-build-multi-agent-systems",
-      "upstream_bytes": 194232,
-      "upstream_sha256": "d35afaa467e44dad933bd3c92cbc839e16f0cee8ecad14dda48acaefa19696a0"
+      "upstream_bytes": 194233,
+      "upstream_sha256": "031e68877778f30075c8443a6535be895f1dadc65d884ef653e78729262ebc61"
     },
     "blog/how-apollo-rebuilt-its-ai-assistant-on-deep-agents-to-power-the-full-gtm-loop.md": {
       "bytes": 8356,
@@ -3024,8 +3033,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/how-we-benchmark-deep-agents",
       "sha256": "54859d95c64f316c4191f1a00b13751325d8e4e951cd0441d7477913c421b37f",
       "source": "https://www.langchain.com/blog/how-we-benchmark-deep-agents",
-      "upstream_bytes": 191180,
-      "upstream_sha256": "a815387fdd5c75c51bbdd66a6de7701b0c0602fb3736c117823fcbd49cf4d525"
+      "upstream_bytes": 191181,
+      "upstream_sha256": "37eee1e6c2c5432c4a1403a4dc3ec2e0c586a1a3da2f19a2612e19a349662a5c"
     },
     "blog/how-we-build-an-autonomous-sre-agent-for-kubernetes-deployments.md": {
       "bytes": 11475,
@@ -3042,8 +3051,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/how-we-build-evals-for-deep-agents",
       "sha256": "b649658006ff03a51291164cdaa12e443e6e315c12bc74714d37e941b6b66b9e",
       "source": "https://www.langchain.com/blog/how-we-build-evals-for-deep-agents",
-      "upstream_bytes": 206773,
-      "upstream_sha256": "8b4969e27eb300548b81c67c3437b1f8eb6896be037b87cf74dd857e6beec713"
+      "upstream_bytes": 206774,
+      "upstream_sha256": "addda06453aa043b02c5f76ae7a7e6b9b0aad40ec47017d18aae89f7c8ad7a12"
     },
     "blog/how-we-built-agent-builders-memory-system.md": {
       "bytes": 15725,
@@ -3051,8 +3060,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/how-we-built-agent-builders-memory-system",
       "sha256": "93ba28ff3423991610d69a888a3604c9245f92f5e70fa6be690d7f31c7fe8a06",
       "source": "https://www.langchain.com/blog/how-we-built-agent-builders-memory-system",
-      "upstream_bytes": 206632,
-      "upstream_sha256": "314fb3a5f5557a4b95c536dbd35a36284a0fa25302881f80549ec87afd4f8166"
+      "upstream_bytes": 206633,
+      "upstream_sha256": "5855ec24fec70c25ce104972b5ce10a7cc5a61238ec94353e02d6441c4600d9b"
     },
     "blog/how-we-built-agent-builders-memory.md": {
       "bytes": 754,
@@ -3082,13 +3091,13 @@
       "upstream_sha256": "06bc892b40a9d5e00c35260d5d54b276d9bf8a17cd2879dc14b63c6e5830b85c"
     },
     "blog/how-we-built-raven-1-million-token-trajectories.md": {
-      "bytes": 18717,
+      "bytes": 18734,
       "content_source": "page-markdown",
       "resolved_markdown": "https://www.langchain.com/blog/how-we-built-raven-1-million-token-trajectories",
-      "sha256": "5b9ef4ec7cc8f1a3de2c138aabdd27cc7102e93b6cb696d07d70974e632a2782",
+      "sha256": "308d842e1cdd7d680a3768710a85ba3d6e59093b826017e26ce70ee3ae3e86f8",
       "source": "https://www.langchain.com/blog/how-we-built-raven-1-million-token-trajectories",
-      "upstream_bytes": 203024,
-      "upstream_sha256": "4f65e5bc421fd47f2632bc674d67efe69c7954de0c5540c62715c85995568742"
+      "upstream_bytes": 203122,
+      "upstream_sha256": "5e3e4d6267d0d4462662d9edd3ed480f006c489ac334babeaba87518481d1f2c"
     },
     "blog/how-we-deployed-our-multi-agent-flow-to-langgraph-cloud-2.md": {
       "bytes": 9841,
@@ -3123,8 +3132,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/how-we-rebuilt-langsmith-chat-into-a-persistent-agent",
       "sha256": "aa9013d5b364587592ec4d89ba9626defbcd6b22c653dae06a1dcd641db65e60",
       "source": "https://www.langchain.com/blog/how-we-rebuilt-langsmith-chat-into-a-persistent-agent",
-      "upstream_bytes": 206688,
-      "upstream_sha256": "68e22d008cbf696177f9178089bc056a3625a438d42c819d4e3761a16333b2e5"
+      "upstream_bytes": 207460,
+      "upstream_sha256": "df524f6fd13ee9e019c58d735e1e60c9ade9d4f316a6fc14895d6157c1518808"
     },
     "blog/how-workday-built-an-enterprise-scale-ai-agent-platform-with-langgraph-and-langsmith.md": {
       "bytes": 6002,
@@ -3159,8 +3168,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/human-judgment-in-the-agent-improvement-loop",
       "sha256": "22c454007b120fbf66b9b2b7c1a22b8794b6b7fc64bfdfc5c01055410da3e4b0",
       "source": "https://www.langchain.com/blog/human-judgment-in-the-agent-improvement-loop",
-      "upstream_bytes": 203668,
-      "upstream_sha256": "d47d15ba137a78446dd2dbfbcd447e11e40bcc9a481ee223fcbeac5825d4f07c"
+      "upstream_bytes": 203669,
+      "upstream_sha256": "7bfda7c852708a022d3bdd038f9f725bbb9a1b0236be495c5c557139f7deb1f5"
     },
     "blog/implementing-advanced-retrieval-rag-strategies-with-neo4j.md": {
       "bytes": 12687,
@@ -3177,8 +3186,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/improving-agents-is-a-data-mining-problem",
       "sha256": "50b2a82ad7aefcd5c97560f23a1def12b7b3009dd9b739841c1fbc14055caba7",
       "source": "https://www.langchain.com/blog/improving-agents-is-a-data-mining-problem",
-      "upstream_bytes": 197549,
-      "upstream_sha256": "a0d772ad5b6c983b625210dfbb8c4e578c9209ee4f42908dea214eab80c93f4a"
+      "upstream_bytes": 197550,
+      "upstream_sha256": "b401fdc2b6bbdc644dedf08cf1b84852823e68267a677a6ce103091624965db7"
     },
     "blog/improving-core-tool-interfaces-and-docs-in-langchain.md": {
       "bytes": 9181,
@@ -3195,8 +3204,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/improving-deep-agents-with-harness-engineering",
       "sha256": "ad9f1c5c7bacef9871117658696b712d9217139c5a69188a97d2d5609a54be66",
       "source": "https://www.langchain.com/blog/improving-deep-agents-with-harness-engineering",
-      "upstream_bytes": 197996,
-      "upstream_sha256": "4ec83d9c8520544051237eca1bcfc399c453c33d880e24b96b3bc053f4f7a7b0"
+      "upstream_bytes": 197997,
+      "upstream_sha256": "397fd53965bfbd0786fdff1ed37a7be1aabefcb754fb9a63092545c48bc618e1"
     },
     "blog/improving-document-retrieval-with-contextual-compression.md": {
       "bytes": 5373,
@@ -3213,8 +3222,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/in-software-the-code-documents-the-app-in-ai-the-traces-do",
       "sha256": "30d64653383db325cff53afad072836b20686d79e7b5012d16dd18ae09c9c600",
       "source": "https://www.langchain.com/blog/in-software-the-code-documents-the-app-in-ai-the-traces-do",
-      "upstream_bytes": 193578,
-      "upstream_sha256": "1b3183c5c16e7012f8dacd44e092b972c0b61b52a05d9ffa2b3bcea72f4e8d2b"
+      "upstream_bytes": 193579,
+      "upstream_sha256": "89dfe1c09839c8be4b7730b446aafb63b2e31a9cf09b655821f0093c4d3c69d2"
     },
     "blog/incorporating-domain-specific-knowledge-in-sql-llm-solutions.md": {
       "bytes": 9520,
@@ -3226,13 +3235,13 @@
       "upstream_sha256": "d7e22fe438967bf3a18777b9ec6b4e76bff61c7553ea88c46991bb480340710c"
     },
     "blog/index.md": {
-      "bytes": 13086,
+      "bytes": 12691,
       "content_source": "page-markdown",
       "resolved_markdown": "https://www.langchain.com/blog",
-      "sha256": "f6edea6cd4942eacd02d2e6823faf1705c5cf457bef30c54b67ba8ab5dd2d5ca",
+      "sha256": "4bff988b30a8c48e49e9aefd5dfd5945461d8af7396b70539c6ba6323fa5e9cc",
       "source": "https://www.langchain.com/blog",
-      "upstream_bytes": 245591,
-      "upstream_sha256": "31d86673d738137531299bf3c4a24940d6f7378cd3248c827e4e05d86d364576"
+      "upstream_bytes": 244180,
+      "upstream_sha256": "19014579510c240ce055e61996e81ce04824492f05a384595edc97816dabf403"
     },
     "blog/insights-agent-multiturn-evals-langsmith.md": {
       "bytes": 6843,
@@ -3312,8 +3321,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/introducing-airbyte-sources-within-langchain",
       "sha256": "46f2bbd02a9cdab7225ca7765e1a4d54fb680bb2bb1730398f17e9e23e6767ab",
       "source": "https://www.langchain.com/blog/introducing-airbyte-sources-within-langchain",
-      "upstream_bytes": 194112,
-      "upstream_sha256": "69b9411dc870a0a798965823fea5aaaede3e5894d01ef438ecccdd66eae1fd13"
+      "upstream_bytes": 194113,
+      "upstream_sha256": "2fc0f835eccf12e9f5ed2f4945ad0931267a70626cd8669a54cb9fb13c24bac0"
     },
     "blog/introducing-align-evals.md": {
       "bytes": 5070,
@@ -3447,8 +3456,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/introducing-langsmith-tuned-evaluators-starting-with-perceived-error",
       "sha256": "c25f08c2e2b7ba962691f8add101b6668bbf15f21443f6750f894472220a7997",
       "source": "https://www.langchain.com/blog/introducing-langsmith-tuned-evaluators-starting-with-perceived-error",
-      "upstream_bytes": 190696,
-      "upstream_sha256": "22351b9df6d3d922c03ee4382c82ad14293d2804951de81381ce3c05a61624a7"
+      "upstream_bytes": 190697,
+      "upstream_sha256": "adedf0d757cc8a996b2d2b2f166f37d7df4331b4bd37e502ad3f60c9ad717ca2"
     },
     "blog/introducing-llm-gateway.md": {
       "bytes": 1155,
@@ -3474,8 +3483,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/introducing-open-swe-an-open-source-asynchronous-coding-agent",
       "sha256": "ba5192927447be4705cd789b3a4d1b061655a17499f3b9e311b70836bcb6c03c",
       "source": "https://www.langchain.com/blog/introducing-open-swe-an-open-source-asynchronous-coding-agent",
-      "upstream_bytes": 199092,
-      "upstream_sha256": "b04aed8f54895b9cef848d659b650c8a1dd895718d7ad36ae21a29e7cad4f98f"
+      "upstream_bytes": 199093,
+      "upstream_sha256": "b3c5a01287e33ffd5ee4bacdef003fd447f6e9b6430b53f911c7a5a3cfd150e8"
     },
     "blog/introducing-openwiki-an-open-source-agent-for-repo-documentation.md": {
       "bytes": 5505,
@@ -3510,8 +3519,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/introducing-prompt-canvas",
       "sha256": "eca9ce61b8193cb822d6429ba07e454d5bdb36ab5098d9594cb9dd1e41c2b1d7",
       "source": "https://www.langchain.com/blog/introducing-prompt-canvas",
-      "upstream_bytes": 189266,
-      "upstream_sha256": "e84bab594c07a0a661b0666d5334e731acf487a1b3c9361888d387047053c81e"
+      "upstream_bytes": 189267,
+      "upstream_sha256": "61478c5c7a063fe0d1cee5460ba2027d70ee20e647e6f0dc024747294981f5f4"
     },
     "blog/introducing-rubrics-for-deepagents.md": {
       "bytes": 933,
@@ -3564,8 +3573,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/issuebench-how-we-evaluate-engine",
       "sha256": "d494db453ba65a65ca6658b0861c02eb612d84a5a16fbeefbdff1a611898f3e8",
       "source": "https://www.langchain.com/blog/issuebench-how-we-evaluate-engine",
-      "upstream_bytes": 192982,
-      "upstream_sha256": "cd2d4700a4a828f8f22da8acb46ad4d843ea2565c22dfd8722b6c08db2ae207c"
+      "upstream_bytes": 192983,
+      "upstream_sha256": "41230379f451e8cc89ccaa015569f4eb5aa958e5faf57429424894f3d22d8474"
     },
     "blog/iterating-towards-llm-reliability-with-evaluation-driven-development.md": {
       "bytes": 11409,
@@ -3600,8 +3609,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/jev-agent-evals-langsmith",
       "sha256": "9e30aab396fff29b9e3337c08e7f1489e781d2047c0f02cb6dfe63010247a9ff",
       "source": "https://www.langchain.com/blog/jev-agent-evals-langsmith",
-      "upstream_bytes": 199606,
-      "upstream_sha256": "f31425a9b1a55af1dcd92286e3a151b9f9cbca9e95bf77c1c77496447c0858a2"
+      "upstream_bytes": 199607,
+      "upstream_sha256": "253ee900a555f2bcdb7739e6eb7d3eae0c7d5c3f25a202a55a0524c6abadc914"
     },
     "blog/jev-is-now-available-in-langsmith-evals.md": {
       "bytes": 11872,
@@ -3609,8 +3618,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/jev-is-now-available-in-langsmith-evals",
       "sha256": "005a2907bb8fd33e5160d396eb5a96ccdf5b60a1a23ee85d9d6e744ae3b82413",
       "source": "https://www.langchain.com/blog/jev-is-now-available-in-langsmith-evals",
-      "upstream_bytes": 196810,
-      "upstream_sha256": "a0c57fd56d604c16d780fc5fbf0f42557614bcf609fae673e8f1fb142f9b63a9"
+      "upstream_bytes": 196811,
+      "upstream_sha256": "a500cc9bb88e1ad4baee52b1fbadc4aa680c721d58a423c38aa1068b86f9cc04"
     },
     "blog/jockey-twelvelabs-langgraph.md": {
       "bytes": 12048,
@@ -4014,8 +4023,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/langgraph-0-3-release-prebuilt-agents",
       "sha256": "1d68ed70234edc97ff62aea2d838e6c2595ca3f334ac8d368e4e766490aefbec",
       "source": "https://www.langchain.com/blog/langgraph-0-3-release-prebuilt-agents",
-      "upstream_bytes": 190863,
-      "upstream_sha256": "2fc84868e41e178e4dd584cb8441f718cbb594bd0fe42158121458f6a2dea017"
+      "upstream_bytes": 190864,
+      "upstream_sha256": "0c83e462d4b7c1baa245c890c30297d9770863b8b40a671b2820c6167604b505"
     },
     "blog/langgraph-cloud.md": {
       "bytes": 10695,
@@ -4095,8 +4104,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/langmem-sdk-launch",
       "sha256": "e2942be883a8fa85882638d67c6d57c657a41dc610e215fe5fcbee585293e49f",
       "source": "https://www.langchain.com/blog/langmem-sdk-launch",
-      "upstream_bytes": 199028,
-      "upstream_sha256": "8fda0c4787c718d05362bd3c8d98cb606e062a211d25047d1e6c7dd1e7bc2a9a"
+      "upstream_bytes": 199029,
+      "upstream_sha256": "25fe1dd5568110552d141062c351878b3ae124c036365bfbed7977f2eefbea33"
     },
     "blog/langserve-playground-and-configurability.md": {
       "bytes": 5664,
@@ -4176,8 +4185,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/langsmith-coding-agents-roi",
       "sha256": "f55df396a84d4d8b27fd87f29d9f547cf7363913993a5865125e015b71dd89a3",
       "source": "https://www.langchain.com/blog/langsmith-coding-agents-roi",
-      "upstream_bytes": 199211,
-      "upstream_sha256": "5deaa035ae356d4734af239a7dca986f68c9cc7c00643371095693bce05ed356"
+      "upstream_bytes": 199212,
+      "upstream_sha256": "034d5e9299ddcdbaed471daf62b1c3a4c3231ae3af918ee52b951dd09b5badc5"
     },
     "blog/langsmith-custom-apps.md": {
       "bytes": 1030,
@@ -4302,8 +4311,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/langsmith-production-logging-automations",
       "sha256": "c45f7aa7377d7932a7c13d0ce2a80f1fe86bf31526f97352d8cea4faf90060a3",
       "source": "https://www.langchain.com/blog/langsmith-production-logging-automations",
-      "upstream_bytes": 194337,
-      "upstream_sha256": "75fb1c03145f0d8e81cc92cf68b3b3222777cdce2f7f4c72e7382ae302711530"
+      "upstream_bytes": 194338,
+      "upstream_sha256": "35a0ae555175c12b592d08a73e5170fd142eaa221f71906268c085343a8e42b6"
     },
     "blog/langsmith-sandboxes-generally-available.md": {
       "bytes": 1345,
@@ -4329,8 +4338,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/langsmith-trajectories-tracing",
       "sha256": "b0c37a74d92f3049177f9b79d450df4200bafd78849261dd00e1971691215cb4",
       "source": "https://www.langchain.com/blog/langsmith-trajectories-tracing",
-      "upstream_bytes": 192139,
-      "upstream_sha256": "88fea6979426af265fb1d880a37eab8dea7c33247fdfe46a9b154df95ba37b88"
+      "upstream_bytes": 192140,
+      "upstream_sha256": "aa437387fec12d77dde69e2506ad85305841a9773753dca430414ee40f4be6b4"
     },
     "blog/launching-langgraph-templates.md": {
       "bytes": 6470,
@@ -4401,8 +4410,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/machine-learning-eval-scores",
       "sha256": "1299553be94348ff6d9c3afa140698c54216a6d8ec47b8227d2f0193db435e2b",
       "source": "https://www.langchain.com/blog/machine-learning-eval-scores",
-      "upstream_bytes": 216456,
-      "upstream_sha256": "1c4e82a2d8986d136a8d94d059cd6d202d1dcf31a391ecf4f1cdb3a46216fc01"
+      "upstream_bytes": 202633,
+      "upstream_sha256": "699549b6d9c51a38048e8bb42bef967396b5071556330084da12817eb6b111fa"
     },
     "blog/making-data-ingestion-production-ready-a-langchain-powered-airbyte-destination.md": {
       "bytes": 5289,
@@ -4410,8 +4419,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/making-data-ingestion-production-ready-a-langchain-powered-airbyte-destination",
       "sha256": "d7efe738866b7107db3bf9efc0122558661175f37b4ac525801dd7ef4d03208c",
       "source": "https://www.langchain.com/blog/making-data-ingestion-production-ready-a-langchain-powered-airbyte-destination",
-      "upstream_bytes": 190729,
-      "upstream_sha256": "ac862270afeaf4af9e1546df4070874537de28ae6430a683bc0d7838128c137a"
+      "upstream_bytes": 190730,
+      "upstream_sha256": "267f69c74561d6a4ace0a5bf4ec7855f716dd391159408dc4110f55d53bbbc50"
     },
     "blog/making-it-easier-to-build-human-in-the-loop-agents-with-interrupt.md": {
       "bytes": 7683,
@@ -4419,8 +4428,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/making-it-easier-to-build-human-in-the-loop-agents-with-interrupt",
       "sha256": "9d78cd26922d2e066a66d7e2c37c268e96bd0e7171543b0df9aa7b61d61b9f0b",
       "source": "https://www.langchain.com/blog/making-it-easier-to-build-human-in-the-loop-agents-with-interrupt",
-      "upstream_bytes": 191881,
-      "upstream_sha256": "ead895bada9c0e38c7d5cfb7cdcc8370d700ea6418befc57b015898a2eabf924"
+      "upstream_bytes": 191882,
+      "upstream_sha256": "9a861c0794199f35dbe8107e5e4bf9834a017c00ab5233fb49dfeafa14148d26"
     },
     "blog/managed-deep-agents-browser-use-and-asynchronous-subagents.md": {
       "bytes": 1281,
@@ -4491,8 +4500,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/meet-connery-an-open-source-plugin-infrastructure-for-opengpts-and-llm-apps",
       "sha256": "7a1bfffb064ec0ef404f93f0834a6756b847f498a404391a377146c5119a4ad5",
       "source": "https://www.langchain.com/blog/meet-connery-an-open-source-plugin-infrastructure-for-opengpts-and-llm-apps",
-      "upstream_bytes": 202840,
-      "upstream_sha256": "c38b9c2c2fea64970fa75b962b45b5a27610826f43a3b03ef13b051e9d43240d"
+      "upstream_bytes": 202841,
+      "upstream_sha256": "decb9e1f4f05673fcd2b6f3a2ce0a8cf6ac7bc5560f84706dd68dcf7cdcd0cab"
     },
     "blog/memory-for-agents.md": {
       "bytes": 8771,
@@ -4509,8 +4518,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/mental-health-therapy-as-an-llm-state-machine",
       "sha256": "02f568e08fdc95e305bba64f63ce7829d190b4863868b83fbc8329694e813aa2",
       "source": "https://www.langchain.com/blog/mental-health-therapy-as-an-llm-state-machine",
-      "upstream_bytes": 195500,
-      "upstream_sha256": "b0f1c05d7fb682696f0233e63123f2cb8016150c15773998dcf99930ed1354fc"
+      "upstream_bytes": 195501,
+      "upstream_sha256": "f47a73459d96cf25ebcaa22853ce77284e664d0e74140ecac4819bf08aa5ceaf"
     },
     "blog/mission-control-operating-self-hosted-langsmith-on-kubernetes.md": {
       "bytes": 1311,
@@ -4581,8 +4590,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/neon-x-langchainhnsw-in-postgres-with-pg-embedding",
       "sha256": "308fc9efe662bb555f8bb0d98a7490dcccc9e28dce791a3e48f5a4e31b5ddee4",
       "source": "https://www.langchain.com/blog/neon-x-langchainhnsw-in-postgres-with-pg-embedding",
-      "upstream_bytes": 193820,
-      "upstream_sha256": "cf58f4facab9c0104c524e61b036017d9a54d0c68e0d3a8223057439bbbe39c1"
+      "upstream_bytes": 193821,
+      "upstream_sha256": "da62163dd501621868e972d1efdb8b2341875f356b9d8ae64e9e72a7ef364956"
     },
     "blog/neum-x-langchain.md": {
       "bytes": 7920,
@@ -4599,8 +4608,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/new-in-agent-builder-all-new-agent-chat-file-uploads-tool-registry",
       "sha256": "4e9cf8ff0660fd6e2c2c58bb1192b59239e2bd470cfe3fdaf8ff796d9320399c",
       "source": "https://www.langchain.com/blog/new-in-agent-builder-all-new-agent-chat-file-uploads-tool-registry",
-      "upstream_bytes": 188764,
-      "upstream_sha256": "35064d2832cd0d21a77f45f8b55c642dc06297ff238097d93b72b6ecdcb82447"
+      "upstream_bytes": 188765,
+      "upstream_sha256": "0821591999a19a3c2f00cc93666a5daa4089797c89395778242bc3a23a9b2a68"
     },
     "blog/new-in-langsmith-engine-2x-better-issue-detection.md": {
       "bytes": 1185,
@@ -4734,8 +4743,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/opengpts",
       "sha256": "f349a16c77b5d362e08420ab9a25379ccaf87233078a08ad6a919827487217d7",
       "source": "https://www.langchain.com/blog/opengpts",
-      "upstream_bytes": 193394,
-      "upstream_sha256": "c81b876d6c91f747748b32bc235543d06084c53371182efa7bb9507f6ccc00ad"
+      "upstream_bytes": 193395,
+      "upstream_sha256": "9ca005fba4c379f2a3334e45bc3d037f95a5a35c3140bb05b73de929377669b2"
     },
     "blog/opentelemetry-langsmith.md": {
       "bytes": 8674,
@@ -4779,8 +4788,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/our-docs-test-themselves",
       "sha256": "70aefd873390571fce936a1aab5c0610c3674ec70e102a6c4e5af5b401d105f1",
       "source": "https://www.langchain.com/blog/our-docs-test-themselves",
-      "upstream_bytes": 192731,
-      "upstream_sha256": "71364657d0e1faa66a2950ef35e43e5a635cc4726da7c3cff5ec5b937dff3192"
+      "upstream_bytes": 192379,
+      "upstream_sha256": "9d9faa4e54a5afe863d03530f7fe3edfdee54b2b1724f794476f7afd7e02dc0f"
     },
     "blog/own-your-intelligence.md": {
       "bytes": 832,
@@ -4815,8 +4824,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/parallel-function-calling-extraction",
       "sha256": "fe6f90b7ce65035edc08f5898fd91b8278b2e38d4a96e742c7174474096e65d8",
       "source": "https://www.langchain.com/blog/parallel-function-calling-extraction",
-      "upstream_bytes": 189336,
-      "upstream_sha256": "02b043bc5f9692345a6e47a903501597908a2e99853ba2f6882ad1bd9d47651c"
+      "upstream_bytes": 189337,
+      "upstream_sha256": "7e2a83e9ef6cefdeed92bb50d2c42e19c847c3c882bc433b0364a877581b607c"
     },
     "blog/patterns-for-building-persistent-agents.md": {
       "bytes": 28178,
@@ -4887,8 +4896,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/prem-challenge-with-langchain",
       "sha256": "589d8235d2d62275cdd492a9501cc8ebc257a52f4998c0889d03779c25f49b8d",
       "source": "https://www.langchain.com/blog/prem-challenge-with-langchain",
-      "upstream_bytes": 194483,
-      "upstream_sha256": "329efb5fc773b29ca184f03ca6778e2ba7480f06bc2c12b9b9563645b8578ae2"
+      "upstream_bytes": 194484,
+      "upstream_sha256": "bada22ec3d5b2e8d46a20db847c94baee7e0c216302bfbd8c084154d49766e2a"
     },
     "blog/previewing-interrupt-2026-agents-at-enterprise-scale.md": {
       "bytes": 5620,
@@ -5094,8 +5103,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/reusable-langsmith-evaluator-templates",
       "sha256": "3002bc6b6bfaeb338fdff22ea2b6042e86bda386d49c0c34462c3937d9856faf",
       "source": "https://www.langchain.com/blog/reusable-langsmith-evaluator-templates",
-      "upstream_bytes": 190102,
-      "upstream_sha256": "4480875e51262fafe0ce84cb2ad72dcfc2660faa6c3d19fb148dca44dacc03a4"
+      "upstream_bytes": 190103,
+      "upstream_sha256": "d9240225ba8bf8a0d138918cce90ede53f65d6b89badb8c926b1a68262e6a830"
     },
     "blog/revamping-skills-in-deep-agents.md": {
       "bytes": 973,
@@ -5112,8 +5121,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/robocorps-code-gen-assistant-makes-building-python-automation-easy-for-developers",
       "sha256": "adc33cd47fec671267b86938bb09b84d6efd122000c889324b2ac122c7c8a728",
       "source": "https://www.langchain.com/blog/robocorps-code-gen-assistant-makes-building-python-automation-easy-for-developers",
-      "upstream_bytes": 188124,
-      "upstream_sha256": "79b7d88cbede1acbe0204c97a6db58e66aa7f923147722ae262741c3f0dcfa2d"
+      "upstream_bytes": 188125,
+      "upstream_sha256": "80dfd91f7dbd0c42599938285a1e0d11f14cbd981bdbf35842ce381979244fdd"
     },
     "blog/rubric-labs-graphite-personalized-video-at-scale.md": {
       "bytes": 13610,
@@ -5373,8 +5382,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/syncing-data-sources-to-vector-stores",
       "sha256": "503364805b19060028bc0751f0a14b9237493ee65d075245d4dc091c23fc3ded",
       "source": "https://www.langchain.com/blog/syncing-data-sources-to-vector-stores",
-      "upstream_bytes": 193440,
-      "upstream_sha256": "cba3249aa56f9c3108accae54f0742e3cb2d09037a71973d8c8d131102110d71"
+      "upstream_bytes": 193441,
+      "upstream_sha256": "26624cf9251705da0bf4c194f061cba23fd64aefc44f424a8ab0fecd1f63e398"
     },
     "blog/ted-ai-hackathon-kickoff.md": {
       "bytes": 3648,
@@ -5544,8 +5553,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/towards-automating-eval-engineering",
       "sha256": "0fb4288b51acd8e3714bd43866cf1b120da4133787bed3145aa6ec6d2274cdc7",
       "source": "https://www.langchain.com/blog/towards-automating-eval-engineering",
-      "upstream_bytes": 191116,
-      "upstream_sha256": "be2425cc90d88e9375fbb2946791ae8f7c087b4a6224fadc75f71c043fd5e590"
+      "upstream_bytes": 191117,
+      "upstream_sha256": "c9905b36f57db75bd189dc3bc033e8dba4a762dc6274fe66c8b98bdb93f54a7e"
     },
     "blog/trace-voice-agents-in-langsmith.md": {
       "bytes": 5254,
@@ -5562,8 +5571,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/traces-start-agent-improvement-loop",
       "sha256": "6007c5d1d8c8d2abdc8ae411d245cb208c2606fe1cb12edcd0077a4567047d01",
       "source": "https://www.langchain.com/blog/traces-start-agent-improvement-loop",
-      "upstream_bytes": 203700,
-      "upstream_sha256": "fec7e9fbf0a09e134be82c0361c539c98f0d51627bb4292571b9cd225e42b138"
+      "upstream_bytes": 203701,
+      "upstream_sha256": "30e918075df518e50b8f4d9b1f961af516b4d080452fec2b3397b1c86d5167e8"
     },
     "blog/tracing.md": {
       "bytes": 3135,
@@ -5571,8 +5580,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/tracing",
       "sha256": "9e1ead55382ffdd56888bd03068438f942009f7c7636b0f6f22da06ccf2a0bb4",
       "source": "https://www.langchain.com/blog/tracing",
-      "upstream_bytes": 184299,
-      "upstream_sha256": "da1a0358eb4e77ae19303f37acb8c284aae3d0095f14ad4578251c33ca405e76"
+      "upstream_bytes": 184300,
+      "upstream_sha256": "2c97df1e13935c49c8960fb3188741d84039289f23b586f7a1094a98c923502a"
     },
     "blog/transforming-mortgage-ops-with-langchain-langsmith.md": {
       "bytes": 6658,
@@ -5634,8 +5643,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/unified-stack-for-evaluating-agents",
       "sha256": "6ca0c1b0438462fbb90d2989f83653ac6fb955fcb7fd98cfbf0c997096d89827",
       "source": "https://www.langchain.com/blog/unified-stack-for-evaluating-agents",
-      "upstream_bytes": 205587,
-      "upstream_sha256": "a6471dca347da60fc3e7446956631e94660ee2fd181625247eb251d2f60e02ae"
+      "upstream_bytes": 205588,
+      "upstream_sha256": "8c02be07ce4b7bfdec08307d9b2e06a1eb5c1cc12f41cd88d4ba1b51539b5c1e"
     },
     "blog/unify-launches-agents-for-account-qualification-using-langgraph-and-langsmith.md": {
       "bytes": 9822,
@@ -5697,8 +5706,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/using-chatgpt-api-to-evaluate-chatgpt",
       "sha256": "72d318a669f2a7d84dd71054cf578db384651f3c5b57318ad3b6fb5bee45dc79",
       "source": "https://www.langchain.com/blog/using-chatgpt-api-to-evaluate-chatgpt",
-      "upstream_bytes": 195299,
-      "upstream_sha256": "f2732b9ea7c2bff4f18bf2d3dc266a0f476a2037ece8bda43d3e4e72aaa6946c"
+      "upstream_bytes": 195300,
+      "upstream_sha256": "9d7aee264a93b42d1d1b321f81dc79fdd2f9448432cddd5658354b7185fc6b7f"
     },
     "blog/using-langsmith-to-support-fine-tuning-of-open-source-llms.md": {
       "bytes": 21360,
@@ -5814,8 +5823,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/what-is-eval-driven-development",
       "sha256": "d012f8fb3a3f5e6a55167cfc68006c1097058165638f6390449c78e370d4750e",
       "source": "https://www.langchain.com/blog/what-is-eval-driven-development",
-      "upstream_bytes": 201258,
-      "upstream_sha256": "f980b62a4b46a18270fbd5dd7fe197702bf549b35d51bb866ee4be0326ed87bf"
+      "upstream_bytes": 201259,
+      "upstream_sha256": "f90dd59d0ca77257489d14194e8fd14796b15ce62b0b83c0abb98b7db0025034"
     },
     "blog/what-weve-learned-building-proactive-agents.md": {
       "bytes": 13618,
@@ -5895,8 +5904,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/winning-in-ai-means-mastering-the-new-stack",
       "sha256": "ed10da9afc73653792fe9206a385e1f0a3212dc66841653e2d7f91c2370878c9",
       "source": "https://www.langchain.com/blog/winning-in-ai-means-mastering-the-new-stack",
-      "upstream_bytes": 198666,
-      "upstream_sha256": "7c34cd7ba91a8564eba0bf3d7109d02b9511a885bc86b74276ed33c11716b0d1"
+      "upstream_bytes": 198667,
+      "upstream_sha256": "d9e8a50a9cd398b5973038e7232ed6c249667dcca0365848e6bb3d26e0a84d8c"
     },
     "blog/workspaces-in-langsmith.md": {
       "bytes": 6556,
@@ -14916,6 +14925,15 @@
       "upstream_bytes": 5461,
       "upstream_sha256": "cd17afc940df98532780657a50d72924eeb86190159093006a18c520bc88b4ff"
     },
+    "langsmith/agent-auth-overview.md": {
+      "bytes": 2140,
+      "content_source": "page-markdown",
+      "resolved_markdown": "https://docs.langchain.com/langsmith/agent-auth-overview.md",
+      "sha256": "85711e9101ac88f832118daf6f1b3520ab2e69ac909532aa5ffc5b1c9d3c108a",
+      "source": "https://docs.langchain.com/langsmith/agent-auth-overview",
+      "upstream_bytes": 2085,
+      "upstream_sha256": "88f37de0fbd55b3e49512d9a9eebda10cbac9f4a37ccc245b510d4f83768400a"
+    },
     "langsmith/agent-auth-verify-page.md": {
       "bytes": 16577,
       "content_source": "page-markdown",
@@ -15601,13 +15619,13 @@
       "upstream_sha256": "c6689e192ee91a2c59b89217a4c8b3143f2c4fea4ba4528cc8b9f41fa114470a"
     },
     "langsmith/agent-server-api/threads/patch-thread.md": {
-      "bytes": 7974,
+      "bytes": 8696,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/langsmith/agent-server-api/threads/patch-thread.md",
-      "sha256": "63b075f0fc33e3a33bf2688f233fd248f6e0033f198573c1ed4704a4ab8b524f",
+      "sha256": "a1a8fd79c8cfe3cc3714027f60b52fe39d1a92444c679a6deb5866083689bdd3",
       "source": "https://docs.langchain.com/langsmith/agent-server-api/threads/patch-thread",
-      "upstream_bytes": 7740,
-      "upstream_sha256": "49a86b1ddcfa7ed666f4a218c5fe3411db13ffaf08c0d740736ff69350fc2634"
+      "upstream_bytes": 8462,
+      "upstream_sha256": "61c042b9a58e52be4eb03437e9a702992332e351c7339c0b1d0b3e712f0e56b7"
     },
     "langsmith/agent-server-api/threads/prune-threads.md": {
       "bytes": 5311,
@@ -15707,6 +15725,15 @@
       "source": "https://docs.langchain.com/langsmith/agent-server",
       "upstream_bytes": 15286,
       "upstream_sha256": "fd64aef05c5369f299037a1b84352c5b94889ca39e68d1b6ce852d38ca60a7b9"
+    },
+    "langsmith/agent-workload-identity.md": {
+      "bytes": 7537,
+      "content_source": "page-markdown",
+      "resolved_markdown": "https://docs.langchain.com/langsmith/agent-workload-identity.md",
+      "sha256": "8d4e7e69d301bc93b8f78fbbef7aca65a004e02a09108d35f718c69a203f4fb0",
+      "source": "https://docs.langchain.com/langsmith/agent-workload-identity",
+      "upstream_bytes": 7446,
+      "upstream_sha256": "fea64b1b10ccbf1f479f2e21f8a5d5a698d9a9be187d2be5f2c409e12bfe6a56"
     },
     "langsmith/alerts.md": {
       "bytes": 42344,
@@ -17680,13 +17707,13 @@
       "upstream_sha256": "e8cf07bd74429c328dc60904837de2f5c17d6eee8d00624aaa2051513146893f"
     },
     "langsmith/govern-overview.md": {
-      "bytes": 2560,
+      "bytes": 2691,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/langsmith/govern-overview.md",
-      "sha256": "2da44ac1495541c51d940a97618a2ab7a26b605fe61a242a79423ba6d3ecff62",
+      "sha256": "4dd69147967cd657db70ea01157a36ee2b422a5fe81fde2ae180ac2a169d437d",
       "source": "https://docs.langchain.com/langsmith/govern-overview",
-      "upstream_bytes": 2676,
-      "upstream_sha256": "c44889470a733192f17c7eb90b7fbc58908c6958c348e1580f397db32938fd20"
+      "upstream_bytes": 2844,
+      "upstream_sha256": "5b91f5c2fc16e4c097e060b9ec442592b5e0412b6a39dbd44135686c89e37281"
     },
     "langsmith/granular-usage.md": {
       "bytes": 18093,
@@ -18976,13 +19003,13 @@
       "upstream_sha256": "1d85a54b68cc071079e9fb553f2acdc63df4af7fa862dc07e9910dbede018b7e"
     },
     "langsmith/outbound-identities.md": {
-      "bytes": 6011,
+      "bytes": 6159,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/langsmith/outbound-identities.md",
-      "sha256": "f4b3dcfc6373cff1fddc48afb985516d46943adfa7cf4340017e4e1bf05d87f3",
+      "sha256": "f3811a4639f0893cf25733797bf327e1dded3485b6736bb679cbce840a0197b7",
       "source": "https://docs.langchain.com/langsmith/outbound-identities",
-      "upstream_bytes": 6075,
-      "upstream_sha256": "d3cbf480820831295b19e2ab4f801cb2e8fde686166c90282fcb0b4fd4aee9e8"
+      "upstream_bytes": 6260,
+      "upstream_sha256": "80476f24acc1e9ec0e82a84c11f2d59ecc4bb7bc28ff89083d7d1a6e55eca146"
     },
     "langsmith/platform-setup.md": {
       "bytes": 4540,
@@ -19012,13 +19039,13 @@
       "upstream_sha256": "66bfd14708f15daf0e99ca05204197111c1c46024d7092447c086c78d55215b9"
     },
     "langsmith/presigned-feedback-tokens.md": {
-      "bytes": 8222,
+      "bytes": 10192,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/langsmith/presigned-feedback-tokens.md",
-      "sha256": "c5d616136068ec30f268b9199fab44badeee0276051b27378108b87b13b7389d",
+      "sha256": "7cf983b57af0dd190b123a8a6182c7167c29762a1a3ad166b10151b1c2d57b44",
       "source": "https://docs.langchain.com/langsmith/presigned-feedback-tokens",
-      "upstream_bytes": 9110,
-      "upstream_sha256": "99c96a47ff8db1eb9dd0dba32deee9cc5035c969ee287c635ecd9a5ce2152bcb"
+      "upstream_bytes": 11117,
+      "upstream_sha256": "174eb4c17399c4e908e255dbb1d88ea43805d06a08dea970f5366a6cc5319210"
     },
     "langsmith/preview-builds.md": {
       "bytes": 3609,
@@ -21373,10 +21400,10 @@
       "bytes": 17575,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/langsmith/smith-api/annotation_queues/list-annotation-queue-items.md",
-      "sha256": "bac6758e5d0c4c8f3db905cc6ee7d9b5fee8dc29a9529e2594fc8c1eb418a6aa",
+      "sha256": "3d7683cab274195541d2b4cd7eaf9b4394998ae77ea8af563822508de287b4f1",
       "source": "https://docs.langchain.com/langsmith/smith-api/annotation_queues/list-annotation-queue-items",
       "upstream_bytes": 17132,
-      "upstream_sha256": "5fcb1be745a9bc088f2e730fc91787bac6c8a353d2110b6fdf52c9c7c5cb59dc"
+      "upstream_sha256": "c80bbf02ad078c01d62f6f56155590199443ce9930cf1a8ed79cbc5f98f50ddf"
     },
     "langsmith/smith-api/annotation_queues/remove-a-reviewer-from-an-annotation-queue.md": {
       "bytes": 8638,
@@ -21460,13 +21487,13 @@
       "upstream_sha256": "dbb513a5d8319d0b53bc5c50839514bbf76d615750224d85ae0734306befa1f5"
     },
     "langsmith/smith-api/audit-logs/get-audit-logs.md": {
-      "bytes": 59074,
+      "bytes": 59166,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/langsmith/smith-api/audit-logs/get-audit-logs.md",
-      "sha256": "a8b07fb62c67fbb6881a7435a1986dbb6c33e783f4372a64f73fe60f6d247a0f",
+      "sha256": "92ef2d0cdc7c5cb6de67d737712a592617dbede5684f64c220e24914061ed549",
       "source": "https://docs.langchain.com/langsmith/smith-api/audit-logs/get-audit-logs",
-      "upstream_bytes": 58780,
-      "upstream_sha256": "344aa0c776f3f97a29f122c6153ebbea4b0f3cfcad75b88ffc40028b9da82296"
+      "upstream_bytes": 58872,
+      "upstream_sha256": "d7b92393cf267a636d75cbe2cae86f2e945c8706ce65ba07fe853e2072593794"
     },
     "langsmith/smith-api/audit-logs/list-audit-log-operations.md": {
       "bytes": 6376,
@@ -22102,10 +22129,10 @@
       "bytes": 24101,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/langsmith/smith-api/data_planes/list-data-planes-for-the-current-organization.md",
-      "sha256": "e232a29edffcbca35da8ed38157341a525c82323d515d859241734a122425941",
+      "sha256": "bb6f042ff146947c1ce7cda9d056cdc9de705415529a5dc36375252bace5fbaa",
       "source": "https://docs.langchain.com/langsmith/smith-api/data_planes/list-data-planes-for-the-current-organization",
       "upstream_bytes": 23590,
-      "upstream_sha256": "70bb577cf0976b55981a642c1e1e15623e501a55204d809912d46582abb202c2"
+      "upstream_sha256": "e62b0e78f27a364907d22d440cc9a92998be937d7996ab61f4558ef7741b9a9f"
     },
     "langsmith/smith-api/data_planes/update-data-plane-settings.md": {
       "bytes": 28879,
@@ -22282,10 +22309,10 @@
       "bytes": 16342,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/langsmith/smith-api/datasets/list-datasets.md",
-      "sha256": "8a45d27c5316cca82adac1ba77e1e1525d3194b55ce66701aafca551294b02ea",
+      "sha256": "2b9982f4cf6f1fcf923144ea3f0a606ff64f2753249c7b8dcd5a8f3a22a90224",
       "source": "https://docs.langchain.com/langsmith/smith-api/datasets/list-datasets",
       "upstream_bytes": 15938,
-      "upstream_sha256": "73f3db8a21a2408ef06b05a5e44e3b3d3a6f75688a50b531d16237dddc5ce68e"
+      "upstream_sha256": "787688dc19d69c416d5bde09373f54bf285214a911fadd00cdb50261877ab0f8"
     },
     "langsmith/smith-api/datasets/read-dataset-share-state.md": {
       "bytes": 7002,
@@ -23650,10 +23677,10 @@
       "bytes": 33224,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/langsmith/smith-api/organizations/get-current-organization-info.md",
-      "sha256": "15110972832bcf63efd13f77322584f0aff2daaf88d2af3384b0ddd8ca8c1c4c",
+      "sha256": "c04cfb14533e0e47702cd6b63239b392800806271ff3180cbaf7c2fdd242f63b",
       "source": "https://docs.langchain.com/langsmith/smith-api/organizations/get-current-organization-info",
       "upstream_bytes": 32883,
-      "upstream_sha256": "f32aa61df096742f55d7bf8057aefd9c37365a832daaab1ebe833c591bf5169e"
+      "upstream_sha256": "bd2533ae7607a16d71cd084640a6048fb0ff4d32ec7c75189a72e2560481afbf"
     },
     "langsmith/smith-api/orgs/add-basic-auth-members-to-current-org.md": {
       "bytes": 9251,
@@ -24883,10 +24910,10 @@
       "bytes": 33427,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/langsmith/smith-api/runs/list-runs-in-a-trace.md",
-      "sha256": "65aeaabc5731079c7ac3beb79092bf1783eb98117683c9bead652af8cc3fccb0",
+      "sha256": "cd0bf6a773f934950f33864d202f102fd6ed6d4089fde932c78437bf2451f1db",
       "source": "https://docs.langchain.com/langsmith/smith-api/runs/list-runs-in-a-trace",
       "upstream_bytes": 33091,
-      "upstream_sha256": "91a121a8770864c7cc20a3608cfd50e0b9ad9b0043efd25abe20dc6b87ced0d4"
+      "upstream_sha256": "93ead2504ead3be8e5bb5b167d456eaeddcd9618227b8a59ee57dcfa50c19626"
     },
     "langsmith/smith-api/runs/query-public-shared-trace-runs.md": {
       "bytes": 29779,
@@ -24979,13 +25006,13 @@
       "upstream_sha256": "bb9c4747754dd9d68ef50c3586e575e8af795a0be6289f882a429d5dd61b7774"
     },
     "langsmith/smith-api/sandboxes/capture-a-snapshot-from-a-sandbox.md": {
-      "bytes": 61032,
+      "bytes": 62830,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/langsmith/smith-api/sandboxes/capture-a-snapshot-from-a-sandbox.md",
-      "sha256": "5c0b458bf68fd2f110b90119e2997c060390ab10c219c98a99b9202b4bb9d8c1",
+      "sha256": "f7ea59cfb4648deea41a030d1ab9ef1dfe1e9d4d8ac9d4ecaf90e99e4aaa002b",
       "source": "https://docs.langchain.com/langsmith/smith-api/sandboxes/capture-a-snapshot-from-a-sandbox",
-      "upstream_bytes": 60665,
-      "upstream_sha256": "bef0434aa484cd43580621804cd3f8889f2553f5a9bcbdbd76f50d156cd7b8ca"
+      "upstream_bytes": 62463,
+      "upstream_sha256": "805c4851f4d0986caefe4e77e92386a0d69bc62c52b64a51b20e2ba1f4606241"
     },
     "langsmith/smith-api/sandboxes/clone-a-volume-beta.md": {
       "bytes": 10321,
@@ -25006,13 +25033,13 @@
       "upstream_sha256": "d662e0eb0d912ba503535451625e4040a323ef9eebe5f90d9fbea38f222b1164"
     },
     "langsmith/smith-api/sandboxes/create-a-browser-beta.md": {
-      "bytes": 35065,
+      "bytes": 36863,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/langsmith/smith-api/sandboxes/create-a-browser-beta.md",
-      "sha256": "897c8b38ed0fc356efd84dc1baaa3b97a34dae3ca196fa061756343fbfd4ec2e",
+      "sha256": "f525889a9adff2491b258b91287a01b015057a10475b017b1a7a7d009551c6bb",
       "source": "https://docs.langchain.com/langsmith/smith-api/sandboxes/create-a-browser-beta",
-      "upstream_bytes": 34632,
-      "upstream_sha256": "13671996e1d6a5b94855d756858935a1becb6be48b19e8c83872f6ce67c9fd40"
+      "upstream_bytes": 36430,
+      "upstream_sha256": "a3a73be0b69f0c37cbbdebcec151266ecf50f7244a20b5988d26d5ce459bed12"
     },
     "langsmith/smith-api/sandboxes/create-a-registry.md": {
       "bytes": 8581,
@@ -25024,22 +25051,22 @@
       "upstream_sha256": "bea669060216dfb855bea7cb5baaedb9921544ab3d74b0f1df2b40e3c2b7cef7"
     },
     "langsmith/smith-api/sandboxes/create-a-sandbox.md": {
-      "bytes": 64283,
+      "bytes": 66081,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/langsmith/smith-api/sandboxes/create-a-sandbox.md",
-      "sha256": "5feeafd52f8ec7e2e6baaf012dbad538b9eb81f5bb4b495c298fa925872f9c70",
+      "sha256": "1f247624c91ee29aec66dfb505d8974e52018645f4c545ecea7bcb473e26f1ff",
       "source": "https://docs.langchain.com/langsmith/smith-api/sandboxes/create-a-sandbox",
-      "upstream_bytes": 63866,
-      "upstream_sha256": "15176d53b7f92e54ba51ba30cad8996cb42df939e80af1c3234f6050cd44d7e8"
+      "upstream_bytes": 65664,
+      "upstream_sha256": "a4cf79c8eabcfd53ccdd92b9b71ddce1f1a40c2ba5d794117f25fa08710a1f23"
     },
     "langsmith/smith-api/sandboxes/create-a-snapshot.md": {
-      "bytes": 57215,
+      "bytes": 59013,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/langsmith/smith-api/sandboxes/create-a-snapshot.md",
-      "sha256": "ae30df7f297cee8958858410a1b2d708fc9525aacc85261de34071b6332720b6",
+      "sha256": "157400e46923231edfd3ebd3f40978589d4ded2d1b9793f59096ff62aea77968",
       "source": "https://docs.langchain.com/langsmith/smith-api/sandboxes/create-a-snapshot",
-      "upstream_bytes": 56816,
-      "upstream_sha256": "59fee27f280e2b40e20fc848cbf53a735e67b71551f38e2964060179c20be344"
+      "upstream_bytes": 58614,
+      "upstream_sha256": "dbce35c8394162037eab4e5ea58e8b8393848c0c09a64846d0f33397cf4c9521"
     },
     "langsmith/smith-api/sandboxes/create-a-volume-beta.md": {
       "bytes": 10126,
@@ -25177,13 +25204,13 @@
       "upstream_sha256": "8f06560c406ffc2d565f5a33b5ae7b33d9d7f75591facbd98c0d1d30cc2eed3c"
     },
     "langsmith/smith-api/sandboxes/get-a-sandbox.md": {
-      "bytes": 52864,
+      "bytes": 54662,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/langsmith/smith-api/sandboxes/get-a-sandbox.md",
-      "sha256": "a6f3982ff75d8b73f75326373b7f2cdd4346f09a80fda549d7ab747e8302e0b6",
+      "sha256": "789601604735575ef7127e3e0fb4f18dc39f1c4f1073850c97650f92b84bde56",
       "source": "https://docs.langchain.com/langsmith/smith-api/sandboxes/get-a-sandbox",
-      "upstream_bytes": 52582,
-      "upstream_sha256": "ff4ab325d55d81e4d636d33a5613089e81c5358dbe1a28cbf10d79842332606f"
+      "upstream_bytes": 54380,
+      "upstream_sha256": "988151c5809f92800133f7c853100e4d3300192b63d27b026a90f35d1460aaae"
     },
     "langsmith/smith-api/sandboxes/get-a-snapshot-name.md": {
       "bytes": 7675,
@@ -25195,13 +25222,13 @@
       "upstream_sha256": "03cf986b44d65f8e01e646acdefc0d6515590bbb316e6e20665f69ffdcc3aaaa"
     },
     "langsmith/smith-api/sandboxes/get-a-snapshot.md": {
-      "bytes": 53999,
+      "bytes": 55797,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/langsmith/smith-api/sandboxes/get-a-snapshot.md",
-      "sha256": "2c5f9a1d76cd2cf077aca70b76e28306e953b0cab3c17e173517c71dbb636699",
+      "sha256": "4caaba92d4c28dd45e2d7dbaa5ee81f8d14b8f140cfd61aef8914ba6d930f985",
       "source": "https://docs.langchain.com/langsmith/smith-api/sandboxes/get-a-snapshot",
-      "upstream_bytes": 53586,
-      "upstream_sha256": "a2bf04999a7494f173ecefe2468d17f35081cda29724b77b726083e4c35a2d8d"
+      "upstream_bytes": 55384,
+      "upstream_sha256": "0ca66bfcda38f877582cd1853a5c91a8fbc68ba64ff7d9ddd6a82975e438553c"
     },
     "langsmith/smith-api/sandboxes/get-a-volume-beta.md": {
       "bytes": 8564,
@@ -25297,10 +25324,10 @@
       "bytes": 19543,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/langsmith/smith-api/sandboxes/list-hourly-sandbox-usage-costs.md",
-      "sha256": "e64a7e3b3856a2367535680e182399d3f2af30f24fab8eb9c59247d33b8bfe22",
+      "sha256": "e027b17d356e18d6e704f9d7dfdae80fbae5d7c4fafa785681ade5dffd6f26dd",
       "source": "https://docs.langchain.com/langsmith/smith-api/sandboxes/list-hourly-sandbox-usage-costs",
       "upstream_bytes": 19079,
-      "upstream_sha256": "553a16157b270b3e071df25e92c55bf2e9f1baa5480506214aa2f6edd1403602"
+      "upstream_sha256": "364d6ff1e3377d3b399a5ccb295ba0c96416704a4d1502dfa34be3462bb9c8f0"
     },
     "langsmith/smith-api/sandboxes/list-registries.md": {
       "bytes": 10615,
@@ -25312,22 +25339,22 @@
       "upstream_sha256": "cc2d616f0a3486b82c72511cdcb3485eb8cf0dc10fc609776a8585065ac274d1"
     },
     "langsmith/smith-api/sandboxes/list-sandboxes.md": {
-      "bytes": 57480,
+      "bytes": 59278,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/langsmith/smith-api/sandboxes/list-sandboxes.md",
-      "sha256": "423e1724fc2e3401b525a71be598260592febf95c8d28027950c15807be30064",
+      "sha256": "6d7e266ccf54c716eb37cd9090c2539f10e8a37cc40f8fcc6731c12e82c901cf",
       "source": "https://docs.langchain.com/langsmith/smith-api/sandboxes/list-sandboxes",
-      "upstream_bytes": 57066,
-      "upstream_sha256": "a097faffe75e028da47cb888b150ec51b70bf05b3b16e9fd10de44a2a0e9daaf"
+      "upstream_bytes": 58864,
+      "upstream_sha256": "a18af3741d3c236f54879b783a1e236e990aee0616159187aa5e516ba5f9e883"
     },
     "langsmith/smith-api/sandboxes/list-snapshots.md": {
-      "bytes": 57158,
+      "bytes": 58956,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/langsmith/smith-api/sandboxes/list-snapshots.md",
-      "sha256": "ae614679f7249e7929c43aa917d4fdd82493b1c0ea8bfbbbfdeed10920969aa8",
+      "sha256": "f03de9667587a4132456d7cb05f4c0b5d448bb2c0df1be717e15c8a91a602e84",
       "source": "https://docs.langchain.com/langsmith/smith-api/sandboxes/list-snapshots",
-      "upstream_bytes": 56746,
-      "upstream_sha256": "c18000d474cd5c1ea9a9179a4cc38ff588678965b956cacd76aa01ca50c01a7b"
+      "upstream_bytes": 58544,
+      "upstream_sha256": "50d85b9a68ae5bfca1fbb0ede4152f5c8fa946374a298ca5e299fd0586c130d7"
     },
     "langsmith/smith-api/sandboxes/list-volumes-beta.md": {
       "bytes": 9331,
@@ -25410,14 +25437,23 @@
       "upstream_bytes": 12238,
       "upstream_sha256": "b67664d32121b05b712a398820302b6662a71e80df80b3c64cd4f9e96c09e2ac"
     },
+    "langsmith/smith-api/sandboxes/start-a-detached-sandbox-command.md": {
+      "bytes": 15310,
+      "content_source": "page-markdown",
+      "resolved_markdown": "https://docs.langchain.com/langsmith/smith-api/sandboxes/start-a-detached-sandbox-command.md",
+      "sha256": "c352fe7b1d1aa7e329bde7eb6b260378fc1f3a1772a545ef73cbecfa8ccc13e3",
+      "source": "https://docs.langchain.com/langsmith/smith-api/sandboxes/start-a-detached-sandbox-command",
+      "upstream_bytes": 14842,
+      "upstream_sha256": "a44492f2dd5e7e54f04c38055f1c557828208a2bbf2896e0e7aaff815352e2d4"
+    },
     "langsmith/smith-api/sandboxes/start-a-sandbox.md": {
-      "bytes": 57075,
+      "bytes": 58873,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/langsmith/smith-api/sandboxes/start-a-sandbox.md",
-      "sha256": "9b12112957b9971770965a2e99ce6a3874fd2c1506c53a6387b0bd4db7f7301b",
+      "sha256": "742e5c5279473d6f9fc4ee7beabd5985f38d212a871dade7c9dd620e0e7131de",
       "source": "https://docs.langchain.com/langsmith/smith-api/sandboxes/start-a-sandbox",
-      "upstream_bytes": 56660,
-      "upstream_sha256": "df5b95ec8f5cc69cdf7459723a390daf0124cddd4d7cd7dfb2a4213b6f240ab5"
+      "upstream_bytes": 58458,
+      "upstream_sha256": "645e54cb94e38a0f0a236a646ba2c85029ef7205dff3277c4df21bebfeed8a7b"
     },
     "langsmith/smith-api/sandboxes/start-a-streamed-sandbox-command.md": {
       "bytes": 11310,
@@ -25456,13 +25492,13 @@
       "upstream_sha256": "1582c47f6f83053bb35ddf9a1c980b83dfb5ce5c8ee5d7df8894fff9675f8d4c"
     },
     "langsmith/smith-api/sandboxes/update-a-sandbox.md": {
-      "bytes": 55713,
+      "bytes": 57511,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/langsmith/smith-api/sandboxes/update-a-sandbox.md",
-      "sha256": "232d6cedc21411d35e36293ca2635c6d671033e290b5b7e343ad22144c68d988",
+      "sha256": "3813356061f67762117a28037be47c9e03ad8208231492659c06a45739210c00",
       "source": "https://docs.langchain.com/langsmith/smith-api/sandboxes/update-a-sandbox",
-      "upstream_bytes": 55293,
-      "upstream_sha256": "9fcf4635d85e478880836bfee3506166623a22edd22743abb3f85ea4eab0dd13"
+      "upstream_bytes": 57091,
+      "upstream_sha256": "c8055f382ee61617825b3503b148d89f9ca5034efd4d57b08a881e7a0e415e11"
     },
     "langsmith/smith-api/sandboxes/update-a-volume-beta.md": {
       "bytes": 9914,
@@ -25684,10 +25720,10 @@
       "bytes": 21724,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/langsmith/smith-api/sessions/list-tracing-projects.md",
-      "sha256": "b6ec6319a74ea3a3012bd39563ac5fd528e99b00aeddd2d855ec460a88c7c33c",
+      "sha256": "eed5ebc9a6b06e35ecd769124f6505f7aac0e61469ae33484d8ed44b3a07d805",
       "source": "https://docs.langchain.com/langsmith/smith-api/sessions/list-tracing-projects",
       "upstream_bytes": 21291,
-      "upstream_sha256": "6ec9b66f70cd4ee5be9fd2e2a81f16fa1c59a21b9756697a01ecc54bf7b0cc6c"
+      "upstream_sha256": "9c0ea4e761dcc2d050b0cea4f332a1e1fe4624ac93551c7053319955297f8f29"
     },
     "langsmith/smith-api/sessions/resolve-an-address-to-its-tracing-project.md": {
       "bytes": 10615,
@@ -26836,10 +26872,10 @@
       "bytes": 11762,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/langsmith/smith-api/workspaces/list-workspaces-1.md",
-      "sha256": "5584ab24a9a836a0e1ff2402090593f087f14b44b24004858ee4e9671505cb41",
+      "sha256": "e9c9f55a39531cbb0784186b0c7bc2741af6eaf72f4e9dfa21b3b02f9d3be7c7",
       "source": "https://docs.langchain.com/langsmith/smith-api/workspaces/list-workspaces-1",
       "upstream_bytes": 11341,
-      "upstream_sha256": "7b755b355a575f3222b45f7f03120f20678c235971c6eff3d2c9efca41fa368e"
+      "upstream_sha256": "fab64fec9799ae1bb795fda6915d72c44caa23a6ae344f261693e427ea9be0d9"
     },
     "langsmith/smith-api/workspaces/list-workspaces.md": {
       "bytes": 9258,
@@ -26923,13 +26959,13 @@
       "upstream_sha256": "103108895b0349620b749e298708fac0dcc32ef4a70814a6cbbf159bc51003bb"
     },
     "langsmith/smithdb-sdk-migration-feedback.md": {
-      "bytes": 52937,
+      "bytes": 56942,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/langsmith/smithdb-sdk-migration-feedback.md",
-      "sha256": "692b3ba25370c147222c8d8f076aa6b2ddb8d4920dcde1d6aa2d3603e14052e7",
+      "sha256": "ec078ddd9987ff52050351b6238a4efcfde67687215026492457922450aa8171",
       "source": "https://docs.langchain.com/langsmith/smithdb-sdk-migration-feedback",
-      "upstream_bytes": 52956,
-      "upstream_sha256": "e41a17479f1cb932a0143761f53391ddd21cfc00b788f89366745e7237634b36"
+      "upstream_bytes": 57035,
+      "upstream_sha256": "7f5a8c9624f0401b323e7155e62e257e6e6372f68559da695243b849df25adae"
     },
     "langsmith/smithdb-sdk-migration-query-runs.md": {
       "bytes": 107817,
@@ -26968,13 +27004,13 @@
       "upstream_sha256": "7ffa59fac3aeddd0d05372d85b3ff2049673596ae4bcdc9dd83c13ace3e722a5"
     },
     "langsmith/smithdb-sdk-migration.md": {
-      "bytes": 32841,
+      "bytes": 33616,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/langsmith/smithdb-sdk-migration.md",
-      "sha256": "1637e678e7adcabebdf2f6a8786b47fee013df7208bda5e034c2f45c655d9747",
+      "sha256": "e4a8f36df9c9c87284834ee5b25f63373510de7b58cae87ca6cdfd623f0c74bd",
       "source": "https://docs.langchain.com/langsmith/smithdb-sdk-migration",
-      "upstream_bytes": 34350,
-      "upstream_sha256": "8b1d7f1e44fcba835ad50b9aba72ddc3422c75cc76da40db1ab8447909e893a7"
+      "upstream_bytes": 35162,
+      "upstream_sha256": "299007c3660b44719c2d2668732a6bbf26f3342091c448437086463537a4fc06"
     },
     "langsmith/smithtune.md": {
       "bytes": 4108,
@@ -86118,7 +86154,7 @@
     "_index.md": {
       "bytes": 3055,
       "content_source": "generated-index",
-      "sha256": "b8510335c121b3775edda4fd1f4dd2379a18e70cfce6ca1fc8e8c34d7143a251"
+      "sha256": "b7fefb72a1821781fd46892c30b6c35f3abb84ba85ad54d7d60f80aaf57f6c72"
     },
     "api-reference/_index.md": {
       "bytes": 900,
@@ -86156,9 +86192,9 @@
       "sha256": "5a1889fce12276793f3abbfd18d2b4862b8c4db67c5d41dd29bf921131b84b9d"
     },
     "blog/_index.md": {
-      "bytes": 151769,
+      "bytes": 152011,
       "content_source": "generated-index",
-      "sha256": "4475039997d347a0546a2e707099787ea293e27bf070c9f0950690d04c22de44"
+      "sha256": "ee0daf9b4e3aaefaf37af456cca84deb149326819a98feb638b60519212dd689"
     },
     "breakoutagents/_index.md": {
       "bytes": 1324,
@@ -86611,9 +86647,9 @@
       "sha256": "040e0806d5befc2d2dfbe0c7a5c06048c992f25db2ea5858764ed9ff7eec2d33"
     },
     "langsmith/_index.md": {
-      "bytes": 113280,
+      "bytes": 113610,
       "content_source": "generated-index",
-      "sha256": "f0b5e556304dbf6e55540690f74184d2801187d8c11c32228cd5e2a2cdffeeb3"
+      "sha256": "c9f1835ac0cd6ce6886a2b68d4be51d5fbe75495ed8ad4bbb42c47d22dce69dd"
     },
     "langsmith/agent-server-api/_index.md": {
       "bytes": 1582,
@@ -86688,7 +86724,7 @@
     "langsmith/smith-api/_index.md": {
       "bytes": 3472,
       "content_source": "generated-index",
-      "sha256": "fa70700a0ecbe23766802928b72cd6e004d4813f9ae854bf904b507317ff69c9"
+      "sha256": "34685b40d9b4620a2097d705920f86db248907a99a5279ddc133ea7831b88f42"
     },
     "langsmith/smith-api/access_policies/_index.md": {
       "bytes": 1294,
@@ -86946,9 +86982,9 @@
       "sha256": "5d9ac81cd010eca8bb4d811d3f25e8479d3c285e47933804611c5e952692f815"
     },
     "langsmith/smith-api/sandboxes/_index.md": {
-      "bytes": 12930,
+      "bytes": 13209,
       "content_source": "generated-index",
-      "sha256": "6dd9fa55fe0ebb799a1e7d64bae38b3122cda13302090c826e7c5f332cb37a85"
+      "sha256": "8d5e76267c1022b168d1232e685e24d97092f0e67e3d399c74e4a1dca16db106"
     },
     "langsmith/smith-api/scim-tokens/_index.md": {
       "bytes": 966,
@@ -92686,9 +92722,9 @@
       "sha256": "7d7a16958065c4164efdea1218a025a2c6e7b51cf29fba64027eadbf9d862acd"
     }
   },
-  "llms_full_page_count": 1923,
+  "llms_full_page_count": 1926,
   "normalization_warnings": {},
-  "page_count": 9565,
+  "page_count": 9569,
   "pages_without_content": {
     "https://www.langchain.com/resources/breakout-agentic-apps": "page has no article content",
     "https://www.langchain.com/resources/built-with-langgraph": "page has no article content",

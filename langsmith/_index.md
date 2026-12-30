@@ -1,13 +1,13 @@
 ---
 title: "langsmith"
-description: "Index of 585 pages and 6 subdirectories under langsmith."
+description: "Index of 587 pages and 6 subdirectories under langsmith."
 category: "index"
 tags: [index, langsmith]
 ---
 
 # langsmith
 
-585 pages here, 1485 pages including subdirectories.
+587 pages here, 1488 pages including subdirectories.
 
 ## Directories
 
@@ -15,7 +15,7 @@ tags: [index, langsmith]
 - [fleet/](fleet/_index.md) - 25 pages
 - [javascript/](javascript/_index.md) - 41 pages
 - [python/](python/_index.md) - 64 pages
-- [smith-api/](smith-api/_index.md) - 662 pages
+- [smith-api/](smith-api/_index.md) - 663 pages
 - [tool-gateway-api/](tool-gateway-api/_index.md) - 34 pages
 
 ## Files
@@ -30,6 +30,7 @@ tags: [index, langsmith]
 - [Use advanced code evaluators](advanced-code-evaluators.md) - Install packages, make network requests, and authenticate with workspace secrets from an advanced code evaluator that runs in a LangSmith sandbox.
 - [Configure AES encryption at rest](aes-encryption.md) - Configure built-in AES encryption and lazy key rotation for Agent Server data.
 - [Verify agent access tokens](agent-access-tokens.md) - Check the signature and claims of a LangSmith agent access token, and tell app-only tokens from delegated tokens.
+- [Agent Auth and identity](agent-auth-overview.md) - Find the right identity and credential setup for agents running in LangSmith.
 - [Build a verify page for connect links](agent-auth-verify-page.md) - Verify that the intended user is signed in to your app before they connect an OAuth account through Tool Gateway.
 - [Connect accounts to Tool Gateway](agent-auth.md) - Store the credentials Tool Gateway uses to call MCP servers, for yourself, for an agent, for a profile, or for the whole workspace.
 - [Quickstart](agent-builder-quickstart.md) - Build an agent from a template
@@ -44,6 +45,7 @@ tags: [index, langsmith]
 - [Agent Server revisions](agent-server-revisions.md) - Create and manage revisions for an Agent Server on LangSmith Cloud.
 - [Configure Agent Server for scale](agent-server-scale.md) - Tune the Agent Server for self-hosted deployments—write load, read load, and example Helm configurations for different load patterns.
 - [LangSmith Agent Server](agent-server.md) - Learn how the LangSmith Agent Server runtime works, from assistants, threads, and runs to persistence, the task queue, auth, and server customization.
+- [Configure outbound workload identity for an agent](agent-workload-identity.md) - Let a deployed Agent Server use its agent identity to call AWS, Google Cloud, or Azure without stored cloud keys.
 - [Alerts in LangSmith](alerts.md) - Get notified when run count, errors, cost, latency, or feedback scores in LangSmith cross a threshold you set.
 - [Analyze an experiment](analyze-an-experiment.md) - This page describes some of the essential tasks for working with experiments in LangSmith:
 - [Custom instrumentation](annotate-code.md) - Instrument your code directly to control which functions are traced and how they appear in LangSmith.

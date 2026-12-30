@@ -30,7 +30,11 @@ Thank you! Your submission has been received!Oops! Something went wrong while su
 
 ### Recent stories
 
-![How current models misbehave](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b260dd81a861bb24da82c65_6b260da48f8355df35fa8842_how-current-models-misbehave-cover.png)LangChain Labs
+![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b2c5cb3e86a230c00b1d4f0_eng-roi.png)Engineering
+
+## 5 Questions Engineering Leaders Should Ask to Drive ROI
+
+![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b2c5dc0c976834ff1c99df9_Alexander%20Lunev.png)Alexander LunevDecember 29, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)5min![How current models misbehave](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b260dd81a861bb24da82c65_6b260da48f8355df35fa8842_how-current-models-misbehave-cover.png)LangChain Labs
 
 ## How current models misbehave
 
@@ -46,7 +50,7 @@ Thank you! Your submission has been received!Oops! Something went wrong while su
 
 ## What classic machine learning finds in your eval scores
 
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b2b55b36d8e0213c206bbba_Joel%20Strickland.png)Joel StricklandDecember 21, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)9min![Patterns for building persistent agents](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b26b913148ae582fbd4c411_6b26b8f67eff6cfd38452066_persistent-agents-cover-v3-skills.png)Agent ArchitectureLangSmith
+![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b2b55b36d8e0213c206bbba_Joel%20Strickland.png)Joel StricklandDecember 21, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)11min![Patterns for building persistent agents](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b26b913148ae582fbd4c411_6b26b8f67eff6cfd38452066_persistent-agents-cover-v3-skills.png)Agent ArchitectureLangSmith
 
 ## Patterns for building persistent agents
 
@@ -90,11 +94,7 @@ Thank you! Your submission has been received!Oops! Something went wrong while su
 
 ## How Cogent Security Is Building the First AI-Native Cyber Defense Factory with LangSmith
 
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a10d5ed01e84b2e809523b1_sofia-sulikowski.jpeg)Sofia SulikowskiDecember 8, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)10min![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b184173a43c8c8efef3baf5_persistent-agents-cover-a-v7.png)Agent ArchitectureLangSmithObservability & EvalsDeployment
-
-## Building Persistent Agents
-
-![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69dcee60745f0e15b18ad4d5_sydney-runkle.png)![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/69dceef7db73f884ac4cfb40_victor-moreira.png)![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a056ea05f3880a1361b47cf_Harrison.avif)![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6ab416d4dafca27a7246c1d0_Nathan%20Drezner.jpg)Sydney RunkleVictor MoreiraHarrison ChaseNathan DreznerDecember 8, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)42min1...1 / 37
+![](https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6a10d5ed01e84b2e809523b1_sofia-sulikowski.jpeg)Sofia SulikowskiDecember 8, 2026![](https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69cd1fd0002272ce39bf1241_Icon-6.svg)10min1...1 / 37
 
 #### We couldn't find anything matching that.
 

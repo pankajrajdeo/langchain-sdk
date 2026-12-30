@@ -24,6 +24,8 @@ agent:
 
 An outbound identity is a workspace record that LangSmith signs short-lived OpenID Connect (OIDC) tokens as. A system that trusts LangSmith's issuer for the identity's subject accepts those tokens in place of a stored key, or exchanges them for its own short-lived credentials. For example, Google Cloud [Workload Identity Federation](https://cloud.google.com/iam/docs/workload-identity-federation) exchanges them for a Google access token.
 
+For a deployed agent that needs to call your cloud as itself, see [Configure outbound workload identity for an agent](agent-workload-identity.md).
+
 ## Token claims
 
 Each token carries:
