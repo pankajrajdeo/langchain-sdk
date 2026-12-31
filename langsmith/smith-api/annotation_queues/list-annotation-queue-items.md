@@ -270,8 +270,8 @@ paths:
           name: min_start_time
           in: query
           schema:
-            type: string
             format: date-time
+            type: string
             title: Min Start Time
         - description: >-
             Only items whose trace start time is at or before this timestamp.
@@ -279,15 +279,15 @@ paths:
           name: max_start_time
           in: query
           schema:
-            type: string
             format: date-time
+            type: string
             title: Max Start Time
         - description: Only items added by this automation rule
           name: source_rule_id
           in: query
           schema:
-            type: string
             format: uuid
+            type: string
             title: Source Rule Id
         - description: >-
             Pagination direction. backward without a cursor starts from the end

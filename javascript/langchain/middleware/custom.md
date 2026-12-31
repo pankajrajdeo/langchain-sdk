@@ -78,7 +78,7 @@ const createMessageLimitMiddleware = (maxMessages: number = 50) => {
     },
     afterModel: (state) => {
       const lastMessage = state.messages[state.messages.length - 1];
-      console.log(`Model returned: ${lastMessage.content}`);
+      console.log(`Model returned: ${lastMessage.text}`);
       return;
     },
   });
@@ -245,7 +245,7 @@ const loggingMiddleware = createMiddleware({
   },
   afterModel: (state) => {
     const lastMessage = state.messages[state.messages.length - 1];
-    console.log(`Model returned: ${lastMessage.content}`);
+    console.log(`Model returned: ${lastMessage.text}`);
     return;
   },
 });
@@ -478,9 +478,16 @@ const agent = createAgent({
       beforeModel: {
         canJumpTo: ["end"],
         hook: (state) => {
-          if (state.messages.at(-1)?.content.includes("BLOCKED")) {
+          const lastMessage = state.messages.at(-1);
+          if (lastMessage?.text.includes("BLOCKED")) {
             return {
-              messages: [new AIMessage("I cannot respond to that request.")],
+              messages: [
+                // Reuse the message ID to replace the blocked message in the agent state
+                new AIMessage({
+                  id: lastMessage.id,
+                  content: "I cannot respond to that request.",
+                }),
+              ],
               jumpTo: "end" as const,
             };
           }

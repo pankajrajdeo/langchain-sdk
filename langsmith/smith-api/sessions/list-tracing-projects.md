@@ -321,8 +321,8 @@ paths:
           name: dataset_version
           in: query
           schema:
-            type: string
             format: date-time
+            type: string
             title: Dataset Version
         - description: Include run statistics
           name: include_stats
@@ -353,8 +353,8 @@ paths:
           name: stats_start_time
           in: query
           schema:
-            type: string
             format: date-time
+            type: string
             title: Stats Start Time
         - description: Statistics to include when include_stats is true; defaults to all
           name: stats_select

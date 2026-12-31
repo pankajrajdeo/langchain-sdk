@@ -7,13 +7,13 @@ tags: [index, integrations]
 
 # integrations
 
-16 pages here, 375 pages including subdirectories.
+16 pages here, 377 pages including subdirectories.
 
 ## Directories
 
 - [agents/](agents/_index.md) - 1 page
 - [backends/](backends/_index.md) - 1 page
-- [callbacks/](callbacks/_index.md) - 3 pages
+- [callbacks/](callbacks/_index.md) - 5 pages
 - [chains/](chains/_index.md) - 1 page
 - [chat/](chat/_index.md) - 38 pages
 - [chat_message_histories/](chat_message_histories/_index.md) - 1 page

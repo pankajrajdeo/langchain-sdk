@@ -142,7 +142,7 @@ const hanaTranslator = new HanaTranslator();
 const retriever = await SelfQueryRetriever.fromLLM({
   llm,
   vectorStore: db,
-  documentContentDescription: contentDescription,
+  documentContents: contentDescription,
   attributeInfo: metadataFieldInfo,
   structuredQueryTranslator: hanaTranslator,
 });

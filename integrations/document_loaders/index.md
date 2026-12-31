@@ -196,6 +196,7 @@ The below document loaders allow you to load data from common data formats.
 | [`SingleStoreLoader`](https://github.com/singlestore-labs/langchain-singlestore/) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-singlestore/month)](https://pypi.org/project/langchain-singlestore/) |
 | [`SpidraLoader`](https://docs.spidra.io) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-spidra/month)](https://pypi.org/project/langchain-spidra/) |
 | [`YoutubeLoaderDL`](https://github.com/aqib0770/langchain-yt-dlp) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-yt-dlp/month)](https://pypi.org/project/langchain-yt-dlp/) |
+| [`DocChunkerLoader`](https://docchunker.com/docs/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/docchunker/month)](https://pypi.org/project/docchunker/) |
 | [`AgentReaderLoader`](https://github.com/agentreader-xyz/agentreader-python/tree/main/langchain-agentreader) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-agentreader/month)](https://pypi.org/project/langchain-agentreader/) |
 | [`CrwLoader`](https://fastcrw.com) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-crw/month)](https://pypi.org/project/langchain-crw/) |
 | [`Google bigtable`](google_bigtable.md) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-google-bigtable/month)](https://pypi.org/project/langchain-google-bigtable/) |
@@ -255,6 +256,7 @@ The below document loaders allow you to load data from common data formats.
 | [`Google el carro for Oracle workloads`](https://github.com/googleapis/langchain-google-el-carro-python/) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-google-el-carro/month)](https://pypi.org/project/langchain-google-el-carro/) |
 | [`CapslaneLoader`](https://capslane.com/integrations/langchain) | [  ![Downloads per month](https://static.pepy.tech/badge/capslane/month)](https://pypi.org/project/capslane/) |
 | [`PowerScaleDocumentLoader`](powerscale.md) | [  ![Downloads per month](https://static.pepy.tech/badge/powerscale-rag-connector/month)](https://pypi.org/project/powerscale-rag-connector/) |
+| [`Doc2MdLoader`](https://github.com/tidybytetools/langchain-tidybytetools#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/langchain-tidybytetools/month)](https://pypi.org/project/langchain-tidybytetools/) |
 | [`Web2MDLoader`](https://github.com/kanavsingla28/web2md-clients/tree/main/python#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/web2md-client/month)](https://pypi.org/project/web2md-client/) |
 | [`LangSmithLoader`](langsmith.md) | N/A |
 

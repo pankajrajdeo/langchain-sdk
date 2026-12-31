@@ -24,7 +24,7 @@ agent:
 
 > [!NOTE]
 >
-> `AgentCorePaymentsCheckoutMiddleware` and `AgentCorePaymentsCheckoutBackend` are in beta and require `langchain-aws[payments]>=1.10.3`. Their API may change without notice.
+> `AgentCorePaymentsCheckoutMiddleware` and `AgentCorePaymentsCheckoutBackend` require `langchain-aws[payments]>=1.10.4`.
 
 `AgentCorePaymentsCheckoutMiddleware` lets a LangChain agent take card payments. [`AgentCorePaymentsMiddleware`](bedrock_agentcore_payments.md) lets an agent pay for paid APIs; this middleware lets it sell. It turns a cart into an AgentCore Payments payment intent and pauses the agent while the buyer approves and pays in their browser. Your backend then authorizes the payment through a Stripe payment connector with `AgentCorePaymentsCheckoutBackend`, and the agent reports the result.
 
@@ -47,7 +47,7 @@ AgentCore Payments checkout middleware is useful for the following:
 **Installation:**
 
 ```bash
-pip install -U "langchain-aws[payments]>=1.10.3"
+pip install -U "langchain-aws[payments]>=1.10.4"
 ```
 
 **API reference:** [`AgentCorePaymentsCheckoutMiddleware`](https://reference.langchain.com/python/langchain-aws/middleware/agentcore_payments_checkout/AgentCorePaymentsCheckoutMiddleware)

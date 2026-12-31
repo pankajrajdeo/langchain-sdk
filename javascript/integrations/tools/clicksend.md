@@ -30,7 +30,7 @@ agent:
 
 | Class | Package | Serializable | [Python support](clicksend.md) | Version |
 | :- | :- | :-: | :-: | :-: |
-| `ClickSendTools` | [@clicksend/langchain-clicksend-mcp](https://www.npmjs.com/package/@clicksend/langchain-clicksend-mcp) | ❌ | ❌ | ![npm version](https://img.shields.io/npm/v/@clicksend/langchain-clicksend-mcp?style=flat-square\&label=%20) |
+| `createClickSendTools` | [@clicksend/langchain-clicksend-mcp](https://www.npmjs.com/package/@clicksend/langchain-clicksend-mcp) | ❌ | ❌ | ![npm version](https://img.shields.io/npm/v/@clicksend/langchain-clicksend-mcp?style=flat-square\&label=%20) |
 
 ### Tool features
 
@@ -65,12 +65,11 @@ Initialize ClickSend tools by connecting to the ClickSend MCP server:
 **Initialize ClickSend**
 
 ```typescript
-import { ClickSendTools } from "@clicksend/langchain-clicksend-mcp";
+import { createClickSendTools } from "@clicksend/langchain-clicksend-mcp";
 
-const tools = await ClickSendTools.fromHTTP({
-  url: "https://mcp.clicksend.com",
-  username: process.env.CLICKSEND_USERNAME,
-  apiKey: process.env.CLICKSEND_API_KEY,
+const tools = await createClickSendTools({
+  username: process.env.CLICKSEND_USERNAME!,
+  apiKey: process.env.CLICKSEND_API_KEY!,
 });
 
 console.log(`Loaded ${tools.length} ClickSend tools`);

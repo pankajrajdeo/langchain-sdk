@@ -2205,8 +2205,8 @@
       "resolved_markdown": "https://www.langchain.com/blog/engineering-leaders-roi",
       "sha256": "c0e565fe5d08c44c5cc2d9df8317529fcfffb6b961c31a771eb0698b75c12ed8",
       "source": "https://www.langchain.com/blog/engineering-leaders-roi",
-      "upstream_bytes": 189069,
-      "upstream_sha256": "2832f5c58b018097053e148fdfb64d284ca8be1077a912387648f6f79a074d00"
+      "upstream_bytes": 188441,
+      "upstream_sha256": "8c2a109eb6da62cb564ed3c151d950f3781e96153ad08dccf36bfff22e5d0c03"
     },
     "blog/enhancing-rag-based-applications-accuracy-by-constructing-and-leveraging-knowledge-graphs.md": {
       "bytes": 14694,
@@ -6079,13 +6079,13 @@
       "upstream_sha256": "b75b27674898bbf93c58b92ed43a7d9e8767f31742bc948c2ac4545f4a61dbef"
     },
     "contributing.md": {
-      "bytes": 8544,
+      "bytes": 8551,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/python/contributing/overview.md",
-      "sha256": "391dab8b58ae759a85feb6f71bfaeee5fd1798c8863128171591bd3928b07007",
+      "sha256": "005d1abe5dafb2a4a931e98e6fddcf9305a6cfee74787c9857d31954bdc64e69",
       "source": "https://docs.langchain.com/oss/python/contributing",
-      "upstream_bytes": 8557,
-      "upstream_sha256": "361d42367a1ac5b591381db05d683cad0f9ee4bb03fc4184f2eb2d8cec821f3f"
+      "upstream_bytes": 8564,
+      "upstream_sha256": "e1bb24bc3ac135c15536067a988841cafb94d09ccef56a46e1da1829f74b8df5"
     },
     "contributing/code.md": {
       "bytes": 29397,
@@ -6133,13 +6133,13 @@
       "upstream_sha256": "b53c529f7f6cde116b5d38bafd5fff2255fe256464fdbea4074baf297611074b"
     },
     "contributing/overview.md": {
-      "bytes": 8508,
+      "bytes": 8515,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/python/contributing/overview.md",
-      "sha256": "39fc5a2b1af3507c1affd0c7ea6a6dc2a70e131979ba4ee46070a59b32955b56",
+      "sha256": "552a03a8f41b588942036d2d735f1c1815485decc0af648a89eba94536ea7043",
       "source": "https://docs.langchain.com/oss/python/contributing/overview",
-      "upstream_bytes": 8557,
-      "upstream_sha256": "361d42367a1ac5b591381db05d683cad0f9ee4bb03fc4184f2eb2d8cec821f3f"
+      "upstream_bytes": 8564,
+      "upstream_sha256": "e1bb24bc3ac135c15536067a988841cafb94d09ccef56a46e1da1829f74b8df5"
     },
     "contributing/publish-langchain.md": {
       "bytes": 8966,
@@ -6250,13 +6250,13 @@
       "upstream_sha256": "5b196d5e64821c662cdd7c590d92b98ac0a04fbd9539622e39e7b2e95887c9c6"
     },
     "deepagents/code/approval-modes.md": {
-      "bytes": 10379,
+      "bytes": 10365,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/deepagents/code/approval-modes.md",
-      "sha256": "4cd5d9ec6f84498db1cab3bf249b26bd678afa9353bebe852518e732f1c077c3",
+      "sha256": "112d0dedc040571cdeda88362ede75f75c1d72f42aeed8967da7a970c12c3d21",
       "source": "https://docs.langchain.com/oss/deepagents/code/approval-modes",
-      "upstream_bytes": 11145,
-      "upstream_sha256": "7038048f40e9b6bc5d4961dc179ddd09280e46c3cf270ab754c73b0125b3735a"
+      "upstream_bytes": 11131,
+      "upstream_sha256": "b1e55606a7e628352998701e6f16715d6ebd16cd6516d6a5a253a5ff8cf1dd8b"
     },
     "deepagents/code/cli-reference.md": {
       "bytes": 36537,
@@ -6268,13 +6268,13 @@
       "upstream_sha256": "78a50347b04ad3ae62329ae6a94abd7278c781bf32fca52e471449c99cf62612"
     },
     "deepagents/code/config-file.md": {
-      "bytes": 46150,
+      "bytes": 46148,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/deepagents/code/config-file.md",
-      "sha256": "3656e6a86be16f88746c241c6816441b7dca8d39e8489a5c5e10368d3df0c65f",
+      "sha256": "680079a662e6b858d92b2e6480a9a93f3a2adbd42201ea313406aa19972092f6",
       "source": "https://docs.langchain.com/oss/deepagents/code/config-file",
-      "upstream_bytes": 51725,
-      "upstream_sha256": "064677ab3fb10a12553b4c3014c66474b7d4cc35cc45d867c772283a9aaaf249"
+      "upstream_bytes": 51723,
+      "upstream_sha256": "31767f0dd505aa825ebbaba3051f0c3f462594eff8f8e4e28edb7dde4858c673"
     },
     "deepagents/code/configuration.md": {
       "bytes": 49032,
@@ -6475,13 +6475,13 @@
       "upstream_sha256": "39fbcd8fab10ab914a56ea5614992cbffc1b8e5f8b0a83a3598a012a3c66c794"
     },
     "deepagents/fault-tolerance.md": {
-      "bytes": 14879,
+      "bytes": 15016,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/python/deepagents/fault-tolerance.md",
-      "sha256": "18906d161b0ae9763d52fd3a179a7485f70386c35ed246fcdec9c4786679132b",
+      "sha256": "8f0213a934f017251331ad9151b7822a2f288fd660f4619f4e7b27001a50f187",
       "source": "https://docs.langchain.com/oss/python/deepagents/fault-tolerance",
-      "upstream_bytes": 15724,
-      "upstream_sha256": "5eb3d07d787b363a9926628af6c74b8eb54b5a425bf48d64318a9a32c985522e"
+      "upstream_bytes": 15861,
+      "upstream_sha256": "ae7c2eab75f3b1f88812f74ccb5facc72904900b7779e2086732081ff1a5a5d0"
     },
     "deepagents/frontend/overview.md": {
       "bytes": 6256,
@@ -6807,6 +6807,24 @@
       "upstream_bytes": 38301,
       "upstream_sha256": "2de1e1437fa8bcb77ab7d00476fc238965fe93b6ae2169798d17177b14800ba1"
     },
+    "integrations/callbacks/langwatch.md": {
+      "bytes": 2681,
+      "content_source": "page-markdown",
+      "resolved_markdown": "https://docs.langchain.com/oss/python/integrations/callbacks/langwatch.md",
+      "sha256": "639b1376b55d6bf6b1ae3d5d0d41e67628e4601da3fe4ec7ded270170ec1cc12",
+      "source": "https://docs.langchain.com/oss/python/integrations/callbacks/langwatch",
+      "upstream_bytes": 2515,
+      "upstream_sha256": "1989b17b5277a63df5c3765e2309851576aed51dbd6710df72bf7e0498fef867"
+    },
+    "integrations/callbacks/lunary.md": {
+      "bytes": 2998,
+      "content_source": "page-markdown",
+      "resolved_markdown": "https://docs.langchain.com/oss/python/integrations/callbacks/lunary.md",
+      "sha256": "3b7277ebf56635644273817f9114ebd167fb9a4bf3f0afdc2c268ef60eccc352",
+      "source": "https://docs.langchain.com/oss/python/integrations/callbacks/lunary",
+      "upstream_bytes": 2906,
+      "upstream_sha256": "392eeaadfa58302d7232b26dcbc320394955b46b7b3fccf27e1e9e3d703b344b"
+    },
     "integrations/callbacks/openinference.md": {
       "bytes": 4326,
       "content_source": "page-markdown",
@@ -6826,13 +6844,13 @@
       "upstream_sha256": "3932a0c6bd5998a0eaf09a38fd6836d1783d9cf8dfa25f062539bb4555c0aa68"
     },
     "integrations/chat.md": {
-      "bytes": 30900,
+      "bytes": 31989,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/python/integrations/chat.md",
-      "sha256": "c69a55e5a8c53bb75c7bd53379ecfdb103a997f2b55b66cc5b6ed3d39c26d769",
+      "sha256": "ab91ecff912db8e130f2519164bc31bab25918b415d39c670ea681f7b2918d0a",
       "source": "https://docs.langchain.com/oss/python/integrations/chat",
-      "upstream_bytes": 33796,
-      "upstream_sha256": "80579b1b3d7e0731a855efc4a9b1242a5a18f27a256e08bf59f7e8d79e8a0d43"
+      "upstream_bytes": 34885,
+      "upstream_sha256": "316c103bd411b6efafe6bb2d4d6de1703074fa007843885694283f2f779ef676"
     },
     "integrations/chat/amazon_nova.md": {
       "bytes": 18652,
@@ -7006,13 +7024,13 @@
       "upstream_sha256": "73562f92302c16148760b8d879f00a580f4c118976f0ea1d49f61f5c39ae17d0"
     },
     "integrations/chat/index.md": {
-      "bytes": 30646,
+      "bytes": 31735,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/python/integrations/chat/index.md",
-      "sha256": "d416cabc6e66ea9729a3f1281e766952c407e95f0d05a02dce2050fbfb9c97d4",
+      "sha256": "5f850ddecfbc3e85ba5ee513afec268303e4b0585a612f294192bfefbbe330e9",
       "source": "https://docs.langchain.com/oss/python/integrations/chat/index",
-      "upstream_bytes": 33796,
-      "upstream_sha256": "80579b1b3d7e0731a855efc4a9b1242a5a18f27a256e08bf59f7e8d79e8a0d43"
+      "upstream_bytes": 34885,
+      "upstream_sha256": "316c103bd411b6efafe6bb2d4d6de1703074fa007843885694283f2f779ef676"
     },
     "integrations/chat/litellm.md": {
       "bytes": 16157,
@@ -7186,22 +7204,22 @@
       "upstream_sha256": "9cbb7f13e664456f2494ac7b69351422383064137ca8cf7a5c9e106d34f10364"
     },
     "integrations/checkpointers.md": {
-      "bytes": 7289,
+      "bytes": 7529,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/python/integrations/checkpointers.md",
-      "sha256": "785a9b5cbc867606d2109ce5588fe0cac3ed7c1c237c1a204a74d8bee2ab90d7",
+      "sha256": "8b48f5487085ce02133f233356078fa4a3c0269b1fbd84e9643e61cf0920966f",
       "source": "https://docs.langchain.com/oss/python/integrations/checkpointers",
-      "upstream_bytes": 7270,
-      "upstream_sha256": "1dde5c2f6aed1ecfc2d4f6753dbf0013656bc6939168b9af1cd46c9a256a9017"
+      "upstream_bytes": 7510,
+      "upstream_sha256": "d6001585be4697d058776fd18f1e8fc6965837436eb90a9eba4056ff297da377"
     },
     "integrations/checkpointers/index.md": {
-      "bytes": 7313,
+      "bytes": 7553,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/python/integrations/checkpointers/index.md",
-      "sha256": "5dad07da43f95655c268bc07e44c394ecae09764aced79db3627322186ae084a",
+      "sha256": "ff2b65def9e0641733487cfd193c64c30b91dd0471468fc338eab0a1760b54bd",
       "source": "https://docs.langchain.com/oss/python/integrations/checkpointers/index",
-      "upstream_bytes": 7270,
-      "upstream_sha256": "1dde5c2f6aed1ecfc2d4f6753dbf0013656bc6939168b9af1cd46c9a256a9017"
+      "upstream_bytes": 7510,
+      "upstream_sha256": "d6001585be4697d058776fd18f1e8fc6965837436eb90a9eba4056ff297da377"
     },
     "integrations/decision_models.md": {
       "bytes": 3034,
@@ -7258,13 +7276,13 @@
       "upstream_sha256": "e3d73b671f3dbe3559fd810ff7655867335475cc94ba8beab78201d308889fb4"
     },
     "integrations/document_loaders.md": {
-      "bytes": 31771,
+      "bytes": 32179,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/python/integrations/document_loaders.md",
-      "sha256": "ae96f4422a75af2ab48d2d74b4ff8fc565f48e6b151ff7f996fa0d1475022cc9",
+      "sha256": "dd7a0c0de66b89afe7e2de852f17c92a28b6a207f2e29f9296cb353b36199ed7",
       "source": "https://docs.langchain.com/oss/python/integrations/document_loaders",
-      "upstream_bytes": 33336,
-      "upstream_sha256": "edaf903c51c1fd033bdee9842786cd08c85c308a0490aa0dc319cf9fe12045d8"
+      "upstream_bytes": 33744,
+      "upstream_sha256": "9f2f0ef4b8fd36c81f8a71c81e3ed2fcb467afe90007dad5cc245468c2011c5f"
     },
     "integrations/document_loaders/astradb.md": {
       "bytes": 3873,
@@ -7429,13 +7447,13 @@
       "upstream_sha256": "1bac1296cc308ffb58ec186abd081a03cb3271a5362746a541589388e8fcd0db"
     },
     "integrations/document_loaders/index.md": {
-      "bytes": 31168,
+      "bytes": 31576,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/python/integrations/document_loaders/index.md",
-      "sha256": "d16bd385ef8b319020d09a31ccedb2d7ac3953ebc0fa8bc7892cd71405843498",
+      "sha256": "aeba75e131c6147989f5e786c17995ca2b782bd7240d708183fc05b39f1437eb",
       "source": "https://docs.langchain.com/oss/python/integrations/document_loaders/index",
-      "upstream_bytes": 33336,
-      "upstream_sha256": "edaf903c51c1fd033bdee9842786cd08c85c308a0490aa0dc319cf9fe12045d8"
+      "upstream_bytes": 33744,
+      "upstream_sha256": "9f2f0ef4b8fd36c81f8a71c81e3ed2fcb467afe90007dad5cc245468c2011c5f"
     },
     "integrations/document_loaders/langsmith.md": {
       "bytes": 5265,
@@ -7600,13 +7618,13 @@
       "upstream_sha256": "0fe1c53aed3682334fc976cdca5b095ad1556703294c34985d9e1b26eb8f209e"
     },
     "integrations/embeddings/elasticsearch.md": {
-      "bytes": 3788,
+      "bytes": 3777,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/python/integrations/embeddings/elasticsearch.md",
-      "sha256": "56a8b7010c190cf8380e308387cd3ce756b12831fe6fe0133967ec2c4ff85e5c",
+      "sha256": "778d28705f9810e76e7fa210df1f0980771b0e90fdc4985146d256bbbfd4c379",
       "source": "https://docs.langchain.com/oss/python/integrations/embeddings/elasticsearch",
-      "upstream_bytes": 4514,
-      "upstream_sha256": "ceb118c3747eaf6c7e1a931beb3d119ca0cba2c036722f304bfb81be0766a07f"
+      "upstream_bytes": 4503,
+      "upstream_sha256": "a54b54ca333da03b66263a925325622fd6e26cf54576b602328cbd052b75c4b9"
     },
     "integrations/embeddings/fireworks.md": {
       "bytes": 5298,
@@ -8032,13 +8050,13 @@
       "upstream_sha256": "289e7f572d46eb128285e4535c9bec5477bd7ab7af5446935bf26184de794449"
     },
     "integrations/middleware.md": {
-      "bytes": 48381,
+      "bytes": 51667,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/python/integrations/middleware.md",
-      "sha256": "f51e750157aa515cb4c09eccffaf0d362f31063a3610b6d44fd65652ae97478f",
+      "sha256": "7e975d68c2c32ad49eff8027381461b6a2a249169a0948465d2997951e9b80b4",
       "source": "https://docs.langchain.com/oss/python/integrations/middleware",
-      "upstream_bytes": 48867,
-      "upstream_sha256": "d00b2bf1847aa1ec405213ccc0e68d25e7e9ff076bf04a14cc1afa263d1a7fda"
+      "upstream_bytes": 52153,
+      "upstream_sha256": "d06ddf8e5edb15c672d836cfe9350f29bdb04dea6febfe74a999ac74e413ab79"
     },
     "integrations/middleware/anthropic.md": {
       "bytes": 29375,
@@ -8050,13 +8068,13 @@
       "upstream_sha256": "8215dec2420f6f86d3c066934e60317b89239795b49841b3e9f9e66976b92cb8"
     },
     "integrations/middleware/aws.md": {
-      "bytes": 9392,
+      "bytes": 9370,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/python/integrations/middleware/aws.md",
-      "sha256": "c415d4a23cb8c88e34f5c53754d73bf37c834d1c0272b32442bf146f827e92ef",
+      "sha256": "1bfa2c1db2db37bf55e9d6eef2457c24639b18708411f0ae8a36cdb2c3b2e47d",
       "source": "https://docs.langchain.com/oss/python/integrations/middleware/aws",
-      "upstream_bytes": 9669,
-      "upstream_sha256": "0a3c20aae3a3ab64ffd281dcdb3cc620e0c195e2e65523636882fecd5a653630"
+      "upstream_bytes": 9647,
+      "upstream_sha256": "5ed0ee56935c0a2e64832d43efa1ff1ea96ee716e89cdb315fb9e62d91b171c6"
     },
     "integrations/middleware/azure_ai.md": {
       "bytes": 17849,
@@ -8077,22 +8095,22 @@
       "upstream_sha256": "ed54faa6f1fc3eb3236075403c22712ca91146b585089a2d38fc93f37726eab0"
     },
     "integrations/middleware/bedrock_agentcore_payments_checkout.md": {
-      "bytes": 24885,
+      "bytes": 24832,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/python/integrations/middleware/bedrock_agentcore_payments_checkout.md",
-      "sha256": "a62a5e0a9fbeca8b4b45a64807d233045550626a6281777b2318fd0e6bd38c32",
+      "sha256": "4f40e0d41deae7d311cfceee16df9329f32a22879cc3754378bba12fbd304dab",
       "source": "https://docs.langchain.com/oss/python/integrations/middleware/bedrock_agentcore_payments_checkout",
-      "upstream_bytes": 25237,
-      "upstream_sha256": "16086c6da08c30bc981d1596be2c6f6ca9c6b223673af06453156b67ffc5ef30"
+      "upstream_bytes": 25184,
+      "upstream_sha256": "0eeccfd5008b381c1c4876990d0fe79f74e08e174df01ec1e0bd7ba951e78968"
     },
     "integrations/middleware/index.md": {
-      "bytes": 48284,
+      "bytes": 51570,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/python/integrations/middleware/index.md",
-      "sha256": "226ee2bfa228aa88bb16c6f76a12762d07a43f3b6f760bb8b6e9b6409c0f3619",
+      "sha256": "c50461752c9c725d0debbf40f689411a2ba3ec47964de60d2942433494dae2b0",
       "source": "https://docs.langchain.com/oss/python/integrations/middleware/index",
-      "upstream_bytes": 48867,
-      "upstream_sha256": "d00b2bf1847aa1ec405213ccc0e68d25e7e9ff076bf04a14cc1afa263d1a7fda"
+      "upstream_bytes": 52153,
+      "upstream_sha256": "d06ddf8e5edb15c672d836cfe9350f29bdb04dea6febfe74a999ac74e413ab79"
     },
     "integrations/middleware/nvidia.md": {
       "bytes": 10828,
@@ -8176,13 +8194,13 @@
       "upstream_sha256": "9724238153b18ad2fe7e68b6b231549c5770fa8d237a9f9d27db37f060161bc8"
     },
     "integrations/providers/all_providers.md": {
-      "bytes": 161190,
+      "bytes": 174471,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/python/integrations/providers/all_providers.md",
-      "sha256": "07027aee92764b62c2de7d69f24cb825052a1654b98468c311734c7260a6ad95",
+      "sha256": "42810efb276d77cc1a10fe3e0edf6519bc6e7ca3734f1e332f568e77bd0fa045",
       "source": "https://docs.langchain.com/oss/python/integrations/providers/all_providers",
-      "upstream_bytes": 166827,
-      "upstream_sha256": "c330f170f187df96cbd922333847e90bceca29e0c3203195dcbf120b16124746"
+      "upstream_bytes": 180198,
+      "upstream_sha256": "299e141a9e0042b6382618361fe893e367cc0370e53d2ff7f2e5af48c7d8b430"
     },
     "integrations/providers/anthropic.md": {
       "bytes": 1662,
@@ -8212,22 +8230,22 @@
       "upstream_sha256": "edf580d731e9a5256b31ef81c3732a5d330610c00f7f0092fa91a3394c41e5c4"
     },
     "integrations/providers/aws.md": {
-      "bytes": 17866,
+      "bytes": 17859,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/python/integrations/providers/aws.md",
-      "sha256": "3647622dc4ae6b276a3aade0db5fb84a6538595c0b70b4c0a5e0eb7dc7fe046d",
+      "sha256": "3b4079885dc1eaed51d1f5b59961a19fca75e4fe7bab06dcd829f8323388b121",
       "source": "https://docs.langchain.com/oss/python/integrations/providers/aws",
-      "upstream_bytes": 20981,
-      "upstream_sha256": "09487738272e03df02623e93d1641f1d3c33b5c4faa52c8d8eef55ecdd0fd811"
+      "upstream_bytes": 20974,
+      "upstream_sha256": "d7e0d45cdb8aab7bb7c8e0c6e3824a382f1ad49254dcca3c9c576ec74eade3de"
     },
     "integrations/providers/azure_ai.md": {
-      "bytes": 38850,
+      "bytes": 42484,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/python/integrations/providers/azure_ai.md",
-      "sha256": "0aa71418754e480ca5a4092cf685da2d9757984835bcdc8d45712f0a9d341245",
+      "sha256": "f4e951bbd7e8614abd45a05f346ea2f902d94f37c88f8ecbd6d95fd371c4bca2",
       "source": "https://docs.langchain.com/oss/python/integrations/providers/azure_ai",
-      "upstream_bytes": 42300,
-      "upstream_sha256": "28a11e5e6ed8566c3fa8845c5a4c22dd8209ac08b8b3cf134d30d0d7919b4612"
+      "upstream_bytes": 45934,
+      "upstream_sha256": "91536dabdfff5bf7089d9ab38b176fceaacb4485e4a44734db10c0547cdb3114"
     },
     "integrations/providers/baseten.md": {
       "bytes": 1719,
@@ -8293,13 +8311,13 @@
       "upstream_sha256": "ce350b74b72859c05d36c264fb06e60782bd25cd44aad821c0aee4ab36d12142"
     },
     "integrations/providers/cohere.md": {
-      "bytes": 6306,
+      "bytes": 6305,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/python/integrations/providers/cohere.md",
-      "sha256": "dc2b615a8f87d69acc67dcb9f58abe5ec7db2729f6e4b1e400fb7fcbff2d30de",
+      "sha256": "947d55dd1cb897b79eeedf496554bc9baf46e9623d5a74d103372cab59e1d25e",
       "source": "https://docs.langchain.com/oss/python/integrations/providers/cohere",
-      "upstream_bytes": 7095,
-      "upstream_sha256": "4e5a14c3272e4c08017fb1ccbb9b26aab84e7c229a3982c3b2b09e9528a265ce"
+      "upstream_bytes": 7094,
+      "upstream_sha256": "432751b51848037d6586cab9703d7a0d6dfe76fb9d23ae1f00f2130476069da6"
     },
     "integrations/providers/context.md": {
       "bytes": 1459,
@@ -8590,13 +8608,13 @@
       "upstream_sha256": "9dd646f49ebf8040e0dad6107e51b427443ff39ee41181d176e8c06cd5ca5814"
     },
     "integrations/providers/microsoft.md": {
-      "bytes": 13547,
+      "bytes": 14873,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/python/integrations/providers/microsoft.md",
-      "sha256": "90c250de32418a66ae506811f261a691b763495532870058265ec4696f589576",
+      "sha256": "f102d562b1fce65cb5e8e49a7209c12332d28e75e4e3120af4c102c573439162",
       "source": "https://docs.langchain.com/oss/python/integrations/providers/microsoft",
-      "upstream_bytes": 15389,
-      "upstream_sha256": "7923013d5522119dc6845142b1e29628659da9d10a4715c720e6b54ddc140060"
+      "upstream_bytes": 16715,
+      "upstream_sha256": "4bedb58ef60d0b8084c877d2c0e869e9a47bfae1a2f79b98abed76721f170119"
     },
     "integrations/providers/milvus.md": {
       "bytes": 1672,
@@ -9067,13 +9085,13 @@
       "upstream_sha256": "ce3227f1aef8c7b7e65de9fadf75a521f5a1c31e4b86e9253889dbf648863348"
     },
     "integrations/retrievers.md": {
-      "bytes": 37836,
+      "bytes": 38142,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/python/integrations/retrievers.md",
-      "sha256": "1b1f3dfff15e47cb7ce907e6ab53a794e97dda4d72831e5adf7634d906e07a80",
+      "sha256": "025dbd89f166779b5e3c61839b445fd1fc0b83b15c85b92f405cacdc55e47d93",
       "source": "https://docs.langchain.com/oss/python/integrations/retrievers",
-      "upstream_bytes": 38963,
-      "upstream_sha256": "29a031ab623f2fa606c62f6f8ea437ad33ece9bf3adf8cd298aa4cae00616360"
+      "upstream_bytes": 39269,
+      "upstream_sha256": "54623da64a3e9b1835d0b08987a742568f209e63dd878c2d4497963496c4883d"
     },
     "integrations/retrievers/azure_ai_search.md": {
       "bytes": 9236,
@@ -9175,13 +9193,13 @@
       "upstream_sha256": "c6517cd733691084a0281dbe966ec6ebaefb58adb9eb3eb3d6baeb17ddd9713a"
     },
     "integrations/retrievers/index.md": {
-      "bytes": 37579,
+      "bytes": 37885,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/python/integrations/retrievers/index.md",
-      "sha256": "9a1a8858bad3a4490d7e424b42f3662d106650b69288360ee4a3f7c8c21e1d4a",
+      "sha256": "448479a738ffefcc8f63dc22e7fa3e65f64f3764f1900a2e864c445c9e45d568",
       "source": "https://docs.langchain.com/oss/python/integrations/retrievers/index",
-      "upstream_bytes": 38963,
-      "upstream_sha256": "29a031ab623f2fa606c62f6f8ea437ad33ece9bf3adf8cd298aa4cae00616360"
+      "upstream_bytes": 39269,
+      "upstream_sha256": "54623da64a3e9b1835d0b08987a742568f209e63dd878c2d4497963496c4883d"
     },
     "integrations/retrievers/mongodb_atlas.md": {
       "bytes": 6797,
@@ -9391,13 +9409,13 @@
       "upstream_sha256": "f42f548f5038fabf16642da78fd45f0ccb907d3c659607c0ff29826e308ba082"
     },
     "integrations/stores.md": {
-      "bytes": 8227,
+      "bytes": 8434,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/python/integrations/stores.md",
-      "sha256": "09b4dbf0865cd1ceb3836f6f54bcc54542980440dc42ecc5da03bf9b8b8d6cc7",
+      "sha256": "27eda0b0413ae5758e47c42384fa11d5d05a4f88f1a67485a08b2370c12cfd6e",
       "source": "https://docs.langchain.com/oss/python/integrations/stores",
-      "upstream_bytes": 8468,
-      "upstream_sha256": "5ffed945282deb8e92841955cbbffa93e58433b25940f1aae3166f2f2d0a4044"
+      "upstream_bytes": 8675,
+      "upstream_sha256": "ceec45317809990088704e72491f4105434dad50b1d177e35e6c6503c5d4b84d"
     },
     "integrations/stores/astradb.md": {
       "bytes": 3838,
@@ -9454,13 +9472,13 @@
       "upstream_sha256": "ed60517d21cced41296410241003608783b8853c2bfe7deb93501e461dfa0477"
     },
     "integrations/tools.md": {
-      "bytes": 129322,
+      "bytes": 135629,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/python/integrations/tools.md",
-      "sha256": "f5250abe9e0a2b2e595adebfa0cd1bcd8aa9de19d4e50aa2a63dc52db4e9fe30",
+      "sha256": "ee1901c02794b1071aad629b02a5d59db3954fe383f04de5210c4851d0e4236b",
       "source": "https://docs.langchain.com/oss/python/integrations/tools",
-      "upstream_bytes": 131743,
-      "upstream_sha256": "d54f375e9946aafd5a5088cb69ab87b0171ea86bab257157c38884e1a83e9297"
+      "upstream_bytes": 138050,
+      "upstream_sha256": "611b49ed9f4cc8dea60844bda0e9ca3eacaac824ac8835df055eec855eda8bfd"
     },
     "integrations/tools/azure_ai.md": {
       "bytes": 23142,
@@ -9643,13 +9661,13 @@
       "upstream_sha256": "566eafe40e65d756c753785b59b7f5525b5d0a93a1bcb3b817a4a7c2a6adb77f"
     },
     "integrations/tools/index.md": {
-      "bytes": 129028,
+      "bytes": 135335,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/python/integrations/tools/index.md",
-      "sha256": "c45ac70dea804f2b8a83d1e3cf3bcec15580dcf572c3236c81209b16a7fde3b0",
+      "sha256": "725f17e35fada02acab279784427fdc8b72496963cec9abb4d69ebd02e59e2f5",
       "source": "https://docs.langchain.com/oss/python/integrations/tools/index",
-      "upstream_bytes": 131743,
-      "upstream_sha256": "d54f375e9946aafd5a5088cb69ab87b0171ea86bab257157c38884e1a83e9297"
+      "upstream_bytes": 138050,
+      "upstream_sha256": "611b49ed9f4cc8dea60844bda0e9ca3eacaac824ac8835df055eec855eda8bfd"
     },
     "integrations/tools/mcp_toolbox.md": {
       "bytes": 10936,
@@ -9697,13 +9715,13 @@
       "upstream_sha256": "03ccdd713449bec8290625ff7f097081ba5deef2c6d19ae76e0822099e0971fe"
     },
     "integrations/tools/parallel_search.md": {
-      "bytes": 11264,
+      "bytes": 12371,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/python/integrations/tools/parallel_search.md",
-      "sha256": "d8b31899b3d8f32ae85e9e9fb5e8924aba490678acad49aac4cd38deece8d581",
+      "sha256": "87be238f47dab26500211bb83b0fc8849c161f6c99497096c7ae85ca8b9ff0a4",
       "source": "https://docs.langchain.com/oss/python/integrations/tools/parallel_search",
-      "upstream_bytes": 12072,
-      "upstream_sha256": "71c1f829c7b61564bbacc49b95f3a68c57978b6a049490f1347e76de85ec560d"
+      "upstream_bytes": 13252,
+      "upstream_sha256": "4e3b7c1f8d785c906f9b7858f2cc1e92502511ed956a3f3b45997a932c3c6f3b"
     },
     "integrations/tools/parallel_task.md": {
       "bytes": 11570,
@@ -9814,13 +9832,13 @@
       "upstream_sha256": "fb4c5ba9ffa828c5fc670902d539313b0b49b0f6d5ba5d37f9aef3f8e2240178"
     },
     "integrations/vectorstores.md": {
-      "bytes": 45816,
+      "bytes": 46352,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/python/integrations/vectorstores.md",
-      "sha256": "30a49f9d97528e8a6cb4c0baf083ca9f59bc0bc911ebe5b40bb33c61b7d904ab",
+      "sha256": "0cd108d4abb50868e86b8630bdf4663daaa4a10cc6702515b26a61e8a71bf5cd",
       "source": "https://docs.langchain.com/oss/python/integrations/vectorstores",
-      "upstream_bytes": 55452,
-      "upstream_sha256": "214c3a78f10aa79b87bd8abf9ae8f5f7e235c9f598f20c6040adeabb1126e5ff"
+      "upstream_bytes": 55988,
+      "upstream_sha256": "9e933b7033af4a8e975397388f31ec2d17e0a2720def0dd3da85285e9bbb2ba5"
     },
     "integrations/vectorstores/astradb.md": {
       "bytes": 22650,
@@ -9886,13 +9904,13 @@
       "upstream_sha256": "73aa362050f42b13a4a231e2a85cc42fa39abedbdef4d697c0d3930b0d1525b2"
     },
     "integrations/vectorstores/elasticsearch.md": {
-      "bytes": 29390,
+      "bytes": 29400,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/python/integrations/vectorstores/elasticsearch.md",
-      "sha256": "2251fc0ca0d86b7426dbaf4a63a6b6ef8f1eec64f5ab58b98e642e02d6b83c99",
+      "sha256": "261d2a5ee04c3187c79f540024c45b9b8e5129051c8c261a27ebd477a48d0ed4",
       "source": "https://docs.langchain.com/oss/python/integrations/vectorstores/elasticsearch",
-      "upstream_bytes": 33905,
-      "upstream_sha256": "4d2d3751f8b1779df3b70d14eef214d7c712dd6ecd4f2bc7c641c522c6cc832d"
+      "upstream_bytes": 33915,
+      "upstream_sha256": "b05462c7b93dce403863eda5d5f5c33ac26a60c3126b47e80833bcdfb368571d"
     },
     "integrations/vectorstores/google_alloydb.md": {
       "bytes": 11521,
@@ -9985,13 +10003,13 @@
       "upstream_sha256": "b5c60a94720c69a7814c4ed0a29fa9877e1669d07d99acac94a92e5d256a8ba6"
     },
     "integrations/vectorstores/index.md": {
-      "bytes": 45152,
+      "bytes": 45688,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/python/integrations/vectorstores/index.md",
-      "sha256": "25b86d35ec8eea676732c5a14172c00b8499a7b9ab4c4054d784065ff1be3382",
+      "sha256": "a8b3652f0f0f905b580fb8c0adc8701587ca346a3e90688896f04107347fa968",
       "source": "https://docs.langchain.com/oss/python/integrations/vectorstores/index",
-      "upstream_bytes": 55452,
-      "upstream_sha256": "214c3a78f10aa79b87bd8abf9ae8f5f7e235c9f598f20c6040adeabb1126e5ff"
+      "upstream_bytes": 55988,
+      "upstream_sha256": "9e933b7033af4a8e975397388f31ec2d17e0a2720def0dd3da85285e9bbb2ba5"
     },
     "integrations/vectorstores/memorydb.md": {
       "bytes": 11293,
@@ -10201,13 +10219,13 @@
       "upstream_sha256": "50bcbc95cd960b59bfb2b10af425946e1425a1225a9510accb5808e3d1e06633"
     },
     "javascript/contributing.md": {
-      "bytes": 8502,
+      "bytes": 8524,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/javascript/contributing/overview.md",
-      "sha256": "8655230dc5c26951bfb530e509cf689d8fed6fe2a8f0f8f524d530707b613aa0",
+      "sha256": "dd05e91280405a5c6dd9b74ec295ac9a6b28d550f7b5c6170b7721cb7b4967e2",
       "source": "https://docs.langchain.com/oss/javascript/contributing",
-      "upstream_bytes": 8512,
-      "upstream_sha256": "192834afb1462476adc6025512d9176da3f8cf45545318d2b766051db113168b"
+      "upstream_bytes": 8534,
+      "upstream_sha256": "7f7d4a407686b628f872484631389b76c779f8084336fdedd6c42326e39f3f94"
     },
     "javascript/contributing/code.md": {
       "bytes": 23072,
@@ -10255,13 +10273,13 @@
       "upstream_sha256": "036fc114a07538b0fe3b1f5aebbc1fbc54b33d13ad0b551c1ca96ce5cbe9c7c8"
     },
     "javascript/contributing/overview.md": {
-      "bytes": 8466,
+      "bytes": 8488,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/javascript/contributing/overview.md",
-      "sha256": "d47052b246ec637ed49b6ec5978c66b58174b803778b6433f0abc40a5b093e18",
+      "sha256": "25dd06444af5d0050d3308b6ac7e2b59379ea5dda571334b098318c2e760d9c9",
       "source": "https://docs.langchain.com/oss/javascript/contributing/overview",
-      "upstream_bytes": 8512,
-      "upstream_sha256": "192834afb1462476adc6025512d9176da3f8cf45545318d2b766051db113168b"
+      "upstream_bytes": 8534,
+      "upstream_sha256": "7f7d4a407686b628f872484631389b76c779f8084336fdedd6c42326e39f3f94"
     },
     "javascript/contributing/publish-langchain.md": {
       "bytes": 7410,
@@ -10282,13 +10300,13 @@
       "upstream_sha256": "79a30f2898cc1aab3743e7b34e62f21540529e37666d0a1049b3531f3138577b"
     },
     "javascript/deepagents.md": {
-      "bytes": 24261,
+      "bytes": 24339,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/javascript/deepagents/overview.md",
-      "sha256": "bdbc9b3329243179f2876b7ca13576b27bba99efe816d2f4f7a018b91a8481ec",
+      "sha256": "fb4d8e884c54c28585d4b9cfef9d8e0ee72d346d124cdb06aca89f504e2e2b84",
       "source": "https://docs.langchain.com/oss/javascript/deepagents",
-      "upstream_bytes": 27135,
-      "upstream_sha256": "bfad3770a73b44fec793cd4ae10fd6d2021d4508dc8d09e2fe34eda426b4e2a5"
+      "upstream_bytes": 27213,
+      "upstream_sha256": "f1e50dfd0e0ad38103490e2ec367be1021c73526ff5aa9221d78036f03020251"
     },
     "javascript/deepagents/a2a.md": {
       "bytes": 34087,
@@ -10327,13 +10345,13 @@
       "upstream_sha256": "925ab6b3c7adfece34e7e1b4c9383fd43b843cee3a665f96859e5329722aae6d"
     },
     "javascript/deepagents/backends.md": {
-      "bytes": 51562,
+      "bytes": 52917,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/javascript/deepagents/backends.md",
-      "sha256": "078ebfd1eba2a9a907553d6925c409bd33ef5a0583803f691291f6e9b8e5c7a7",
+      "sha256": "5745b9acffbef89c080a65dd83629fbbc90583196d0a79b508add4d0b35df99c",
       "source": "https://docs.langchain.com/oss/javascript/deepagents/backends",
-      "upstream_bytes": 55491,
-      "upstream_sha256": "e110607f1f577fae06c546410ca9870e2c2859d52a0e81fe3023cd80c4242984"
+      "upstream_bytes": 56846,
+      "upstream_sha256": "3c3e4eb5045e4099d7ddbf24448a31de723a3b76003a359edc443b409c3f6679"
     },
     "javascript/deepagents/benchmarks.md": {
       "bytes": 7487,
@@ -10471,13 +10489,13 @@
       "upstream_sha256": "6a03543ff8ad8ef6d6dbe6d2d258a93bf7089ab4c1dd20b63b427097094b3ddd"
     },
     "javascript/deepagents/harness.md": {
-      "bytes": 23955,
+      "bytes": 24033,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/javascript/deepagents/overview.md",
-      "sha256": "abe2e39661f231fb94873c59657cdc0113e0ac4f5f6cdca5a0eb9c6b41b0a799",
+      "sha256": "47b4b4e99c7db8c705eece72e391486530b07acfa3e7a45e28b6984fb9b32533",
       "source": "https://docs.langchain.com/oss/javascript/deepagents/harness",
-      "upstream_bytes": 27135,
-      "upstream_sha256": "bfad3770a73b44fec793cd4ae10fd6d2021d4508dc8d09e2fe34eda426b4e2a5"
+      "upstream_bytes": 27213,
+      "upstream_sha256": "f1e50dfd0e0ad38103490e2ec367be1021c73526ff5aa9221d78036f03020251"
     },
     "javascript/deepagents/human-in-the-loop.md": {
       "bytes": 18180,
@@ -10498,13 +10516,13 @@
       "upstream_sha256": "cbcf6bc8945b19843cf15bafefabf86ac451a3ace61d8dda29a3ddad4b74305c"
     },
     "javascript/deepagents/mcp.md": {
-      "bytes": 7799,
+      "bytes": 7858,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/javascript/langchain/mcp.md",
-      "sha256": "45c4d28bb1e19df66892100857b7881c416c5cb95200206efb06fc481c3c0301",
+      "sha256": "b558a174a3c87a351266b7cf854384443b70a54897f8f5187ce4af62d4b4f7b6",
       "source": "https://docs.langchain.com/oss/javascript/deepagents/mcp",
-      "upstream_bytes": 8389,
-      "upstream_sha256": "ed888c7182953e5d70ebef79aec962cae8f15996e6af8aa91ca373d33701ee20"
+      "upstream_bytes": 8487,
+      "upstream_sha256": "913851b47f2a3941cd515247db5bdef4c99e69b50eca55d25b66dbc5c4fe55df"
     },
     "javascript/deepagents/memory.md": {
       "bytes": 34499,
@@ -10534,13 +10552,13 @@
       "upstream_sha256": "ef30ef3fb28d9246950df3c19ae3592d324d534197cb35d3778ab01201234c35"
     },
     "javascript/deepagents/overview.md": {
-      "bytes": 23947,
+      "bytes": 24025,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/javascript/deepagents/overview.md",
-      "sha256": "011d0decc0d0adca969367ea93b46854a371ae774b54f434a747a725a77ed37c",
+      "sha256": "04cafdcc78d0f71706050d97e9b73b890d66580b9f65bf115d44a91ce54d3817",
       "source": "https://docs.langchain.com/oss/javascript/deepagents/overview",
-      "upstream_bytes": 27135,
-      "upstream_sha256": "bfad3770a73b44fec793cd4ae10fd6d2021d4508dc8d09e2fe34eda426b4e2a5"
+      "upstream_bytes": 27213,
+      "upstream_sha256": "f1e50dfd0e0ad38103490e2ec367be1021c73526ff5aa9221d78036f03020251"
     },
     "javascript/deepagents/permissions.md": {
       "bytes": 8765,
@@ -10633,13 +10651,13 @@
       "upstream_sha256": "e0f38cf3e108d92611f64d2f60123a9591aff91faf8d9f2850ce993b3fa98d63"
     },
     "javascript/index.md": {
-      "bytes": 24238,
+      "bytes": 24316,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/javascript/deepagents/overview.md",
-      "sha256": "9a90bf78b8454ae2352760070407c9b819956f8bcce144916991c963ad018bf2",
+      "sha256": "1c635a43f11d73091f800363e72d46964c61b4f82838cb74bff92556fdbeefb3",
       "source": "https://docs.langchain.com/oss/javascript",
-      "upstream_bytes": 27135,
-      "upstream_sha256": "bfad3770a73b44fec793cd4ae10fd6d2021d4508dc8d09e2fe34eda426b4e2a5"
+      "upstream_bytes": 27213,
+      "upstream_sha256": "f1e50dfd0e0ad38103490e2ec367be1021c73526ff5aa9221d78036f03020251"
     },
     "javascript/integrations/agents/sap_hana_sparql_qa_agent.md": {
       "bytes": 12980,
@@ -10723,13 +10741,13 @@
       "upstream_sha256": "352936c991215d8ff82bf023fe61dfe886fb69b9497fbc30feb16ac5836e15ff"
     },
     "javascript/integrations/chat/cerebras.md": {
-      "bytes": 6827,
+      "bytes": 6833,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/javascript/integrations/chat/cerebras.md",
-      "sha256": "d81ee8de2b32ccfb284e93b886244564b3f162d85ee95b9cadc16a912f2d7d3f",
+      "sha256": "8e5624c4e9684a83c6128c4df1382314778c7c8a1a4068fe83c992b0d5bc761e",
       "source": "https://docs.langchain.com/oss/javascript/integrations/chat/cerebras",
-      "upstream_bytes": 7698,
-      "upstream_sha256": "e103c4acfc2de49327218e736bb604fc4cde80172915af738e499165b62b1921"
+      "upstream_bytes": 7704,
+      "upstream_sha256": "fd9e4929c19ca0ad99a7fd3bac0150784f5f4a637344201fe2383e869506dbbe"
     },
     "javascript/integrations/chat/cloudflare_workersai.md": {
       "bytes": 5868,
@@ -10795,22 +10813,22 @@
       "upstream_sha256": "4ea793d12a75d69bf003cfb0bf1d5e53303134a6e8a1e9966ffa4228e3ac38e9"
     },
     "javascript/integrations/chat/google_vertex_ai.md": {
-      "bytes": 11976,
+      "bytes": 11982,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/javascript/integrations/chat/google_vertex_ai.md",
-      "sha256": "7360d59b37b150b900d518a6de128498bc4490f67ec57e586789e9a7fc92e47d",
+      "sha256": "233350ab239376f0338d1a075c6d5f518f79d7ea76c6aeeb9de8bdedd7f19ad8",
       "source": "https://docs.langchain.com/oss/javascript/integrations/chat/google_vertex_ai",
-      "upstream_bytes": 13549,
-      "upstream_sha256": "50d703b54f32e8cd6a54cf3e06c9b281a4e619982cbec08a23f891e2bd8ba3d7"
+      "upstream_bytes": 13555,
+      "upstream_sha256": "1d1b2a4155796ebaec815ec249558eab72f4777e68740d2d83d88adbf568e409"
     },
     "javascript/integrations/chat/groq.md": {
-      "bytes": 6204,
+      "bytes": 6210,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/javascript/integrations/chat/groq.md",
-      "sha256": "c1350657a4704f439761e9d156b63bcc22c727bd67fc8d3d7c92419ab49bc74e",
+      "sha256": "5af953275de194b5a6adca16529d26b7e176086ebdb694740d2257f128cf63e5",
       "source": "https://docs.langchain.com/oss/javascript/integrations/chat/groq",
-      "upstream_bytes": 7091,
-      "upstream_sha256": "45b8db204b0bcc34b19f8de679a1ef965b665ac9af40da1e5b3f3a26a447965c"
+      "upstream_bytes": 7097,
+      "upstream_sha256": "555608e9756fabbb8589a858cd94c93d124432e595467b28f0088c923bc2443a"
     },
     "javascript/integrations/chat/ibm.md": {
       "bytes": 10025,
@@ -10849,13 +10867,13 @@
       "upstream_sha256": "c748ee0fe19b00d1bf07575dc2fea69640ae937e4d701861ecd7f6ae24e6e817"
     },
     "javascript/integrations/chat/openai.md": {
-      "bytes": 49810,
+      "bytes": 49821,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/javascript/integrations/chat/openai.md",
-      "sha256": "2dc0b931bf926fb74b5e0ea05b89e8339ddfb9b848b0f9495db820b429fafe8b",
+      "sha256": "da40c3d5e018ef1035f63b67233d0227ada3ef9bf39431f25dc76052a65025ea",
       "source": "https://docs.langchain.com/oss/javascript/integrations/chat/openai",
-      "upstream_bytes": 53941,
-      "upstream_sha256": "9d1fb768f2dc56b00f91af21ac0a9e6b31ebf64e8f99fa8ce4dd2e54721e0409"
+      "upstream_bytes": 53952,
+      "upstream_sha256": "cea8384e85aafc934202ad559458c94ca47c2beaebea5ce69c650e9275dd9906"
     },
     "javascript/integrations/chat/openrouter.md": {
       "bytes": 14552,
@@ -11443,13 +11461,13 @@
       "upstream_sha256": "7b71fed77e867e6fc3b8778fe919a682be4c4a0da1ca95f601b7d3d073bce370"
     },
     "javascript/integrations/llms/ollama.md": {
-      "bytes": 5873,
+      "bytes": 5879,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/javascript/integrations/llms/ollama.md",
-      "sha256": "42c72bf54d0671e895f578b9f4b0705aaafb77eab209dc1d7924075201b8ef1e",
+      "sha256": "624f2047966f2efb08061649c552ad65e1acb58b14bc8c946c6d93367b357d40",
       "source": "https://docs.langchain.com/oss/javascript/integrations/llms/ollama",
-      "upstream_bytes": 6424,
-      "upstream_sha256": "19cd8c687277c76e2dadb7968b4f6ba8fbaa4687a32e0a4adc7d0b74ff71db0b"
+      "upstream_bytes": 6430,
+      "upstream_sha256": "733b257787dc461ecb2ef666effac87c80634f5df74cb7281d6cb2e097df5fde"
     },
     "javascript/integrations/llms/openai.md": {
       "bytes": 5841,
@@ -11515,13 +11533,13 @@
       "upstream_sha256": "92ddeef8e9f333f40253eaa3f3a41ea8a758f5d4a12004c28263abfbf8be64d8"
     },
     "javascript/integrations/middleware.md": {
-      "bytes": 8908,
+      "bytes": 11157,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/javascript/integrations/middleware.md",
-      "sha256": "60d295a80c3383f75f2f56e52a78392b7c24bce0caeee7734f39484719fd9af5",
+      "sha256": "1b25b220c4b6197010de6cbf05a51c94ef4e923d0169b2d57c439a57626183ae",
       "source": "https://docs.langchain.com/oss/javascript/integrations/middleware",
-      "upstream_bytes": 8895,
-      "upstream_sha256": "3a064bf17a5c36cc141725c07a8c22ba5eb432866d6bc84a05dc2917397dcef6"
+      "upstream_bytes": 11144,
+      "upstream_sha256": "e405f6b010c7297336f50dd7acf5c8f7af3f24fc19368c85d71b69ef338d57ff"
     },
     "javascript/integrations/middleware/anthropic.md": {
       "bytes": 4221,
@@ -11542,13 +11560,13 @@
       "upstream_sha256": "38fe492ab79a87ab4a171165909317668a1be96ca76c152b6280402e9681be76"
     },
     "javascript/integrations/middleware/index.md": {
-      "bytes": 8904,
+      "bytes": 11153,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/javascript/integrations/middleware/index.md",
-      "sha256": "fd5382dc18a3e6d3feb5bdfa40ad15cf9dd29d82cda1b53d8194abc9bb7c0b1c",
+      "sha256": "fc72d997a9ff300a96b93643b70008c8e2e62a512060968c446adf659a193e40",
       "source": "https://docs.langchain.com/oss/javascript/integrations/middleware/index",
-      "upstream_bytes": 8895,
-      "upstream_sha256": "3a064bf17a5c36cc141725c07a8c22ba5eb432866d6bc84a05dc2917397dcef6"
+      "upstream_bytes": 11144,
+      "upstream_sha256": "e405f6b010c7297336f50dd7acf5c8f7af3f24fc19368c85d71b69ef338d57ff"
     },
     "javascript/integrations/providers.md": {
       "bytes": 8630,
@@ -11560,13 +11578,13 @@
       "upstream_sha256": "bb516005291a6045dc485a0c80ca41d3803582baee0d50be4d0816c00d916ff8"
     },
     "javascript/integrations/providers/all_providers.md": {
-      "bytes": 37893,
+      "bytes": 44136,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/javascript/integrations/providers/all_providers.md",
-      "sha256": "142a6751f7e403a10cf3803803b444d4fe6342fea2b209713b7f723ccf26676d",
+      "sha256": "b64c5f67af72e4e0a415444dc388f05ca53bfaf62b5f7bf6ff18ee7627c86d8c",
       "source": "https://docs.langchain.com/oss/javascript/integrations/providers/all_providers",
-      "upstream_bytes": 42643,
-      "upstream_sha256": "302b4f0b28c7d4387117494901f63c462e0b63497b4d293657b89b34e4c8693b"
+      "upstream_bytes": 49010,
+      "upstream_sha256": "a004726ff65afcb4d2ffe71cd3d2ab989ce8eab8e5baa1219a50ec4366f71180"
     },
     "javascript/integrations/providers/anthropic.md": {
       "bytes": 2802,
@@ -11612,6 +11630,24 @@
       "source": "https://docs.langchain.com/oss/javascript/integrations/providers/google",
       "upstream_bytes": 10036,
       "upstream_sha256": "dc349bbdf53180989d34c65461985e93abcb00e8976923c3ef4e3998f2055813"
+    },
+    "javascript/integrations/providers/langwatch.md": {
+      "bytes": 2777,
+      "content_source": "page-markdown",
+      "resolved_markdown": "https://docs.langchain.com/oss/javascript/integrations/providers/langwatch.md",
+      "sha256": "d175babbd43ea9b41dba3e3c04fd157a7e45895da67aabd80fd9cb7d20e9a36f",
+      "source": "https://docs.langchain.com/oss/javascript/integrations/providers/langwatch",
+      "upstream_bytes": 2579,
+      "upstream_sha256": "c6c08bbfea6cc4419813bd36099762a88909f6973bf36365866b6e6cead7f675"
+    },
+    "javascript/integrations/providers/lunary.md": {
+      "bytes": 3058,
+      "content_source": "page-markdown",
+      "resolved_markdown": "https://docs.langchain.com/oss/javascript/integrations/providers/lunary.md",
+      "sha256": "b1b81458cea2e531b6cc72d6aa259d22f4054c5e50e3e57f61fc3d1b464f4198",
+      "source": "https://docs.langchain.com/oss/javascript/integrations/providers/lunary",
+      "upstream_bytes": 3022,
+      "upstream_sha256": "c3619baa1467dc1ae7cf1a76b727fa00ba8c0c4d764ccd098dad6a85467811c3"
     },
     "javascript/integrations/providers/microsoft.md": {
       "bytes": 8559,
@@ -11776,13 +11812,13 @@
       "upstream_sha256": "e1f7c9e08e5a26d969e64822d2b833c6cc6e977d252c2a7974ddbcb2647f98a1"
     },
     "javascript/integrations/retrievers/self_query/hanavector_self_query.md": {
-      "bytes": 5337,
+      "bytes": 5327,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/javascript/integrations/retrievers/self_query/hanavector_self_query.md",
-      "sha256": "98576c29d113e90cf9c628cbeff9340be1fbb0e8e241bedd895c6d360252ab98",
+      "sha256": "b62a1563330ad6decdf3c7ae01228cb3ce1d3e614cef62e5f9ff39f79083efc9",
       "source": "https://docs.langchain.com/oss/javascript/integrations/retrievers/self_query/hanavector_self_query",
-      "upstream_bytes": 5442,
-      "upstream_sha256": "1a492dbff4fe667d1b6e4213e6136799226ece5913d2d315ae6179abceaca7ea"
+      "upstream_bytes": 5432,
+      "upstream_sha256": "1e4d57a0e2a3c6a2cc4d7b7c5628fb85ab17635ed82a89143fb5e9e06e780b1a"
     },
     "javascript/integrations/retrievers/sourcey.md": {
       "bytes": 4269,
@@ -11911,13 +11947,13 @@
       "upstream_sha256": "158b581d44bbf8b1114f35a36023526510a9b989a7063c0ee70378013a6db755"
     },
     "javascript/integrations/tools.md": {
-      "bytes": 27371,
+      "bytes": 29203,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/javascript/integrations/tools.md",
-      "sha256": "b18d630fbde63b072115d978553bde9f0eea205acf14e337450a64b6c3f0461c",
+      "sha256": "5985e3ab74e8d0bd2478192a48a393bdc7296f6cf0933f490382ce90f3676bd2",
       "source": "https://docs.langchain.com/oss/javascript/integrations/tools",
-      "upstream_bytes": 28978,
-      "upstream_sha256": "bb0ba6fd18a03883117ed498de0b9e1b96d2f012852192e39464ac4f651218cd"
+      "upstream_bytes": 30810,
+      "upstream_sha256": "7bcd0c815706b8bf929c57b4dca5e80518c45dfe0136c19e9aedfb1f0c1b5ac4"
     },
     "javascript/integrations/tools/anthropic.md": {
       "bytes": 21174,
@@ -11938,13 +11974,13 @@
       "upstream_sha256": "bc537dbfdad7547255f42317f27b3129e94207e21858acfa5a4fdbea8f01d1da"
     },
     "javascript/integrations/tools/clicksend.md": {
-      "bytes": 3846,
+      "bytes": 3821,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/javascript/integrations/tools/clicksend.md",
-      "sha256": "2613e06b5e4eebae32e71422b4c38ea5c26fb60e15266e15743cae62cfe6a57a",
+      "sha256": "77b29746ac4535ab7445031d6dd0a4937a8c0ca1f1e19a50bfa18fc53f5f563a",
       "source": "https://docs.langchain.com/oss/javascript/integrations/tools/clicksend",
-      "upstream_bytes": 3880,
-      "upstream_sha256": "d9a2c96af642750e3767eeab1efbc5b6d29c6128dc69582acfdb019d3fc7e1da"
+      "upstream_bytes": 3855,
+      "upstream_sha256": "791dd493e71812adc486794a582d452f00a35eb8879d3bdfad154d571bb37353"
     },
     "javascript/integrations/tools/composio.md": {
       "bytes": 16729,
@@ -12010,13 +12046,13 @@
       "upstream_sha256": "ffaa176ef3ccfd9599303fe9e486479815d2f21a1385889b8a94c81952a00fa4"
     },
     "javascript/integrations/tools/index.md": {
-      "bytes": 27200,
+      "bytes": 29032,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/javascript/integrations/tools/index.md",
-      "sha256": "0d3f5126fe8263660811ef5db60514cd1a2458fa2e3532252c884cd39a76ff81",
+      "sha256": "c3c0dbc299f2eac8a281c8d761e6835f5c7e1dc753b6dd952cef8e2d3dc3f6d0",
       "source": "https://docs.langchain.com/oss/javascript/integrations/tools/index",
-      "upstream_bytes": 28978,
-      "upstream_sha256": "bb0ba6fd18a03883117ed498de0b9e1b96d2f012852192e39464ac4f651218cd"
+      "upstream_bytes": 30810,
+      "upstream_sha256": "7bcd0c815706b8bf929c57b4dca5e80518c45dfe0136c19e9aedfb1f0c1b5ac4"
     },
     "javascript/integrations/tools/jigsawstack.md": {
       "bytes": 7173,
@@ -12298,13 +12334,13 @@
       "upstream_sha256": "d77b03d46e9312bb3352f6a4c8bbfd4546a2e2aee898fb7d864a7e9dd6ab0491"
     },
     "javascript/integrations/vectorstores/redis.md": {
-      "bytes": 27063,
+      "bytes": 27069,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/javascript/integrations/vectorstores/redis.md",
-      "sha256": "24c15693edf4553f4af64a9d3065d9c919afa05050f23e0cc6d513b80f5e5c90",
+      "sha256": "df57250105a0c08af7f069be037e011625265076f3d66d794b2efe03b0d6368d",
       "source": "https://docs.langchain.com/oss/javascript/integrations/vectorstores/redis",
-      "upstream_bytes": 29514,
-      "upstream_sha256": "65a21b4846c21c73739953582e67aa373cc1c1aecf8098bd6065f87b167a971a"
+      "upstream_bytes": 29520,
+      "upstream_sha256": "36403106af739acd30f3c05ec75a6defa2064833feec69ebf9b4ffb7974f4106"
     },
     "javascript/integrations/vectorstores/sap_hanavector.md": {
       "bytes": 45308,
@@ -12379,13 +12415,13 @@
       "upstream_sha256": "13425c0282a6f533df12936b4e664d3da89c9fc6800e40acadfe3ff610fbfcdc"
     },
     "javascript/langchain/context-engineering.md": {
-      "bytes": 36078,
+      "bytes": 36153,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/javascript/langchain/context-engineering.md",
-      "sha256": "13b9fb1532a1ec1bd2a30b334b30a8bb0d061ab87a67d88d9722ebc76de15201",
+      "sha256": "c2fa0502eda16d610c1e9436a37d9c040de07d7a3f63625adbbb5d9a763ca0bc",
       "source": "https://docs.langchain.com/oss/javascript/langchain/context-engineering",
-      "upstream_bytes": 38212,
-      "upstream_sha256": "82d0f580f89b52f0d08db2fd86173dacb86f4bf713a1bfd5942da186a1b8bd3f"
+      "upstream_bytes": 38287,
+      "upstream_sha256": "cee3c283c460093dccd9b1bd9654bd63c0db34bdda3ccc225627ebf2f33b5eaa"
     },
     "javascript/langchain/decision-models.md": {
       "bytes": 9188,
@@ -12676,13 +12712,13 @@
       "upstream_sha256": "2b011105c79ce5ad03500e8725eb312afccae51ec74ea9a82035b8000e64f107"
     },
     "javascript/langchain/guardrails.md": {
-      "bytes": 12473,
+      "bytes": 12564,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/javascript/langchain/guardrails.md",
-      "sha256": "c661cc9b9a6a178ff369b154e1e80bf7c703c045171cf83d5308be27bb24e16b",
+      "sha256": "cb06880f6a1a92e7341bcd6083e67c64b2083570f0d41f48ab28dd050a85f7c6",
       "source": "https://docs.langchain.com/oss/javascript/langchain/guardrails",
-      "upstream_bytes": 12917,
-      "upstream_sha256": "6b82b0c961de674048f397f0d99ecc30025ec6dd2dd8a5a3267155421a695e08"
+      "upstream_bytes": 13008,
+      "upstream_sha256": "14db3f677102ed814ba2c245a027af429951bb108c1fed4e822042ea529a0b56"
     },
     "javascript/langchain/human-in-the-loop.md": {
       "bytes": 41424,
@@ -12730,13 +12766,13 @@
       "upstream_sha256": "4c061232b50173d2bf516d1bc79c0082b8e3fdd1381e9cecb586f830c81476ff"
     },
     "javascript/langchain/mcp.md": {
-      "bytes": 7719,
+      "bytes": 7765,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/javascript/langchain/mcp.md",
-      "sha256": "68fd476bcc4615bce7a6cbc6fd261c071580470453720cb7e54c8d83e714a08b",
+      "sha256": "cfe3551e3345c7fb6441702306a88822b4659ea9838eb47c856f6c7494fa6330",
       "source": "https://docs.langchain.com/oss/javascript/langchain/mcp",
-      "upstream_bytes": 8389,
-      "upstream_sha256": "ed888c7182953e5d70ebef79aec962cae8f15996e6af8aa91ca373d33701ee20"
+      "upstream_bytes": 8487,
+      "upstream_sha256": "913851b47f2a3941cd515247db5bdef4c99e69b50eca55d25b66dbc5c4fe55df"
     },
     "javascript/langchain/mcp/auth.md": {
       "bytes": 15484,
@@ -12748,31 +12784,31 @@
       "upstream_sha256": "585ec13b30609fd54d7b0bec5fee3ce5e57bef677d1daa98650f1d1eb00a7ad5"
     },
     "javascript/langchain/mcp/connections.md": {
-      "bytes": 10551,
+      "bytes": 10615,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/javascript/langchain/mcp/connections.md",
-      "sha256": "b23e8f51c58dd307deb0c27c1d5500f9d832e41efc4435911edd1c83904ebb21",
+      "sha256": "e3388e5682b751a78f9e2802e5bd7656b51727098d11b8cc205c8fa500fe9224",
       "source": "https://docs.langchain.com/oss/javascript/langchain/mcp/connections",
-      "upstream_bytes": 10831,
-      "upstream_sha256": "3eb31478b2c3cd84170408ee6c028371e0e04e5879597a40ba724dba3d666875"
+      "upstream_bytes": 10895,
+      "upstream_sha256": "f7505921a903e30b62c8c83d296736b5712225be8da3ed404b1aef14087ab79c"
     },
     "javascript/langchain/mcp/index.md": {
-      "bytes": 7730,
+      "bytes": 7772,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/javascript/langchain/mcp/index.md",
-      "sha256": "af1931d8779a282daef85281ac2b1263df28d0c9e0a95c7ddfe36a12dfa05b6b",
+      "sha256": "2a7b6f6fa40214a5f7b6da75202800562f367f1131654bf947d856fe39973db2",
       "source": "https://docs.langchain.com/oss/javascript/langchain/mcp/index",
-      "upstream_bytes": 8389,
-      "upstream_sha256": "ed888c7182953e5d70ebef79aec962cae8f15996e6af8aa91ca373d33701ee20"
+      "upstream_bytes": 8487,
+      "upstream_sha256": "913851b47f2a3941cd515247db5bdef4c99e69b50eca55d25b66dbc5c4fe55df"
     },
     "javascript/langchain/mcp/tools.md": {
-      "bytes": 19204,
+      "bytes": 20178,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/javascript/langchain/mcp/tools.md",
-      "sha256": "eac46dfb92fd4e22a17e55280eb880f89f02c89b8491fe5defd26c2986d3f742",
+      "sha256": "be3cb78cb7fca6c0823a42d4851fcbd8e0e7ed7d00cf87c5a3b7c8ef930b923b",
       "source": "https://docs.langchain.com/oss/javascript/langchain/mcp/tools",
-      "upstream_bytes": 20084,
-      "upstream_sha256": "b604560287ef0e2f87c6ec870a937ffd40d34f852ad1798678d9663f967243c7"
+      "upstream_bytes": 21114,
+      "upstream_sha256": "74b8f11ba00fa4f0c3fbb583336c93441b0069a44e38c7e0e1b8942667f04105"
     },
     "javascript/langchain/messages.md": {
       "bytes": 39100,
@@ -12802,13 +12838,13 @@
       "upstream_sha256": "c6bedec735f4ae2bd364aad78e0d71c5ebeb6a495b7eddee4839a1b0dc3c6686"
     },
     "javascript/langchain/middleware/custom.md": {
-      "bytes": 26988,
+      "bytes": 27231,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/javascript/langchain/middleware/custom.md",
-      "sha256": "b0b49fc124cd7434fbc7b6ec425491453e190a1434ecd6fd2f5d7d88ddfd7f8a",
+      "sha256": "ef92b7a3b31b3f652e60885f21575a7368df90a457a0f4c5a3a6e33db2d0d79d",
       "source": "https://docs.langchain.com/oss/javascript/langchain/middleware/custom",
-      "upstream_bytes": 28595,
-      "upstream_sha256": "48e043ee033485dcbb19b5ca6c390e1b3e98862023633631923da45bd9491c1c"
+      "upstream_bytes": 28838,
+      "upstream_sha256": "3244071f96b1afab72946896d4980a19a699a6b7b2cacf06cd8eeeefe27f8664"
     },
     "javascript/langchain/middleware/overview.md": {
       "bytes": 5055,
@@ -12820,13 +12856,13 @@
       "upstream_sha256": "279c30beff684d33fa1a2f37bdf006130578951cb11aa5e5e1accf6f3f876271"
     },
     "javascript/langchain/models.md": {
-      "bytes": 53703,
+      "bytes": 53709,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/javascript/langchain/models.md",
-      "sha256": "4cf312e44a735efb94abaf3d976ff96c14e690ee48c9170bf0ea26601bb2afa5",
+      "sha256": "877005db3cf8f5c89253805e621ae0ea8f911cd28868fadc881deb17ba224f33",
       "source": "https://docs.langchain.com/oss/javascript/langchain/models",
-      "upstream_bytes": 60827,
-      "upstream_sha256": "125d2960020ed24475e602834f3869ea3871546b7634a4cb948e37e3e59def26"
+      "upstream_bytes": 60833,
+      "upstream_sha256": "a60af2e63111e72637dbf183eb9929611a9686442e9d81647aff1ca993f2843b"
     },
     "javascript/langchain/multi-agent.md": {
       "bytes": 15363,
@@ -12991,13 +13027,13 @@
       "upstream_sha256": "df683b4fa77dce0251caa2ce88cec60f88be0f6a0695d712a8b28b5aaf17e91f"
     },
     "javascript/langchain/short-term-memory.md": {
-      "bytes": 30305,
+      "bytes": 30250,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/javascript/langchain/short-term-memory.md",
-      "sha256": "ed7ba00a9b909194de7ef19878cd4ae42a7180b9ec5235b77de3a01249083136",
+      "sha256": "540199067f2c052ac0f7939e931b3cf711872097bce6ab59a12acaadbaee929e",
       "source": "https://docs.langchain.com/oss/javascript/langchain/short-term-memory",
-      "upstream_bytes": 31651,
-      "upstream_sha256": "8bf09040065965ab39ab61808847c343d775db467345333c6426d0a1f5562147"
+      "upstream_bytes": 31596,
+      "upstream_sha256": "6ba1238fdaf2946ef7a30ac1dbd3b79a653e54be001163ea64be013512b2b3db"
     },
     "javascript/langchain/sql-agent.md": {
       "bytes": 55390,
@@ -13126,13 +13162,13 @@
       "upstream_sha256": "f79f622178f1ab9ae41640dabb13ecd85215d3e1ad316d019b2d8fdf502a439b"
     },
     "javascript/langgraph/agentic-rag.md": {
-      "bytes": 19334,
+      "bytes": 19462,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/javascript/langgraph/agentic-rag.md",
-      "sha256": "18d847a716acee933308f3472405df3e94eccfd89742a26800adf9dc8f769cac",
+      "sha256": "bddcd38d40b2505b5bcb8601377ab64ab1204d5f882c3d959cee9be03e0e54e2",
       "source": "https://docs.langchain.com/oss/javascript/langgraph/agentic-rag",
-      "upstream_bytes": 21912,
-      "upstream_sha256": "d0058e4b9a0b1f862f65dbdb6f7e67d0f41fa06eeb9d84f579bca4bcacbe1099"
+      "upstream_bytes": 22040,
+      "upstream_sha256": "3abdaef9a57b85bb672911188ce37c8d65dd5e4ab3b2cc22d69c1868ab6ddf6d"
     },
     "javascript/langgraph/application-structure.md": {
       "bytes": 5614,
@@ -13342,13 +13378,13 @@
       "upstream_sha256": "76e9da7eca54f62fa4fd52c1049b2da9bd1c766e2a419c4f45910c11d648ed10"
     },
     "javascript/langgraph/interrupts.md": {
-      "bytes": 43968,
+      "bytes": 45922,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/javascript/langgraph/interrupts.md",
-      "sha256": "25aac86657248655a297ea938ae24af970d6efda4f72d38a648bf00bf9011fb1",
+      "sha256": "603c668f3a2108afa05d772bf7697172c3134a197e7287e89df0ed5939d64d0b",
       "source": "https://docs.langchain.com/oss/javascript/langgraph/interrupts",
-      "upstream_bytes": 46053,
-      "upstream_sha256": "7d5a71c7a501e41e6570f308e4bcf77d64e8f24043874804b1d6b75d99c2b6aa"
+      "upstream_bytes": 48059,
+      "upstream_sha256": "895393d1394f979c3485445c0fc2fb116a92b93ecb4364f867a28f9d96f17139"
     },
     "javascript/langgraph/local-server.md": {
       "bytes": 7226,
@@ -13360,13 +13396,13 @@
       "upstream_sha256": "7fe2c5114c88e1df79f487f33b411744f58710dabc9d7392e675fa3c4251499a"
     },
     "javascript/langgraph/observability.md": {
-      "bytes": 5946,
+      "bytes": 5947,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/javascript/langgraph/observability.md",
-      "sha256": "42ab731154c962bfa5d969f3e56caf7866346213514414d9f23f6a862015a2ff",
+      "sha256": "58e2c8a0f989fd627fa0fb1c094027faae69286c553429ba650d76ddb3ab5301",
       "source": "https://docs.langchain.com/oss/javascript/langgraph/observability",
-      "upstream_bytes": 6127,
-      "upstream_sha256": "e2143e959d87df671419c4a0b63a06749946c5b85cba7afcb272178937aa5bda"
+      "upstream_bytes": 6128,
+      "upstream_sha256": "d1c44b9a8573af88ee7590bea8dd0c1682c668dba22c4628d106977eddc316b3"
     },
     "javascript/langgraph/overview.md": {
       "bytes": 5922,
@@ -13414,13 +13450,13 @@
       "upstream_sha256": "8ec89153bd61ea7ac1fab2ff9533a90feef072bf27b3c1e26a2780e0beea0433"
     },
     "javascript/langgraph/stores.md": {
-      "bytes": 12514,
+      "bytes": 12808,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/javascript/langgraph/stores.md",
-      "sha256": "d44e9fe800575259ab2ed525746ecc92ae3764a72136cc288b2944254994b04e",
+      "sha256": "0409b9c23c066a094a19223a4f48e569f91889e19875c961d464cf9b0aca37cf",
       "source": "https://docs.langchain.com/oss/javascript/langgraph/stores",
-      "upstream_bytes": 13713,
-      "upstream_sha256": "c0d8eb7470a745b8ccd22270fcc68e43f07d7c2da0772107222136dcaa2f9886"
+      "upstream_bytes": 14007,
+      "upstream_sha256": "535beae62c2e1636abe61557c04568d881127ea13ab15f4efd3968cd3a9c7cee"
     },
     "javascript/langgraph/streaming.md": {
       "bytes": 35220,
@@ -13486,13 +13522,13 @@
       "upstream_sha256": "f8d6f670444e2738a1c325e0c49ed9156eac867dff03b6acd37b8cbbd67470f1"
     },
     "javascript/langgraph/use-time-travel.md": {
-      "bytes": 12195,
+      "bytes": 12751,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/javascript/langgraph/use-time-travel.md",
-      "sha256": "1645c465b978246a692e15495915c35cc4b7346a9e9dca88aea33bcd9d41cf55",
+      "sha256": "943bcf42b55cb7bf6112afe5beff676caac7ee1b89b959864786a2c4ae055fb3",
       "source": "https://docs.langchain.com/oss/javascript/langgraph/use-time-travel",
-      "upstream_bytes": 12866,
-      "upstream_sha256": "d66d9bb5c5b4c84c777d28897f0350413fc7824d344cb720d784341ea7c4d523"
+      "upstream_bytes": 13422,
+      "upstream_sha256": "13a9550f7fa67e3b49ccd2c23bfbff5a0e6046249b6654a350466930a6209ea4"
     },
     "javascript/langgraph/workflows-agents.md": {
       "bytes": 28601,
@@ -13531,13 +13567,13 @@
       "upstream_sha256": "beabf907ad2222a7bb4010881958cea8f14c39e6df7d20072ce2be50f5174582"
     },
     "javascript/migrate/langchain-v1.md": {
-      "bytes": 25741,
+      "bytes": 25767,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/javascript/migrate/langchain-v1.md",
-      "sha256": "cc005b635de9be61459d3161d548f0602a93fa5d3692ef821d7130531f2d8da1",
+      "sha256": "c428ee11eeec06631a3c40eda6cf0d735613f586e7d014db670dd75c55ec815c",
       "source": "https://docs.langchain.com/oss/javascript/migrate/langchain-v1",
-      "upstream_bytes": 28334,
-      "upstream_sha256": "76ac063381b01d4daa042030784f39c62080bdbde7e1e3053a3c673500809122"
+      "upstream_bytes": 28360,
+      "upstream_sha256": "ac88b96d20e3d2e17654491394585f098773dac8e7d88cbfbc375157eb4de614"
     },
     "javascript/migrate/langgraph-v1.md": {
       "bytes": 6232,
@@ -13954,22 +13990,22 @@
       "upstream_sha256": "8e66be50078e5cc7e536e5843182ce2b79ba69236e2388640b93446dd78d03c0"
     },
     "langchain/guardrails.md": {
-      "bytes": 16649,
+      "bytes": 17111,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/python/langchain/guardrails.md",
-      "sha256": "239e9191b00c48a4776646892beac559a7e8c765c6ae88c4d629cfc196368f05",
+      "sha256": "d26923b64bc7335af58732fc1d8cf1c1e9d64be90157f18483c04b4a596a0e82",
       "source": "https://docs.langchain.com/oss/python/langchain/guardrails",
-      "upstream_bytes": 17324,
-      "upstream_sha256": "6b3da3ee793d645a6caac2e36761c95b47228c16d3aa3485bcdc91ec55f42cc5"
+      "upstream_bytes": 17786,
+      "upstream_sha256": "0730cf23b0c0a53ac3942bf6a6350f5a49e386dbb2e668f167852c980422355c"
     },
     "langchain/human-in-the-loop.md": {
-      "bytes": 40119,
+      "bytes": 40636,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/python/langchain/human-in-the-loop.md",
-      "sha256": "1910bfc52d6b6c359cfb4eb31cd8ae25c67700cc3c5398f8b5c50ff0ff537e70",
+      "sha256": "75c469912748de62af0a9a8850f5dd98cc7ec4d4c939a7468a5bf798e9f427d4",
       "source": "https://docs.langchain.com/oss/python/langchain/human-in-the-loop",
-      "upstream_bytes": 42518,
-      "upstream_sha256": "74f5b031d0accfe7e843ad8631d3b43fc7547fe2cb64570991feab83f501bf04"
+      "upstream_bytes": 43035,
+      "upstream_sha256": "685ed0edf3dda7d194d77271479548ae40e88360c6b17d6c7024dc532f1152b4"
     },
     "langchain/index.md": {
       "bytes": 5191,
@@ -14044,13 +14080,13 @@
       "upstream_sha256": "35152a6e6c29300c1347aa1d4c40c0320a44dd5bd7d608011917c861cce89ef9"
     },
     "langchain/mcp/tools.md": {
-      "bytes": 18119,
+      "bytes": 19073,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/python/langchain/mcp/tools.md",
-      "sha256": "31d450ce191ea879ec6a25878f02971faf0ebfd6f75e79b7b32f39c2cebf3a85",
+      "sha256": "89442d9e8f001527cbc02cd17945e666c05e1717ae47c37c431546682d9494a4",
       "source": "https://docs.langchain.com/oss/python/langchain/mcp/tools",
-      "upstream_bytes": 18989,
-      "upstream_sha256": "6bcbded2a153ad544e1171105dc2275bd7acc7622945e13a9e6a21ab17b645ef"
+      "upstream_bytes": 19995,
+      "upstream_sha256": "64611829f9ce6fd10d8283173fe3f72d5d08bf74a24f5357d8f7fb76d3a6633c"
     },
     "langchain/messages.md": {
       "bytes": 38732,
@@ -14080,13 +14116,13 @@
       "upstream_sha256": "586debb955f481201b70b7c24faba63cc651f3cfcf4632ccfc45a29b6a114641"
     },
     "langchain/middleware/custom.md": {
-      "bytes": 33464,
+      "bytes": 33876,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/python/langchain/middleware/custom.md",
-      "sha256": "a531ca12ef74db35bac90d1234da84c55e882a47fcd8123658327ce6b311c04f",
+      "sha256": "e3ca9dd734f7e0babff48659b21c6cb01001d3e6b1d242f47d7eecc5826dbd7e",
       "source": "https://docs.langchain.com/oss/python/langchain/middleware/custom",
-      "upstream_bytes": 35270,
-      "upstream_sha256": "2c74149fbb275c0b1d30c8e97bc48a1b727fdfd0e1b63f9f20a6b855c233d51e"
+      "upstream_bytes": 35682,
+      "upstream_sha256": "e15a35c2ea3fc443d3bac420e4bafaf88bc04d54b172796c1bea792ae4759f8b"
     },
     "langchain/middleware/overview.md": {
       "bytes": 5161,
@@ -14269,13 +14305,13 @@
       "upstream_sha256": "3bb364a59080ae358375b5f62287c951e443901864879cff39b2e62570bc551c"
     },
     "langchain/short-term-memory.md": {
-      "bytes": 31904,
+      "bytes": 31901,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/python/langchain/short-term-memory.md",
-      "sha256": "07f29980e9b7773e2065ff888fb7bdd676ec1c6bdd847f3374af861e329a7116",
+      "sha256": "6d12cd3d25836911a5923d59b952c823aa730b18623aa22d7c7c4288a89da524",
       "source": "https://docs.langchain.com/oss/python/langchain/short-term-memory",
-      "upstream_bytes": 33564,
-      "upstream_sha256": "391b12f6c57e58101efdb36be735bd9bddb05041d7bcd3583acde521f250fc00"
+      "upstream_bytes": 33561,
+      "upstream_sha256": "d9d0c95c10adb3f49ce64ccaabf10fae74f5da6a18bc4218fef6c68dcf1824f8"
     },
     "langchain/sql-agent.md": {
       "bytes": 34489,
@@ -14287,22 +14323,22 @@
       "upstream_sha256": "fd9715f17abb6d2d3c93728fe5a741db962d698d5340dad77e002d28c3dbf408"
     },
     "langchain/streaming.md": {
-      "bytes": 61154,
+      "bytes": 61391,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/python/langchain/streaming.md",
-      "sha256": "65750bcc81a1ac2a7a0ff3a7c777016683f83229a3cf3db505c6d1489d86b662",
+      "sha256": "952f5332860c52079a8a93c0a86d6746c1e34024c3740b30ef516b9dd53dc90c",
       "source": "https://docs.langchain.com/oss/python/langchain/streaming",
-      "upstream_bytes": 65874,
-      "upstream_sha256": "884c7c7dc58836a0b1effe47795dc3df50f285c139b880b50702b637a56f7826"
+      "upstream_bytes": 66111,
+      "upstream_sha256": "72741d92c31388c2e92b9060c5f5a1f602d432ba8d1532166cb68d0208471960"
     },
     "langchain/streaming/overview.md": {
-      "bytes": 61271,
+      "bytes": 61508,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/python/langchain/streaming.md",
-      "sha256": "89527f358a9acbef15ebf196981925b75391dcce81cfb37c5df9af05c94aa305",
+      "sha256": "0fa7ad023ca869231d1c3af2ada4f475b1a636b2846553f014b356613d085eec",
       "source": "https://docs.langchain.com/oss/python/langchain/streaming/overview",
-      "upstream_bytes": 65874,
-      "upstream_sha256": "884c7c7dc58836a0b1effe47795dc3df50f285c139b880b50702b637a56f7826"
+      "upstream_bytes": 66111,
+      "upstream_sha256": "72741d92c31388c2e92b9060c5f5a1f602d432ba8d1532166cb68d0208471960"
     },
     "langchain/structured-output.md": {
       "bytes": 29983,
@@ -14476,13 +14512,13 @@
       "upstream_sha256": "fabffa726a8a83a6cdf3560fe4600888d564c5fbe58257d245269d305df6b3b2"
     },
     "langgraph/checkpointers.md": {
-      "bytes": 48905,
+      "bytes": 49259,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/python/langgraph/checkpointers.md",
-      "sha256": "227deb26f3af88e7407da33f031708a6fadfb632dca7cff8a5031a70e7a6eaf6",
+      "sha256": "0748e4fedd370752f0e6680eed0ae4049edf61696b42e80c8fcde261681bba48",
       "source": "https://docs.langchain.com/oss/python/langgraph/checkpointers",
-      "upstream_bytes": 50960,
-      "upstream_sha256": "2117e716a497d43001d6c28ae7658cc693ff1a455f0a59c2e3ba01f5ca666dc9"
+      "upstream_bytes": 51314,
+      "upstream_sha256": "41756a2fec8806c599e0d80e5623d43a2c8eb3772210c19361dfcbb13f424d87"
     },
     "langgraph/deploy.md": {
       "bytes": 5194,
@@ -14494,13 +14530,13 @@
       "upstream_sha256": "b7385e24ec8ea3b105ada692c99fb15aa78f8d2bb82b72f84868333fa67b74a7"
     },
     "langgraph/durable-execution.md": {
-      "bytes": 5307,
+      "bytes": 5952,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/python/langgraph/persistence.md",
-      "sha256": "d5354cbfd384697ce561469431dac97411e8c1fcd2a530c9413021c11a10a851",
+      "sha256": "642e28594d56703a9d7bff8b50a60ad8a9cf8a2acad8d7ab44c60cb138f0a36b",
       "source": "https://docs.langchain.com/oss/python/langgraph/durable-execution",
-      "upstream_bytes": 5699,
-      "upstream_sha256": "22653cb7d46145eeee1ab33e509ca8304487dc16246d4ea325901a5396efafad"
+      "upstream_bytes": 6424,
+      "upstream_sha256": "e341d1380b2711a7e06858a56cd7573d5a0e11eca8e588931bb149c04fbc82d7"
     },
     "langgraph/errors/GRAPH_RECURSION_LIMIT.md": {
       "bytes": 2243,
@@ -14674,13 +14710,13 @@
       "upstream_sha256": "17f711a9c1eea456ed41dc10857afb403a1fc0a1b70dd6ce2b68622505da7d4d"
     },
     "langgraph/interrupts.md": {
-      "bytes": 44998,
+      "bytes": 46875,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/python/langgraph/interrupts.md",
-      "sha256": "7e4e82bea54faa4286fc945fa96659cdc91734ce76f83218c1e3e274c6a1a2f9",
+      "sha256": "499dc613253c659ba1fd6642887e8266c760c8f8659f5540ad31c2e81d2e560c",
       "source": "https://docs.langchain.com/oss/python/langgraph/interrupts",
-      "upstream_bytes": 47112,
-      "upstream_sha256": "54416550f9d356a735587700ced26210e57cd01b04f727a67de449bebc480db3"
+      "upstream_bytes": 49037,
+      "upstream_sha256": "010c7786fc26926a0f8e3d1b33444115fa51918e826ea9b0fd608e0d96f6fe3a"
     },
     "langgraph/local-server.md": {
       "bytes": 7726,
@@ -14692,13 +14728,13 @@
       "upstream_sha256": "1ac68ffa73959e825f9d395c2c8a99b10bb62da8130d0e5b87c75b1fed201e96"
     },
     "langgraph/observability.md": {
-      "bytes": 6042,
+      "bytes": 6214,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/python/langgraph/observability.md",
-      "sha256": "cbbf20ff7bdacc2d83d120cfd94d4a92d890dd1777212d60e896fb719010dceb",
+      "sha256": "06a4da705a2ee6f1e78ab23f53aa740f778be4865228543da3ec01b5280a8096",
       "source": "https://docs.langchain.com/oss/python/langgraph/observability",
-      "upstream_bytes": 6345,
-      "upstream_sha256": "0861f7317c5e3b5db0942a7714b7c7986ff7f71fb0aa6f08c16c00da49e9af2c"
+      "upstream_bytes": 6517,
+      "upstream_sha256": "f8cfed23565e474ea3b3b7ec6295e2a9efbabcee54b5f4fb6651c386b3579569"
     },
     "langgraph/overview.md": {
       "bytes": 5568,
@@ -14710,13 +14746,13 @@
       "upstream_sha256": "17f711a9c1eea456ed41dc10857afb403a1fc0a1b70dd6ce2b68622505da7d4d"
     },
     "langgraph/persistence.md": {
-      "bytes": 5414,
+      "bytes": 6059,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/python/langgraph/persistence.md",
-      "sha256": "84a946ec7042327e4dc496e1b8266ec9b339be2459b25f74a24a8ac653ab2691",
+      "sha256": "11bf5633afa895738e6a61d009f1f9af6e5ef8786f17be006b82fb8dc344838f",
       "source": "https://docs.langchain.com/oss/python/langgraph/persistence",
-      "upstream_bytes": 5699,
-      "upstream_sha256": "22653cb7d46145eeee1ab33e509ca8304487dc16246d4ea325901a5396efafad"
+      "upstream_bytes": 6424,
+      "upstream_sha256": "e341d1380b2711a7e06858a56cd7573d5a0e11eca8e588931bb149c04fbc82d7"
     },
     "langgraph/pregel.md": {
       "bytes": 19601,
@@ -14746,22 +14782,22 @@
       "upstream_sha256": "7b1489a10d77ef8ee49e55ec285338196932e942860d7795210093afcf9321d5"
     },
     "langgraph/stores.md": {
-      "bytes": 16707,
+      "bytes": 17053,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/python/langgraph/stores.md",
-      "sha256": "112865a2087426613d565020b808d13f5b4d91621ec84a7174bf4d5f2722c0cb",
+      "sha256": "e1c872f32cf0b7aa34f41d862d838654bffc1e64d1b8fda8fdbc09c33ac0b133",
       "source": "https://docs.langchain.com/oss/python/langgraph/stores",
-      "upstream_bytes": 18141,
-      "upstream_sha256": "742d89d1c84593cb43d877cbcd2c68dd804c9f38843e41fb9a4c8e5c7a409bd2"
+      "upstream_bytes": 18487,
+      "upstream_sha256": "071d990f4a715b3038fab64014ffc94f30325bfcdfb6ffa45e16bc043c72be14"
     },
     "langgraph/streaming.md": {
-      "bytes": 42845,
+      "bytes": 42942,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/python/langgraph/streaming.md",
-      "sha256": "6c8cf70fdefdd72f9cd8588e7e20d13af026de9232673016ee4b9487a4e553b9",
+      "sha256": "cc1df7ccddc4d577571a588bb462c36cd9dbab5252863f40d22941db92121f1e",
       "source": "https://docs.langchain.com/oss/python/langgraph/streaming",
-      "upstream_bytes": 45666,
-      "upstream_sha256": "7e26ec925ca1bac4410a91036e060269872181cfea311aacd5874c53f006ac19"
+      "upstream_bytes": 45763,
+      "upstream_sha256": "381718db3114f24ef7d570097ca60e830e0ec0d02381ae68986d27b6097a9153"
     },
     "langgraph/studio.md": {
       "bytes": 7523,
@@ -14818,13 +14854,13 @@
       "upstream_sha256": "28086caf7780ea349ebfed4a916c174b2c20f9426406ff5898565b2207610c62"
     },
     "langgraph/use-time-travel.md": {
-      "bytes": 12602,
+      "bytes": 12883,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/python/langgraph/use-time-travel.md",
-      "sha256": "629267a60bf02432a772f79267f001b643382c456091994c2852de2c801b4873",
+      "sha256": "066020b032ecb0ceddb213355605561247b1cb7ae1ec36a0b85a36e45af749f8",
       "source": "https://docs.langchain.com/oss/python/langgraph/use-time-travel",
-      "upstream_bytes": 13263,
-      "upstream_sha256": "f81faf83e7cc8cd95e0bd41e436a962527e0e9c4e1a06416934572a2debd75ea"
+      "upstream_bytes": 13544,
+      "upstream_sha256": "f5e5dd267c27b74ab150d86b2e2e772697813e83744a0864acca8d760831c5c4"
     },
     "langgraph/workflows-agents.md": {
       "bytes": 28382,
@@ -17248,13 +17284,13 @@
       "upstream_sha256": "48b64f12b3cd230d225c58b2aa08834a43929275e04723a76571cf1be70f3ced"
     },
     "langsmith/evaluate-rag-tutorial.md": {
-      "bytes": 52743,
+      "bytes": 52872,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/langsmith/evaluate-rag-tutorial.md",
-      "sha256": "6a55eebd5e3748fc667d9e1cc950be9abdf891e2571199a6eac3a1dcd13f6f04",
+      "sha256": "a4c37c41abc0cbffcfd76cbef3463dbd06b6456e7faaaeac0a2a40877b71b88b",
       "source": "https://docs.langchain.com/langsmith/evaluate-rag-tutorial",
-      "upstream_bytes": 54072,
-      "upstream_sha256": "c805a475f94db07c2ecef54622a2a16e2f7710f4f351486a726680f32e674324"
+      "upstream_bytes": 54201,
+      "upstream_sha256": "250e0c0c31cc5eb3c7b6274a942e10418ce5a5acf5c3f8038f4c4dec0e95d798"
     },
     "langsmith/evaluate-with-attachments.md": {
       "bytes": 24768,
@@ -17914,13 +17950,13 @@
       "upstream_sha256": "9b6f04fc886adb9c53f60bfbad65c93ec9710ba67381813ec72332a940bc83cc"
     },
     "langsmith/javascript/managed-agents-cli.md": {
-      "bytes": 27057,
+      "bytes": 27644,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/langsmith/javascript/managed-agents-cli.md",
-      "sha256": "fc93e6721fba9ea8f7cc8bd39577fb76e747776f553708ac1fd210c906a869d3",
+      "sha256": "b007c6f1cb2ad83763aa0823c64a40e001f16b9d19a031cb9271daad029e4827",
       "source": "https://docs.langchain.com/langsmith/javascript/managed-agents-cli",
-      "upstream_bytes": 31267,
-      "upstream_sha256": "7e907f7d1d82ce7ff24a88ee15b0ac191b38271e9e9306ea06b337bc1ada4001"
+      "upstream_bytes": 32004,
+      "upstream_sha256": "b503b47958d9a5a11c6d17dc584cc12835ec99fb5134e5f334f50311433b8068"
     },
     "langsmith/javascript/managed-agents-connections.md": {
       "bytes": 39072,
@@ -17950,13 +17986,13 @@
       "upstream_sha256": "a9c2007eab70db21992c50b0123a8157b1082516fb479b007bd4fdf6d9d3fdb2"
     },
     "langsmith/javascript/managed-agents-deploy.md": {
-      "bytes": 13005,
+      "bytes": 13488,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/langsmith/javascript/managed-agents-deploy.md",
-      "sha256": "3fee4577c5a73dc64ddb2df27cf076f9d26cb5a7d952fcbb85da7e81579eebec",
+      "sha256": "1c0669b814cab6eb0afa0d157e8110676ce8b4d0a42bd2fe0446301814e570d6",
       "source": "https://docs.langchain.com/langsmith/javascript/managed-agents-deploy",
-      "upstream_bytes": 15117,
-      "upstream_sha256": "161ed67f8b5c38d4ea7b3c458adbd21c7a2acc9f215c66eded0b44ec1af6a9b5"
+      "upstream_bytes": 15764,
+      "upstream_sha256": "76b571fd66eedb48d104210e508e3e45884920407ff730ecfe8989cf8b192884"
     },
     "langsmith/javascript/managed-agents-design-agent.md": {
       "bytes": 11054,
@@ -18940,13 +18976,13 @@
       "upstream_sha256": "a227a5afeb27f7aaaa8bc40e7a610354382a5585b3d43484d972b77778306fa0"
     },
     "langsmith/online-evaluations-trajectory-model.md": {
-      "bytes": 14408,
+      "bytes": 14544,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/langsmith/online-evaluations-trajectory-model.md",
-      "sha256": "1d6f536c9775417e69782ff380652238ceaaa24798c0d104db26afe5ac0dc9a5",
+      "sha256": "010a91167b8f9248f5a5257aab1c33ee66459f3d36e2fe8102748224b51991f9",
       "source": "https://docs.langchain.com/langsmith/online-evaluations-trajectory-model",
-      "upstream_bytes": 15565,
-      "upstream_sha256": "757d24f399b1e3ff42cd11d869ac3f1c06e8c7d2c632e65b5a55796496b1a82d"
+      "upstream_bytes": 15701,
+      "upstream_sha256": "09967e749ee5c83eeb9d9f147ff242df3a2a5ee67a3e157bc5bf30145f80fff9"
     },
     "langsmith/online-evaluations.md": {
       "bytes": 13755,
@@ -19192,13 +19228,13 @@
       "upstream_sha256": "8752ac0b8f1c8bc9a09001add4a420829266cdde516686b3f392311e57be8ca1"
     },
     "langsmith/python/managed-agents-cli.md": {
-      "bytes": 25630,
+      "bytes": 26217,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/langsmith/python/managed-agents-cli.md",
-      "sha256": "4d83dc2f2d00d4e5cc4e3ef9b155e0c07da1f0062d1175ed33f30945bcea357d",
+      "sha256": "0ec896ab323754894047b04ff19ac6c61ed541673b5f3bbf8110d2557d573206",
       "source": "https://docs.langchain.com/langsmith/python/managed-agents-cli",
-      "upstream_bytes": 27838,
-      "upstream_sha256": "ccbc6e4e53d8b3cd178939ffc523306e61aa91099941bee660b4e2008aca890a"
+      "upstream_bytes": 28571,
+      "upstream_sha256": "4a7f4f4ffd04a6e5a8d8fc0a392475a6e63f95c58213ce3c2d27d7322fd99a06"
     },
     "langsmith/python/managed-agents-connections.md": {
       "bytes": 35018,
@@ -19228,13 +19264,13 @@
       "upstream_sha256": "223168478ae671351cfd1048487ead1396b3963d147f4e905d3d26f55038f0a9"
     },
     "langsmith/python/managed-agents-deploy.md": {
-      "bytes": 13857,
+      "bytes": 14340,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/langsmith/python/managed-agents-deploy.md",
-      "sha256": "9d808a84ec788e3624b253d7730d8c3d1f7e8919a015219e287a46edfe5ca89f",
+      "sha256": "f2f5fd338733acc7dff2cd6dbe2759fae2b4dff16cd2aed2361517151fdd2e14",
       "source": "https://docs.langchain.com/langsmith/python/managed-agents-deploy",
-      "upstream_bytes": 15620,
-      "upstream_sha256": "cf9774bc77b8e1316fb3ede2e3f0a4c8d6a2a911432d4848792c026232f255d4"
+      "upstream_bytes": 16259,
+      "upstream_sha256": "a131aa9f8b78f0c6aef89e08efe223db3c757477a45cb66647b611c5864dcb29"
     },
     "langsmith/python/managed-agents-design-agent.md": {
       "bytes": 11038,
@@ -21064,13 +21100,13 @@
       "upstream_sha256": "955392c26d40f3b25d4104cd936dceff4da6cfb4216c1edecf68eb4d3799a215"
     },
     "langsmith/smith-api/alert_rules/create-an-alert-rule.md": {
-      "bytes": 20890,
+      "bytes": 21381,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/langsmith/smith-api/alert_rules/create-an-alert-rule.md",
-      "sha256": "c0165d837629f020098738503376074a8a1cdb31121b3d4f7ed11485ebf00959",
+      "sha256": "a4c2ade2c4d32b0d727010b732df2fc2491ca6d3ff035ab6ea6b73d04b2370ea",
       "source": "https://docs.langchain.com/langsmith/smith-api/alert_rules/create-an-alert-rule",
-      "upstream_bytes": 20458,
-      "upstream_sha256": "7fddcad6d3abae5830b05dccc23e4fdfa974ac609183ff1b4306df9dd3341501"
+      "upstream_bytes": 20949,
+      "upstream_sha256": "276c0b3b8902b0920ab80b13f92f10f2e7f934e15874aeed6f899d84145750cd"
     },
     "langsmith/smith-api/alert_rules/delete-an-alert-rule.md": {
       "bytes": 7420,
@@ -21082,22 +21118,22 @@
       "upstream_sha256": "d69666352f43705b05eba900d9ff805def0c0e67342fe645f3a8c04651c6cd52"
     },
     "langsmith/smith-api/alert_rules/get-an-alert-rule.md": {
-      "bytes": 14549,
+      "bytes": 15040,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/langsmith/smith-api/alert_rules/get-an-alert-rule.md",
-      "sha256": "a0bb15ba149d1ab4815aa9f526380ed82c94cd47217daeaf5e5943a85f77b202",
+      "sha256": "e66384545863cbcb8aca31742341bc0675feda9389c345c0ca97552b201a44cb",
       "source": "https://docs.langchain.com/langsmith/smith-api/alert_rules/get-an-alert-rule",
-      "upstream_bytes": 14289,
-      "upstream_sha256": "fb5cace5b2bb49ef8627c5ef0f513fe9c0a06b3709d9d6178922cdcb7aca96de"
+      "upstream_bytes": 14780,
+      "upstream_sha256": "3aeb8efe46a742e98c22858e7a83b0a7a6665dbf163aaa184e867bd1ff391713"
     },
     "langsmith/smith-api/alert_rules/list-alert-rules.md": {
-      "bytes": 19350,
+      "bytes": 19841,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/langsmith/smith-api/alert_rules/list-alert-rules.md",
-      "sha256": "5d64915d40fa74abf9666a46da90dfca22c025e19740e61819ee5ef558ce1ca6",
+      "sha256": "f67544c581a7e90ef1a5ab1b5ab765c82ef6522ced1effa00b4f3e07f3ddf637",
       "source": "https://docs.langchain.com/langsmith/smith-api/alert_rules/list-alert-rules",
-      "upstream_bytes": 18933,
-      "upstream_sha256": "80f8c9747f05460d1cc4a66a1efe9ec664829b12ac377e4a00f090bb84bb57b9"
+      "upstream_bytes": 19424,
+      "upstream_sha256": "a263e4c27269e17bf67f5d47e45d08d2fef1101a411ed9b78e0b7a40ab24b48d"
     },
     "langsmith/smith-api/alert_rules/send-a-test-alert.md": {
       "bytes": 13691,
@@ -21109,13 +21145,13 @@
       "upstream_sha256": "1bcaa144617fe56aeffb79327fcda6f707c9fc79d014a33b83978597ac36a38e"
     },
     "langsmith/smith-api/alert_rules/update-an-alert-rule.md": {
-      "bytes": 22169,
+      "bytes": 22660,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/langsmith/smith-api/alert_rules/update-an-alert-rule.md",
-      "sha256": "a487afdb0b68671b3eca790385fbd6c2103ecf24999e822ee9e09e6345f81daa",
+      "sha256": "f2d23a9856b9abc95bb2c6e1bd334c45110e5b8a4b76d55c26d33eab6e8aa2c8",
       "source": "https://docs.langchain.com/langsmith/smith-api/alert_rules/update-an-alert-rule",
-      "upstream_bytes": 21733,
-      "upstream_sha256": "f32fe11ebe9468d123a9f7d5155f0f7c7c40933f53868d7155ded49763d70d6f"
+      "upstream_bytes": 22224,
+      "upstream_sha256": "24a3d7a4dcd04040ccde78adb0cbb7fa53c82744b083cece7c3aeea9df79f83b"
     },
     "langsmith/smith-api/annotation-queues/add-runs-to-annotation-queue-by-key.md": {
       "bytes": 8870,
@@ -21382,10 +21418,10 @@
       "bytes": 10496,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/langsmith/smith-api/annotation_queues/get-the-annotation-queue-item-count.md",
-      "sha256": "2469924d2ec0730cf29bb78167bc8f79aa41c65fa2ad3c3a9beb75d213510585",
+      "sha256": "57d4647a50989c68a13bd1ccdb838664412c209fa6a9b3319ea2c4d414c460bf",
       "source": "https://docs.langchain.com/langsmith/smith-api/annotation_queues/get-the-annotation-queue-item-count",
       "upstream_bytes": 10004,
-      "upstream_sha256": "9245a0279e8f2752eed651dc2feef78a2c79367b5213b1c996da8814877f94d7"
+      "upstream_sha256": "78b4ad9e653e3d5f32f9a4b9c8ab6cd7fabb78489acf7e494c6d5c8d2ebe7bf0"
     },
     "langsmith/smith-api/annotation_queues/list-an-annotation-queues-reviewers-and-their-progress.md": {
       "bytes": 10330,
@@ -21400,10 +21436,10 @@
       "bytes": 17575,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/langsmith/smith-api/annotation_queues/list-annotation-queue-items.md",
-      "sha256": "3d7683cab274195541d2b4cd7eaf9b4394998ae77ea8af563822508de287b4f1",
+      "sha256": "58bb7860d41d8347611c5244b6134207c6e4f121b3b6e17ed37ad49ef6bfa7b3",
       "source": "https://docs.langchain.com/langsmith/smith-api/annotation_queues/list-annotation-queue-items",
       "upstream_bytes": 17132,
-      "upstream_sha256": "c80bbf02ad078c01d62f6f56155590199443ce9930cf1a8ed79cbc5f98f50ddf"
+      "upstream_sha256": "6d932b4d47341e2958496134e945af50855eba26ae34a247778a84a5ea714b80"
     },
     "langsmith/smith-api/annotation_queues/remove-a-reviewer-from-an-annotation-queue.md": {
       "bytes": 8638,
@@ -23677,10 +23713,10 @@
       "bytes": 33224,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/langsmith/smith-api/organizations/get-current-organization-info.md",
-      "sha256": "c04cfb14533e0e47702cd6b63239b392800806271ff3180cbaf7c2fdd242f63b",
+      "sha256": "15110972832bcf63efd13f77322584f0aff2daaf88d2af3384b0ddd8ca8c1c4c",
       "source": "https://docs.langchain.com/langsmith/smith-api/organizations/get-current-organization-info",
       "upstream_bytes": 32883,
-      "upstream_sha256": "bd2533ae7607a16d71cd084640a6048fb0ff4d32ec7c75189a72e2560481afbf"
+      "upstream_sha256": "f32aa61df096742f55d7bf8057aefd9c37365a832daaab1ebe833c591bf5169e"
     },
     "langsmith/smith-api/orgs/add-basic-auth-members-to-current-org.md": {
       "bytes": 9251,
@@ -24910,10 +24946,10 @@
       "bytes": 33427,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/langsmith/smith-api/runs/list-runs-in-a-trace.md",
-      "sha256": "cd0bf6a773f934950f33864d202f102fd6ed6d4089fde932c78437bf2451f1db",
+      "sha256": "ba0720a17c0af46c1fafdf0439b5b363837ec39361bc848d8b061c9ae9800863",
       "source": "https://docs.langchain.com/langsmith/smith-api/runs/list-runs-in-a-trace",
       "upstream_bytes": 33091,
-      "upstream_sha256": "93ead2504ead3be8e5bb5b167d456eaeddcd9618227b8a59ee57dcfa50c19626"
+      "upstream_sha256": "f882be82f7058fcbbf001505b252bb6c338d36c3df8a8635456d1f04b280a98c"
     },
     "langsmith/smith-api/runs/query-public-shared-trace-runs.md": {
       "bytes": 29779,
@@ -25702,10 +25738,10 @@
       "bytes": 16055,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/langsmith/smith-api/sessions/get-a-tracing-project.md",
-      "sha256": "8d13ca784c0c89cc3019c4491c9a7aa1de693ce922c1f18d2007c5b1a5ebe76b",
+      "sha256": "e4b61e407b5fe70c073d9b46b63fbb1375f99c7c25e955defbec5f92c83a8214",
       "source": "https://docs.langchain.com/langsmith/smith-api/sessions/get-a-tracing-project",
       "upstream_bytes": 15725,
-      "upstream_sha256": "1f76b1726a67f917a6727e5b00c10ed2d605aac88499e87d4e9e120409b2fcce"
+      "upstream_sha256": "22477a384fe233f7fc5cd767497f9a5ced335ef171f1a4ad08e966d9739dab56"
     },
     "langsmith/smith-api/sessions/list-agent-versions-for-a-project.md": {
       "bytes": 6909,
@@ -25720,10 +25756,10 @@
       "bytes": 21724,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/langsmith/smith-api/sessions/list-tracing-projects.md",
-      "sha256": "eed5ebc9a6b06e35ecd769124f6505f7aac0e61469ae33484d8ed44b3a07d805",
+      "sha256": "2735810c7642d6e02142be2b8c40b8c93a4ac3e552e83e73013a3f2a0b059624",
       "source": "https://docs.langchain.com/langsmith/smith-api/sessions/list-tracing-projects",
       "upstream_bytes": 21291,
-      "upstream_sha256": "9c0ea4e761dcc2d050b0cea4f332a1e1fe4624ac93551c7053319955297f8f29"
+      "upstream_sha256": "00910daf568d8377ccf9c364ae81b1eec4de7e3a0e7b96e76b3dd863204fafab"
     },
     "langsmith/smith-api/sessions/resolve-an-address-to-its-tracing-project.md": {
       "bytes": 10615,
@@ -26467,10 +26503,10 @@
       "bytes": 12652,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/langsmith/smith-api/user-groups/list-organization-user-groups.md",
-      "sha256": "50745dd8c88ddfadbabdd4c5adfb42874a538e6a74277a4bc2733fc785f57ef9",
+      "sha256": "dfd87384a3306c38566d3964a87d4e3f0e66b93fe2988703816bcd056225c743",
       "source": "https://docs.langchain.com/langsmith/smith-api/user-groups/list-organization-user-groups",
       "upstream_bytes": 12191,
-      "upstream_sha256": "11b09322c84ae221812af6818d8464f06985476c5133307edb95fcdc02778711"
+      "upstream_sha256": "705524ba0569f15196c2c2813f725c37471852a1ee89e6071be63203825cac2d"
     },
     "langsmith/smith-api/user-groups/list-user-group-members.md": {
       "bytes": 10274,
@@ -27967,31 +28003,31 @@
       "upstream_sha256": "8a7266d5e90116db66b6fd759fbe8f3e348b02c64107bde0995393ea8976610d"
     },
     "langsmith/trajectory-model-llm-gateway.md": {
-      "bytes": 23154,
+      "bytes": 23290,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/langsmith/trajectory-model-llm-gateway.md",
-      "sha256": "3729e34d74c4f5a923dca6783ef95ce5220d732bdfc8d5ef1f44bad139262aef",
+      "sha256": "02b794dd48f5cebe8a67b4a9b61ef88b75c49aa0ff61446d33d1a816f072b8ec",
       "source": "https://docs.langchain.com/langsmith/trajectory-model-llm-gateway",
-      "upstream_bytes": 23631,
-      "upstream_sha256": "2d60d6bb2df92c63f498a3cbcf26122c015bc5d15c8e721ea0e26767bf28896b"
+      "upstream_bytes": 23767,
+      "upstream_sha256": "3d0f51cf8fed88b060f93fd96e11f6a1f74148f4b4d5b383f9c868a9f6b60b61"
     },
     "langsmith/trajectory-model-openrouter.md": {
-      "bytes": 22037,
+      "bytes": 22173,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/langsmith/trajectory-model-openrouter.md",
-      "sha256": "9a81e48eb624247c5dca35558396c2f6ad05fd5e22820b822a1f2f605e4a7bf4",
+      "sha256": "ce9b7ee222f77a59578c940f7651e7a0ab2758c545b112b2385564685c9987b3",
       "source": "https://docs.langchain.com/langsmith/trajectory-model-openrouter",
-      "upstream_bytes": 22210,
-      "upstream_sha256": "a14beafe65eb2522777742a7add114c933d3580741a1df03fc37410b87236e46"
+      "upstream_bytes": 22346,
+      "upstream_sha256": "835ad4724a3e6760c3b62125f08ed860aeb822d82616333970d8854eee39151e"
     },
     "langsmith/trajectory-model-vercel.md": {
-      "bytes": 22748,
+      "bytes": 22884,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/langsmith/trajectory-model-vercel.md",
-      "sha256": "1dacd1ae18a57bfd07a49890828c811ddb036b6b3b32668a442890e4114860b5",
+      "sha256": "5bf83fd99736b896d2bbd5f0b1b04c0fc33b6a2467dd38962112f9142008f044",
       "source": "https://docs.langchain.com/langsmith/trajectory-model-vercel",
-      "upstream_bytes": 22902,
-      "upstream_sha256": "d1032c5f1b720f36c211d81cc5fb36b7a30db8ded87b51a146c26d36e7230f2c"
+      "upstream_bytes": 23038,
+      "upstream_sha256": "a802d5a2ea5c3ce1981a696a53bf26f6be167ced0fe13c265a77617e2ef16bc1"
     },
     "langsmith/trajectory-view-integrations.md": {
       "bytes": 14675,
@@ -28300,13 +28336,13 @@
       "upstream_sha256": "7138a771f1710a0ba3250964469524426d6db134d07a73af2b88902fda195934"
     },
     "openwiki/code-mode.md": {
-      "bytes": 11417,
+      "bytes": 11977,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/openwiki/code-mode.md",
-      "sha256": "f3e4611195c961c76897a34fecf8a00fde43b09c9bdac98947286828adb27a6a",
+      "sha256": "071859b4f52f2da20837210ec6c4b698a620a0320c916dd3b07e67f1921f1d9b",
       "source": "https://docs.langchain.com/oss/openwiki/code-mode",
-      "upstream_bytes": 12062,
-      "upstream_sha256": "621168f847feb8816d714233132a075deb4ae2f69eb9abcab2704290b5adeb78"
+      "upstream_bytes": 12622,
+      "upstream_sha256": "a2df497961cdc38288e89cb73659561eb60a51783fb181c115229749281cc3c1"
     },
     "openwiki/customize.md": {
       "bytes": 5746,
@@ -28321,10 +28357,10 @@
       "bytes": 4489,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/openwiki/overview.md",
-      "sha256": "477bdf6f13ad5eb14dc44ec2d36d77f5d27edacc91eaab997ef5d1c3d1399e05",
+      "sha256": "76d4d986fce6e9e0b219b0b1ece59872b75f36d9e71615e897bc8dab17440449",
       "source": "https://docs.langchain.com/oss/openwiki",
       "upstream_bytes": 5075,
-      "upstream_sha256": "66d1b6b4682b513cb6334b95bc721662f85998a85b3b58bf44229791caa68516"
+      "upstream_sha256": "0249f7be0cf76a70954f2397dde0ff7731c30a6ad6901d0d8529b359c00c963e"
     },
     "openwiki/integrations.md": {
       "bytes": 8207,
@@ -28339,10 +28375,10 @@
       "bytes": 4498,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/openwiki/overview.md",
-      "sha256": "f67da949cb97f9ec1bdf987642eb58acac257c807b9d4e98541c00e491d3b91c",
+      "sha256": "fc628c50cae8c88d25b8045437c36e45aedd7f6ed596ddbe13a27d244e2c7873",
       "source": "https://docs.langchain.com/oss/openwiki/overview",
       "upstream_bytes": 5075,
-      "upstream_sha256": "66d1b6b4682b513cb6334b95bc721662f85998a85b3b58bf44229791caa68516"
+      "upstream_sha256": "0249f7be0cf76a70954f2397dde0ff7731c30a6ad6901d0d8529b359c00c963e"
     },
     "openwiki/personal-mode.md": {
       "bytes": 7071,
@@ -28354,13 +28390,13 @@
       "upstream_sha256": "7e45740bc9ef6e8d8973324d820ac368174da122ac030a755655ba46c7ae8b27"
     },
     "openwiki/providers.md": {
-      "bytes": 14595,
+      "bytes": 15199,
       "content_source": "page-markdown",
       "resolved_markdown": "https://docs.langchain.com/oss/openwiki/providers.md",
-      "sha256": "3d05974f31739a5e16a68c59962118c6f14967d1d2f771b6630d6f39e904b7bf",
+      "sha256": "50a4cee507ade7afac04764cec4c29fbb8845f421c503b1a5a5100132a23c66f",
       "source": "https://docs.langchain.com/oss/openwiki/providers",
-      "upstream_bytes": 15909,
-      "upstream_sha256": "9c8095e0934b05bcdb71ffb02f42faab3b554c866cdef670cb5f38df61879e7d"
+      "upstream_bytes": 16584,
+      "upstream_sha256": "414e1eacad6879000ab809038287dabd9dfab50400489a53e63ff7a8b3c6f5e6"
     },
     "openwiki/quickstart.md": {
       "bytes": 6658,
@@ -37042,10 +37078,10 @@
       "bytes": 207560,
       "content_source": "page-markdown",
       "resolved_markdown": "https://reference.langchain.com/python/langchain-core/caches.md",
-      "sha256": "f74d29192c6287d2070253241bc266bc41e334eef359f32f13b4665da554081b",
+      "sha256": "0ba114422547b98dd9fbf30125b6cb1ff1355215d3ed462b075e5522be431acd",
       "source": "https://reference.langchain.com/python/langchain-core/caches",
       "upstream_bytes": 207359,
-      "upstream_sha256": "b76fcbb06e956b37e3ba21d271395d039f8366b96bdac5994344f8073aba0a13"
+      "upstream_sha256": "34887b7a5a9a0a81cff1a161d7d2de8dd49e5acd0d11bca6808fdbd29fa4f70f"
     },
     "reference/python/langchain-core/caches/BaseCache.md": {
       "bytes": 1743,
@@ -37186,10 +37222,10 @@
       "bytes": 207578,
       "content_source": "page-markdown",
       "resolved_markdown": "https://reference.langchain.com/python/langchain-core/callbacks.md",
-      "sha256": "eebac3cf92832c943d349aaf309df67ab5ab22a383570a63d8cd9a5274f56530",
+      "sha256": "90be8057c3b8c6e6bf1f14e544919836d66822fd824bfabe4359170ea5106166",
       "source": "https://reference.langchain.com/python/langchain-core/callbacks",
       "upstream_bytes": 207365,
-      "upstream_sha256": "5d6d56b7ccce4d420f65d5c59ab5d983587cda5fa303302c6b70d43f740afe8d"
+      "upstream_sha256": "5f1322982bf1fef2cfe2d1376c2e087b2e29cf2695b022cca5c76bda491ec03f"
     },
     "reference/python/langchain-core/callbacks/base.md": {
       "bytes": 559,
@@ -40201,10 +40237,10 @@
       "bytes": 207620,
       "content_source": "page-markdown",
       "resolved_markdown": "https://reference.langchain.com/python/langchain-core/document-loaders.md",
-      "sha256": "80012b733d858457e911860d2f39225d28b4150e8b38c52a5e48a05428cc9a2b",
+      "sha256": "3ad57db81aad7fcc585c956101d1f77533d650fe80f72bca9dd06fe4554a6432",
       "source": "https://reference.langchain.com/python/langchain-core/document-loaders",
       "upstream_bytes": 207379,
-      "upstream_sha256": "3518f051f2999db98a31db55ea817568ed8022b7aa5a82d9724a576b694b92f3"
+      "upstream_sha256": "e6d1aa9d1e48badf0b9a28f8de2f7dcbf030bc78e35934255102801affe095b6"
     },
     "reference/python/langchain-core/document_loaders.md": {
       "bytes": 678,
@@ -40489,10 +40525,10 @@
       "bytes": 207578,
       "content_source": "page-markdown",
       "resolved_markdown": "https://reference.langchain.com/python/langchain-core/documents.md",
-      "sha256": "63ebc86c3148e2781fc7f7d83aaecb715f7f39b5bd92fbefff99d86496eb0404",
+      "sha256": "270ce77dcf600c94fe2e59d6f22008f23c61e87ab1081e75f4659914264f0218",
       "source": "https://reference.langchain.com/python/langchain-core/documents",
       "upstream_bytes": 207365,
-      "upstream_sha256": "ca6f06a8ea42161732d3d3577cc76e00eda999965da56579c70fbfb3b698d55b"
+      "upstream_sha256": "6a8e532fc1b10df4ceac8892cfecda10736c1bbc835b404dc173fe7a0509161e"
     },
     "reference/python/langchain-core/documents/base.md": {
       "bytes": 1104,
@@ -40795,10 +40831,10 @@
       "bytes": 207584,
       "content_source": "page-markdown",
       "resolved_markdown": "https://reference.langchain.com/python/langchain-core/embeddings.md",
-      "sha256": "4546167bf4e4412d0a547a11e662ca693dd7808c17853c5705cc20207203c218",
+      "sha256": "a802d4aee651bba6075ed4939dc84d67809c0459f782cf5bdd37290f5231f88a",
       "source": "https://reference.langchain.com/python/langchain-core/embeddings",
       "upstream_bytes": 207367,
-      "upstream_sha256": "fe01a382c9a817d8b6584113fc15ddc753e952d8b87fe2202ad10ba74ed5b499"
+      "upstream_sha256": "3124805843a6099d2d6f5d56105586eacad5ff20ba2de2d393f5c4fc468885d6"
     },
     "reference/python/langchain-core/embeddings/embeddings.md": {
       "bytes": 691,
@@ -41335,10 +41371,10 @@
       "bytes": 207584,
       "content_source": "page-markdown",
       "resolved_markdown": "https://reference.langchain.com/python/langchain-core/exceptions.md",
-      "sha256": "51832b4323dbf53b4077ac0ab76ba26766def88577e33ff40f7f6352ff70661c",
+      "sha256": "8b72974716b324fb14db6e74af631a47128907abce0588f15d09d17323ec0c92",
       "source": "https://reference.langchain.com/python/langchain-core/exceptions",
       "upstream_bytes": 207367,
-      "upstream_sha256": "592857d5c22c8e527b1c37d43026a381382af3158a8869f645b7b2fa8e892750"
+      "upstream_sha256": "49c660aab8956ab35048ce2c678e30e0c3ba84e872cc3d47bc46240cf4d54abd"
     },
     "reference/python/langchain-core/exceptions/ContextOverflowError.md": {
       "bytes": 895,
@@ -41740,10 +41776,10 @@
       "bytes": 70507,
       "content_source": "page-markdown",
       "resolved_markdown": "https://reference.langchain.com/python/langchain-core.md",
-      "sha256": "f492c21ce3c259f38bb9d4a365a91ac291cdfa7986efb4c9fb34a98d9c9851c7",
+      "sha256": "ba80c6f56ad5fc7cc9efcdfcc9e5ea296fd97efccdd70f0d22a314b62d64f638",
       "source": "https://reference.langchain.com/python/langchain-core",
       "upstream_bytes": 70324,
-      "upstream_sha256": "589354d3f0e3b3fb403baa75053c36e613d9e8eef673bd81be0c76ffeff36d6e"
+      "upstream_sha256": "969ca0c066d14a99a679515bdbff5f114f9f8a2234c41de6399260a779b639e4"
     },
     "reference/python/langchain-core/indexing.md": {
       "bytes": 1017,
@@ -42385,13 +42421,13 @@
       "upstream_sha256": "04869919f83ee9a39948210a15770b460d14c075254d65c3bad78e9a4445ae0f"
     },
     "reference/python/langchain-core/indexing/index.md": {
-      "bytes": 663,
+      "bytes": 696,
       "content_source": "page-markdown",
       "resolved_markdown": "https://reference.langchain.com/python/langchain-core/indexing/index.md",
-      "sha256": "208677654264d6a108def9ad30257437f87617d304f8c83d9a1eb62af924a542",
+      "sha256": "d84d00a9d6d4f035ddd8a4a877c22f0fc44bc786afd5d1628077af42b5158763",
       "source": "https://reference.langchain.com/python/langchain-core/indexing/index",
-      "upstream_bytes": 436,
-      "upstream_sha256": "6471f5506b3544cb41cd5841677605e70aa77379cd88cfacb55d16d23b0ed00d"
+      "upstream_bytes": 450,
+      "upstream_sha256": "2879cf1adc8a62915698d76aa9b0f38b3dae412401f94ad75e81d170f437b116"
     },
     "reference/python/langchain-core/langchain_core.md": {
       "bytes": 1323,
@@ -42424,10 +42460,10 @@
       "bytes": 207614,
       "content_source": "page-markdown",
       "resolved_markdown": "https://reference.langchain.com/python/langchain-core/language-models.md",
-      "sha256": "6a69525066bf6a12e142370049ba8f5fbe30b97aeadaaa6d1bb8c01d3db85b97",
+      "sha256": "72f86aec15baa8bed1cee6facffac6aaa00f11dd3de31161850a764ef5e80d9e",
       "source": "https://reference.langchain.com/python/langchain-core/language-models",
       "upstream_bytes": 207377,
-      "upstream_sha256": "6f0708363b053b7df76fccd86b24bf781cdb3dea1dfb1886a14f471e09248ada"
+      "upstream_sha256": "4cebb5c5f918d78fc14684eb7a678bef4a0eb07ac8c40fee9122d5f748857d0b"
     },
     "reference/python/langchain-core/language_models.md": {
       "bytes": 2149,
@@ -44887,13 +44923,13 @@
       "upstream_sha256": "16c96a37b3df529f3ef74305cd0be53638c4c50500a029007d2739e19ebf3617"
     },
     "reference/python/langchain-core/load/loads.md": {
-      "bytes": 4685,
+      "bytes": 579,
       "content_source": "page-markdown",
       "resolved_markdown": "https://reference.langchain.com/python/langchain-core/load/loads.md",
-      "sha256": "15c0b0237653db91e43bba464cac0eed279a0150112871c79044883dc377cb47",
+      "sha256": "32e984fb2ac4ee10bc6a0bcae3d9c9679f249cb58ac5593207497652d3abde7e",
       "source": "https://reference.langchain.com/python/langchain-core/load/loads",
-      "upstream_bytes": 4456,
-      "upstream_sha256": "ff8120270f37356d33bdf4eed886e5f98a4902511bdf8295f39ab76c89880fa6"
+      "upstream_bytes": 373,
+      "upstream_sha256": "8820cc05e480529d6b661aaeafd41f71c36df22b0c47ff0866fe019b7dc71f9a"
     },
     "reference/python/langchain-core/load/mapping.md": {
       "bytes": 1382,
@@ -45949,22 +45985,22 @@
       "upstream_sha256": "095f57b42686be8f0e755289f62cf377e7656e8ec7b20b2eb4b8ecf9b40b2eff"
     },
     "reference/python/langchain-core/messages/block_translators/google_vertexai/translate_content.md": {
-      "bytes": 1145,
+      "bytes": 1125,
       "content_source": "page-markdown",
       "resolved_markdown": "https://reference.langchain.com/python/langchain-core/messages/block_translators/google_vertexai/translate_content.md",
-      "sha256": "f8f0c655df921be71959e38c0c179955f3a94da349140c513059f556f4641543",
+      "sha256": "0ee492c0c446e4ffe927aa1df3de34c7e7b1c64d91699c27a6ff1af21c71d593",
       "source": "https://reference.langchain.com/python/langchain-core/messages/block_translators/google_vertexai/translate_content",
-      "upstream_bytes": 777,
-      "upstream_sha256": "dae391f345327acdaccc68b7b9e8245533a679b485ff26bd8a1b828bfb56630a"
+      "upstream_bytes": 762,
+      "upstream_sha256": "0f8dc7bc2ac773d8b82dcb9ccbc8bf2563850afc1e3ec5adfdab0cb8a2579a72"
     },
     "reference/python/langchain-core/messages/block_translators/google_vertexai/translate_content_chunk.md": {
-      "bytes": 1209,
+      "bytes": 1189,
       "content_source": "page-markdown",
       "resolved_markdown": "https://reference.langchain.com/python/langchain-core/messages/block_translators/google_vertexai/translate_content_chunk.md",
-      "sha256": "1f4e2a7f562002bff4f6f49a8213f10b9a3b1c8723481169ca227268cff95051",
+      "sha256": "e3d0373f569f92b79f5f537884944fbfc996f162ad25f7b5ec39cd54ed1f7b1f",
       "source": "https://reference.langchain.com/python/langchain-core/messages/block_translators/google_vertexai/translate_content_chunk",
-      "upstream_bytes": 817,
-      "upstream_sha256": "14da75ad210eeb51a511d64d417f15bb294cbe188c895720964f148b4a1f33a9"
+      "upstream_bytes": 802,
+      "upstream_sha256": "7cda9b49ac54f0bbb50ebde6ca5dd820fef386e1a46727205aaa123cfa1675b1"
     },
     "reference/python/langchain-core/messages/block_translators/groq.md": {
       "bytes": 957,
@@ -48301,10 +48337,10 @@
       "bytes": 207608,
       "content_source": "page-markdown",
       "resolved_markdown": "https://reference.langchain.com/python/langchain-core/output-parsers.md",
-      "sha256": "cc81eccb2f6f7b9bd9565b5f53e3682e43fc781dc4709f35879bfce4698ae3a7",
+      "sha256": "c9df638ce24ff2439047bc496c668b7990d5a3aa3868cdbb2d44826514b556ce",
       "source": "https://reference.langchain.com/python/langchain-core/output-parsers",
       "upstream_bytes": 207375,
-      "upstream_sha256": "2d1851555b981a0bb4afff26fba5491105b8293b3e465d8ee2132bbcb3d4b1fb"
+      "upstream_sha256": "dad7f29bc885d68be6624c9659d3cfc19d475fabe6db25c0c359925136500a8f"
     },
     "reference/python/langchain-core/output_parsers.md": {
       "bytes": 1609,
@@ -50155,10 +50191,10 @@
       "bytes": 207566,
       "content_source": "page-markdown",
       "resolved_markdown": "https://reference.langchain.com/python/langchain-core/prompts.md",
-      "sha256": "6c23b49a4732910a7c74fe7c8ca2e030a3ee2c8ac95c0cf5d55aefb02002a675",
+      "sha256": "24ad6184326a37a16ab699caf2e04ef4fc596b4ae80b86d5bfd91c779d653afd",
       "source": "https://reference.langchain.com/python/langchain-core/prompts",
       "upstream_bytes": 207361,
-      "upstream_sha256": "d3f0ce23c59fd50d6e26b362130db33c58a545c996a0068deef3ecd109a064b0"
+      "upstream_sha256": "bf9cf734e8283df91fc0da232e8d98048407c398019ff95f8ef2dee00c504891"
     },
     "reference/python/langchain-core/prompts/base.md": {
       "bytes": 1469,
@@ -52315,10 +52351,10 @@
       "bytes": 207602,
       "content_source": "page-markdown",
       "resolved_markdown": "https://reference.langchain.com/python/langchain-core/rate-limiters.md",
-      "sha256": "814fe938299bcbc32629b4aa88c8ebad1c93102e49784df650c055960136a8be",
+      "sha256": "e4076ef85dc7cd07183d51425708a7ea999cb78d4a2be8862d706a800f8a9705",
       "source": "https://reference.langchain.com/python/langchain-core/rate-limiters",
       "upstream_bytes": 207373,
-      "upstream_sha256": "3257ff0193c06b0ce2d34a90124e06d7124e7facd968e8e6e0c6491e9a5e7967"
+      "upstream_sha256": "f9ca3e1713ac8eada8b1345b9b6d64a8a1c0383051590f903785b0d4449599da"
     },
     "reference/python/langchain-core/rate_limiters.md": {
       "bytes": 618,
@@ -52432,10 +52468,10 @@
       "bytes": 207584,
       "content_source": "page-markdown",
       "resolved_markdown": "https://reference.langchain.com/python/langchain-core/retrievers.md",
-      "sha256": "f5c9cbe1430bdc9ea2573a17d0e2b9090844e813cb263dd44d5e2dd84f794d0b",
+      "sha256": "9df11803085a4f19f83c19beebcfdf1a2a86123f61008b5db2f8e91b59181a23",
       "source": "https://reference.langchain.com/python/langchain-core/retrievers",
       "upstream_bytes": 207367,
-      "upstream_sha256": "d743f3512588f4d40f7dd36670fb6171224adb6cf22650afe87cb34304f35e75"
+      "upstream_sha256": "d52a3bdf7fcb5b59e810efbb9c9b35b9a082902783f8626b3c8380654ece76da"
     },
     "reference/python/langchain-core/retrievers/BaseRetriever.md": {
       "bytes": 3089,
@@ -52576,10 +52612,10 @@
       "bytes": 207578,
       "content_source": "page-markdown",
       "resolved_markdown": "https://reference.langchain.com/python/langchain-core/runnables.md",
-      "sha256": "34c447d09a06c47abcd55ae1821a9b52dc1a7bb9079f85af6a633d9cfa269e51",
+      "sha256": "b63a37a40f7a36abe2bc16187429ba9aa5148b4afc46314f426b3d610aea276a",
       "source": "https://reference.langchain.com/python/langchain-core/runnables",
       "upstream_bytes": 207365,
-      "upstream_sha256": "1be1008a1483440693dace5ebf88889bbe953fe1e7ca06df0382e2f6ceb6ec1d"
+      "upstream_sha256": "44a45ba114c4e609555cf5afa9df0c07bfffa6e8127311a66523e2360e5b0ddf"
     },
     "reference/python/langchain-core/runnables/base.md": {
       "bytes": 3996,
@@ -58300,10 +58336,10 @@
       "bytes": 207602,
       "content_source": "page-markdown",
       "resolved_markdown": "https://reference.langchain.com/python/langchain-core/serialization.md",
-      "sha256": "d47f9c7430cb55e487d22d75ced73ea32aa57437ba2a51a18679d36321befcc3",
+      "sha256": "23e7d4f721bc57d0f82a5ac42c24720c2f5577549282f1b719ca7a2b8cdb364f",
       "source": "https://reference.langchain.com/python/langchain-core/serialization",
       "upstream_bytes": 207373,
-      "upstream_sha256": "d459bd5bb625f4ed7f04062893084c202a8f1ecdb0661dcac3e7afe12f27cd09"
+      "upstream_sha256": "894d60a7cc99dced187e57c9b6469e52f0de0ef48bd75fd93b168f9aad044aac"
     },
     "reference/python/langchain-core/stores.md": {
       "bytes": 919,
@@ -61396,10 +61432,10 @@
       "bytes": 207628,
       "content_source": "page-markdown",
       "resolved_markdown": "https://reference.langchain.com/python/langchain-core/utils.md",
-      "sha256": "8c51e170f4220cfae4ca96da23311efb4e5e5bb6d5b1c044258ded54e59f9953",
+      "sha256": "adaf7d5442d3e06c3720fb11e57bd522699184b74d0ba47a18e6b52666b321e6",
       "source": "https://reference.langchain.com/python/langchain-core/utils",
       "upstream_bytes": 207423,
-      "upstream_sha256": "d8dbbf9bc0c5226c282abcf0ae28c954c72cce1be7e1c021a54742c91e1fd0c6"
+      "upstream_sha256": "08fb2c8455b7f64bf7b427fb686b9272eb0896e6df8a0df64685e69e99885c70"
     },
     "reference/python/langchain-core/utils/_gateway/GATEWAY_METADATA_HEADER.md": {
       "bytes": 709,
@@ -62647,10 +62683,10 @@
       "bytes": 207600,
       "content_source": "page-markdown",
       "resolved_markdown": "https://reference.langchain.com/python/langchain-core/vectorstores.md",
-      "sha256": "4212d6a9bcb105ece8d51f150aa91c27b3ab839dbc30fbe12cb5c34de093d775",
+      "sha256": "a0248cbe93e9309785c7680572c608f8d3002223f3f0f307835917e4ca176a1c",
       "source": "https://reference.langchain.com/python/langchain-core/vectorstores",
       "upstream_bytes": 207373,
-      "upstream_sha256": "ffde9e47a34a6d49c6abcf13dfb05c47a8f40e4b6ed543588524cf51209bf499"
+      "upstream_sha256": "ff791789aacfe639d496ebbba7ca502e87a7a14657ad657557db4cdce9107889"
     },
     "reference/python/langchain-core/vectorstores/base.md": {
       "bytes": 1010,
@@ -86154,7 +86190,7 @@
     "_index.md": {
       "bytes": 3055,
       "content_source": "generated-index",
-      "sha256": "b7fefb72a1821781fd46892c30b6c35f3abb84ba85ad54d7d60f80aaf57f6c72"
+      "sha256": "035fc30093bbbdfd741d34b268cb00b372a0fdccda625edac5d34ea29b055f61"
     },
     "api-reference/_index.md": {
       "bytes": 900,
@@ -86234,7 +86270,7 @@
     "integrations/_index.md": {
       "bytes": 2912,
       "content_source": "generated-index",
-      "sha256": "042edf6446ed6cb1812dafcf521310b675206cac5c9622f315bebea65e404075"
+      "sha256": "5cd5831acc45175d2d0e3cf9f0fab2bb233c86be88e883910a5980b05843dc05"
     },
     "integrations/agents/_index.md": {
       "bytes": 361,
@@ -86247,9 +86283,9 @@
       "sha256": "c6c3f0da6bf0cedc7a1ff5df0e498038e0ceaff66bf1d69e2b2195483378d7b9"
     },
     "integrations/callbacks/_index.md": {
-      "bytes": 680,
+      "bytes": 876,
       "content_source": "generated-index",
-      "sha256": "4ec4673b9c3b30da39d99654119068b665d0f6fc51dae2206bf4761c1b3a994b"
+      "sha256": "261c70e9838fb34ce379c81f1ea73d985d58d1cabc85dc5a39f66a9f3598cc7b"
     },
     "integrations/chains/_index.md": {
       "bytes": 352,
@@ -86359,7 +86395,7 @@
     "javascript/_index.md": {
       "bytes": 2315,
       "content_source": "generated-index",
-      "sha256": "773a2b8c65735309172cae4627226c66c19a62e77515c8786aa8c4ae0b8cd39e"
+      "sha256": "0b41308d2d564a94f69106f7689f92b6f67194a17a6d8e1247a194f74b69b176"
     },
     "javascript/concepts/_index.md": {
       "bytes": 1140,
@@ -86384,7 +86420,7 @@
     "javascript/integrations/_index.md": {
       "bytes": 3247,
       "content_source": "generated-index",
-      "sha256": "79535fb9029b301e0146f1e250ee915a10b3d464395e8b558b8c3efcfe0fd881"
+      "sha256": "a125b7ef72c574ffe5028319ec268c32d3eb41d5ae4442bc60bf14e67c23e5e9"
     },
     "javascript/integrations/agents/_index.md": {
       "bytes": 410,
@@ -86477,9 +86513,9 @@
       "sha256": "b7a4a95c4ea035a18280c1c35976e336e4d6c2f0da8e8736354a460f414cb2bf"
     },
     "javascript/integrations/providers/_index.md": {
-      "bytes": 2216,
+      "bytes": 2421,
       "content_source": "generated-index",
-      "sha256": "a2391913e37d0591a1fe08dd1f5201c377987a107cd4c114a9c6b1ec524fa78d"
+      "sha256": "3d3c6f35a8c1b5159c3b3f1263e339dcee4962eacdc4ba50b318575874b6aca3"
     },
     "javascript/integrations/retrievers/_index.md": {
       "bytes": 1381,
@@ -88642,9 +88678,9 @@
       "sha256": "eabbe49db5078211d9cf422c7da0e5d40e0720c1bf995d0ab97731ac58896ee7"
     },
     "reference/python/langchain-core/indexing/_index.md": {
-      "bytes": 896,
+      "bytes": 915,
       "content_source": "generated-index",
-      "sha256": "c2c6617a414f5b6bfb9d6e5ab40faeaea79279f7ddfdbd809369e192604bf4eb"
+      "sha256": "1c16912533477d4e0b08747a5f8c5c4076088ffd851bc2f26f5a65bbf4df0b38"
     },
     "reference/python/langchain-core/indexing/api/IndexingResult/_index.md": {
       "bytes": 700,
@@ -88867,9 +88903,9 @@
       "sha256": "ac89a4be907cff241e69ec8581791d6f26b17c239c6d8fb6200a2634978832a8"
     },
     "reference/python/langchain-core/load/_index.md": {
-      "bytes": 1044,
+      "bytes": 1021,
       "content_source": "generated-index",
-      "sha256": "7e0b99429c9977e0a279cde352ba0ba2e10859caa06cbe23297e2fa0070d8b9b"
+      "sha256": "b24e0c2cce2f7a0ab25d982d5de461244aef01c4fd158040a746812e5725041b"
     },
     "reference/python/langchain-core/load/dump/_index.md": {
       "bytes": 608,
@@ -88992,9 +89028,9 @@
       "sha256": "e2b259485154204cce08ee11b507b804fa163d0b27e36d84a7a4cc690ebcd24e"
     },
     "reference/python/langchain-core/messages/block_translators/google_vertexai/_index.md": {
-      "bytes": 694,
+      "bytes": 684,
       "content_source": "generated-index",
-      "sha256": "56cae99b7708a8a5a054da5f11ec6b05a37170f082cedbe8eaefa95ca61faadb"
+      "sha256": "b45d12c9fe524ecdab37abc45cf90ca297e486a88feff601287d037ebbf8e1bd"
     },
     "reference/python/langchain-core/messages/block_translators/groq/_index.md": {
       "bytes": 640,
@@ -92724,7 +92760,7 @@
   },
   "llms_full_page_count": 1926,
   "normalization_warnings": {},
-  "page_count": 9569,
+  "page_count": 9573,
   "pages_without_content": {
     "https://www.langchain.com/resources/breakout-agentic-apps": "page has no article content",
     "https://www.langchain.com/resources/built-with-langgraph": "page has no article content",

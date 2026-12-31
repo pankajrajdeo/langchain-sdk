@@ -27,7 +27,7 @@ agent:
 
 ## Installation and setup
 
-* Install the Python SDK :
+* Install the Python SDK:
 
 **pip**
 

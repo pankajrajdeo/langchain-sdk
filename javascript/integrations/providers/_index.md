@@ -1,13 +1,13 @@
 ---
 title: "javascript/integrations/providers"
-description: "Index of 17 pages and 0 subdirectories under javascript/integrations/providers."
+description: "Index of 19 pages and 0 subdirectories under javascript/integrations/providers."
 category: "index"
 tags: [index, javascript, integrations, providers]
 ---
 
 # javascript/integrations/providers
 
-17 pages here.
+19 pages here.
 
 ## Files
 
@@ -17,6 +17,8 @@ tags: [index, javascript, integrations, providers]
 - [Daytona](daytona.md) - Use Daytona sandbox backends with deepagents for isolated code execution with fast cold starts
 - [Deno](deno.md) - Use Deno sandbox backends with deepagents for isolated code execution in Linux microVMs
 - [Google integrations](google.md) - Integrate with Google using LangChain JavaScript.
+- [LangWatch](langwatch.md) - Integrate with the LangWatchCallbackHandler callback using LangChain TypeScript.
+- [Lunary](lunary.md) - Integrate with the LunaryHandler callback using LangChain TypeScript.
 - [Microsoft integrations](microsoft.md) - Integrate with Microsoft using LangChain JavaScript.
 - [Modal](modal.md) - Use Modal sandbox backends with deepagents for isolated code execution with GPU support
 - [OpenAI integrations](openai.md) - Integrate with OpenAI using LangChain JavaScript.

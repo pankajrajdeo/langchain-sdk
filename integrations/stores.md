@@ -74,6 +74,7 @@ You can also implement your own custom store by extending the [`BaseStore`](http
 | [`PalaceStore`](https://github.com/palacememory/langgraph-store-palace#readme) | [  ![Downloads per month](https://static.pepy.tech/badge/langgraph-store-palace/month)](https://pypi.org/project/langgraph-store-palace/) |
 | [`PplStore`](https://github.com/ppl-crm/ppl-memory) | [  ![Downloads per month](https://static.pepy.tech/badge/ppl-memory/month)](https://pypi.org/project/ppl-memory/) |
 | [`QdrantStore`](https://pypi.org/project/langgraph-store-qdrant/) | [  ![Downloads per month](https://static.pepy.tech/badge/langgraph-store-qdrant/month)](https://pypi.org/project/langgraph-store-qdrant/) |
+| [`SaihmStore`](https://github.com/SAIHM-Admin/saihm-adapters#agent-frameworks) | [  ![Downloads per month](https://static.pepy.tech/badge/saihm-adapters/month)](https://pypi.org/project/saihm-adapters/) |
 | [`CosmosDBStore`](https://skamalj.github.io/agentstate-reducer/langgraph/stores/) | [  ![Downloads per month](https://static.pepy.tech/badge/langgraph-store-cosmosdb/month)](https://pypi.org/project/langgraph-store-cosmosdb/) |
 | [`FirestoreStore`](https://skamalj.github.io/agentstate-reducer/langgraph/stores/) | [  ![Downloads per month](https://static.pepy.tech/badge/langgraph-store-firestore/month)](https://pypi.org/project/langgraph-store-firestore/) |
 | [`UpstashStore`](https://github.com/Tghez/langgraph-store-upstash) | [  ![Downloads per month](https://static.pepy.tech/badge/langgraph-store-upstash/month)](https://pypi.org/project/langgraph-store-upstash/) |

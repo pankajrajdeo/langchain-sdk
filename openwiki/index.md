@@ -82,7 +82,7 @@ Bare `openwiki --init` and `openwiki --update` run in code mode. Use `openwiki p
 
 > [card] [Open Knowledge Format](code-mode.md#open-knowledge-format)
 >
-> Emit OKF v0.2 Markdown bundles with front matter, indexes, and linked concepts.
+> Emit OKF v0.3 Markdown bundles with front matter, indexes, and linked concepts.
 
 > [card] [LangSmith tracing](quickstart.md#trace-with-langsmith)
 >

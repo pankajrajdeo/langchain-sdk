@@ -1,6 +1,6 @@
 ---
 title: "index"
-description: "The index of the tool call in a sequence."
+description: "Index of block in aggregate response. Used during streaming."
 source: "https://reference.langchain.com/python/langchain-core/indexing/index"
 category: "reference"
 tags: [reference, langchain-core, indexing]
@@ -10,18 +10,16 @@ tags: [reference, langchain-core, indexing]
 
 > **Attribute** in `langchain_core`
 
-📖 [View in docs](https://reference.langchain.com/python/langchain-core/messages/tool/ToolCallChunk/index)
+📖 [View in docs](https://reference.langchain.com/python/langchain-core/messages/content/TextContentBlock/index)
 
-The index of the tool call in a sequence.
-
-Used for merging chunks.
+Index of block in aggregate response. Used during streaming.
 
 ## Signature
 
 ```python
-index: int | None
+index: NotRequired[int | str]
 ```
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langchain/blob/a561b67a812d4c5d4fb6fc2a108e7da8d6a1c68e/libs/core/langchain_core/messages/tool.py#L293)
+[View source on GitHub](https://github.com/langchain-ai/langchain/blob/a561b67a812d4c5d4fb6fc2a108e7da8d6a1c68e/libs/core/langchain_core/messages/content.py#L241)

@@ -128,7 +128,7 @@ LangChain has helped form the largest developer community in generative AI, and 
 > >
 > > Guide to building a LangChain integration
 >
-> > [card] [Deep Agents sandboxes](contributing/integrations-langchain.md)
+> > [card] [Deep Agents sandboxes](contributing/implement-langchain.md#sandboxes)
 > >
 > > Guide to building a sandbox integration
 

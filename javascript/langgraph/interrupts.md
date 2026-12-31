@@ -30,7 +30,7 @@ Unlike static breakpoints (which pause before or after specific nodes), interrup
 * **`thread_id` is your pointer:** use `{ configurable: { thread_id: ... } }` as options to the `invoke` method to tell the checkpointer which state to load.
 * **Interrupt payloads surface as `__interrupt__`:** the values you pass to `interrupt()` return to the caller in the `__interrupt__` field so you know what the graph is waiting on.
 
-The `thread_id` you choose is effectively your persistent cursor. Reusing it resumes the same checkpoint; using a new value starts a brand-new thread with an empty state.
+The `thread_id` you choose is effectively your persistent cursor. Reusing it resumes the same checkpoint when that checkpoint still exists; using a new value starts a brand-new thread with an empty state. In-memory checkpointers lose checkpoints on restart, so use a durable checkpointer to resume after a restart or from another process. See [checkpointers](checkpointers.md).
 
 ## Pause using `interrupt`
 
@@ -312,13 +312,15 @@ const approvalNode: typeof State.Node = (state) => {
   });
 
   // Route based on the response
-  if (isApproved) {
+  if (isApproved === true) {
     return new Command({ goto: "proceed" }); // Runs after the resume payload is provided
   } else {
     return new Command({ goto: "cancel" });
   }
 }
 ```
+
+The node proceeds only when the resume value is exactly `true`. Without a [response schema](#define-an-interrupt-response-schema), LangGraph does not validate resume values, and a string such as `"no"` is truthy in JavaScript. The `=== true` comparison routes every other value to `cancel`.
 
 When you resume the graph, pass `true` to approve or `false` to reject:
 
@@ -356,7 +358,7 @@ await graph.invoke(new Command({ resume: false }), config);
 >       question: "Approve this action?",
 >       details: state.actionDetails,
 >     });
->     return new Command({ goto: decision ? "proceed" : "cancel" });
+>     return new Command({ goto: decision === true ? "proceed" : "cancel" });
 >   }, { ends: ['proceed', 'cancel'] })
 >   .addNode("proceed", () => ({ status: "approved" }))
 >   .addNode("cancel", () => ({ status: "rejected" }))
@@ -756,6 +758,15 @@ async function nodeA(state: State) {
 }
 ```
 
+### Failed nodes keep their resume value
+
+When a node raises an error after [`interrupt`](https://reference.langchain.com/javascript/langchain-langgraph/index/interrupt) returns, the checkpoint keeps the resume value. The next run of that node receives the saved value, even if you resume with a different one. For example, if a reviewer sends `"approve"` and the node then fails, resuming with `"deny"` still returns `"approve"` from [`interrupt`](https://reference.langchain.com/javascript/langchain-langgraph/index/interrupt).
+
+* To retry with the same answer, invoke the graph with `null` and the same thread ID.
+* To ask for a new answer, catch errors raised after [`interrupt`](https://reference.langchain.com/javascript/langchain-langgraph/index/interrupt) returns (do not wrap the [`interrupt`](https://reference.langchain.com/javascript/langchain-langgraph/index/interrupt) call itself), return an error flag in state, and use a conditional edge to invoke the node again. That new invocation hits [`interrupt`](https://reference.langchain.com/javascript/langchain-langgraph/index/interrupt) again and can accept a different resume value. See [Validating human input](#validating-human-input).
+
+If a value fails `responseSchema` validation, resume again with a corrected value, not with `null`, which can replay the invalid one. See [Define an interrupt response schema](#define-an-interrupt-response-schema).
+
 ### Do not reorder `interrupt` calls within a node
 
 It's common to use multiple interrupts in a single node, however this can lead to unexpected behavior if not handled carefully.
@@ -930,7 +941,7 @@ const nodeA: GraphNode<typeof State> = async (state) => {
   // Approval gates this side effect; retries still need idempotency
   const approved = interrupt("Approve this change?");
 
-  if (approved) {
+  if (approved === true) {
     await db.createAuditLog({
       userId: state.userId,
       action: "approved"
@@ -954,7 +965,7 @@ const approvalNode: GraphNode<typeof State> = async (state) => {
 const notificationNode: GraphNode<typeof State> = async (state) => {
   // ✅ Good: side effect happens in a separate node
   // Approval gates this side effect; retries still need idempotency
-  if (state.approved) {
+  if (state.approved === true) {
     await sendNotification({
       userId: state.userId,
       status: "approved",

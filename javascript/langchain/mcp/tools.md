@@ -60,6 +60,8 @@ async function main(server: string) {
 
 Keep the adapter open while the agent can call its tools, including when resuming an interrupted run. Call `await adapter.close()` when you finish using the agent.
 
+To expose a subset of tools, filter the discovered list by exact `tool.name` before creating the agent. For example, a server key `calendar` with tools `get_event` and `get_events` adapts to `calendar_get_event` and `calendar_get_events`. A prefix match for the first selects both. Use the names returned by discovery, including any [server prefix](connections.md#multiple-servers).
+
 For general guidance on defining, binding, and using LangChain tools, see [Tools](../tools.md). For several MCP servers and their namespaced tool catalogs, see [Connections](connections.md#multiple-servers).
 
 ## Handle tool outputs
@@ -217,7 +219,7 @@ tool.metadata;
 
 `annotations` holds the server's MCP tool annotations, such as `readOnlyHint` and `destructiveHint`. A server may omit them, so the field can be `undefined`.
 
-Read optional metadata defensively, so a missing field returns a default rather than failing:
+Read optional metadata defensively, so a missing field returns a default rather than failing. In the [MCP defaults](https://modelcontextprotocol.io/specification/latest/schema#toolannotations), `readOnlyHint` is `false` and `destructiveHint` is `true`, so a tool without hints counts as destructive:
 
 This example and the [human-in-the-loop example](#human-in-the-loop) import types from `@modelcontextprotocol/client`; add it as a direct dependency.
 
@@ -225,12 +227,13 @@ This example and the [human-in-the-loop example](#human-in-the-loop) import type
 import type { DynamicStructuredTool } from "@langchain/core/tools";
 import type { ToolAnnotations } from "@modelcontextprotocol/client";
 
-/** Read the MCP destructive hint from the adapter's tool metadata. */
+/** Read the MCP hints from the adapter's tool metadata. */
 function isDestructive(tool: DynamicStructuredTool): boolean {
-  // Use optional chaining and a default so a tool missing any field returns
-  // false rather than raising.
+  // Use optional chaining and defaults so a tool missing any field does not
+  // raise. A missing hint gets the default that MCP defines for it.
   const annotations = tool.metadata?.annotations as ToolAnnotations | undefined;
-  return annotations?.destructiveHint ?? false;
+  const readOnly = annotations?.readOnlyHint ?? false;
+  return !readOnly && (annotations?.destructiveHint ?? true);
 }
 ```
 
@@ -238,7 +241,7 @@ function isDestructive(tool: DynamicStructuredTool): boolean {
 
 Reading annotations lets you gate a tool based on what the server declares about it, rather than hardcoding tool names. The MCP annotation classifies the tool and LangChain's human-in-the-loop middleware enforces the approval policy.
 
-Read the destructive hint from metadata once during tool discovery. Then give the human-in-the-loop configuration a `when` predicate that receives each pending tool call and returns whether the call needs approval:
+A tool needs approval unless the server sets `readOnlyHint` to `true` or `destructiveHint` to `false`. If a server sends no hints, the agent pauses on every tool call. Read the hints from metadata once during tool discovery. Then give the human-in-the-loop configuration a `when` predicate that receives each pending tool call and returns whether the call needs approval:
 
 ```ts
 import type { DynamicStructuredTool } from "@langchain/core/tools";
@@ -254,7 +257,9 @@ import {
 
 function isDestructive(tool: DynamicStructuredTool): boolean {
   const annotations = tool.metadata?.annotations as ToolAnnotations | undefined;
-  return annotations?.destructiveHint ?? false;
+  // MCP counts a tool without hints as destructive.
+  const readOnly = annotations?.readOnlyHint ?? false;
+  return !readOnly && (annotations?.destructiveHint ?? true);
 }
 
 async function gateDestructiveTools(serverUrl: string) {
@@ -263,7 +268,7 @@ async function gateDestructiveTools(serverUrl: string) {
   });
   const tools = await adapter.listTools();
 
-  // Read the hint once, then apply the same predicate to every tool call.
+  // Read the hints once, then apply the same predicate to every tool call.
   const destructive = new Set(
     tools.filter(isDestructive).map((tool) => tool.name),
   );
@@ -291,7 +296,7 @@ async function gateDestructiveTools(serverUrl: string) {
 
 > [!WARNING]
 >
-> `interruptOn` keys must be the adapter's tool names, which include the server prefix (`crm_delete_file`). An unprefixed key never matches, so the tool runs without approval.
+> Use the `tool.name` values returned by `listTools()` as `interruptOn` keys. These names include the server prefix by default. If a key does not match, the tool runs without approval.
 
 When the agent calls a tool that the predicate gates, the run pauses. Approve the call to run it, or reject it to skip the tool and tell the model:
 

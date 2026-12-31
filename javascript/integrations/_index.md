@@ -7,7 +7,7 @@ tags: [index, javascript, integrations]
 
 # javascript/integrations
 
-18 pages here, 189 pages including subdirectories.
+18 pages here, 191 pages including subdirectories.
 
 ## Directories
 
@@ -27,7 +27,7 @@ tags: [index, javascript, integrations]
 - [long-term-memory/](long-term-memory/_index.md) - 1 page
 - [memory/](memory/_index.md) - 2 pages
 - [middleware/](middleware/_index.md) - 3 pages
-- [providers/](providers/_index.md) - 17 pages
+- [providers/](providers/_index.md) - 19 pages
 - [retrievers/](retrievers/_index.md) - 9 pages
 - [sandboxes/](sandboxes/_index.md) - 1 page
 - [splitters/](splitters/_index.md) - 5 pages

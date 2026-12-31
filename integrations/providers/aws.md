@@ -279,7 +279,7 @@ finally:
 
 > [card] [AgentCore Payments checkout](../middleware/bedrock_agentcore_payments_checkout.md)
 >
-> Let an agent take card payments, with buyer approval (beta).
+> Let an agent take card payments, with buyer approval.
 
 ## Sandboxes
 

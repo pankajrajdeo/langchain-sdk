@@ -502,6 +502,16 @@ components:
             - run_latency
             - run_count
             - total_cost
+        backfill_status:
+          description: >-
+            Status of the history backfill for this rule. A completed backfill
+            may still leave the rule waiting for history.
+          type: string
+          enum:
+            - pending
+            - running
+            - completed
+            - failed
         created_at:
           description: When the rule was created.
           type: string
@@ -521,6 +531,11 @@ components:
             true). error_count rules always add status error to it. For
             feedback_score, name the key with eq(feedback_key, "correctness").
             Empty matches every run in the project.
+          type: string
+        history_ready_at:
+          description: >-
+            First scheduled time at which a change rule has enough history to
+            evaluate.
           type: string
         history_started_at:
           description: >-

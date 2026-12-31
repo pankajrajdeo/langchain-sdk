@@ -1,6 +1,6 @@
 ---
 title: "translate_content_chunk"
-description: "Derive standard content blocks from a message chunk with Anthropic content."
+description: "Derive standard content blocks from a message chunk with groq content."
 source: "https://reference.langchain.com/python/langchain-core/messages/block_translators/google_vertexai/translate_content_chunk"
 category: "reference"
 tags: [reference, langchain-core, messages, block_translators, google_vertexai, translate_content_chunk]
@@ -10,9 +10,9 @@ tags: [reference, langchain-core, messages, block_translators, google_vertexai, 
 
 > **Function** in `langchain_core`
 
-📖 [View in docs](https://reference.langchain.com/python/langchain-core/messages/block_translators/anthropic/translate_content_chunk)
+📖 [View in docs](https://reference.langchain.com/python/langchain-core/messages/block_translators/groq/translate_content_chunk)
 
-Derive standard content blocks from a message chunk with Anthropic content.
+Derive standard content blocks from a message chunk with groq content.
 
 ## Signature
 
@@ -36,4 +36,4 @@ The derived content blocks.
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langchain/blob/a561b67a812d4c5d4fb6fc2a108e7da8d6a1c68e/libs/core/langchain_core/messages/block_translators/anthropic.py#L555)
+[View source on GitHub](https://github.com/langchain-ai/langchain/blob/a561b67a812d4c5d4fb6fc2a108e7da8d6a1c68e/libs/core/langchain_core/messages/block_translators/groq.py#L133)

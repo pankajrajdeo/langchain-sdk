@@ -28,7 +28,7 @@ Middleware integrations for AWS services. Prompt caching is designed for models 
 | - | - |
 | [Prompt caching](#prompt-caching) | Reduce costs by caching repetitive prompt prefixes |
 | [AgentCore Payments](bedrock_agentcore_payments.md) | Autonomous x402 and MPP micropayment handling for paid APIs |
-| [AgentCore Payments checkout](bedrock_agentcore_payments_checkout.md) | Card checkout with buyer approval, so an agent can take payments (beta) |
+| [AgentCore Payments checkout](bedrock_agentcore_payments_checkout.md) | Card checkout with buyer approval, so an agent can take payments |
 
 ## Prompt caching
 
@@ -191,7 +191,7 @@ See [AgentCore Payments middleware](bedrock_agentcore_payments.md).
 
 ## AgentCore Payments checkout
 
-`AgentCorePaymentsCheckoutMiddleware`, from the `langchain-aws` package, lets an agent take card payments. It is in beta. The model picks the items, your code sets every price, and the buyer approves and pays in their browser.
+`AgentCorePaymentsCheckoutMiddleware`, from the `langchain-aws` package, lets an agent take card payments. The model picks the items, your code sets every price, and the buyer approves and pays in their browser.
 
 See [AgentCore Payments checkout middleware](bedrock_agentcore_payments_checkout.md).
 

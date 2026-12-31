@@ -127,7 +127,7 @@ const imageData = await fs.readFile("../../../../../examples/hotdog.jpg");
 
 const model = new Ollama({
   model: "llava",
-}).bind({
+}).withConfig({
   images: [imageData.toString("base64")],
 });
 

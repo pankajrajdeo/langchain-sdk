@@ -51,25 +51,25 @@ Install the required packages and set your API keys:
 **npm**
 
 ```bash
-npm install @langchain/langgraph @langchain/openai @langchain/textsplitters cheerio
+npm install @langchain/langgraph @langchain/openai @langchain/textsplitters htmlparser2@12.0.0
 ```
 
 **pnpm**
 
 ```bash
-pnpm install @langchain/langgraph @langchain/openai @langchain/textsplitters cheerio
+pnpm install @langchain/langgraph @langchain/openai @langchain/textsplitters htmlparser2@12.0.0
 ```
 
 **yarn**
 
 ```bash
-yarn add @langchain/langgraph @langchain/openai @langchain/textsplitters cheerio
+yarn add @langchain/langgraph @langchain/openai @langchain/textsplitters htmlparser2@12.0.0
 ```
 
 **bun**
 
 ```bash
-bun add @langchain/langgraph @langchain/openai @langchain/textsplitters cheerio
+bun add @langchain/langgraph @langchain/openai @langchain/textsplitters htmlparser2@12.0.0
 ```
 
 ### Set up LangSmith
@@ -90,23 +90,20 @@ export LANGSMITH_API_KEY="..."
 
 **1. Fetch documents**
 
-Use three recent posts from [Lilian Weng's blog](https://lilianweng.github.io/). Fetch page content with a minimal helper built on `fetch` and `cheerio`:
+Use three recent posts from [Lilian Weng's blog](https://lilianweng.github.io/). Fetch page content with `fetch` and parse it with [`htmlparser2`](https://github.com/fb55/htmlparser2):
 
 ```ts
-import * as cheerio from "cheerio";
 import { Document } from "@langchain/core/documents";
 import { RecursiveCharacterTextSplitter } from "@langchain/textsplitters";
+import { DomUtils, parseDocument } from "htmlparser2";
 
-async function loadWebPage(
-  url: string,
-  selector: string = "body",
-): Promise<Document[]> {
+async function loadWebPage(url: string): Promise<Document[]> {
   const response = await fetch(url);
-  const html = await response.text();
-  const $ = cheerio.load(html);
+  const html = parseDocument(await response.text());
+  const body = DomUtils.findAll((element) => element.name === "body", html);
   return [
     new Document({
-      pageContent: $(selector).text(),
+      pageContent: DomUtils.textContent(body),
       metadata: { source: url },
     }),
   ];

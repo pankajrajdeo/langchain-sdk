@@ -614,7 +614,7 @@ const llm = new ChatOpenAI({ model: "computer-use-preview" })
       environment: "browser",
     },
   ])
-  .bind({ truncation: "auto" });
+  .withConfig({ truncation: "auto" });
 
 let message = await llm.invoke("Check the latest OpenAI news on bing.com.");
 const computerCall = findComputerCall(message);
@@ -656,7 +656,7 @@ const llm = new ChatOpenAI({
   useResponsesApi: true,
 });
 
-const llmWithTools = llm.bindToools([
+const llmWithTools = llm.bindTools([
   {
     type: "code_interpreter",
     // Creates a new container
@@ -1284,7 +1284,7 @@ public string Username { get; set; }
 `;
 
 // Can also be attached ahead of time
-// using `model.bind({ prediction: {...} })`;
+// using `model.withConfig({ prediction: {...} })`;
 await modelWithPredictions.invoke(
   [
     {
