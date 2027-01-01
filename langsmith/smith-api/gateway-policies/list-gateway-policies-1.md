@@ -225,7 +225,6 @@ paths:
           name: policy_type
           in: query
           schema:
-            type: string
             enum:
               - spend_cap
               - default_spend_cap
@@ -234,6 +233,7 @@ paths:
               - model_fallback
               - rate_limit
               - default_rate_limit
+            type: string
             title: Policy Type
         - description: >-
             Only policies with a subject matcher for this key; pair it with

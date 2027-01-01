@@ -1,6 +1,6 @@
 ---
 title: "after_model"
-description: "Check AI messages for PII after model invocation."
+description: "Increment tool call counts after a model call and check limits."
 source: "https://reference.langchain.com/python/langchain/agents/middleware/after_model"
 category: "reference"
 tags: [reference, langchain, agents, middleware, after_model]
@@ -10,16 +10,16 @@ tags: [reference, langchain, agents, middleware, after_model]
 
 > **Method** in `langchain`
 
-📖 [View in docs](https://reference.langchain.com/python/langchain/agents/middleware/pii/PIIMiddleware/after_model)
+📖 [View in docs](https://reference.langchain.com/python/langchain/agents/middleware/tool_call_limit/ToolCallLimitMiddleware/after_model)
 
-Check AI messages for PII after model invocation.
+Increment tool call counts after a model call and check limits.
 
 ## Signature
 
 ```python
 after_model(
     self,
-    state: AgentState[Any],
+    state: ToolCallLimitState[ResponseT],
     runtime: Runtime[ContextT],
 ) -> dict[str, Any] | None
 ```
@@ -28,16 +28,18 @@ after_model(
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| `state` | `AgentState[Any]` | Yes | The current agent state. |
+| `state` | `ToolCallLimitState[ResponseT]` | Yes | The current agent state. |
 | `runtime` | `Runtime[ContextT]` | Yes | The langgraph runtime. |
 
 ## Returns
 
 `dict[str, Any] | None`
 
-Updated state with PII handled according to strategy, or None if no PII
-detected.
+State updates with incremented tool call counts. If limits are exceeded
+and exit_behavior is `'end'`, also includes a jump to end with a
+`ToolMessage` for each exceeded tool call, an explanatory
+`ToolMessage` for any other pending tool calls, and an AI message.
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langchain/blob/1203fe148d1cfbb3d2d1b98a3b3ea273ca22e17e/libs/langchain_v1/langchain/agents/middleware/pii.py#L929)
+[View source on GitHub](https://github.com/langchain-ai/langchain/blob/1203fe148d1cfbb3d2d1b98a3b3ea273ca22e17e/libs/langchain_v1/langchain/agents/middleware/tool_call_limit.py#L325)

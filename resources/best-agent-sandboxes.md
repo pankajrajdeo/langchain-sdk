@@ -25,7 +25,7 @@ Use this table to shortlist two or three tools. The sections below compare secur
 | --- | --- | --- | --- |
 | LangSmith Sandboxes | Full-root workspaces with brokered credentials | MicroVM; filesystem snapshots; REST-only memory snapshots | Web egress is open until restricted |
 | E2B | Code interpretation and computer use | Firecracker microVM; pause and resume; memory and filesystem snapshots | Creating a snapshot interrupts active streams |
-| Daytona | Multiple runtimes and deployment models | Containers, VMs, and GPUs; snapshots and volumes | Persistence and storage costs vary by sandbox type |
+| Daytona | Agents that need Windows, macOS, or GPUs | VM per sandbox (Firecracker on Linux); memory snapshots, pause and resume, volumes | GPU sandboxes can't pause, stop, or fork |
 | Blaxel | Long-running agents that enter standby | Lightweight VM; standby preserves the filesystem, memory, and running processes | Outbound proxy remains in public preview |
 | Modal | Sandboxed jobs in serverless CPU or GPU apps | gVisor container; snapshots and persistent volumes | Secrets become readable environment variables |
 | Vercel Sandbox | Privileged execution with filesystem persistence | Firecracker microVM; filesystem snapshots | Memory bills for the full session |
@@ -42,7 +42,7 @@ That scope excludes local container libraries, general-purpose VM providers, CI 
 
 **E2B:** Best for a standalone code-interpreter or computer-use platform, pause and resume, and managed BYOC through its Enterprise offering.
 
-**Daytona:** Best when you need containers, Linux or Windows VMs, GPUs, dedicated regions, or customer-managed compute.
+**Daytona:** Best when an agent needs Windows, macOS, or GPU sandboxes, or has to run on your own compute.
 
 **Blaxel:** Best for an agent that should enter standby and retain its processes and filesystem.
 
@@ -198,35 +198,56 @@ E2B combines plan limits with separate usage charges.[Compute and memory are bil
 
 Managed BYOC keeps E2B responsible for the control plane. Self-hosting shifts running and maintaining that control plane to your team.
 
-### Daytona: Best for multiple runtime classes and deployment models
+### Daytona: Best for agents that need more than one operating system
 
 #### How it works
 
-By default, a newly created Daytona sandbox runs as a Linux container. Containers use process and network namespaces plus filesystem and IPC isolation, and Daytona reserves vCPU, RAM, and disk for each sandbox. Teams can instead choose a dedicated Linux VM, Windows VM, or GPU sandbox when the workload needs a different operating system or hardware boundary.
+Every Daytona sandbox is a [virtual machine with its own kernel](https://www.daytona.com/docs/sandboxes) and a fixed share of its host's hardware, and the hypervisor enforces the isolation. Linux sandboxes run as Firecracker microVMs on KVM hosts. Windows and GPU sandboxes run on QEMU, which supports Windows guests and GPUs attached as host devices, and macOS sandboxes run through Apple's Virtualization framework on dedicated Apple silicon.
 
-Python and TypeScript SDKs sit alongside Ruby, Go, and Java support. The platform also provides a CLI and dashboard, an MCP server, a REST API, and SSH.
+Daytona ships Python, TypeScript, and Go SDKs alongside a REST API and CLI. A running sandbox exposes a toolbox for code execution, Git, and computer use, and a person can connect over SSH or a preview URL to review an agent's work.
 
-Snapshots can start from a Dockerfile or OCI image, or capture an existing sandbox. Container captures preserve the filesystem, and VM captures can include memory. For data that must outlive the sandbox,[S3-backed FUSE volumes](https://www.daytona.io/docs/en/volumes/) can mount into multiple environments and isolate tenants by subpath.
+A [full snapshot](https://www.daytona.com/docs/snapshots) of a running Linux sandbox captures memory and disk, so a sandbox restored from it resumes its processes where they stopped. This suits evaluation runs and parallel attempts from one prepared state. Windows and macOS sandboxes support image captures of the filesystem, and GPU sandboxes take checkpoints that include GPU memory. Snapshots last until they are deleted. Persistent sandboxes can also pause, which saves memory and processes, or stop, which keeps only the disk. For data that must outlive a sandbox, [volumes](https://www.daytona.com/docs/volumes) mount as directories and can be shared by several sandboxes at once. A bucket volume can mount a bucket you already use without its access keys entering the sandbox.
 
 #### Security boundary
 
-Daytona Secrets place a non-secret placeholder in a sandbox environment variable instead of the plaintext credential. When code sends that placeholder in an HTTPS request header to a host allowed for that secret, Daytona’s outbound proxy replaces it with the real value. The code can authenticate to the approved service without being able to read the credential itself. Network policy supports domain and CIDR allow lists or a full outbound block. Lower account tiers can't override organization-level restrictions for an individual sandbox.
+[Daytona Secrets](https://www.daytona.com/docs/secrets) keep the plaintext credential outside the sandbox and give the code an opaque placeholder. When code sends the placeholder in an HTTPS request to a host the secret allows, the outbound proxy substitutes the real value, and it scrubs recognized forms of the value from the response. A request to any other host leaves with only the placeholder.
+
+Outbound access is open by default. A [network policy](https://www.daytona.com/docs/network-limits) enforced outside each sandbox can block all egress or allow specific domains and IPv4 ranges, and it can be tightened in place, for example after dependencies install and before untrusted code runs. Inbound traffic stays closed until a port is exposed, and sandboxes share no network with one another.
 
 #### Deployment and pricing
 
-**Deployment:** In Daytona’s shared US and EU regions, sandboxes run on compute shared with other organizations, while Daytona handles provisioning, maintenance, monitoring, and scaling. Dedicated regions reserve Daytona-managed infrastructure for one organization. Custom regions run on compute that the customer provides and manages, giving the customer control over locality, compliance, and capacity.
+**Deployment:** Sandboxes run in [nested regions](https://www.daytona.com/docs/regions). A create request can name a broad region such as the United States or Europe and let Daytona place it, or pin a specific data center in US East, US West, or EU Central. Narrower placement costs more, from 1.15x the base price for a country to 2x for a single data center. On the Enterprise plan, [bring your own compute (BYOC)](https://www.daytona.com/docs/bring-your-own-compute) runs sandboxes on hosts in the customer's own cloud account or data center, so their files, processes, and toolbox traffic stay on that network.
 
-**Pricing:**[** **Daytona charges](https://www.daytona.io/pricing) $0.0504 per vCPU-hour, $0.0162 per GiB-hour of memory, and $0.000108 per GiB-hour of storage after the first 5 GiB.
+**Pricing**
 
-Stopped and paused sandboxes still incur reserved disk charges, and archiving a container sandbox releases those charges. Ephemeral and GPU sandboxes are deleted when stopped.
+Daytona [bills per second by CPU core](https://www.daytona.com/pricing), where one core equals two vCPUs on chips with simultaneous multithreading enabled. At published rates:
+
+- **Compute:** $0.0706 per core-hour on the base CPU tier, such as AMD Zen 3, and $0.118 or $0.164 on newer tiers
+- **Memory:** $0.0113 per GiB-hour
+- **Storage:** Ephemeral disk is free; persistent storage of any kind costs $0.000108 per GiB-hour
+- **Operating system:** Windows adds $0.12 per core-hour and macOS adds $0.00574
+- **GPUs:** Billed per GPU-hour, such as $2.47 for an NVIDIA H100
+- **Preemptible capacity:** 30% off cores and memory, and the platform can reclaim it without warning
+
+**Plans**
+
+- **Starter:** No monthly minimum; 100 concurrent sandboxes and sessions up to 24 hours
+- **Team:** $250 per month minimum compute, including $100 in monthly credits; 5,000 concurrent sandboxes and sessions up to 48 hours
+- **Enterprise:** Custom pricing, with BYOC
+
+**When a sandbox goes idle**
+
+A stopped or paused sandbox bills no compute or memory, but a persistent sandbox's disk stays billed until it is deleted. Volumes bill separately.
 
 #### Limitations
 
-Whether an individual sandbox can have its own outbound-network policy depends on the Daytona account tier. Teams that need to give a sensitive agent a separate domain or IP allow list, or block its internet access entirely, should confirm that their account tier supports per-sandbox network controls.
+[Lifecycle support](https://www.daytona.com/docs/lifecycle) differs by sandbox type. GPU sandboxes can't stop, pause, or fork and aren't persistent, so a GPU job that must survive relies on a checkpoint or a bucket volume.
 
-[Dedicated regions](https://www.daytona.io/docs/en/regions/) require contacting Daytona sales, and custom regions require attaching your own compute.
+Full memory snapshots are available on Linux only, and a sandbox with a volume attached can't be snapshotted. A workload that needs both shared storage and a warm restore has to pick one per sandbox.
 
-A non-ephemeral container sandbox keeps its filesystem after it stops, so Daytona continues to charge for its reserved disk. Daytona can archive container sandboxes only, moving the filesystem to object storage and restoring the files when the sandbox starts again. Ephemeral sandboxes and GPU sandboxes are deleted on stop, so use a volume or snapshot for anything the workload needs to keep.
+Secret substitution covers HTTPS traffic on ports 80 and 443. Clients that speak only HTTP/2, such as gRPC clients, and certificate-pinned clients fail their handshake in a sandbox with secrets or a domain allow list. Native database protocols and SSH can't use placeholders, so keep those credentials on a trusted backend.
+
+macOS sandboxes run only on reserved Macs, paid per 24-hour period whether or not sandboxes run on them.
 
 ### Blaxel: Best for long-running agents that enter standby
 

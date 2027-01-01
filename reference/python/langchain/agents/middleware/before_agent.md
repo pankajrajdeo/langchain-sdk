@@ -1,6 +1,6 @@
 ---
 title: "before_agent"
-description: "Logic to run before the agent execution starts."
+description: "Classify the latest task and store the complete routing answer."
 source: "https://reference.langchain.com/python/langchain/agents/middleware/before_agent"
 category: "reference"
 tags: [reference, langchain, agents, middleware, before_agent]
@@ -10,33 +10,20 @@ tags: [reference, langchain, agents, middleware, before_agent]
 
 > **Method** in `langchain`
 
-📖 [View in docs](https://reference.langchain.com/python/langchain/agents/middleware/types/AgentMiddleware/before_agent)
+📖 [View in docs](https://reference.langchain.com/python/langchain/agents/middleware/model_router/ModelRouterMiddleware/before_agent)
 
-Logic to run before the agent execution starts.
+Classify the latest task and store the complete routing answer.
 
 ## Signature
 
 ```python
 before_agent(
     self,
-    state: StateT,
+    state: _ModelRouterState,
     runtime: Runtime[ContextT],
-) -> dict[str, Any] | None
+) -> dict[str, ChoiceAnswer]
 ```
-
-## Parameters
-
-| Name | Type | Required | Description |
-|------|------|----------|-------------|
-| `state` | `StateT` | Yes | The current agent state. |
-| `runtime` | `Runtime[ContextT]` | Yes | The runtime context. |
-
-## Returns
-
-`dict[str, Any] | None`
-
-Agent state updates to apply before agent execution.
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langchain/blob/1203fe148d1cfbb3d2d1b98a3b3ea273ca22e17e/libs/langchain_v1/langchain/agents/middleware/types.py#L439)
+[View source on GitHub](https://github.com/langchain-ai/langchain/blob/1203fe148d1cfbb3d2d1b98a3b3ea273ca22e17e/libs/langchain_v1/langchain/agents/middleware/model_router.py#L151)

@@ -59,7 +59,7 @@ A trajectory model evaluator differs from a decision model evaluator in the foll
 
 Trajectory model evaluators have the following requirements:
 
-* **Plan**: A LangSmith Plus or Enterprise [plan](https://docs.langchain.com/langsmith/pricing-plans.md).
+* **Plan**: A paid LangSmith [plan](https://docs.langchain.com/langsmith/pricing-plans.md), including a Developer plan with a [payment method on file](billing.md#developer-plan%3A-set-up-billing-on-your-personal-organization). The Free plan does not include raven-1.
 * **Deployment**: [LangSmith Cloud](cloud.md) in the GCP US, GCP EU, GCP APAC, or AWS US region, where traces are stored and queried in SmithDB. raven-1 runs on LangSmith's hosted LLM Gateway, so it is not available on [BYOC](byoc.md) or [self-hosted](self-hosted.md) installations.
 * **Organization access**: The **Evidence** card appears only if your organization has access to the raven-1 beta. If the card appears but trajectory evaluators are unavailable in your workspace, the card is disabled.
 * **Organization setting**: An [organization admin](rbac.md#organization-admin) must [turn on raven-1](#turn-on-raven-1) before you can select the **Evidence** card.

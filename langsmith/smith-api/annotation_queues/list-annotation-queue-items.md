@@ -234,20 +234,20 @@ paths:
           in: query
           required: true
           schema:
-            type: string
             enum:
               - open
               - waiting_on_others
               - needs_my_review
               - needs_others_review
               - archived
+            type: string
             title: Status
         - description: Page size (max 100)
           name: page_size
           in: query
           schema:
-            type: integer
             default: 20
+            type: integer
             title: Page Size
         - description: Opaque pagination cursor
           name: cursor
@@ -259,10 +259,10 @@ paths:
           name: item_type
           in: query
           schema:
-            type: string
             enum:
               - RUN
               - THREAD
+            type: string
             title: Item Type
         - description: >-
             Only items whose trace start time is at or after this timestamp.
@@ -295,11 +295,11 @@ paths:
           name: direction
           in: query
           schema:
-            type: string
-            default: forward
             enum:
               - forward
               - backward
+            default: forward
+            type: string
             title: Direction
         - description: >-
             Only completed items whose reviewers disagreed on at least one
@@ -308,9 +308,9 @@ paths:
           name: agreement
           in: query
           schema:
-            type: string
             enum:
               - disagreed
+            type: string
             title: Agreement
         - description: >-
             true: only completed items with a disagreed rubric key that has no

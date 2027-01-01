@@ -1,6 +1,6 @@
 ---
 title: "wrap_model_call"
-description: "Check AI messages before they are streamed or written to state."
+description: "Filter tools based on LLM selection before invoking the model via handler."
 source: "https://reference.langchain.com/python/langchain/agents/middleware/wrap_model_call"
 category: "reference"
 tags: [reference, langchain, agents, middleware, wrap_model_call]
@@ -10,9 +10,9 @@ tags: [reference, langchain, agents, middleware, wrap_model_call]
 
 > **Method** in `langchain`
 
-📖 [View in docs](https://reference.langchain.com/python/langchain/agents/middleware/pii/PIIMiddleware/wrap_model_call)
+📖 [View in docs](https://reference.langchain.com/python/langchain/agents/middleware/tool_selection/LLMToolSelectorMiddleware/wrap_model_call)
 
-Check AI messages before they are streamed or written to state.
+Filter tools based on LLM selection before invoking the model via handler.
 
 ## Signature
 
@@ -21,22 +21,22 @@ wrap_model_call(
     self,
     request: ModelRequest[ContextT],
     handler: Callable[[ModelRequest[ContextT]], ModelResponse[ResponseT]],
-) -> ModelResponse[ResponseT]
+) -> ModelResponse[ResponseT] | AIMessage
 ```
 
 ## Parameters
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| `request` | `ModelRequest[ContextT]` | Yes | The model request. |
-| `handler` | `Callable[[ModelRequest[ContextT]], ModelResponse[ResponseT]]` | Yes | Callback that runs the model. |
+| `request` | `ModelRequest[ContextT]` | Yes | Model request to execute (includes state and runtime). |
+| `handler` | `Callable[[ModelRequest[ContextT]], ModelResponse[ResponseT]]` | Yes | Async callback that executes the model request and returns `ModelResponse`. |
 
 ## Returns
 
-`ModelResponse[ResponseT]`
+`ModelResponse[ResponseT] | AIMessage`
 
-The model response with PII handled according to strategy.
+The model call result.
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langchain/blob/1203fe148d1cfbb3d2d1b98a3b3ea273ca22e17e/libs/langchain_v1/langchain/agents/middleware/pii.py#L998)
+[View source on GitHub](https://github.com/langchain-ai/langchain/blob/1203fe148d1cfbb3d2d1b98a3b3ea273ca22e17e/libs/langchain_v1/langchain/agents/middleware/tool_selection.py#L374)

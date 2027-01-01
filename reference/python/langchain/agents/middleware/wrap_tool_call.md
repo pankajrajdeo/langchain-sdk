@@ -1,6 +1,6 @@
 ---
 title: "wrap_tool_call"
-description: "Check a tool result before it is streamed or written to state."
+description: "Intercept tool execution and retry on failure."
 source: "https://reference.langchain.com/python/langchain/agents/middleware/wrap_tool_call"
 category: "reference"
 tags: [reference, langchain, agents, middleware, wrap_tool_call]
@@ -10,9 +10,9 @@ tags: [reference, langchain, agents, middleware, wrap_tool_call]
 
 > **Method** in `langchain`
 
-📖 [View in docs](https://reference.langchain.com/python/langchain/agents/middleware/pii/PIIMiddleware/wrap_tool_call)
+📖 [View in docs](https://reference.langchain.com/python/langchain/agents/middleware/tool_retry/ToolRetryMiddleware/wrap_tool_call)
 
-Check a tool result before it is streamed or written to state.
+Intercept tool execution and retry on failure.
 
 ## Signature
 
@@ -28,15 +28,15 @@ wrap_tool_call(
 
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
-| `request` | `ToolCallRequest` | Yes | The tool call request. |
-| `handler` | `Callable[[ToolCallRequest], ToolMessage \| Command[Any]]` | Yes | Callback that runs the tool. |
+| `request` | `ToolCallRequest` | Yes | Tool call request with call dict, `BaseTool`, state, and runtime. |
+| `handler` | `Callable[[ToolCallRequest], ToolMessage \| Command[Any]]` | Yes | Callable to execute the tool (can be called multiple times). |
 
 ## Returns
 
 `ToolMessage | Command[Any]`
 
-The tool result with PII handled according to strategy.
+`ToolMessage` or `Command` (the final result).
 
 ---
 
-[View source on GitHub](https://github.com/langchain-ai/langchain/blob/1203fe148d1cfbb3d2d1b98a3b3ea273ca22e17e/libs/langchain_v1/langchain/agents/middleware/pii.py#L1046)
+[View source on GitHub](https://github.com/langchain-ai/langchain/blob/1203fe148d1cfbb3d2d1b98a3b3ea273ca22e17e/libs/langchain_v1/langchain/agents/middleware/tool_retry.py#L295)

@@ -41,9 +41,9 @@ tags: [index, reference, python, langchain, agents, middleware]
 ## Files
 
 - [after_agent](after_agent.md) - Logic to run after the agent execution completes.
-- [after_model](after_model.md) - Check AI messages for PII after model invocation.
+- [after_model](after_model.md) - Increment tool call counts after a model call and check limits.
 - [auto_mode](auto_mode.md) - Tool-risk middleware driven by a decision model.
-- [before_agent](before_agent.md) - Logic to run before the agent execution starts.
+- [before_agent](before_agent.md) - Classify the latest task and store the complete routing answer.
 - [before_model](before_model.md) - Check user messages and tool results for PII before model invocation.
 - [configure_trace_policy](configure_trace_policy.md) - Set the process-wide default TracePolicy for agent spans.
 - [context_editing](context_editing.md) - Context editing middleware.
@@ -69,5 +69,5 @@ tags: [index, reference, python, langchain, agents, middleware]
 - [tool_search](tool_search.md) - Client-side tool search: the model searches a catalog and loads what it finds.
 - [tool_selection](tool_selection.md) - LLM-based tool selector middleware.
 - [types](types.md) - Types for middleware and agents.
-- [wrap_model_call](wrap_model_call.md) - Check AI messages before they are streamed or written to state.
-- [wrap_tool_call](wrap_tool_call.md) - Check a tool result before it is streamed or written to state.
+- [wrap_model_call](wrap_model_call.md) - Filter tools based on LLM selection before invoking the model via handler.
+- [wrap_tool_call](wrap_tool_call.md) - Intercept tool execution and retry on failure.
